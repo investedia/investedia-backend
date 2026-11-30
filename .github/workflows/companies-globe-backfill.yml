@@ -1,0 +1,29 @@
+name: Companies globe backfill (Wikidata + Azure)
+# Owner, 30 Nov 2026: more companies per country and sector, logos and short summaries. Review artifact only; nothing is published.
+on:
+  workflow_dispatch:
+    inputs:
+      per_country: {description: 'New companies per country (most-linked first)', default: '60'}
+      countries: {description: 'ISO2 codes, comma separated (empty = all countries)', default: ''}
+      stages: {description: 'discover,logos,summaries', default: 'discover,logos,summaries'}
+      max_usd: {description: 'Azure spending cap in US dollars', default: '5'}
+permissions: {contents: read}
+concurrency: {group: companies-globe-backfill, cancel-in-progress: false}
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: python -m pip install --disable-pip-version-check -q pillow
+      - name: Backfill
+        env:
+          AZURE_OPENAI_ENDPOINT: ${{ secrets.AZURE_OPENAI_ENDPOINT }}
+          AZURE_OPENAI_API_KEY: ${{ secrets.AZURE_OPENAI_API_KEY }}
+          AZURE_DEPLOYMENT: gpt-4.1-mini
+        run: python tools/companies/globe_backfill.py --out out --per-country "${{ inputs.per_country }}" --countries "${{ inputs.countries }}" --stages "${{ inputs.stages }}" --max-usd "${{ inputs.max_usd }}" | tee -a "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: companies-globe-backfill, path: out/, retention-days: 30}
