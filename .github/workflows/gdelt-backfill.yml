@@ -72,7 +72,7 @@ permissions:
   actions: read
 jobs:
   generate:
-    if: inputs.confirm == 'BACKFILL' && (github.ref == 'refs/heads/main' || (inputs.dry_run && startsWith(github.ref, 'refs/heads/claude/')))
+    if: inputs.confirm == 'BACKFILL' && (github.ref == 'refs/heads/main' || (inputs.dry_run && (startsWith(github.ref, 'refs/heads/claude/') || github.ref == 'refs/heads/codex/historical-intelligence-pilot')))
     runs-on: ubuntu-latest
     timeout-minutes: 185
     concurrency:
@@ -147,6 +147,47 @@ jobs:
       - name: Install the official Anthropic SDK (Claude writer only)
         if: startsWith(inputs.writer, 'claude')
         run: python -m pip install --disable-pip-version-check -q 'anthropic==2.8.0'
+      - name: Reserve Azure budget before generation
+        if: inputs.writer == 'azure-openai' || github.ref == 'refs/heads/codex/historical-intelligence-pilot'
+        env:
+          URL: ${{ vars.AZURE_BUDGET_LEDGER_URL }}
+          TOKEN: ${{ github.ref == 'refs/heads/codex/historical-intelligence-pilot' && secrets.AZURE_LEDGER_PILOT || secrets.AZURE_LEDGER_BACKFILL }}
+          PILOT_TOKEN: ${{ github.ref == 'refs/heads/codex/historical-intelligence-pilot' && secrets.AZURE_LEDGER_PILOT || '' }}
+          MAX_USD: ${{ inputs.max_usd }}
+          WRITER: ${{ inputs.writer }}
+          MODEL: ${{ inputs.azure_model }}
+          DEPLOYMENT: ${{ inputs.azure_deployment }}
+          VERIFIED_DEPLOYMENT: ${{ vars.AZURE_VERIFIED_NANO_DEPLOYMENT }}
+          VERIFIED_PRICING: ${{ vars.AZURE_VERIFIED_NANO_USD_PER_MILLION }}
+          DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          set -euo pipefail
+          [[ "$URL" == https://* && -n "$TOKEN" ]]
+          if [[ "$GITHUB_REF" == refs/heads/codex/historical-intelligence-pilot ]]; then
+            [[ "$DRY_RUN" == true && "$WRITER" == azure-openai && "$MODEL" == gpt-4.1-nano ]]
+            [[ -n "$PILOT_TOKEN" && -n "$DEPLOYMENT" && "$DEPLOYMENT" == "$VERIFIED_DEPLOYMENT" ]]
+            [[ "$VERIFIED_PRICING" == 0.10/0.40 ]]
+          fi
+          payload="$(python - <<'PYTHON'
+          import json, os
+          from decimal import Decimal
+          amount = Decimal(os.environ["MAX_USD"]) * 1_000_000
+          if amount != amount.to_integral_value() or amount <= 0:
+              raise SystemExit("Invalid reservation amount")
+          if os.environ["GITHUB_REF"] == "refs/heads/codex/historical-intelligence-pilot" and amount > 100_000:
+              raise SystemExit("The pilot ceiling is $0.10")
+          run = "/".join(os.environ[key] for key in ("GITHUB_REPOSITORY", "GITHUB_RUN_ID", "GITHUB_RUN_ATTEMPT"))
+          print(json.dumps({"run": run, "microusd": int(amount)}))
+          PYTHON
+          )"
+          status="$(curl --silent --show-error --max-time 30 --proto '=https' \
+            --output /dev/null --write-out '%{http_code}' \
+            --header "Authorization: Bearer $TOKEN" --header 'Content-Type: application/json' \
+            --data-binary "$payload" "${URL%/}/reserve")"
+          if [[ "$status" != 201 ]]; then
+            echo "::error::Azure reservation denied (HTTP $status). Check the shared ledger."
+            exit 1
+          fi
       - name: Discover and generate (review artifact only)
         working-directory: backend
         env:

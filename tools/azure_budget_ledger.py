@@ -1,0 +1,134 @@
+"""One authoritative SQLite budget ledger. All participating runners use one server."""
+import argparse
+from contextlib import closing, contextmanager
+import hmac
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+import json
+import os
+import re
+import sqlite3
+
+# Amounts are integer millionths of a US dollar.
+LIMITS = {"pilot": 1_000_000, "backfill": 25_000_000, "investedia-library": 5_000_000,
+          "education": 8_000_000, "guidify-library": 9_000_000}
+SCHEMA = """
+CREATE TABLE IF NOT EXISTS budget (id INTEGER PRIMARY KEY CHECK(id=1), ceiling INTEGER NOT NULL);
+CREATE TABLE IF NOT EXISTS reservation (
+    run TEXT PRIMARY KEY, stream TEXT NOT NULL, ceiling INTEGER NOT NULL,
+    billed INTEGER CHECK(billed >= 0), evidence TEXT,
+    created TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+"""
+
+
+class BudgetDenied(ValueError):
+    pass
+
+
+@contextmanager
+def transaction(path):
+    with closing(sqlite3.connect(path, timeout=15)) as db, db:
+        db.execute("BEGIN IMMEDIATE")
+        yield db
+
+
+def initialize(path, ceiling):
+    if type(ceiling) is not int or not 0 < ceiling <= sum(LIMITS.values()):
+        raise BudgetDenied("invalid_aggregate_ceiling")
+    with closing(sqlite3.connect(path)) as db, db:
+        db.executescript(SCHEMA)
+        db.execute("INSERT INTO budget VALUES (1, ?)", (ceiling,))
+
+
+def reserve(path, run, stream, amount):
+    if not isinstance(run, str) or not re.fullmatch(r"[a-zA-Z0-9._:/-]{1,160}", run):
+        raise BudgetDenied("invalid_run_id")
+    if not isinstance(stream, str) or stream not in LIMITS or type(amount) is not int or amount <= 0:
+        raise BudgetDenied("invalid_reservation")
+    with transaction(path) as db:
+        ceiling = db.execute("SELECT ceiling FROM budget WHERE id=1").fetchone()[0]
+        if db.execute("SELECT 1 FROM reservation WHERE run=?", (run,)).fetchone():
+            raise BudgetDenied("run_already_reserved")
+        if db.execute("SELECT 1 FROM reservation WHERE billed IS NULL").fetchone():
+            raise BudgetDenied("another_run_is_unreconciled")
+        total = db.execute("SELECT COALESCE(SUM(billed),0) FROM reservation").fetchone()[0]
+        spent = db.execute("SELECT COALESCE(SUM(billed),0) FROM reservation WHERE stream=?", (stream,)).fetchone()[0]
+        if total + amount > ceiling or spent + amount > LIMITS[stream]:
+            raise BudgetDenied("budget_exhausted")
+        db.execute("INSERT INTO reservation(run,stream,ceiling) VALUES (?,?,?)", (run, stream, amount))
+    return {"run": run, "reserved_microusd": amount}
+
+
+def settle(path, run, billed, evidence):
+    """Privileged reconciliation after checking actual Azure billing. Record overruns in full."""
+    if type(billed) is not int or billed < 0 or not evidence.strip():
+        raise BudgetDenied("billing_evidence_required")
+    with transaction(path) as db:
+        updated = db.execute("UPDATE reservation SET billed=?, evidence=? WHERE run=? AND billed IS NULL",
+                             (billed, evidence, run))
+        if updated.rowcount != 1:
+            raise BudgetDenied("no_open_reservation")
+
+
+def serve(path, port, tokens):
+    class Handler(BaseHTTPRequestHandler):
+        def do_POST(self):
+            if self.path != "/reserve":
+                return self.send_error(404)
+            presented = self.headers.get("Authorization", "").encode()
+            stream = next((name for name, token in tokens.items()
+                           if hmac.compare_digest(presented, b"Bearer " + token.encode())), None)
+            if stream is None:
+                return self.send_error(403)
+            try:
+                length = int(self.headers.get("Content-Length", "0"))
+                if not 0 < length <= 2048:
+                    return self.send_error(400)
+                body = json.loads(self.rfile.read(length))
+                result = reserve(path, body["run"], stream, body["microusd"])
+            except BudgetDenied as error:
+                return self.send_error(409, str(error))
+            except (ValueError, KeyError, TypeError):
+                return self.send_error(400)
+            except sqlite3.Error:
+                return self.send_error(503)
+            encoded = json.dumps(result).encode()
+            self.send_response(201)
+            self.send_header("Content-Type", "application/json")
+            self.send_header("Content-Length", str(len(encoded)))
+            self.end_headers()
+            self.wfile.write(encoded)
+    with ThreadingHTTPServer(("127.0.0.1", port), Handler) as server:
+        server.serve_forever()
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--db", required=True)
+    commands = parser.add_subparsers(dest="command", required=True)
+    init = commands.add_parser("initialize")
+    init.add_argument("ceiling_microusd", type=int)
+    server = commands.add_parser("serve")
+    server.add_argument("--port", type=int, default=8791)
+    reconcile = commands.add_parser("settle")
+    reconcile.add_argument("run")
+    reconcile.add_argument("billed_microusd", type=int)
+    reconcile.add_argument("evidence")
+    args = parser.parse_args()
+    if args.command == "initialize":
+        initialize(args.db, args.ceiling_microusd)
+    elif args.command == "settle":
+        settle(args.db, args.run, args.billed_microusd, args.evidence)
+    else:
+        tokens = {name: os.environ.get("AZURE_LEDGER_" + name.upper().replace("-", "_")) for name in LIMITS}
+        configured = {name: token for name, token in tokens.items() if token}
+        if not configured or len(set(configured.values())) != len(configured):
+            parser.error("Configure a distinct secret for each authorized workstream")
+        with transaction(args.db) as db:
+            if not db.execute("SELECT 1 FROM budget WHERE id=1").fetchone():
+                parser.error("Initialize and verify the budget first")
+        serve(args.db, args.port, configured)
+
+
+if __name__ == "__main__":
+    main()
