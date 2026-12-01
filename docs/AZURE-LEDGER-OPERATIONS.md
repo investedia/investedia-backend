@@ -20,3 +20,15 @@ python3.12 "$ledger" --db "$db" serve --port 8791
 The already authorized $0.10 generation-only Nano pilot remains checkpointed. When all gates pass, submit one run. A cancellation or unknown response leaves funds reserved. Settle only after verifying the actual EUR debit and reconciling the USD amount. Preserve the artifact and ledger information for review before requesting another reservation.
 
 Use `backup <new-destination>` for a consistent SQLite copy, alongside the host's existing backup and retention policy. The destination must be new. Restore with the service stopped and reconcile outstanding activity against billing before bringing it online. Run one authoritative ledger against one database. Separate services with separate databases cannot enforce a shared reserve.
+
+## Cloudflare hosting options
+
+The repository already has a Workers container with a SQLite-backed Durable Object binding in `workers/news-trial/wrangler.toml`. That binding stores the coordination object's own state. The Python process and its SQLite file inside the container need independently verified persistent storage before they can enforce reservations across restarts. Keep the existing Python ledger on one persistent host for the pilot. Cloudflare can proxy the two HTTPS endpoints where the owner already controls the route. Disable caching for /health and /reserve, keep origin access restricted, and forward the stream authentication header.
+
+A future native Worker can keep the ledger in one SQLite-backed Durable Object per billing scope. Migrate only after both currency caps, concurrency, retries, uncertain failures, expiration and operator reconciliation pass parity tests. Use one authoritative active ledger when switching hosts. KV and independent runner databases cannot serialize competing reservations. The current draft provisions no Cloudflare resources.
+
+See [Cloudflare Durable Object storage](https://developers.cloudflare.com/durable-objects/api/sqlite-storage-api/) and [Cloudflare Containers limits](https://developers.cloudflare.com/containers/platform-details/limits/).
+
+## Earlier company-backfill charges
+
+Record the owner-reported approximately $0.20 as provisional for company-globe runs 46527916348 and 46530972632. Their workflow reports estimate generation cost from token usage. Their GitHub downloads and logs are currently inaccessible from the workspace. Reconcile the original account's usage export for the relevant deployment and UTC window, including any other jobs sharing that meter. Store the EUR debit and the source of the USD figure separately. If the debit is already reflected in the current €59.40 snapshot, preserve it as historical activity and avoid deducting it from that snapshot again. If it is still pending, use a conservative lower EUR balance until Azure posts it.
