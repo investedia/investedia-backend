@@ -283,6 +283,7 @@ jobs:
             exit 1
           fi
           if [[ "$GITHUB_REF" == refs/heads/codex/historical-intelligence-pilot ]]; then
+            [[ "${URL%/}" == https://investedia-azure-budget-ledger.adonaykabeya10.workers.dev ]]
             [[ "$DRY_RUN" == true && "$WRITER" == azure-openai && "$MODEL" == gpt-4.1-nano ]]
             [[ -n "$PILOT_TOKEN" && "$DEPLOYMENT" == gpt-4.1-nano && "$DEPLOYMENT" == "$VERIFIED_DEPLOYMENT" ]]
             [[ "$VERIFIED_PRICING" == 0.10/0.40 && "$VERIFIED_MODEL_VERSION" == 2025-04-14 ]]
@@ -309,7 +310,7 @@ jobs:
           PYTHON
           )"
           if [[ "$GITHUB_REF" == refs/heads/codex/historical-intelligence-pilot ]]; then
-            health="$(curl --silent --show-error --max-time 10 --proto '=https' \
+            health="$(curl --silent --show-error --user-agent 'Investedia-Azure-Pilot/1.0' --max-time 10 --proto '=https' \
               --output /dev/null --write-out '%{http_code}' "${URL%/}/health")"
             if [[ "$health" != 204 ]]; then
               echo "::error::Azure ledger is not ready (HTTP $health). Check the EUR credit snapshot."
@@ -318,7 +319,7 @@ jobs:
           fi
           response="$(mktemp)"
           trap 'rm -f "$response"' EXIT
-          status="$(curl --silent --show-error --max-time 30 --proto '=https' \
+          status="$(curl --silent --show-error --user-agent 'Investedia-Azure-Pilot/1.0' --max-time 30 --proto '=https' \
             --output "$response" --write-out '%{http_code}' \
             --header "Authorization: Bearer $TOKEN" --header 'Content-Type: application/json' \
             --data-binary "$payload" "${URL%/}/reserve")"
