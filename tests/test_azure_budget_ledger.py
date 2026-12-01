@@ -70,3 +70,14 @@ class AzureBudgetLedgerTests(unittest.TestCase):
         initialize(db, 100_000)
         with self.assertRaisesRegex(BudgetDenied, "eur_credit_required"):
             reserve(db, "pilot", "pilot", 100_000)
+
+    def test_backup_keeps_open_reservation_and_refuses_overwrite(self):
+        from tools.azure_budget_ledger import backup, status
+
+        reserve(self.db, "first", "pilot", 100_000)
+        copy = self.db.with_name("backup.sqlite")
+        backup(self.db, copy)
+        self.assertEqual(status(copy)["open_run"], ("first", 100_000, 110_000))
+        self.assertEqual(copy.stat().st_mode & 0o777, 0o600)
+        with self.assertRaises(FileExistsError):
+            backup(self.db, copy)

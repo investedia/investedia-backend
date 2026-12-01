@@ -6,6 +6,7 @@ import hmac
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import json
 import os
+from pathlib import Path
 import re
 import sqlite3
 
@@ -126,8 +127,48 @@ def settle(path, run, billed, evidence, billed_eur):
             raise BudgetDenied("no_open_reservation")
 
 
+def status(path):
+    with transaction(path) as db:
+        snapshot = db.execute("SELECT balance_microeur,billed_at_snapshot,expires_at "
+                              "FROM credit_snapshot WHERE id=1").fetchone()
+        open_run = db.execute("SELECT run,ceiling,reserved_microeur FROM reservation "
+                              "WHERE billed IS NULL").fetchone()
+        if not snapshot:
+            return {"credit_ready": False, "open_run": open_run}
+        balance, baseline, expiry = snapshot
+        billed = db.execute("SELECT COALESCE(SUM(billed_microeur),0) FROM reservation").fetchone()[0]
+        return {"credit_ready": datetime.fromisoformat(expiry) > datetime.now(timezone.utc),
+                "credit_expires_at": expiry,
+                "available_above_reserve_microeur": max(0, balance - EUR_RESERVE - (billed - baseline)),
+                "open_run": open_run}
+
+
+def backup(path, destination):
+    # SQLite's backup API includes committed transactions even if the source uses WAL.
+    os.close(os.open(destination, os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o600))
+    try:
+        source_uri = Path(path).resolve().as_uri() + "?mode=ro"
+        with closing(sqlite3.connect(source_uri, uri=True)) as source, closing(sqlite3.connect(destination)) as target:
+            source.backup(target)
+            if target.execute("PRAGMA quick_check").fetchone()[0] != "ok":
+                raise ValueError("backup failed SQLite integrity check")
+    except Exception:
+        os.unlink(destination)
+        raise
+
+
 def serve(path, port, tokens):
     class Handler(BaseHTTPRequestHandler):
+        def do_GET(self):
+            if self.path != "/health":
+                return self.send_error(404)
+            try:
+                ready = status(path)["credit_ready"]
+            except sqlite3.Error:
+                ready = False
+            self.send_response(204 if ready else 503)
+            self.end_headers()
+
         def do_POST(self):
             if self.path != "/reserve":
                 return self.send_error(404)
@@ -169,6 +210,9 @@ def main():
     credits.add_argument("max_eur_per_usd_micros", type=int)
     credits.add_argument("expires_at", help="Timezone-aware ISO timestamp")
     credits.add_argument("evidence")
+    commands.add_parser("status")
+    backup_command = commands.add_parser("backup")
+    backup_command.add_argument("destination")
     server = commands.add_parser("serve")
     server.add_argument("--port", type=int, default=8791)
     reconcile = commands.add_parser("settle")
@@ -182,6 +226,10 @@ def main():
     elif args.command == "credit":
         configure_credit(args.db, args.balance_microeur, args.max_eur_per_usd_micros,
                          args.expires_at, args.evidence)
+    elif args.command == "status":
+        print(json.dumps(status(args.db), indent=2))
+    elif args.command == "backup":
+        backup(args.db, args.destination)
     elif args.command == "settle":
         settle(args.db, args.run, args.billed_microusd, args.evidence, args.billed_microeur)
     else:
