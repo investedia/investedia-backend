@@ -107,6 +107,20 @@ jobs:
               exit 1
           fi
           python tools/generate_historical_evidence.py
+      - name: Attach bounded evidence results to the private check
+        if: always()
+        run: |
+          python - <<'PYTHON'
+          import json, os
+          from pathlib import Path
+
+          directory = Path(os.environ["RUNNER_TEMP"]) / "historical-evidence-review"
+          for name in ("report", "drafts"):
+              path = directory / (name + ".json")
+              if path.is_file() and path.stat().st_size <= 12000:
+                  value = json.dumps(json.loads(path.read_text()), ensure_ascii=True)
+                  print(f'::notice::evidence-{name}={value.replace("%", "%25")}')
+          PYTHON
       - name: Upload review artifact
         if: always()
         uses: actions/upload-artifact@v4
