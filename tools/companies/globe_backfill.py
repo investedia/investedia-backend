@@ -158,9 +158,12 @@ def main():
     ap.add_argument('--model', default='gpt-4.1-mini'); ap.add_argument('--existing-logos', type=int, default=3000)
     ap.add_argument('--previous-summaries', action='append', default=[],
                     help='Prior extracted summaries.json; repeat for each earlier batch')
+    ap.add_argument('--generation-state', help='SQLite database on the shared persistent generation host')
     a = ap.parse_args()
     st = set(a.stages.split(','))
     use_azure = 'summaries' in st and bool(os.environ.get('AZURE_OPENAI_ENDPOINT'))
+    if use_azure and not a.generation_state:
+        ap.error('Summary generation requires a shared persistent --generation-state database.')
     if use_azure and not a.previous_summaries:
         ap.error('Summary generation requires previous review artifacts. Run discovery and logos separately.')
     previous = set()
@@ -173,6 +176,7 @@ def main():
     os.makedirs(os.path.join(a.out, 'logos'), exist_ok=True)
     have = http(SRC) or {'companies': []}; known = {c['q'] for c in have['companies']}
     rep = {'existing': len(known), 'by_country': {}, 'new': 0, 'logos_new': 0, 'logos_existing': 0, 'summaries': 0, 'usd': 0}
+    existing_ids = known.copy()
     new = []
     if 'discover' in st:
         C = countries(); pick = [x.strip().lower() for x in a.countries.split(',') if x.strip()] or sorted(C)
@@ -191,22 +195,40 @@ def main():
             if logo(x['q'], x['lg'], ld): rep['logos_existing'] += 1
     summ = {}
     if use_azure:
+        from generation_state import GenerationState, source_hash
+
+        state = GenerationState(a.generation_state)
         az = Azure(a.model, a.max_usd)
         want = [x for x in new] + [c for c in have['companies'] if not c.get('d') or re.fullmatch(r'(\w+ )?(company|business|enterprise)', (c.get('d') or '').lower())]
+        # Existing profiles take precedence in review and generation.
         names = {x['q']: x for x in want if x['q'] not in previous}
+        names = dict(sorted(names.items(), key=lambda item: item[0] not in existing_ids))
         eligible = list(verified_companies(list(names)))
         ints = intros(eligible)
         batch = [q for q in eligible if q in ints]
         rep['already_processed'] = len({x['q'] for x in want} & previous)
         rep['classification_unconfirmed'] = len(names) - len(eligible)
         rep['source_identity_unconfirmed'] = len(eligible) - len(batch)
+        rep['duplicate_evidence_skipped'] = 0
+        sources = {q: 'https://en.wikipedia.org/wiki/' + urllib.parse.quote(ints[q]['title'].replace(' ', '_'))
+                   for q in batch}
+        hashes = {q: source_hash(sources[q], ints[q]['extract']) for q in batch}
+        completed = []
         try:
             for i in range(0, len(batch), 15):
-                part = batch[i:i + 15]
+                proposed = batch[i:i + 15]
+                if az.usd > az.max - 0.05:
+                    raise RuntimeError('budget_reached')
+                part = state.claim((q, hashes[q]) for q in proposed)
+                rep['duplicate_evidence_skipped'] += len(proposed) - len(part)
+                if not part:
+                    continue
                 user = json.dumps([{'q': q, 'name': names[q]['n'], 'country': names[q].get('c'), 'intro': ints[q]['extract']} for q in part], ensure_ascii=False)
                 for it in (az.ask(SYS, user).get('items') or []):
                     if it.get('q') in part and (it.get('d') or it.get('s')):
-                        summ[it['q']] = {'d': it.get('d'), 's': it.get('s') if it.get('s') in SECTORS else None, 'source': 'https://en.wikipedia.org/wiki/' + ints[it['q']]['title'].replace(' ', '_')}
+                        summ[it['q']] = {'d': it.get('d'), 's': it.get('s') if it.get('s') in SECTORS else None, 'source': sources[it['q']],
+                                         'source_hash': hashes[it['q']]}
+                completed.extend((q, hashes[q]) for q in part)
                 print(f'summaries {len(summ)} · ${az.usd:.2f}', flush=True)
         except RuntimeError as error:
             rep['stop_reason'] = str(error)
@@ -220,7 +242,10 @@ def main():
         x['s'] = s.get('s')
     rep['summaries'] = len(summ)
     json.dump({'companies': new}, open(os.path.join(a.out, 'companies-new.json'), 'w'), ensure_ascii=False, indent=0)
-    json.dump(summ, open(os.path.join(a.out, 'summaries.json'), 'w'), ensure_ascii=False, indent=0)
+    with open(os.path.join(a.out, 'summaries.json'), 'w', encoding='utf-8') as file:
+        json.dump(summ, file, ensure_ascii=False, indent=0)
+    if use_azure:
+        state.complete(completed)
     json.dump(rep, open(os.path.join(a.out, 'report.json'), 'w'), indent=1); print(json.dumps(rep)[:2000])
 
 
