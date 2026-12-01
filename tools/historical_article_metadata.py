@@ -72,6 +72,22 @@ def existing_entities(observed, registry):
     return assets, companies, industries
 
 
+def archived_assets(directory, registry):
+    if directory is None:
+        return {}
+    result = {}
+    for path in directory.glob("n*.json"):
+        article = load(path)
+        keys = set()
+        for row in article.get("entities", []) + article.get("impacts", []):
+            asset = row.get("asset")
+            if isinstance(asset, dict) and asset.get("id") in registry["assets"]:
+                keys.add(asset["id"])
+        if keys:
+            result[article["id"]] = keys
+    return result
+
+
 def glossary_index(path):
     if path is None:
         return {}
@@ -84,6 +100,35 @@ def glossary_index(path):
     return {key: next(iter(values)) for key, values in terms.items() if len(values) == 1}
 
 
+TAXONOMY_PATH = Path(__file__).resolve().parents[1] / "data/historical/taxonomy-v2.json"
+ASSET_CLASSES = {"equity": "equities", "fx": "currencies", "commodity": "commodities", "crypto": "crypto"}
+THEME_ALIASES = {"ai": ("ai", "artificial intelligence"), "tariffs-trade": ("tariffs", "tariff", "trade restrictions"),
+                 "m-and-a": ("merger", "mergers", "acquisitions"), "ipos": ("ipo", "initial public offering"),
+                 "labour-markets": ("labour market", "labor market")}
+
+
+def taxonomy_facets(row, classes, industries, observations, terms, taxonomy):
+    limits = taxonomy["per_article_limits"]
+    headline = " " + " ".join(tokens(row["h"])) + " "
+    themes = [key for key in taxonomy["themes"]
+              if any(f" {' '.join(tokens(label))} " in headline
+                     for label in THEME_ALIASES.get(key, (key,)))]
+    sectors = {sector for sector, subsectors in taxonomy["sectors"].items()
+               if any("-".join(tokens(value)) in {sector, *subsectors} for value in industries)}
+    types = {x for x in observations if x in taxonomy["event_types"]}
+    families = {x for x in observations if x in taxonomy["event_families"]}
+    return {
+        "section": row.get("c") if row.get("c") in taxonomy["sections"] else None,
+        "asset_classes": sorted({ASSET_CLASSES[value] for value in classes
+                                 if value in ASSET_CLASSES})[:limits["asset_classes"]],
+        "sectors": sorted(sectors)[:limits["sectors"]],
+        "theme_candidates": themes[:limits["themes"]],
+        "legacy_event_type": next(iter(types)) if len(types) == 1 else None,
+        "legacy_event_family": next(iter(families)) if len(families) == 1 else None,
+        "glossary_candidates": terms[:limits["glossary_terms"]],
+    }
+
+
 def source_host(value):
     try:
         url = urlsplit(value)
@@ -92,7 +137,7 @@ def source_host(value):
         return None
 
 
-def reviewed_catalog(directory, known_articles):
+def reviewed_catalog(directory, known_articles, taxonomy):
     """Read the editorial event contract separately from legacy archive clusters."""
     events = {}
     article_links = defaultdict(list)
@@ -106,6 +151,9 @@ def reviewed_catalog(directory, known_articles):
                 source.get("primary") is True and source_host(source.get("url", "")) and source.get("name")
                 for source in event["sources"]):
             raise ValueError(f"{key}: reviewer and primary source required")
+        if event["type"] not in taxonomy["event_types"] or (
+                event.get("family") is not None and event["family"] not in taxonomy["event_families"]):
+            raise ValueError(f"{key}: event type or family is outside the approved taxonomy")
         datetime.strptime(event["date"], "%Y-%m-%d")
         announced = event.get("announced_at")
         if announced and datetime.fromisoformat(announced).utcoffset() is None:
@@ -139,13 +187,15 @@ def reviewed_catalog(directory, known_articles):
     return events, article_links, reactions, comparisons
 
 
-def build(index, registry_path, events, output, glossary=None, reviewed=None):
+def build(index, registry_path, events, output, glossary=None, reviewed=None, library=None):
     if output.exists():
         raise ValueError("use a new output directory for each snapshot")
+    taxonomy = load(TAXONOMY_PATH)
     registry = load(registry_path)
     names = index_names(registry)
     terms = glossary_index(glossary)
     linked = event_links(events)
+    stored_assets = archived_assets(library, registry)
     seen = set()
     groups = defaultdict(list)
     months = defaultdict(list)
@@ -167,26 +217,32 @@ def build(index, registry_path, events, output, glossary=None, reviewed=None):
             headline = tokens(row["h"])
             observed = linked.get(article, [])
             asset_ids, company_ids, industries = existing_entities(observed, registry)
-            suggestions = set(matches(headline, names)) - asset_ids - company_ids
+            archive_asset_ids = stored_assets.get(article, set())
+            all_asset_ids = asset_ids | archive_asset_ids
+            company_ids.update(registry["assets"][key]["company"] for key in archive_asset_ids
+                               if registry["assets"][key].get("company") in registry["companies"])
+            suggestions = set(matches(headline, names)) - all_asset_ids - company_ids
             # Existing event clusters are provenance, pending canonical event verification.
             clusters = sorted({event["cluster"] for event in observed if event.get("cluster")})
             families = sorted({event["fam"] for event in observed if event.get("fam")})
             urls = sorted({event["url"] for event in observed if source_host(event.get("url", ""))})
-            classes = sorted({registry["assets"][key]["class"] for key in asset_ids
+            classes = sorted({registry["assets"][key]["class"] for key in all_asset_ids
                               if registry["assets"][key].get("class")})
-            industries.update(item["sector"] for key in company_ids | asset_ids
+            industries.update(item["sector"] for key in company_ids | all_asset_ids
                               if (item := registry["companies"].get(key, registry["assets"].get(key, {}))).get("sector"))
             concepts = sorted({terms[headline[start:end]]
                                for start in range(len(headline))
                                for end in range(start + 1, min(len(headline), start + 8) + 1)
-                               if headline[start:end] in terms})[:4]
+                               if headline[start:end] in terms})[:taxonomy["per_article_limits"]["glossary_terms"]]
             result = {"article_id": article, "published_at": row["t"],
                       "source": {"name": row.get("s") or None, "urls": urls},
                       "country_label": row.get("n") or None, "region": row.get("g") or None,
                       "category": row.get("c") or None, "event_families": families, "asset_classes": classes,
-                      "industries": sorted(industries), "assets": sorted(asset_ids), "companies": sorted(company_ids),
+                      "industries": sorted(industries), "assets": sorted(all_asset_ids), "companies": sorted(company_ids),
+                      "archive_asset_ids": sorted(archive_asset_ids),
                       "entity_candidates": sorted(suggestions), "legacy_event_clusters": clusters,
                       "term_candidates": concepts,
+                      "taxonomy": taxonomy_facets(row, classes, industries, families, concepts, taxonomy),
                       "significance": {"method": "archive_importance_unverified", "value": row.get("k")},
                       "quality": {"source_url_present": bool(urls), "has_legacy_event": bool(clusters)}}
             months[month].append(result)
@@ -197,7 +253,7 @@ def build(index, registry_path, events, output, glossary=None, reviewed=None):
     if len(seen) != catalog["total"] or repeated_ids:
         raise ValueError("archive page IDs do not agree with the catalog")
     if reviewed is not None:
-        accepted_events, accepted_links, reactions, comparables = reviewed_catalog(reviewed, seen)
+        accepted_events, accepted_links, reactions, comparables = reviewed_catalog(reviewed, seen, taxonomy)
     else:
         accepted_events, accepted_links, reactions, comparables = {}, {}, {}, {}
     event_index = []
@@ -283,6 +339,7 @@ def build(index, registry_path, events, output, glossary=None, reviewed=None):
     if term_index:
         save(output / "term-coverage/index.json", term_index)
     manifest = {"schema": "investedia.historical-article-metadata.v1", "articles": len(seen),
+                "taxonomy_version": taxonomy["version"],
                 "catalog_sha256": catalog.get("catalog_sha256"), "months": entries,
                 "term_coverage": "term-coverage/index.json" if term_index else None,
                 "verified_events": "events.json" if event_index else None,
@@ -301,8 +358,9 @@ def main():
         parser.add_argument("--" + name, type=Path, required=True)
     parser.add_argument("--glossary", type=Path, help="Reviewed JSON term IDs with label and optional aliases")
     parser.add_argument("--reviewed", type=Path, help="Reviewed event contract directory")
+    parser.add_argument("--library", type=Path, help="Local archive article records with existing registry IDs")
     args = parser.parse_args()
-    result = build(args.index, args.registry, args.events, args.output, args.glossary, args.reviewed)
+    result = build(args.index, args.registry, args.events, args.output, args.glossary, args.reviewed, args.library)
     print(f"{result['articles']} articles across {len(result['months'])} months")
 
 
