@@ -1,0 +1,78 @@
+# Deploy the dedicated Azure pilot ledger
+
+This Worker has its own SQLite Durable Object and workers.dev address. It uses no existing Worker, KV namespace, container, cron or public application route. The runner contract is GET /health and authenticated POST /reserve. The admin token is separate and stays with the operator. A single reservation can ever be created by this pilot instance, even after settlement. Keep it as the sole ledger for this pilot.
+
+## 1. Deploy from the draft
+
+Use an operator terminal with Node.js 22 or later, GitHub CLI, OpenSSL and an authenticated Cloudflare account. Use the existing paid Cloudflare account. The commands below target only the dedicated Worker.
+
+```bash
+git fetch origin codex/historical-intelligence-pilot
+git switch codex/historical-intelligence-pilot
+cd workers/azure-budget-ledger
+npx --yes wrangler@4.170.0 login
+npx --yes wrangler@4.170.0 whoami
+npx --yes wrangler@4.170.0 deploy
+```
+
+Check the account shown by `whoami` before deployment. If more than one account is listed, set `CLOUDFLARE_ACCOUNT_ID` to the intended account ID from the Cloudflare dashboard before deploying. Save the exact HTTPS URL printed by Wrangler. Until both secrets and a credit snapshot are configured, health fails closed. Keep the Worker on workers.dev. It needs no production route or domain change.
+
+## 2. Install secrets and seed credit
+
+Run these in the same terminal, with shell tracing off. Save the admin token in your existing approved secret store before closing the terminal. The pilot token is shared only with GitHub Actions.
+
+```bash
+set +x
+pilot_token=$(openssl rand -hex 32)
+admin_token=$(openssl rand -hex 32)
+printf '%s' "$pilot_token" | npx --yes wrangler@4.170.0 secret put AZURE_LEDGER_PILOT
+printf '%s' "$admin_token" | npx --yes wrangler@4.170.0 secret put AZURE_LEDGER_ADMIN
+read -r -p 'Exact HTTPS Worker URL printed by Wrangler: ' ledger_url
+ledger_url=${ledger_url%/}
+```
+
+Use €59.22 only while the 1 December balance evidence is current. The snapshot below expires on 2 December at 23:59 UTC (3 December at 00:59 Brussels time). If this date has passed, use a refreshed, reconciled balance and an expiry less than 48 hours after initialization. Values are in currency millionths. €1.00 per USD is a conservative bound on the verified €0.91153548 rate. The €5 reserve and $0.10 ceiling are enforced by the Worker.
+
+```bash
+curl --fail --silent --show-error --proto '=https' \
+  -X POST "$ledger_url/admin/credit" \
+  -H "Authorization: Bearer $admin_token" \
+  -H 'Content-Type: application/json' \
+  --data '{"balance_microeur":59220000,"max_eur_per_usd_micros":1000000,"expires_at":"2026-12-02T23:59:00Z","evidence":"owner-attestation-2026-12-01"}'
+curl --fail --silent --show-error --proto '=https' -o /dev/null -w '%{http_code}\n' "$ledger_url/health"
+curl --fail --silent --show-error --proto '=https' \
+  -H "Authorization: Bearer $admin_token" "$ledger_url/admin/status"
+```
+
+Expected results are HTTP 204, `available_above_reserve_microeur: 54220000`, `open_run: null`, and `pilot_claimed: false`. Use the admin status for the readiness check. Posting a real reservation as a smoke test permanently consumes the only pilot claim.
+
+## 3. Bind GitHub and run no-spend preflight
+
+Use a repository admin session. The exact variable value is the Worker base URL printed by Wrangler, with no trailing `/health` or `/reserve`. Reuse the Azure bindings already checked by the runner.
+
+```bash
+gh variable set AZURE_BUDGET_LEDGER_URL -R investedia/investedia-backend --body "$ledger_url"
+printf '%s' "$pilot_token" | gh secret set AZURE_LEDGER_PILOT -R investedia/investedia-backend
+gh workflow run gdelt-backfill.yml -R investedia/investedia-backend \
+  --ref codex/historical-intelligence-pilot -f confirm=PREFLIGHT -F dry_run=true
+```
+
+Wait for the preflight job to succeed. Its generation and ingestion jobs must be skipped. If the CLI account cannot write repository settings, use [Actions variables](https://github.com/investedia/investedia-backend/settings/variables/actions) and [Actions secrets](https://github.com/investedia/investedia-backend/settings/secrets/actions) with the same names.
+
+## 4. Run the authorized pilot once
+
+```bash
+gh workflow run gdelt-backfill.yml -R investedia/investedia-backend \
+  --ref codex/historical-intelligence-pilot \
+  -f confirm=BACKFILL -F dry_run=true -f writer=azure-openai \
+  -f azure_model=gpt-4.1-nano -f azure_deployment=gpt-4.1-nano -f max_usd=0.10 \
+  -f start_date=2018-08-01 -f end_date=2018-08-14 \
+  -f regions=middle_east,oceania,caribbean -f gemini_calls=4 -f batch_size=10 \
+  -f gdelt_files=48 -f country_cap=5 -f sources=english
+```
+
+Download the review artifact. Reconcile the actual billed USD and EUR debit before POSTing `run` (repository/run ID/attempt), `billed_microusd`, `billed_microeur`, and `evidence` as JSON to `$ledger_url/admin/settle` using the admin token. Convert actual charges to integer millionths, rounding upward if necessary. Keep an ambiguous charge open. Settlement records a debit in full and does not permit another pilot. Review accepted article depth, factual accuracy, source quality, duplicate rate and cost per accepted article before requesting any expanded budget.
+
+## Local validation
+
+Use `npx --yes wrangler@4.170.0 dev --local --persist-to <temporary-test-directory>` with distinct local-only tokens (for example via separate `--var AZURE_LEDGER_ADMIN:...` and `--var AZURE_LEDGER_PILOT:...` arguments). Use a synthetic snapshot valid for an hour. Run the same HTTP requests against the loopback address, including concurrent reservations and restart persistence. The local state and tokens must stay separate from the live Worker.

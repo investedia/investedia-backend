@@ -1,5 +1,7 @@
 # Run the Azure reservation ledger on an existing host
 
+For the authorized Cloudflare pilot, follow the [dedicated Worker runbook](../workers/azure-budget-ledger/README.md). Use one authoritative ledger for the pilot. The Python procedure below is the existing-host alternative.
+
 Use an existing always-on Python 3.12 host with private persistent disk and an existing HTTPS reverse proxy. The static site and GitHub-hosted CI runners cannot hold this database between jobs. This procedure does not provision infrastructure or contact Azure.
 
 1. Check out the reviewed ledger revision on the host. Create a private state directory for the service user. Use the Azure checklist to confirm the original subscription is eligible, verify its region and price sheet, and obtain a dated EUR conversion bound.
