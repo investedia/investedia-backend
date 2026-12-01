@@ -165,11 +165,15 @@ jobs:
           ELIGIBILITY_EVIDENCE: ${{ vars.AZURE_PILOT_ELIGIBILITY_EVIDENCE }}
           ORIGINAL_HOST: ${{ vars.AZURE_ORIGINAL_OPENAI_HOST }}
           AZURE_ENDPOINT: ${{ secrets.AZURE_OPENAI_ENDPOINT }}
+          AZURE_KEY: ${{ secrets.AZURE_OPENAI_API_KEY }}
           CALLS: ${{ inputs.gemini_calls }}
           DRY_RUN: ${{ inputs.dry_run }}
         run: |
           set -euo pipefail
-          [[ "$URL" == https://* && -n "$TOKEN" ]]
+          if [[ "$URL" != https://* || -z "$TOKEN" || -z "$AZURE_ENDPOINT" || -z "$AZURE_KEY" ]]; then
+            echo '::error::Configure the HTTPS ledger and Azure bindings before reserving.'
+            exit 1
+          fi
           if [[ "$GITHUB_REF" == refs/heads/codex/historical-intelligence-pilot ]]; then
             [[ "$DRY_RUN" == true && "$WRITER" == azure-openai && "$MODEL" == gpt-4.1-nano ]]
             [[ -n "$PILOT_TOKEN" && "$DEPLOYMENT" == gpt-4.1-nano && "$DEPLOYMENT" == "$VERIFIED_DEPLOYMENT" ]]
@@ -196,6 +200,14 @@ jobs:
           print(json.dumps({"run": run, "microusd": int(amount)}))
           PYTHON
           )"
+          if [[ "$GITHUB_REF" == refs/heads/codex/historical-intelligence-pilot ]]; then
+            health="$(curl --silent --show-error --max-time 10 --proto '=https' \
+              --output /dev/null --write-out '%{http_code}' "${URL%/}/health")"
+            if [[ "$health" != 204 ]]; then
+              echo "::error::Azure ledger is not ready (HTTP $health). Check the EUR credit snapshot."
+              exit 1
+            fi
+          fi
           response="$(mktemp)"
           trap 'rm -f "$response"' EXIT
           status="$(curl --silent --show-error --max-time 30 --proto '=https' \

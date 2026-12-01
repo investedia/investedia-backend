@@ -1,9 +1,32 @@
 """Export article sidecars linked to evidence-reviewed canonical events."""
 import argparse
+from collections import defaultdict
+from datetime import date, timedelta
 from pathlib import Path
 
 from article_intelligence import VERSION, audit, fingerprint
 from historical_article_metadata import TAXONOMY_PATH, load, reviewed_catalog, save
+
+
+def enrichment_queue(events, index):
+    """Emit deterministic, generation-only tasks keyed to reviewed evidence revisions."""
+    by_event = defaultdict(list)
+    for row in index:
+        by_event[row["event_id"]].append({"id": row["id"], "revision": row["revision"]})
+    tasks = []
+    for event_id, articles in sorted(by_event.items()):
+        event = events[event_id]
+        anchor = date.fromisoformat(event["date"])
+        primary = sorted({source["url"] for source in event["sources"] if source.get("primary") is True})
+        tasks.append({
+            "event_id": event_id,
+            "discovery_window": [(anchor - timedelta(days=1)).isoformat(),
+                                 (anchor + timedelta(days=1)).isoformat()],
+            "primary_sources": primary,
+            "articles": sorted(articles, key=lambda article: article["id"]),
+            "generation_only": True,
+        })
+    return tasks
 
 
 def export(archive, pack, evidence, output):
@@ -41,6 +64,8 @@ def export(archive, pack, evidence, output):
     for record in output_records:
         save(output / "articles" / (record["id"] + ".json"), record)
     save(output / "events.json", list(events.values()))
+    save(output / "enrichment-queue.json", {"schema": "investedia.reviewed-enrichment-queue.v1",
+                                           "tasks": enrichment_queue(events, article_index)})
     save(output / "index.json", {"schema": VERSION, "articles": article_index,
                                   "review_pack_sha256": report["pack_sha256"]})
     return len(output_records)
