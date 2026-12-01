@@ -115,21 +115,24 @@ jobs:
           missing = [key for key, value in exact.items() if os.environ.get(key) != value]
           missing += [key for key in ('LEDGER_URL', 'LEDGER_TOKEN', 'AZURE_ENDPOINT', 'AZURE_KEY',
                                       'ELIGIBILITY_EVIDENCE') if not os.environ.get(key, '').strip()]
-          if missing:
-              fail('Missing or inconsistent preflight bindings: ' + ', '.join(missing))
-          endpoint = os.environ['AZURE_ENDPOINT'].strip().rstrip('/')
-          if endpoint != 'https://' + exact['ORIGINAL_HOST']:
-              fail('Original Azure endpoint binding is inconsistent')
-          ledger = os.environ['LEDGER_URL'].strip().rstrip('/')
+          endpoint = os.environ.get('AZURE_ENDPOINT', '').strip().rstrip('/')
+          ledger = os.environ.get('LEDGER_URL', '').strip().rstrip('/')
           address = urlsplit(ledger)
-          if address.scheme != 'https' or not address.hostname or address.username or address.password or address.query or address.fragment:
-              fail('Ledger needs an HTTPS base URL without credentials')
+          probes = []
+          failures = []
+          if endpoint == 'https://' + exact['ORIGINAL_HOST'] and os.environ.get('AZURE_KEY', '').strip():
+              probes.append(('Azure model metadata', urllib.request.Request(
+                  endpoint + '/openai/models?api-version=2024-10-21',
+                  headers={'api-key': os.environ['AZURE_KEY']}), 200))
+          elif endpoint:
+              failures.append('Original Azure endpoint or key binding is inconsistent')
+          if address.scheme == 'https' and address.hostname and not (
+              address.username or address.password or address.query or address.fragment
+          ):
+              probes.append(('Ledger health', urllib.request.Request(ledger + '/health'), 204))
+          elif ledger:
+              failures.append('Ledger needs an HTTPS base URL without credentials')
           opener = urllib.request.build_opener(RejectRedirect())
-          probes = [
-              ('ledger health', urllib.request.Request(ledger + '/health'), 204),
-              ('Azure model metadata', urllib.request.Request(endpoint + '/openai/models?api-version=2024-10-21',
-                headers={'api-key': os.environ['AZURE_KEY']}), 200),
-          ]
           for name, request, expected in probes:
               try:
                   with opener.open(request, timeout=10) as response:
@@ -137,10 +140,18 @@ jobs:
               except urllib.error.HTTPError as error:
                   status = error.code
               except (OSError, ValueError):
-                  fail(name + ' unavailable')
+                  failures.append(name + ' unavailable')
+                  continue
               if status != expected:
-                  fail(f'{name} failed (HTTP {status})')
-              print(f'{name}: HTTP {status}')
+                  failures.append(f'{name} failed (HTTP {status})')
+              else:
+                  print(f'::notice::{name}: HTTP {status}')
+          if missing:
+              failures.append('Missing or inconsistent preflight bindings: ' + ', '.join(missing))
+          if failures:
+              for message in failures[:-1]:
+                  print('::error::' + message)
+              fail(failures[-1])
           PYTHON
   generate:
     if: inputs.confirm == 'BACKFILL' && (github.ref == 'refs/heads/main' || (inputs.dry_run && (startsWith(github.ref, 'refs/heads/claude/') || github.ref == 'refs/heads/codex/historical-intelligence-pilot')))
