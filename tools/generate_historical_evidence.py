@@ -1,4 +1,4 @@
-"""Generate one review-only Nano draft packet after the dedicated ledger reservation."""
+"""Generate a review-only evidence packet after its dedicated ledger reservation."""
 import importlib.util
 import json
 import os
@@ -9,28 +9,33 @@ from review_historical_comparison import evidence_hash
 
 ROOT = Path(__file__).resolve().parents[1]
 ENDPOINT = "https://investedia-openai-resource.openai.azure.com"
-ALLOCATION = "historical-evidence-v1"
+ALLOCATIONS = {
+    "historical-evidence-v1": ("gpt-4.1-nano", 10_000, "historical-evidence-v1.json"),
+    "historical-comparison-nano-v1": ("gpt-4.1-nano", 20_000, "historical-comparison-v1.json"),
+    "historical-comparison-mini-v1": ("gpt-4.1-mini", 70_000, "historical-comparison-v1.json"),
+}
 
 
 def main():
+    allocation = os.environ.get("EVIDENCE_ALLOCATION", "historical-evidence-v1")
+    model, ceiling, packet_name = ALLOCATIONS[allocation]
     run = "/".join(os.environ[key] for key in ("GITHUB_REPOSITORY", "GITHUB_RUN_ID", "GITHUB_RUN_ATTEMPT"))
     reservation = json.loads(Path(os.environ["EVIDENCE_RESERVATION"]).read_text())
     if (os.environ["AZURE_OPENAI_ENDPOINT"].strip().rstrip("/") != ENDPOINT
-            or reservation.get("run") != run or reservation.get("reserved_microusd") != 10_000
+            or reservation.get("run") != run or reservation.get("reserved_microusd") != ceiling
             or type(reservation.get("reserved_microeur")) is not int
-            or reservation["reserved_microeur"] < 10_000):
+            or reservation["reserved_microeur"] < ceiling):
         raise SystemExit("Verified original account and USD/EUR reservation required")
     spec = importlib.util.spec_from_file_location("gdelt_backfill", ROOT / "tools/gdelt-backfill.py")
     gdelt = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(gdelt)
 
-    source = load_packet(ROOT / "data/coverage/historical-evidence-v1.json")
+    source = load_packet(ROOT / "data/coverage" / packet_name)
     evidence = prepare_evidence(source)
-    model = "gpt-4.1-nano"
     os.environ["AZURE_PILOT_EXPECTED_RESPONSE_MODEL"] = MODEL_CONFIG[model][0]
     budget = gdelt.Budget(None, 2)
     editor = gdelt.AzureEditor(ENDPOINT, os.environ["AZURE_OPENAI_API_KEY"],
-                               model, budget, 0.01, model=model)
+                               model, budget, ceiling / 1_000_000, model=model)
     output = Path(os.environ["EVIDENCE_OUTPUT"])
     output.mkdir(parents=True, exist_ok=True)
     archive_headlines = [row["title"] for row in gdelt.local_events(ROOT / "assets/globe/events")
@@ -46,7 +51,7 @@ def main():
     try:
         draft_packet(editor, evidence, archive_headlines, checkpoint=save_checkpoint)
     finally:
-        report = {"allocation": ALLOCATION, "run": run, "generated_reviewable_drafts": len(drafts),
+        report = {"allocation": allocation, "run": run, "generated_reviewable_drafts": len(drafts),
                   "model": MODEL_CONFIG[model][0], "evidence_sha256": evidence_hash(evidence),
                   "usage_confirmed": budget.calls > 0 and budget.calls == budget.usage_known_calls
                       and not any(call.get("usage_unconfirmed") for call in budget.call_log),

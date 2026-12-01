@@ -109,7 +109,7 @@ jobs:
           )"
           curl --fail-with-body --silent --show-error --user-agent 'Investedia-Azure-Pilot/1.0' --max-time 30 --proto '=https' --header "Authorization: Bearer $LEDGER_TOKEN" --header 'Content-Type: application/json' --data-binary "$payload" "${LEDGER_URL%/}/complete"
   evidence-test:
-    if: inputs.confirm == 'EVIDENCE' && inputs.dry_run && inputs.writer == 'azure-openai' && inputs.azure_model == 'gpt-4.1-nano' && inputs.azure_deployment == 'gpt-4.1-nano' && inputs.max_usd == '0.01' && github.ref == 'refs/heads/codex/historical-intelligence-pilot'
+    if: inputs.dry_run && inputs.writer == 'azure-openai' && inputs.azure_model == inputs.azure_deployment && github.ref == 'refs/heads/codex/historical-intelligence-pilot' && ((inputs.confirm == 'EVIDENCE' && inputs.azure_model == 'gpt-4.1-nano' && inputs.max_usd == '0.01') || (inputs.confirm == 'COMPARE' && ((inputs.azure_model == 'gpt-4.1-nano' && inputs.max_usd == '0.02') || (inputs.azure_model == 'gpt-4.1-mini' && inputs.max_usd == '0.07'))))
     runs-on: ubuntu-latest
     timeout-minutes: 8
     steps:
@@ -119,8 +119,10 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Reserve the separate $0.01 evidence allocation and generate review drafts
+      - name: Reserve a named historical allocation and generate review drafts
         env:
+          MODE: ${{ inputs.confirm }}
+          MODEL: ${{ inputs.azure_model }}
           LEDGER_URL: ${{ vars.AZURE_BUDGET_LEDGER_URL }}
           LEDGER_TOKEN: ${{ secrets.AZURE_LEDGER_PILOT }}
           AZURE_OPENAI_ENDPOINT: ${{ secrets.AZURE_OPENAI_ENDPOINT }}
@@ -130,11 +132,17 @@ jobs:
           [[ "${LEDGER_URL%/}" == https://investedia-azure-budget-ledger.adonaykabeya10.workers.dev ]]
           [[ "${AZURE_OPENAI_ENDPOINT%/}" == https://investedia-openai-resource.openai.azure.com ]]
           [[ -n "$AZURE_OPENAI_API_KEY" && -n "$LEDGER_TOKEN" ]]
+          case "$MODE/$MODEL" in
+            EVIDENCE/gpt-4.1-nano) export EVIDENCE_ALLOCATION=historical-evidence-v1; ceiling=10000 ;;
+            COMPARE/gpt-4.1-nano) export EVIDENCE_ALLOCATION=historical-comparison-nano-v1; ceiling=20000 ;;
+            COMPARE/gpt-4.1-mini) export EVIDENCE_ALLOCATION=historical-comparison-mini-v1; ceiling=70000 ;;
+            *) exit 1 ;;
+          esac
           export EVIDENCE_RESERVATION="$(mktemp)"
           export EVIDENCE_OUTPUT="$RUNNER_TEMP/historical-evidence-review"
           trap 'rm -f "$EVIDENCE_RESERVATION"' EXIT
           run="$GITHUB_REPOSITORY/$GITHUB_RUN_ID/$GITHUB_RUN_ATTEMPT"
-          payload="$(jq -cn --arg run "$run" '{run:$run,microusd:10000,allocation:"historical-evidence-v1"}')"
+          payload="$(jq -cn --arg run "$run" --arg allocation "$EVIDENCE_ALLOCATION" --argjson ceiling "$ceiling" '{run:$run,microusd:$ceiling,allocation:$allocation}')"
           status="$(curl --silent --show-error --user-agent 'Investedia-Azure-Pilot/1.0' --max-time 30 --proto '=https' \
               --output "$EVIDENCE_RESERVATION" --write-out '%{http_code}' \
               --header "Authorization: Bearer $LEDGER_TOKEN" --header 'Content-Type: application/json' \
@@ -143,7 +151,14 @@ jobs:
               echo "::error::Evidence allocation denied (HTTP $status). Check the ledger."
               exit 1
           fi
-          python tools/generate_historical_evidence.py
+          generation_status=0
+          python tools/generate_historical_evidence.py || generation_status=$?
+          report="$EVIDENCE_OUTPUT/report.json"
+          if [[ -f "$report" ]] && jq -e '.usage_confirmed == true' "$report" >/dev/null; then
+              completion="$(jq -c '{run,model,known_calls:.calls,input_tokens:.usage.input_tokens,output_tokens:.usage.output_tokens}' "$report")"
+              curl --fail-with-body --silent --show-error --user-agent 'Investedia-Azure-Pilot/1.0' --max-time 30 --proto '=https' --header "Authorization: Bearer $LEDGER_TOKEN" --header 'Content-Type: application/json' --data-binary "$completion" "${LEDGER_URL%/}/complete"
+          fi
+          exit "$generation_status"
       - name: Attach bounded evidence results to the private check
         if: always()
         run: |

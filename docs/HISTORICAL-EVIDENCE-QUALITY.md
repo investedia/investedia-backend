@@ -58,3 +58,20 @@ python3.12 tools/review_historical_comparison.py score \
 ```
 
 Provisional estimated usage can inform protection and reporting. Use only reconciled costs per accepted article for model selection. Review factual accuracy, readability and depth alongside cost and count only unique accepted events toward the first 100.
+
+## Comparison packet v1
+
+The reviewed holdout is `data/coverage/historical-comparison-v1.json`. Both models receive the same Kenya lending and private-credit observations and Mexico GDP and official exchange-rate observations from the unused WDI series of Claude PR #70. The archive scan found no Kenya headline hits within the study window and five related Mexico headlines. These are annual series explainers. Pending primary event claims and release-day market moves stay out of the packet.
+
+The live Worker now supports distinct grants. Grant only the comparison allocations below in the same authenticated operator shell. The combined reservation ceiling is $0.09. Each model gets at most two bounded calls, including a revision. The generation job records confirmed usage directly with the ledger and retains its full reservation for periodic billing.
+
+```bash
+curl -fsS "$ledger_url/admin/authorize" \
+  -H "Authorization: Bearer $admin_token" -H 'Content-Type: application/json' \
+  --data '{"allocation":"historical-comparison-nano-v1","model":"gpt-4.1-nano-2025-04-14","microusd":20000,"evidence":"Owner $5.50 cumulative historical generation authorization; verified WDI holdout v1"}'
+curl -fsS "$ledger_url/admin/authorize" \
+  -H "Authorization: Bearer $admin_token" -H 'Content-Type: application/json' \
+  --data '{"allocation":"historical-comparison-mini-v1","model":"gpt-4.1-mini-2025-04-14","microusd":70000,"evidence":"Owner $5.50 cumulative historical generation authorization; verified WDI holdout v1"}'
+```
+
+The expected result is `{"authorized":true}` for each grant. Dispatch the two models sequentially through the existing workflow with `confirm=COMPARE` and `dry_run=true`. Set `writer=azure-openai` and use the exact model name for both `azure_model` and `azure_deployment`. Use `max_usd=0.02` for Nano and `max_usd=0.07` for Mini. If either usage becomes uncertain, stop. The runner submits confirmed usage before returning. No production ingest route is enabled for `COMPARE`.
