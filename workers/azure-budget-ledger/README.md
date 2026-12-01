@@ -8,7 +8,7 @@ Use an operator terminal with Node.js 22 or later, GitHub CLI, OpenSSL and an au
 
 ```bash
 git fetch origin codex/historical-intelligence-pilot
-git switch codex/historical-intelligence-pilot
+git switch --detach FETCH_HEAD
 cd workers/azure-budget-ledger
 npx --yes wrangler@4.170.0 login
 npx --yes wrangler@4.170.0 whoami
@@ -57,7 +57,7 @@ gh workflow run gdelt-backfill.yml -R investedia/investedia-backend \
   --ref codex/historical-intelligence-pilot -f confirm=PREFLIGHT -F dry_run=true
 ```
 
-Wait for the preflight job to succeed. Its generation and ingestion jobs must be skipped. If the CLI account cannot write repository settings, use [Actions variables](https://github.com/investedia/investedia-backend/settings/variables/actions) and [Actions secrets](https://github.com/investedia/investedia-backend/settings/secrets/actions) with the same names.
+Wait for the preflight job to succeed. Its authenticated health check verifies the shared pilot token. Its generation and ingestion jobs must be skipped. If the CLI account cannot write repository settings, use [Actions variables](https://github.com/investedia/investedia-backend/settings/variables/actions) and [Actions secrets](https://github.com/investedia/investedia-backend/settings/secrets/actions) with the same names.
 
 ## 4. Run the authorized pilot once
 

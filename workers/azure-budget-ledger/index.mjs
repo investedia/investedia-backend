@@ -56,7 +56,7 @@ export default {
     const route = request.method + ' ' + path;
     if (!routes.has(route)) return json(404, {error: 'not_found'});
     const admin = path.startsWith('/admin/');
-    if (path !== '/health') {
+    if (path !== '/health' || request.headers.has('authorization')) {
       if (env.AZURE_LEDGER_ADMIN === env.AZURE_LEDGER_PILOT) {
         return json(503, {error: 'distinct_tokens_required'});
       }

@@ -129,7 +129,10 @@ jobs:
           if address.scheme == 'https' and address.hostname and not (
               address.username or address.password or address.query or address.fragment
           ):
-              probes.append(('Ledger health', urllib.request.Request(ledger + '/health'), 204))
+              headers = {}
+              if os.environ.get('LEDGER_TOKEN', '').strip():
+                  headers['Authorization'] = 'Bearer ' + os.environ['LEDGER_TOKEN']
+              probes.append(('Ledger health', urllib.request.Request(ledger + '/health', headers=headers), 204))
           elif ledger:
               failures.append('Ledger needs an HTTPS base URL without credentials')
           opener = urllib.request.build_opener(RejectRedirect())
