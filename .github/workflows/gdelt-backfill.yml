@@ -71,6 +71,49 @@ permissions:
   contents: read
   actions: read
 jobs:
+  evidence-test:
+    if: inputs.confirm == 'EVIDENCE' && inputs.dry_run && inputs.writer == 'azure-openai' && inputs.azure_model == 'gpt-4.1-nano' && inputs.azure_deployment == 'gpt-4.1-nano' && inputs.max_usd == '0.01' && github.ref == 'refs/heads/codex/historical-intelligence-pilot'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Reserve the separate $0.01 evidence allocation and generate review drafts
+        env:
+          LEDGER_URL: ${{ vars.AZURE_BUDGET_LEDGER_URL }}
+          LEDGER_TOKEN: ${{ secrets.AZURE_LEDGER_PILOT }}
+          AZURE_OPENAI_ENDPOINT: ${{ secrets.AZURE_OPENAI_ENDPOINT }}
+          AZURE_OPENAI_API_KEY: ${{ secrets.AZURE_OPENAI_API_KEY }}
+        run: |
+          set -euo pipefail
+          [[ "${LEDGER_URL%/}" == https://investedia-azure-budget-ledger.adonaykabeya10.workers.dev ]]
+          [[ "${AZURE_OPENAI_ENDPOINT%/}" == https://investedia-openai-resource.openai.azure.com ]]
+          [[ -n "$AZURE_OPENAI_API_KEY" && -n "$LEDGER_TOKEN" ]]
+          export EVIDENCE_RESERVATION="$(mktemp)"
+          export EVIDENCE_OUTPUT="$RUNNER_TEMP/historical-evidence-review"
+          trap 'rm -f "$EVIDENCE_RESERVATION"' EXIT
+          run="$GITHUB_REPOSITORY/$GITHUB_RUN_ID/$GITHUB_RUN_ATTEMPT"
+          payload="$(jq -cn --arg run "$run" '{run:$run,microusd:10000,allocation:"historical-evidence-v1"}')"
+          status="$(curl --silent --show-error --user-agent 'Investedia-Azure-Pilot/1.0' --max-time 30 --proto '=https' \
+              --output "$EVIDENCE_RESERVATION" --write-out '%{http_code}' \
+              --header "Authorization: Bearer $LEDGER_TOKEN" --header 'Content-Type: application/json' \
+              --data-binary "$payload" "${LEDGER_URL%/}/reserve")"
+          if [[ "$status" != 201 ]]; then
+              echo "::error::Evidence allocation denied (HTTP $status). Check the ledger."
+              exit 1
+          fi
+          python tools/generate_historical_evidence.py
+      - name: Upload review artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: historical-evidence-review
+          path: ${{ runner.temp }}/historical-evidence-review/
+          retention-days: 14
   pilot-preflight:
     if: inputs.confirm == 'PREFLIGHT' && inputs.dry_run && github.ref == 'refs/heads/codex/historical-intelligence-pilot'
     runs-on: ubuntu-latest

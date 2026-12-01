@@ -76,3 +76,17 @@ Download the review artifact. Reconcile the actual billed USD and EUR debit befo
 ## Local validation
 
 Use `npx --yes wrangler@4.170.0 dev --local --persist-to <temporary-test-directory>` with distinct local-only tokens (for example via separate `--var AZURE_LEDGER_ADMIN:...` and `--var AZURE_LEDGER_PILOT:...` arguments). Use a synthetic snapshot valid for an hour. Run the same HTTP requests against the loopback address, including concurrent reservations and restart persistence. The local state and tokens must stay separate from the live Worker.
+
+## Stage 1 upgrade for the settled pilot
+
+This update adds the separately authorized `historical-evidence-v1` allocation with a one-time **$0.01** ceiling. It requires the original pilot to be settled. The original reservation remains in the same Durable Object and is migrated to the `pilot` allocation automatically. The cumulative check remains $5.50, and only the pilot and Stage 1 are configured here.
+
+From the existing `azure-budget-ledger` directory in the same authenticated terminal:
+
+```bash
+git fetch origin codex/historical-intelligence-pilot
+git switch --detach FETCH_HEAD
+npx --yes wrangler@4.170.0 deploy
+```
+
+Deploy to the same named Worker and account. Use the existing secrets, Durable Object, GitHub URL and credit snapshot while it is current. Confirm authenticated admin status shows `pilot_claimed: true`, `evidence_test_claimed: false`, and `open_run: null`. A credit refresh uses the normal operator procedure if needed. Leave dispatch to the coordinating agent after deployment so the allocation is used once.

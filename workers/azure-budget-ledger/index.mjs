@@ -1,5 +1,5 @@
 const EUR_RESERVE = 5_000_000;
-const PILOT_CEILING = 100_000;
+const ALLOCATION_CAPS = new Map([['pilot', 100_000], ['historical-evidence-v1', 10_000]]);
 const SCALE = 1_000_000;
 const SNAPSHOT_MAX_AGE = 48 * 60 * 60 * 1000;
 const encoder = new TextEncoder();
@@ -86,6 +86,10 @@ export class AzureBudgetLedger {
         billed INTEGER, billed_microeur INTEGER, evidence TEXT
       );
     `);
+    if (!this.sql.exec('PRAGMA table_info(reservation)').toArray().some(row => row.name === 'allocation')) {
+      this.sql.exec("ALTER TABLE reservation ADD COLUMN allocation TEXT NOT NULL DEFAULT 'pilot'");
+    }
+    this.sql.exec('CREATE UNIQUE INDEX IF NOT EXISTS unique_reservation_allocation ON reservation(allocation)');
   }
 
   first(query, ...values) {
@@ -109,7 +113,7 @@ export class AzureBudgetLedger {
     const denied = error => json(409, {error});
     const snapshot = this.first('SELECT * FROM credit_snapshot WHERE id = 1');
     const open = this.first('SELECT * FROM reservation WHERE billed IS NULL LIMIT 1');
-    const totals = this.first(`SELECT COUNT(*) AS count, COALESCE(SUM(billed), 0) AS usd,
+    const totals = this.first(`SELECT COALESCE(SUM(billed), 0) AS usd,
       COALESCE(SUM(billed_microeur), 0) AS eur FROM reservation`);
     const ready = this.configured && snapshot && snapshot.expires_at > now;
     const available = snapshot
@@ -125,7 +129,8 @@ export class AzureBudgetLedger {
           credit_expires_at: snapshot ? new Date(snapshot.expires_at).toISOString() : null,
           available_above_reserve_microeur: Math.max(0, available),
           open_run: open ? {run: open.run, ceiling: open.ceiling, reserved_microeur: open.reserved_microeur} : null,
-          pilot_claimed: totals.count !== 0,
+          pilot_claimed: Boolean(this.first("SELECT 1 FROM reservation WHERE allocation = 'pilot'")),
+          evidence_test_claimed: Boolean(this.first("SELECT 1 FROM reservation WHERE allocation = 'historical-evidence-v1'")),
         });
       case 'POST /admin/credit': {
         const {balance_microeur, max_eur_per_usd_micros, expires_at, evidence} = body;
@@ -143,17 +148,24 @@ export class AzureBudgetLedger {
         return json(200, {credit_ready: this.configured});
       }
       case 'POST /reserve': {
-        const {run, microusd} = body;
+        const {run, microusd, allocation = 'pilot'} = body;
         if (typeof run !== 'string' || !runPattern.test(run) || !integer(microusd, 1)) {
           return json(400, {error: 'invalid_reservation'});
         }
         if (!ready) return denied('current_credit_required');
         if (open) return denied(open.run === run ? 'run_already_reserved' : 'another_run_is_unreconciled');
-        if (totals.count !== 0 || microusd > PILOT_CEILING) return denied('budget_exhausted');
+        if (!ALLOCATION_CAPS.has(allocation) || microusd > ALLOCATION_CAPS.get(allocation) ||
+            this.first('SELECT 1 FROM reservation WHERE allocation = ? OR run = ?', allocation, run)) {
+          return denied('budget_exhausted');
+        }
+        if (allocation !== 'pilot' && !this.first("SELECT 1 FROM reservation WHERE allocation = 'pilot' AND billed IS NOT NULL")) {
+          return denied('settled_pilot_required');
+        }
+        if (totals.usd + microusd > 5_500_000) return denied('cumulative_budget_exhausted');
         const reserved = Math.ceil(microusd * snapshot.max_eur_per_usd_micros / SCALE);
         if (reserved > available) return denied('eur_reserve_would_be_breached');
-        this.sql.exec('INSERT INTO reservation (run, ceiling, reserved_microeur) VALUES (?, ?, ?)',
-          run, microusd, reserved);
+        this.sql.exec('INSERT INTO reservation (run, ceiling, reserved_microeur, allocation) VALUES (?, ?, ?, ?)',
+          run, microusd, reserved, allocation);
         return json(201, {run, reserved_microusd: microusd, reserved_microeur: reserved});
       }
       case 'POST /admin/settle': {
