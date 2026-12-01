@@ -117,7 +117,6 @@ jobs:
                                       'ELIGIBILITY_EVIDENCE') if not os.environ.get(key, '').strip()]
           endpoint = os.environ.get('AZURE_ENDPOINT', '').strip().rstrip('/')
           ledger = os.environ.get('LEDGER_URL', '').strip().rstrip('/')
-          address = urlsplit(ledger)
           probes = []
           failures = []
           if endpoint == 'https://' + exact['ORIGINAL_HOST'] and os.environ.get('AZURE_KEY', '').strip():
@@ -126,15 +125,14 @@ jobs:
                   headers={'api-key': os.environ['AZURE_KEY']}), 200))
           elif endpoint:
               failures.append('Original Azure endpoint or key binding is inconsistent')
-          if address.scheme == 'https' and address.hostname and not (
-              address.username or address.password or address.query or address.fragment
-          ):
-              headers = {}
+          expected_ledger = 'https://investedia-azure-budget-ledger.adonaykabeya10.workers.dev'
+          if ledger == expected_ledger:
+              probes.append(('Ledger public health', urllib.request.Request(ledger + '/health'), 204))
               if os.environ.get('LEDGER_TOKEN', '').strip():
-                  headers['Authorization'] = 'Bearer ' + os.environ['LEDGER_TOKEN']
-              probes.append(('Ledger health', urllib.request.Request(ledger + '/health', headers=headers), 204))
+                  probes.append(('Ledger authenticated health', urllib.request.Request(ledger + '/health',
+                      headers={'Authorization': 'Bearer ' + os.environ['LEDGER_TOKEN']}), 204))
           elif ledger:
-              failures.append('Ledger needs an HTTPS base URL without credentials')
+              failures.append('AZURE_BUDGET_LEDGER_URL does not match the deployed Worker base URL')
           opener = urllib.request.build_opener(RejectRedirect())
           for name, request, expected in probes:
               try:
@@ -142,6 +140,18 @@ jobs:
                       status = response.status
               except urllib.error.HTTPError as error:
                   status = error.code
+                  if name.startswith('Ledger'):
+                      import json
+                      try:
+                          detail = json.loads(error.read(1024)).get('error')
+                      except (ValueError, AttributeError):
+                          detail = None
+                      if detail in {'unauthorized', 'distinct_tokens_required', 'not_found'}:
+                          failures.append(f'{name} Worker response: {detail}')
+                      elif error.headers.get('cf-mitigated') == 'challenge':
+                          failures.append(f'{name} received a Cloudflare challenge')
+                      else:
+                          failures.append(f'{name} returned a response outside the Worker error contract')
               except (OSError, ValueError):
                   failures.append(name + ' unavailable')
                   continue
