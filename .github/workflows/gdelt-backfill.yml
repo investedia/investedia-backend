@@ -127,10 +127,12 @@ jobs:
               failures.append('Original Azure endpoint or key binding is inconsistent')
           expected_ledger = 'https://investedia-azure-budget-ledger.adonaykabeya10.workers.dev'
           if ledger == expected_ledger:
-              probes.append(('Ledger public health', urllib.request.Request(ledger + '/health'), 204))
+              probes.append(('Ledger public health', urllib.request.Request(ledger + '/health',
+                  headers={'User-Agent': 'Investedia-Azure-Pilot/1.0'}), 204))
               if os.environ.get('LEDGER_TOKEN', '').strip():
                   probes.append(('Ledger authenticated health', urllib.request.Request(ledger + '/health',
-                      headers={'Authorization': 'Bearer ' + os.environ['LEDGER_TOKEN']}), 204))
+                      headers={'Authorization': 'Bearer ' + os.environ['LEDGER_TOKEN'],
+                               'User-Agent': 'Investedia-Azure-Pilot/1.0'}), 204))
           elif ledger:
               failures.append('AZURE_BUDGET_LEDGER_URL does not match the deployed Worker base URL')
           opener = urllib.request.build_opener(RejectRedirect())
