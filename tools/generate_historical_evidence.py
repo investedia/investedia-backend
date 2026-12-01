@@ -4,7 +4,7 @@ import json
 import os
 from pathlib import Path
 
-from historical_draft_validation import MODEL_CONFIG, draft_packet, prepare_evidence
+from historical_draft_validation import MODEL_CONFIG, draft_packet, load_packet, prepare_evidence
 
 ROOT = Path(__file__).resolve().parents[1]
 ENDPOINT = "https://investedia-openai-resource.openai.azure.com"
@@ -23,7 +23,7 @@ def main():
     gdelt = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(gdelt)
 
-    source = json.loads((ROOT / "data/coverage/historical-evidence-v1.json").read_text())
+    source = load_packet(ROOT / "data/coverage/historical-evidence-v1.json")
     evidence = prepare_evidence(source)
     model = "gpt-4.1-nano"
     os.environ["AZURE_PILOT_EXPECTED_RESPONSE_MODEL"] = MODEL_CONFIG[model][0]

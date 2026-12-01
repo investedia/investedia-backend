@@ -33,6 +33,42 @@ MODEL_CONFIG = {
 }
 
 
+CATEGORIES = frozenset({
+    "inflation", "gdp", "currency", "commodity", "earnings",
+    "monetary-policy", "economic-event", "geopolitical-event",
+})
+UNIT_FORMATS = {
+    "percent": ("%", "percentage points"),
+    "usd-per-barrel": (" USD per barrel", "USD per barrel"),
+    "usd-per-ounce": (" USD per ounce", "USD per ounce"),
+    "million-usd": (" million USD", "million USD"),
+    "usd-per-share": (" USD per share", "USD per share"),
+    "currency-per-currency": ("", ""),
+    "basis-points": (" basis points", "basis points"),
+}
+
+
+
+def load_packet(path):
+    def unique_keys(pairs):
+        result = {}
+        for key, value in pairs:
+            if key in result:
+                raise ValueError(f"Duplicate evidence key: {key}")
+            result[key] = value
+        return result
+
+    return json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=unique_keys)
+
+def source_ref(source):
+    address = urlsplit(source["url"])
+    if address.scheme != "https" or not address.hostname or address.username or address.password:
+        raise ValueError("Evidence requires a public HTTPS source")
+    if not isinstance(source["source"], str) or not source["source"].strip() or not source["rights"]:
+        raise ValueError("Evidence needs source attribution and a reuse decision")
+    return {key: source[key] for key in ("source", "url", "rights")}
+
+
 def amount(value):
     decimal = Decimal(str(value))
     if not decimal.is_finite():
@@ -50,17 +86,25 @@ def observation_date(value, precision):
     return date.fromisoformat(value)
 
 
-def scope(source, values, subject, precision):
-    address = urlsplit(source["url"])
-    if address.scheme != "https" or not address.hostname or address.username or address.password:
-        raise ValueError("Evidence requires a public HTTPS source")
+def scope(source, values, subject, precision, unit="percent", quote=None):
+    ref = source_ref(source)
+    if precision not in {"year", "effective-day", "observation-day", "period-end"}:
+        raise ValueError("Unsupported date precision")
+    if unit == "currency-per-currency":
+        if not isinstance(quote, str) or not re.fullmatch(r"[A-Z]{3} per [A-Z]{3}", quote) or quote[:3] == quote[-3:]:
+            raise ValueError("FX evidence requires distinct currencies and explicit quote orientation")
+        suffix, change_unit = " " + quote, quote
+    else:
+        if unit not in UNIT_FORMATS:
+            raise ValueError("Unsupported measurement unit")
+        suffix, change_unit = UNIT_FORMATS[unit]
     rows = sorted(
         ((observation_date(stamp, precision), stamp, amount(value)) for stamp, value in values.items())
     )
     if not rows or len({row[0] for row in rows}) != len(rows):
         raise ValueError("Missing or repeated source observations")
-    return {"subject": subject, "precision": precision, "source": source["source"],
-            "url": source["url"], "rights": source["rights"], "rows": rows}
+    return {**ref, "subject": subject, "precision": precision, "unit": unit,
+            "suffix": suffix, "change_unit": change_unit, "rows": rows}
 
 
 def compare(old, new):
@@ -81,26 +125,75 @@ def facts_for(series, prefix):
     rows = series["rows"]
     subject = series["subject"]
     precision = series["precision"]
+    suffix = series["suffix"]
+    change_unit = series["change_unit"]
     facts = {}
     for i, row in enumerate(rows):
-        label = ("In " if precision == "year" else "Effective ") + date_label(row, precision)
-        facts[f"{prefix}-{i + 1}"] = f"{label}, {subject} was {format_value(row[2])}%."
+        label = {"year": "In ", "effective-day": "Effective ",
+                 "observation-day": "On ", "period-end": "For the period ending "}[precision]
+        facts[f"{prefix}-{i + 1}"] = f"{label}{date_label(row, precision)}, {subject} was {format_value(row[2])}{suffix}."
     for start, end in zip(range(len(rows) - 1), range(1, len(rows))):
         earlier, later = rows[start], rows[end]
         direction, change = compare(earlier[2], later[2])
         first, last = date_label(earlier, precision), date_label(later, precision)
         wording = {
-            "up": f"rose {format_value(change)} percentage points",
-            "down": f"fell {format_value(change)} percentage points",
+            "up": f"rose {format_value(change)} {change_unit}",
+            "down": f"fell {format_value(change)} {change_unit}",
             "unchanged": "was unchanged",
         }[direction]
-        detail = (f"from {format_value(earlier[2])}% to {format_value(later[2])}%"
-                  if direction != "unchanged" else f"at {format_value(later[2])}%")
+        detail = (f"from {format_value(earlier[2])}{suffix} to {format_value(later[2])}{suffix}"
+                  if direction != "unchanged" else f"at {format_value(later[2])}{suffix}")
         facts[f"{prefix}-move-{start + 1}-{end + 1}"] = (
             f"From {first} to {last}, {subject} {wording}, {detail}."
         )
     return facts
 
+
+
+def generic_evidence(entry):
+    """Normalise an independently reviewed multi-category packet."""
+    if entry["category"] not in CATEGORIES or entry.get("archive_reviewed") is not True:
+        raise ValueError("Supported event category and archive review are required")
+    series = []
+    seen_observations = set()
+    for item in entry.get("series", []):
+        if item.get("status") != "verified-data":
+            raise ValueError("Unverified data cannot enter generation")
+        measure = item["measure"]
+        if not isinstance(measure, str) or not normalized(measure):
+            raise ValueError("Series needs a measure label")
+        row = scope(item, item["values"], measure, item["precision"],
+                    unit=item["unit"], quote=item.get("quote"))
+        keys = {(normalized(measure), row["precision"], row["suffix"], observed) for observed, _, _ in row["rows"]}
+        if keys & seen_observations:
+            raise ValueError("Repeated or conflicting observations for the same measure and date")
+        seen_observations.update(keys)
+        series.append(row)
+    fact_rows = []
+    seen_facts = set()
+    for item in entry.get("verified_claims", []):
+        if item.get("status") != "verified-primary" or item.get("kind") != "event-fact":
+            raise ValueError("Only verified primary event facts can enter generation")
+        when = observation_date(item["date"], "observation-day")
+        text = item["statement"].strip()
+        if not text or not item.get("verified_by"):
+            raise ValueError("Event fact needs a statement and reviewer")
+        key = (when, normalized(text))
+        if key in seen_facts:
+            raise ValueError("Duplicate verified fact")
+        seen_facts.add(key)
+        fact_rows.append((when, text, source_ref(item)))
+    if not series and not fact_rows:
+        raise ValueError("No verified evidence")
+    groups = []
+    if fact_rows:
+        ordered = sorted(fact_rows, key=lambda row: row[0])
+        groups.append({f"event-{i}": f"On {when.strftime('%d %B %Y').lstrip('0')}, {text[0].lower() + text[1:] if text.startswith('The ') else text}"
+                       for i, (when, text, _) in enumerate(ordered, 1)})
+    groups.extend(facts_for(row, f"series-{i}") for i, row in enumerate(series, 1))
+    refs = [{key: row[key] for key in ("source", "url", "rights")} for row in series]
+    refs.extend(row[2] for row in fact_rows)
+    return series, groups, refs, {}, tuple(sorted(seen_facts))
 
 def prepare_evidence(packet):
     """Provide one ordered claim sequence per source series for each distinct event."""
@@ -110,12 +203,23 @@ def prepare_evidence(packet):
         event_id = entry["event_id"]
         if event_id in prepared:
             raise ValueError("Duplicate event ID in packet")
-        target = entry["selic_target_percent"]
-        annual = entry["annual_context"]
-        policy = scope(target, target["effective_date_observations"], "the Selic target", "effective-day")
-        context = scope(annual, annual["values"], SOURCE_LABELS[annual["series_id"]].lower(), "year")
-        groups = [facts_for(policy, "target"), facts_for(context, "context")]
-        sequence = tuple((group["subject"], tuple(group["rows"])) for group in (policy, context))
+        if "category" in entry:
+            series, groups, refs, context_ids, additional = generic_evidence(entry)
+        else:
+            target = entry["selic_target_percent"]
+            annual = entry["annual_context"]
+            policy = scope(target, target["effective_date_observations"], "the Selic target", "effective-day")
+            context = scope(annual, annual["values"], SOURCE_LABELS[annual["series_id"]].lower(), "year")
+            series = [policy, context]
+            groups = [facts_for(policy, "target"), facts_for(context, "context")]
+            refs = [{key: row[key] for key in ("source", "url", "rights")} for row in series]
+            additional = ()
+            context_ids = {
+                "policy-target": "The Selic target is Brazil’s benchmark monetary policy rate.",
+                "effective-date": "The effective date records when the target applies.",
+                "annual-context": "The annual figures describe developments across the year.",
+            }
+        sequence = (tuple((row["subject"], row["suffix"], tuple(row["rows"])) for row in series), additional)
         if sequence in fact_sequences:
             raise ValueError("Duplicate observation sequence across events")
         fact_sequences.add(sequence)
@@ -126,12 +230,8 @@ def prepare_evidence(packet):
         prepared[event_id] = {
             "claims": {key: value for group in groups for key, value in group.items()},
             "required_order": required,
-            "context": {
-                "policy-target": "The Selic target is Brazil’s benchmark monetary policy rate.",
-                "effective-date": "The effective date records when the target applies.",
-                "annual-context": "The annual figures describe developments across the year.",
-            },
-            "sources": [{key: series[key] for key in ("source", "url", "rights")} for series in (policy, context)],
+            "context": context_ids,
+            "sources": refs,
         }
     return prepared
 
@@ -255,3 +355,21 @@ def compare_models(editors, prepared, archive_headlines=()):
         results[model] = {"drafts": drafts, "validation_errors": errors,
                           "passed_validation": len(drafts), "accepted_articles": 0}
     return results
+
+
+def main():
+    import argparse
+    from pathlib import Path
+
+    parser = argparse.ArgumentParser(description="Prepare reviewed historical evidence without cloud calls.")
+    parser.add_argument("packet", type=Path)
+    parser.add_argument("--output", required=True, type=Path)
+    args = parser.parse_args()
+    evidence = prepare_evidence(load_packet(args.packet))
+    with args.output.open("x", encoding="utf-8") as file:
+        json.dump(evidence, file, ensure_ascii=False, indent=2)
+        file.write("\n")
+
+
+if __name__ == "__main__":
+    main()
