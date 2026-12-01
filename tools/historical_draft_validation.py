@@ -1,0 +1,257 @@
+"""Build source-bound financial prose and validate a model's editorial arrangement.
+
+Figures and comparisons come from the packet renderer. Connective prose is
+screened conservatively and still requires editorial review for implied claims.
+"""
+from collections import Counter
+from datetime import date
+from decimal import Decimal
+import json
+import re
+from urllib.parse import urlsplit
+
+
+UNSUPPORTED_PROSE = re.compile(
+    r"\d|%|\b(?:first|initial|last|final|record|largest|smallest|"
+    r"cut[s]?|raise[sd]?|rose|fell|fall(?:s|ing)?|rising|rise[s]?|"
+    r"increas\w*|decreas\w*|declin\w*|slowing|accelerat\w*|"
+    r"moderate[sd]?|lower\w*|higher|more than|less than|"
+    r"caus\w*|due to|because|therefore|result(?:s|ed|ing)? in|"
+    r"led to|driv\w*|in response|aim\w*|intend\w*|"
+    r"prompt\w*|reflect\w*|fuel\w*|support\w*|"
+    r"trigger\w*|mitigat\w*|as a result|to combat|"
+    r"announcement|announced|decided|market reaction|in order to)\b",
+    re.IGNORECASE,
+)
+SOURCE_LABELS = {
+    "FP.CPI.TOTL.ZG": "Annual consumer-price inflation",
+    "NY.GDP.MKTP.KD.ZG": "Annual GDP growth",
+}
+MODEL_CONFIG = {
+    "gpt-4.1-nano": ("gpt-4.1-nano-2025-04-14", Decimal("0.10"), Decimal("0.40")),
+    "gpt-4.1-mini": ("gpt-4.1-mini-2025-04-14", Decimal("0.40"), Decimal("1.60")),
+}
+
+
+def amount(value):
+    decimal = Decimal(str(value))
+    if not decimal.is_finite():
+        raise ValueError("Non-finite source value")
+    return decimal
+
+
+def observation_date(value, precision):
+    if precision == "year":
+        if not re.fullmatch(r"[0-9]{4}", value):
+            raise ValueError("Expected an annual observation")
+        return date(int(value), 1, 1)
+    if not re.fullmatch(r"[0-9]{4}-[0-9]{2}-[0-9]{2}", value):
+        raise ValueError("Expected an ISO effective date")
+    return date.fromisoformat(value)
+
+
+def scope(source, values, subject, precision):
+    address = urlsplit(source["url"])
+    if address.scheme != "https" or not address.hostname or address.username or address.password:
+        raise ValueError("Evidence requires a public HTTPS source")
+    rows = sorted(
+        ((observation_date(stamp, precision), stamp, amount(value)) for stamp, value in values.items())
+    )
+    if not rows or len({row[0] for row in rows}) != len(rows):
+        raise ValueError("Missing or repeated source observations")
+    return {"subject": subject, "precision": precision, "source": source["source"],
+            "url": source["url"], "rights": source["rights"], "rows": rows}
+
+
+def compare(old, new):
+    change = new - old
+    direction = "up" if change > 0 else "down" if change < 0 else "unchanged"
+    return direction, abs(change)
+
+
+def date_label(row, precision):
+    return row[1] if precision == "year" else row[0].strftime("%d %B %Y").lstrip("0")
+
+
+def format_value(value):
+    return format(value.normalize(), "f")
+
+
+def facts_for(series, prefix):
+    rows = series["rows"]
+    subject = series["subject"]
+    precision = series["precision"]
+    facts = {}
+    for i, row in enumerate(rows):
+        label = ("In " if precision == "year" else "Effective ") + date_label(row, precision)
+        facts[f"{prefix}-{i + 1}"] = f"{label}, {subject} was {format_value(row[2])}%."
+    for start, end in zip(range(len(rows) - 1), range(1, len(rows))):
+        earlier, later = rows[start], rows[end]
+        direction, change = compare(earlier[2], later[2])
+        first, last = date_label(earlier, precision), date_label(later, precision)
+        wording = {
+            "up": f"rose {format_value(change)} percentage points",
+            "down": f"fell {format_value(change)} percentage points",
+            "unchanged": "was unchanged",
+        }[direction]
+        detail = (f"from {format_value(earlier[2])}% to {format_value(later[2])}%"
+                  if direction != "unchanged" else f"at {format_value(later[2])}%")
+        facts[f"{prefix}-move-{start + 1}-{end + 1}"] = (
+            f"From {first} to {last}, {subject} {wording}, {detail}."
+        )
+    return facts
+
+
+def prepare_evidence(packet):
+    """Provide one ordered claim sequence per source series for each distinct event."""
+    prepared = {}
+    fact_sequences = set()
+    for entry in packet["articles"]:
+        event_id = entry["event_id"]
+        if event_id in prepared:
+            raise ValueError("Duplicate event ID in packet")
+        target = entry["selic_target_percent"]
+        annual = entry["annual_context"]
+        policy = scope(target, target["effective_date_observations"], "the Selic target", "effective-day")
+        context = scope(annual, annual["values"], SOURCE_LABELS[annual["series_id"]].lower(), "year")
+        groups = [facts_for(policy, "target"), facts_for(context, "context")]
+        sequence = tuple((group["subject"], tuple(group["rows"])) for group in (policy, context))
+        if sequence in fact_sequences:
+            raise ValueError("Duplicate observation sequence across events")
+        fact_sequences.add(sequence)
+        required = []
+        for facts in groups:
+            moves = tuple(key for key in facts if "-move-" in key)
+            required.extend(moves or tuple(facts))
+        prepared[event_id] = {
+            "claims": {key: value for group in groups for key, value in group.items()},
+            "required_order": required,
+            "context": {
+                "policy-target": "The Selic target is Brazil’s benchmark monetary policy rate.",
+                "effective-date": "The effective date records when the target applies.",
+                "annual-context": "The annual figures describe developments across the year.",
+            },
+            "sources": [{key: series[key] for key in ("source", "url", "rights")} for series in (policy, context)],
+        }
+    return prepared
+
+
+def normalized(text):
+    return " ".join(re.findall(r"\w+", text.casefold()))
+
+
+def validate_drafts(candidates, prepared, archive_headlines=()):
+    accepted = []
+    errors = []
+    seen_events = set()
+    seen_headlines = {normalized(title) for title in archive_headlines}
+    seen_bodies = set()
+    if not isinstance(candidates, list):
+        return accepted, ["Return a JSON list of drafts."]
+    event_counts = Counter(item["event_id"] for item in candidates if isinstance(item, dict)
+                           and isinstance(item.get("event_id"), str))
+    for item in candidates:
+        if not isinstance(item, dict):
+            errors.append("Each draft must be an object.")
+            continue
+        event_id = item.get("event_id")
+        if not isinstance(event_id, str) or event_id not in prepared:
+            errors.append("Unknown event_id. Use an ID in the packet.")
+            continue
+        if event_counts[event_id] > 1:
+            if event_id not in seen_events:
+                errors.append(f"{event_id}: duplicate event draft.")
+            seen_events.add(event_id)
+            continue
+        seen_events.add(event_id)
+        evidence = prepared[event_id]
+        headline, paragraphs = item.get("headline"), item.get("paragraphs")
+        if not isinstance(headline, str) or not normalized(headline) or len(headline) > 120:
+            errors.append(f"{event_id}: supply a descriptive headline under 121 characters.")
+            continue
+        if normalized(headline) in seen_headlines:
+            errors.append(f"{event_id}: headline duplicates another draft or archive article.")
+            continue
+        if not isinstance(paragraphs, list) or not 1 <= len(paragraphs) <= 8:
+            errors.append(f"{event_id}: supply one to eight paragraphs of claim references and optional connective prose.")
+            continue
+        claim_ids = []
+        connectors = []
+        seen_context = set()
+        for paragraph in paragraphs:
+            if not isinstance(paragraph, dict) or set(paragraph) - {"claim_ids", "context_id"}:
+                break
+            claims, context_id = paragraph.get("claim_ids"), paragraph.get("context_id")
+            if (not isinstance(claims, list) or not claims
+                    or not all(isinstance(claim, str) for claim in claims)
+                    or (context_id is not None and (not isinstance(context_id, str)
+                        or context_id not in evidence["context"] or context_id in seen_context))):
+                break
+            claim_ids.extend(claims)
+            connectors.append(evidence["context"].get(context_id, ""))
+            seen_context.add(context_id)
+        else:
+            if claim_ids != evidence["required_order"]:
+                errors.append(f"{event_id}: use each required claim once in this order: "
+                              + ", ".join(evidence["required_order"]) + ".")
+                continue
+            if UNSUPPORTED_PROSE.search(headline):
+                errors.append(f"{event_id}: keep dates, numbers, direction and policy motives inside approved claims.")
+                continue
+            rendered = [" ".join(filter(None, [intro, *(evidence["claims"][ref] for ref in paragraph["claim_ids"])]))
+                        for paragraph, intro in zip(paragraphs, connectors, strict=True)]
+            fingerprint = normalized(" ".join(rendered))
+            if fingerprint in seen_bodies:
+                errors.append(f"{event_id}: body duplicates another draft.")
+                continue
+            seen_bodies.add(fingerprint)
+            seen_headlines.add(normalized(headline))
+            accepted.append({"event_id": event_id, "headline": headline.strip(),
+                             "paragraphs": rendered, "source_refs": evidence["sources"],
+                             "editorial_status": "awaiting_review"})
+            continue
+        errors.append(f"{event_id}: each paragraph needs valid claim_ids and a optional approved context_id used at most once.")
+    for event_id in prepared:
+        if event_id not in seen_events:
+            errors.append(f"{event_id}: missing draft.")
+    return accepted, errors
+
+
+def draft_packet(editor, prepared, archive_headlines=(), revisions=1, checkpoint=None):
+    """Use the same bounded call path for initial and revised drafts."""
+    if type(revisions) is not int or revisions not in (0, 1):
+        raise ValueError("At most one revision per model is supported")
+    prompt = (
+        "Return a JSON list of one draft per event. Each has event_id, a concise descriptive headline, "
+        "and paragraphs containing objects with claim_ids and optional context_id. Use required_order exactly, "
+        "group related facts into natural paragraphs, and use each optional approved context ID at most once. "
+        "Keep all figures, dates, comparisons and policy claims in the supplied claims. Avoid unsupported "
+        "causes, generic headings and boilerplate. Evidence: " + json.dumps(prepared, ensure_ascii=False)
+    )
+    archive_headlines = tuple(archive_headlines)
+    history = []
+    valid = {}
+    for turn in range(revisions + 1):
+        pending = {key: evidence for key, evidence in prepared.items() if key not in valid}
+        if turn:
+            prompt += "\nRevise only these event IDs: " + ", ".join(pending) + ".\nValidation errors:\n" + "\n".join(history[-1])
+        drafts, errors = validate_drafts(editor(prompt), pending, [*archive_headlines, *(d["headline"] for d in valid.values())])
+        valid.update((draft["event_id"], draft) for draft in drafts)
+        history.append(errors)
+        if checkpoint:
+            checkpoint(list(valid.values()), list(history))
+        if not errors or len(valid) == len(prepared):
+            break
+    return list(valid.values()), history
+
+def compare_models(editors, prepared, archive_headlines=()):
+    """Evaluate equal evidence. Callers must supply separately authorized editors."""
+    if set(editors) != set(MODEL_CONFIG):
+        raise ValueError("Comparison requires the pinned Nano and Mini configurations")
+    archive_headlines = tuple(archive_headlines)
+    results = {}
+    for model in MODEL_CONFIG:
+        drafts, errors = draft_packet(editors[model], prepared, archive_headlines)
+        results[model] = {"drafts": drafts, "validation_errors": errors,
+                          "passed_validation": len(drafts), "accepted_articles": 0}
+    return results
