@@ -623,6 +623,21 @@ class AzureEditorTests(unittest.TestCase):
         self.assertEqual(sink, [])
 
 
+    def test_pilot_stops_if_provider_reports_other_model(self):
+        sink = []
+        payload = {"model": "gpt-4.1-mini-2025-04-14",
+                   "usage": {"prompt_tokens": 10, "completion_tokens": 1}}
+        with patch.dict("os.environ", {"AZURE_PILOT_EXPECTED_RESPONSE_MODEL": "gpt-4.1-nano-2025-04-14"}):
+            editor = m.AzureEditor("https://x.openai.azure.com", "k", "gpt-4.1-nano", self.B(), 0.1,
+                                   model="gpt-4.1-nano", opener=self.opener(payload, sink))
+        with self.assertRaisesRegex(m.BudgetExceeded, "azure_usage_unconfirmed"):
+            editor("hello")
+        with self.assertRaises(m.BudgetExceeded):
+            editor("hello")
+        self.assertEqual(len(sink), 1)
+        self.assertTrue(editor.budget.call_log[0]["usage_unconfirmed"])
+
+
 class AzureProviderAccepted(unittest.TestCase):
     def test_run_accepts_azure_provider(self):
         import inspect

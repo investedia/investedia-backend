@@ -618,6 +618,12 @@ AZURE_PRICES = {'gpt-4o-mini': (0.15, 0.60), 'gpt-4.1-mini': (0.40, 1.60), 'gpt-
 AZURE_API_VERSION = '2024-10-21'
 
 
+class RejectAzureRedirect(urllib.request.HTTPRedirectHandler):
+    """Keep Azure API credentials bound to the configured endpoint."""
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        return None
+
+
 class AzureEditor(ClaudeEditor):
     """Azure OpenAI chat completions via the REST API (no extra package). Endpoint, key and deployment come from the environment."""
     def __init__(self, endpoint, key, deployment, budget, max_usd, model='gpt-4o-mini', opener=None):
@@ -627,7 +633,9 @@ class AzureEditor(ClaudeEditor):
         self.client, self.model, self.budget, self.max_usd, self.effort = None, model, budget, float(max_usd), None
         self.spent = 0.0; self.unusable = Counter()
         self.url = '%s/openai/deployments/%s/chat/completions?api-version=%s' % (str(endpoint).rstrip('/'), deployment, AZURE_API_VERSION)
-        self.key = key; self.opener = opener or urllib.request.urlopen
+        self.key = key
+        self.opener = opener or urllib.request.build_opener(RejectAzureRedirect()).open
+        self.expected_model = os.environ.get('AZURE_PILOT_EXPECTED_RESPONSE_MODEL')
 
     def __call__(self, prompt):
         b = self.budget
@@ -668,6 +676,9 @@ class AzureEditor(ClaudeEditor):
         cost = self.cost(t_in, t_out)
         call.update(input_tokens=t_in, output_tokens=t_out, cost_usd=cost)
         self.spent += cost
+        if self.expected_model and r.get('model') != self.expected_model:
+            # The token totals are available, but this price model may not apply.
+            self.stop_on_unknown_usage(call, worst)
         if cost > worst:
             b.stop_reason = 'azure_usage_exceeded_reservation'
             raise BudgetExceeded(b.stop_reason)

@@ -159,35 +159,64 @@ jobs:
           DEPLOYMENT: ${{ inputs.azure_deployment }}
           VERIFIED_DEPLOYMENT: ${{ vars.AZURE_VERIFIED_NANO_DEPLOYMENT }}
           VERIFIED_PRICING: ${{ vars.AZURE_VERIFIED_NANO_USD_PER_MILLION }}
+          VERIFIED_MODEL_VERSION: ${{ vars.AZURE_VERIFIED_NANO_MODEL_VERSION }}
+          VERIFIED_REGION: ${{ vars.AZURE_VERIFIED_ORIGINAL_REGION }}
+          VERIFIED_SKU: ${{ vars.AZURE_VERIFIED_NANO_SKU }}
+          ELIGIBILITY_EVIDENCE: ${{ vars.AZURE_PILOT_ELIGIBILITY_EVIDENCE }}
+          ORIGINAL_HOST: ${{ vars.AZURE_ORIGINAL_OPENAI_HOST }}
+          AZURE_ENDPOINT: ${{ secrets.AZURE_OPENAI_ENDPOINT }}
+          CALLS: ${{ inputs.gemini_calls }}
           DRY_RUN: ${{ inputs.dry_run }}
         run: |
           set -euo pipefail
           [[ "$URL" == https://* && -n "$TOKEN" ]]
           if [[ "$GITHUB_REF" == refs/heads/codex/historical-intelligence-pilot ]]; then
             [[ "$DRY_RUN" == true && "$WRITER" == azure-openai && "$MODEL" == gpt-4.1-nano ]]
-            [[ -n "$PILOT_TOKEN" && -n "$DEPLOYMENT" && "$DEPLOYMENT" == "$VERIFIED_DEPLOYMENT" ]]
-            [[ "$VERIFIED_PRICING" == 0.10/0.40 ]]
+            [[ -n "$PILOT_TOKEN" && "$DEPLOYMENT" == gpt-4.1-nano && "$DEPLOYMENT" == "$VERIFIED_DEPLOYMENT" ]]
+            [[ "$VERIFIED_PRICING" == 0.10/0.40 && "$VERIFIED_MODEL_VERSION" == 2025-04-14 ]]
+            [[ "$VERIFIED_SKU" == GlobalStandard && -n "$VERIFIED_REGION" && -n "$ELIGIBILITY_EVIDENCE" ]]
           fi
           payload="$(python - <<'PYTHON'
           import json, os
           from decimal import Decimal
+          from urllib.parse import urlsplit
           amount = Decimal(os.environ["MAX_USD"]) * 1_000_000
           if amount != amount.to_integral_value() or amount <= 0:
               raise SystemExit("Invalid reservation amount")
-          if os.environ["GITHUB_REF"] == "refs/heads/codex/historical-intelligence-pilot" and amount > 100_000:
-              raise SystemExit("The pilot ceiling is $0.10")
+          if os.environ["GITHUB_REF"] == "refs/heads/codex/historical-intelligence-pilot":
+              if amount > 100_000 or not 1 <= int(os.environ["CALLS"]) <= 4:
+                  raise SystemExit("Pilot ceiling: $0.10 and four model calls")
+              endpoint = urlsplit(os.environ["AZURE_ENDPOINT"].strip())
+              host = os.environ["ORIGINAL_HOST"].strip().lower()
+              if (not host.endswith(".openai.azure.com") or endpoint.scheme != "https"
+                      or endpoint.netloc.lower() != host or endpoint.path not in ("", "/")
+                      or endpoint.query or endpoint.fragment):
+                  raise SystemExit("Configure the HTTPS endpoint root of the verified original resource")
           run = "/".join(os.environ[key] for key in ("GITHUB_REPOSITORY", "GITHUB_RUN_ID", "GITHUB_RUN_ATTEMPT"))
           print(json.dumps({"run": run, "microusd": int(amount)}))
           PYTHON
           )"
+          response="$(mktemp)"
+          trap 'rm -f "$response"' EXIT
           status="$(curl --silent --show-error --max-time 30 --proto '=https' \
-            --output /dev/null --write-out '%{http_code}' \
+            --output "$response" --write-out '%{http_code}' \
             --header "Authorization: Bearer $TOKEN" --header 'Content-Type: application/json' \
             --data-binary "$payload" "${URL%/}/reserve")"
           if [[ "$status" != 201 ]]; then
             echo "::error::Azure reservation denied (HTTP $status). Check the shared ledger."
             exit 1
           fi
+          python - "$response" "$payload" <<'PYTHON'
+          import json, sys
+          with open(sys.argv[1]) as response:
+              reservation = json.load(response)
+          request = json.loads(sys.argv[2])
+          if (reservation.get("run") != request["run"]
+              or reservation.get("reserved_microusd") != request["microusd"]
+              or type(reservation.get("reserved_microeur")) is not int
+              or reservation["reserved_microeur"] <= 0):
+              raise SystemExit("Shared ledger did not confirm both currencies")
+          PYTHON
       - name: Discover and generate (review artifact only)
         working-directory: backend
         env:
@@ -209,6 +238,7 @@ jobs:
           AZURE_OPENAI_ENDPOINT: ${{ inputs.writer == 'azure-openai' && secrets.AZURE_OPENAI_ENDPOINT || '' }}
           AZURE_OPENAI_API_KEY: ${{ inputs.writer == 'azure-openai' && secrets.AZURE_OPENAI_API_KEY || '' }}
           AZURE_OPENAI_DEPLOYMENT: ${{ inputs.writer == 'azure-openai' && (inputs.azure_deployment || secrets.AZURE_OPENAI_DEPLOYMENT || 'gpt-4.1-mini') || '' }}
+          AZURE_PILOT_EXPECTED_RESPONSE_MODEL: ${{ github.ref == 'refs/heads/codex/historical-intelligence-pilot' && 'gpt-4.1-nano-2025-04-14' || '' }}
           AZURE_OPENAI_MODEL: ${{ inputs.writer == 'azure-openai' && inputs.azure_model != 'auto' && inputs.azure_model || '' }}
           WORKER_URL: ${{ secrets.WORKER_URL }}
           PIXABAY_KEY: ''
