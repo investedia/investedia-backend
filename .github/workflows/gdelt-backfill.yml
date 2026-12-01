@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
     inputs:
       confirm:
-        description: 'Type BACKFILL for this bounded GDELT/publisher/model operation'
+        description: 'Type BACKFILL to generate, or PREFLIGHT for a no-spend pilot binding check'
         required: true
       dry_run:
         description: 'Only build the review artifact (no ingestion, no saved producer state)'
@@ -71,6 +71,73 @@ permissions:
   contents: read
   actions: read
 jobs:
+  pilot-preflight:
+    if: inputs.confirm == 'PREFLIGHT' && inputs.dry_run && github.ref == 'refs/heads/codex/historical-intelligence-pilot'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    env:
+      LEDGER_URL: ${{ vars.AZURE_BUDGET_LEDGER_URL }}
+      LEDGER_TOKEN: ${{ secrets.AZURE_LEDGER_PILOT }}
+      AZURE_ENDPOINT: ${{ secrets.AZURE_OPENAI_ENDPOINT }}
+      AZURE_KEY: ${{ secrets.AZURE_OPENAI_API_KEY }}
+      ORIGINAL_HOST: ${{ vars.AZURE_ORIGINAL_OPENAI_HOST }}
+      VERIFIED_DEPLOYMENT: ${{ vars.AZURE_VERIFIED_NANO_DEPLOYMENT }}
+      VERIFIED_PRICING: ${{ vars.AZURE_VERIFIED_NANO_USD_PER_MILLION }}
+      VERIFIED_MODEL_VERSION: ${{ vars.AZURE_VERIFIED_NANO_MODEL_VERSION }}
+      VERIFIED_REGION: ${{ vars.AZURE_VERIFIED_ORIGINAL_REGION }}
+      VERIFIED_SKU: ${{ vars.AZURE_VERIFIED_NANO_SKU }}
+      ELIGIBILITY_EVIDENCE: ${{ vars.AZURE_PILOT_ELIGIBILITY_EVIDENCE }}
+    steps:
+      - name: Check names, original Azure binding and ledger health
+        run: |
+          python3 - <<'PYTHON'
+          import os
+          import urllib.error
+          import urllib.request
+          from urllib.parse import urlsplit
+
+          class RejectRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self, *args, **kwargs):
+                  return None
+
+          exact = {
+              'ORIGINAL_HOST': 'investedia-openai-resource.openai.azure.com',
+              'VERIFIED_DEPLOYMENT': 'gpt-4.1-nano',
+              'VERIFIED_PRICING': '0.10/0.40',
+              'VERIFIED_MODEL_VERSION': '2025-04-14',
+              'VERIFIED_REGION': 'germanywestcentral',
+              'VERIFIED_SKU': 'GlobalStandard',
+          }
+          missing = [key for key, value in exact.items() if os.environ.get(key) != value]
+          missing += [key for key in ('LEDGER_URL', 'LEDGER_TOKEN', 'AZURE_ENDPOINT', 'AZURE_KEY',
+                                      'ELIGIBILITY_EVIDENCE') if not os.environ.get(key, '').strip()]
+          if missing:
+              raise SystemExit('Missing or inconsistent preflight bindings: ' + ', '.join(missing))
+          endpoint = os.environ['AZURE_ENDPOINT'].strip().rstrip('/')
+          if endpoint != 'https://' + exact['ORIGINAL_HOST']:
+              raise SystemExit('Original Azure endpoint binding is inconsistent')
+          ledger = os.environ['LEDGER_URL'].strip().rstrip('/')
+          address = urlsplit(ledger)
+          if address.scheme != 'https' or not address.hostname or address.username or address.password or address.query or address.fragment:
+              raise SystemExit('Ledger needs an HTTPS base URL without credentials')
+          opener = urllib.request.build_opener(RejectRedirect())
+          probes = [
+              ('ledger health', urllib.request.Request(ledger + '/health'), 204),
+              ('Azure model metadata', urllib.request.Request(endpoint + '/openai/models?api-version=2024-10-21',
+                headers={'api-key': os.environ['AZURE_KEY']}), 200),
+          ]
+          for name, request, expected in probes:
+              try:
+                  with opener.open(request, timeout=10) as response:
+                      status = response.status
+              except urllib.error.HTTPError as error:
+                  status = error.code
+              except (OSError, ValueError):
+                  raise SystemExit(name + ' unavailable') from None
+              if status != expected:
+                  raise SystemExit(f'{name} failed (HTTP {status})')
+              print(f'{name}: HTTP {status}')
+          PYTHON
   generate:
     if: inputs.confirm == 'BACKFILL' && (github.ref == 'refs/heads/main' || (inputs.dry_run && (startsWith(github.ref, 'refs/heads/claude/') || github.ref == 'refs/heads/codex/historical-intelligence-pilot')))
     runs-on: ubuntu-latest
