@@ -90,3 +90,22 @@ npx --yes wrangler@4.170.0 deploy
 ```
 
 Deploy to the same named Worker and account. Use the existing secrets, Durable Object, GitHub URL and credit snapshot while it is current. Confirm authenticated admin status shows `pilot_claimed: true`, `evidence_test_claimed: false`, and `open_run: null`. A credit refresh uses the normal operator procedure if needed. Leave dispatch to the coordinating agent after deployment so the allocation is used once.
+
+## Operational completion and periodic billing reconciliation
+
+Deploy this revision to the same Worker and SQLite Durable Object. Existing `/health`, `/reserve`, and `/admin/settle` callers retain their contract. Unsettled reservations from the prior version initially count as unknown exposure.
+
+- The authenticated runner posts confirmed usage to `POST /complete` using the run ID, pinned response model, known call count and input/output tokens. The Worker calculates an uncached upper estimate. It keeps both full reservation holds until final billing. Unknown usage, a conflicting completion, or an overrun still blocks progression until reconciled or investigated.
+- For existing Stage 1 run 46729185573/1, the `RECORD_USAGE` dispatch on the pilot branch reads the original private artifact and records the confirmed usage. It has no generation, ingestion or reservation job. The expected provisional amount is **438 micro-USD** under the ceiling-rounding convention. It retains the full 10,000 micro-USD and 10,000 micro-EUR holds.
+- `GET /admin/status` separates the active unknown run from `pending_billing`, shows remaining budget after holds, and flags an overrun. A current balance snapshot is still required for new spending. Refresh it after reconciling pending rows against the export to avoid double deductions.
+- For each distinct follow-on job, `POST /admin/authorize` takes `allocation` (a unique `historical-…` name), exact pinned `model` (Nano or Mini version 2025-04-14), `microusd`, and the authorization `evidence`. The unique allocation can be reserved only once. Granting it does not reserve funds. The existing $5.50 aggregate cap and €5 reserve apply when the reservation is made.
+- On the billing cycle, map each verified Azure billing debit to its run ID. Send a reviewed JSON file with `evidence` and `runs`, an array of up to 20 objects with `run`, `billed_microusd`, and `billed_microeur`. POST the file to `/admin/reconcile` using the admin token. It applies the whole batch atomically. Use only actual attributed debits, in integer millionths rounded up. Leave ambiguous entries pending. The endpoint does not read or infer allocations from arbitrary Azure CSV rows.
+
+Example operator request after preparing the billing reconciliation file:
+
+```bash
+curl -fsS "$ledger_url/admin/reconcile" \
+  -H "Authorization: Bearer $admin_token" \
+  -H 'Content-Type: application/json' \
+  --data-binary @reconciled-runs.json
+```

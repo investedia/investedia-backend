@@ -71,6 +71,43 @@ permissions:
   contents: read
   actions: read
 jobs:
+  record-stage-one-usage:
+    if: inputs.confirm == 'RECORD_USAGE' && inputs.dry_run && github.ref == 'refs/heads/codex/historical-intelligence-pilot'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: historical-evidence-review
+          run-id: 46729185573
+          github-token: ${{ github.token }}
+          path: stage-one
+      - name: Record confirmed Stage 1 token usage without making model calls
+        env:
+          LEDGER_URL: ${{ vars.AZURE_BUDGET_LEDGER_URL }}
+          LEDGER_TOKEN: ${{ secrets.AZURE_LEDGER_PILOT }}
+        run: |
+          set -euo pipefail
+          [[ "${LEDGER_URL%/}" == https://investedia-azure-budget-ledger.adonaykabeya10.workers.dev && -n "$LEDGER_TOKEN" ]]
+          payload="$(python3 - <<'PYTHON'
+          import json
+          from pathlib import Path
+
+          report = json.loads(Path("stage-one/report.json").read_text())
+          calls = report["calls_detail"]
+          usage = report["usage"]
+          run = "investedia/investedia-backend/46729185573/1"
+          if (report["run"] != run or report["allocation"] != "historical-evidence-v1"
+              or report["stop_reason"] or report["calls"] != 1 or len(calls) != 1
+              or calls[0]["model"] != "gpt-4.1-nano" or calls[0].get("usage_unconfirmed")
+              or any(type(usage.get(key)) is not int or usage[key] != calls[0].get(key)
+                     for key in ("input_tokens", "output_tokens"))):
+              raise SystemExit("Confirmed Stage 1 usage required")
+          print(json.dumps({"run": run, "model": "gpt-4.1-nano-2025-04-14",
+                            "known_calls": 1, **usage}))
+          PYTHON
+          )"
+          curl --fail-with-body --silent --show-error --user-agent 'Investedia-Azure-Pilot/1.0' --max-time 30 --proto '=https' --header "Authorization: Bearer $LEDGER_TOKEN" --header 'Content-Type: application/json' --data-binary "$payload" "${LEDGER_URL%/}/complete"
   evidence-test:
     if: inputs.confirm == 'EVIDENCE' && inputs.dry_run && inputs.writer == 'azure-openai' && inputs.azure_model == 'gpt-4.1-nano' && inputs.azure_deployment == 'gpt-4.1-nano' && inputs.max_usd == '0.01' && github.ref == 'refs/heads/codex/historical-intelligence-pilot'
     runs-on: ubuntu-latest

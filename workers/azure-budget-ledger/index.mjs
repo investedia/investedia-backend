@@ -1,4 +1,7 @@
 const EUR_RESERVE = 5_000_000;
+const CUMULATIVE_CAP = 5_500_000;
+const NANO = 'gpt-4.1-nano-2025-04-14';
+const TARIFF_MULTIPLIER = new Map([[NANO, 1], ['gpt-4.1-mini-2025-04-14', 4]]);
 const ALLOCATION_CAPS = new Map([['pilot', 100_000], ['historical-evidence-v1', 10_000]]);
 const SCALE = 1_000_000;
 const SNAPSHOT_MAX_AGE = 48 * 60 * 60 * 1000;
@@ -6,7 +9,7 @@ const encoder = new TextEncoder();
 const runPattern = /^[a-zA-Z0-9._:/-]{1,160}$/;
 const routes = new Set([
   'GET /health', 'POST /reserve', 'GET /admin/status',
-  'POST /admin/credit', 'POST /admin/settle',
+  'POST /admin/credit', 'POST /admin/settle', 'POST /complete', 'POST /admin/reconcile', 'POST /admin/authorize',
 ]);
 
 function json(status, body) {
@@ -81,6 +84,9 @@ export class AzureBudgetLedger {
         max_eur_per_usd_micros INTEGER NOT NULL, billed_at_snapshot INTEGER NOT NULL,
         expires_at INTEGER NOT NULL, evidence TEXT NOT NULL
       );
+      CREATE TABLE IF NOT EXISTS allocation_authorization (
+        name TEXT PRIMARY KEY, model TEXT NOT NULL, ceiling INTEGER NOT NULL, evidence TEXT NOT NULL
+      );
       CREATE TABLE IF NOT EXISTS reservation (
         run TEXT PRIMARY KEY, ceiling INTEGER NOT NULL, reserved_microeur INTEGER NOT NULL,
         billed INTEGER, billed_microeur INTEGER, evidence TEXT
@@ -90,6 +96,10 @@ export class AzureBudgetLedger {
       this.sql.exec("ALTER TABLE reservation ADD COLUMN allocation TEXT NOT NULL DEFAULT 'pilot'");
     }
     this.sql.exec('CREATE UNIQUE INDEX IF NOT EXISTS unique_reservation_allocation ON reservation(allocation)');
+    const columns = new Set(this.sql.exec('PRAGMA table_info(reservation)').toArray().map(row => row.name));
+    for (const column of ['provisional_microusd', 'input_tokens', 'output_tokens', 'completed_at']) {
+      if (!columns.has(column)) this.sql.exec(`ALTER TABLE reservation ADD COLUMN ${column} INTEGER`);
+    }
   }
 
   first(query, ...values) {
@@ -112,13 +122,19 @@ export class AzureBudgetLedger {
   apply(route, body, now) {
     const denied = error => json(409, {error});
     const snapshot = this.first('SELECT * FROM credit_snapshot WHERE id = 1');
-    const open = this.first('SELECT * FROM reservation WHERE billed IS NULL LIMIT 1');
+    const pending = this.sql.exec('SELECT * FROM reservation WHERE billed IS NULL ORDER BY run').toArray();
+    const open = pending.find(row => row.completed_at === null);
     const totals = this.first(`SELECT COALESCE(SUM(billed), 0) AS usd,
       COALESCE(SUM(billed_microeur), 0) AS eur FROM reservation`);
+    const reserveUsd = pending.reduce((total, row) => total + row.ceiling, 0);
+    const reserveEur = pending.reduce((total, row) => total + row.reserved_microeur, 0);
+    const overrun = this.first(`SELECT 1 FROM reservation WHERE billed > ceiling
+      OR billed_microeur > reserved_microeur LIMIT 1`);
     const ready = this.configured && snapshot && snapshot.expires_at > now;
     const available = snapshot
-      ? snapshot.balance_microeur - EUR_RESERVE - (totals.eur - snapshot.billed_at_snapshot)
+      ? snapshot.balance_microeur - EUR_RESERVE - (totals.eur - snapshot.billed_at_snapshot) - reserveEur
       : 0;
+    const usdAvailable = CUMULATIVE_CAP - totals.usd - reserveUsd;
 
     switch (route) {
       case 'GET /health':
@@ -129,6 +145,12 @@ export class AzureBudgetLedger {
           credit_expires_at: snapshot ? new Date(snapshot.expires_at).toISOString() : null,
           available_above_reserve_microeur: Math.max(0, available),
           open_run: open ? {run: open.run, ceiling: open.ceiling, reserved_microeur: open.reserved_microeur} : null,
+          available_microusd: Math.max(0, usdAvailable),
+          pending_billing: pending.filter(row => row.completed_at !== null).map(row => ({
+            run: row.run, provisional_microusd: row.provisional_microusd,
+            reserved_microusd: row.ceiling, reserved_microeur: row.reserved_microeur,
+          })),
+          exposure_overrun: Boolean(overrun),
           pilot_claimed: Boolean(this.first("SELECT 1 FROM reservation WHERE allocation = 'pilot'")),
           evidence_test_claimed: Boolean(this.first("SELECT 1 FROM reservation WHERE allocation = 'historical-evidence-v1'")),
         });
@@ -142,10 +164,21 @@ export class AzureBudgetLedger {
             typeof evidence !== 'string' || !evidence.trim() || evidence.length > 200) {
           return denied('current_credit_and_rate_evidence_required');
         }
-        if (open) return denied('another_run_is_unreconciled');
+        if (pending.length) return denied('another_run_is_unreconciled');
         this.sql.exec('INSERT OR REPLACE INTO credit_snapshot VALUES (1, ?, ?, ?, ?, ?)',
           balance_microeur, max_eur_per_usd_micros, totals.eur, expiry, evidence.trim());
         return json(200, {credit_ready: this.configured});
+      }
+      case 'POST /admin/authorize': {
+        const {allocation, model, microusd, evidence} = body;
+        if (typeof allocation !== 'string' || !/^historical-[a-z0-9][a-z0-9-]{0,40}$/.test(allocation) ||
+            ALLOCATION_CAPS.has(allocation) || !TARIFF_MULTIPLIER.has(model) ||
+            !integer(microusd, 1, CUMULATIVE_CAP) || typeof evidence !== 'string' ||
+            !evidence.trim() || evidence.length > 200) return denied('invalid_allocation_authorization');
+        const result = this.sql.exec(`INSERT INTO allocation_authorization VALUES (?, ?, ?, ?)
+          ON CONFLICT(name) DO NOTHING`, allocation, model, microusd, evidence.trim());
+        if (!result.rowsWritten) return denied('allocation_already_authorized');
+        return json(201, {authorized: true});
       }
       case 'POST /reserve': {
         const {run, microusd, allocation = 'pilot'} = body;
@@ -154,29 +187,70 @@ export class AzureBudgetLedger {
         }
         if (!ready) return denied('current_credit_required');
         if (open) return denied(open.run === run ? 'run_already_reserved' : 'another_run_is_unreconciled');
-        if (!ALLOCATION_CAPS.has(allocation) || microusd > ALLOCATION_CAPS.get(allocation) ||
+        if (typeof allocation !== 'string') return json(400, {error: 'invalid_reservation'});
+        const ceiling = ALLOCATION_CAPS.get(allocation) ?? this.first(
+          'SELECT ceiling FROM allocation_authorization WHERE name = ?', allocation
+        )?.ceiling;
+        if (!ceiling || microusd > ceiling ||
             this.first('SELECT 1 FROM reservation WHERE allocation = ? OR run = ?', allocation, run)) {
           return denied('budget_exhausted');
         }
         if (allocation !== 'pilot' && !this.first("SELECT 1 FROM reservation WHERE allocation = 'pilot' AND billed IS NOT NULL")) {
           return denied('settled_pilot_required');
         }
-        if (totals.usd + microusd > 5_500_000) return denied('cumulative_budget_exhausted');
+        if (overrun) return denied('previous_billing_exceeded_reservation');
+        if (microusd > usdAvailable) return denied('cumulative_budget_exhausted');
         const reserved = Math.ceil(microusd * snapshot.max_eur_per_usd_micros / SCALE);
         if (reserved > available) return denied('eur_reserve_would_be_breached');
         this.sql.exec('INSERT INTO reservation (run, ceiling, reserved_microeur, allocation) VALUES (?, ?, ?, ?)',
           run, microusd, reserved, allocation);
         return json(201, {run, reserved_microusd: microusd, reserved_microeur: reserved});
       }
-      case 'POST /admin/settle': {
-        const {run, billed_microusd, billed_microeur, evidence} = body;
-        if (typeof run !== 'string' || !runPattern.test(run) || !integer(billed_microusd, 0) ||
-            !integer(billed_microeur, 0) || typeof evidence !== 'string' ||
-            !evidence.trim() || evidence.length > 200) return denied('billing_evidence_required');
-        if (open?.run !== run) return denied('no_open_reservation');
-        this.sql.exec('UPDATE reservation SET billed = ?, billed_microeur = ?, evidence = ? WHERE run = ?',
-          billed_microusd, billed_microeur, evidence.trim(), run);
-        return json(200, {settled: true});
+      case 'POST /complete': {
+        const {run, model, input_tokens, output_tokens, known_calls} = body;
+        const row = pending.find(entry => entry.run === run);
+        if (!row || row.allocation === 'pilot') return denied('no_completion_eligible_run');
+        const expected = row.allocation === 'historical-evidence-v1' ? NANO : this.first(
+          'SELECT model FROM allocation_authorization WHERE name = ?', row.allocation
+        )?.model;
+        if (model !== expected || !TARIFF_MULTIPLIER.has(model) || !integer(known_calls, 1, 2) ||
+            !integer(input_tokens, 1, 1_000_000) || !integer(output_tokens, 0, 1_000_000)) {
+          return denied('verified_usage_required');
+        }
+        // Uncached upper estimate, in micro-USD. The authorized hold remains untouched.
+        const provisional = Math.ceil(TARIFF_MULTIPLIER.get(model) * (input_tokens + 4 * output_tokens) / 10);
+        if (provisional > row.ceiling) return denied('usage_exceeds_reservation');
+        if (row.completed_at !== null) {
+          if (row.input_tokens !== input_tokens || row.output_tokens !== output_tokens) {
+            return denied('completion_usage_conflicts');
+          }
+        } else {
+          this.sql.exec(`UPDATE reservation SET provisional_microusd=?, input_tokens=?,
+            output_tokens=?, completed_at=? WHERE run=?`, provisional, input_tokens, output_tokens, now, run);
+        }
+        return json(200, {completed: true, provisional_microusd: provisional, reserved_microusd: row.ceiling});
+      }
+      case 'POST /admin/settle':
+      case 'POST /admin/reconcile': {
+        const {evidence} = body;
+        const rows = route === 'POST /admin/settle' ? [body] : body.runs;
+        if (!Array.isArray(rows) || !rows.length || rows.length > 20 ||
+            typeof evidence !== 'string' || !evidence.trim() || evidence.length > 200) {
+          return denied('billing_evidence_required');
+        }
+        const seen = new Set();
+        for (const row of rows) {
+          if (!row || typeof row.run !== 'string' || !runPattern.test(row.run) ||
+              !integer(row.billed_microusd, 0, 1_000_000_000) || !integer(row.billed_microeur, 0, 1_000_000_000) ||
+              seen.has(row.run)) return denied('billing_evidence_required');
+          if (!pending.some(entry => entry.run === row.run)) return denied('no_open_reservation');
+          seen.add(row.run);
+        }
+        for (const row of rows) {
+          this.sql.exec('UPDATE reservation SET billed = ?, billed_microeur = ?, evidence = ? WHERE run = ?',
+            row.billed_microusd, row.billed_microeur, evidence.trim(), row.run);
+        }
+        return json(200, route === 'POST /admin/settle' ? {settled: true} : {settled: rows.length});
       }
       default:
         return json(404, {error: 'not_found'});
