@@ -143,7 +143,8 @@ jobs:
                   if name.startswith('Ledger'):
                       import json
                       try:
-                          detail = json.loads(error.read(1024)).get('error')
+                          payload = error.read(2048)
+                          detail = json.loads(payload).get('error')
                       except (ValueError, AttributeError):
                           detail = None
                       if detail in {'unauthorized', 'distinct_tokens_required', 'not_found'}:
@@ -151,7 +152,17 @@ jobs:
                       elif error.headers.get('cf-mitigated') == 'challenge':
                           failures.append(f'{name} received a Cloudflare challenge')
                       else:
-                          failures.append(f'{name} returned a response outside the Worker error contract')
+                          flags = []
+                          if error.headers.get('cf-ray'):
+                              flags.append('Cloudflare Ray header present')
+                          if 'cloudflare' in error.headers.get('server', '').lower():
+                              flags.append('Cloudflare server header')
+                          text = payload.decode('utf-8', 'replace').lower()
+                          for marker in ('network policy', 'allowlist', 'access denied', 'error 1010',
+                                         'error 1020', 'cloudflare access', 'blocked by', 'proxy'):
+                              if marker in text:
+                                  flags.append(marker)
+                          failures.append(f'{name} outside Worker error contract (' + ', '.join(flags or ['no known edge markers']) + ')')
               except (OSError, ValueError):
                   failures.append(name + ' unavailable')
                   continue
