@@ -37,8 +37,8 @@ def review(directories):
         for digest in images:
             shared_images[digest].append(qid)
     return {
-        "summary_overlap": sum(sum(map(len, rows.values())) - 1 for rows in summaries.values()),
-        "logo_overlap": sum(sum(map(len, rows.values())) - 1 for rows in logos.values()),
+        "summary_overlap": sum(sum(map(len, rows.values())) - len(rows) for rows in summaries.values()),
+        "logo_overlap": sum(sum(map(len, rows.values())) - len(rows) for rows in logos.values()),
         "summaries": {
             qid: {"status": "conflict" if len(rows) > 1 else "editorial_review",
                   "versions": [{"record": json.loads(row), "artifacts": files}
