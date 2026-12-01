@@ -100,6 +100,10 @@ jobs:
               def redirect_request(self, *args, **kwargs):
                   return None
 
+          def fail(message):
+              print('::error::' + message)
+              raise SystemExit(1)
+
           exact = {
               'ORIGINAL_HOST': 'investedia-openai-resource.openai.azure.com',
               'VERIFIED_DEPLOYMENT': 'gpt-4.1-nano',
@@ -112,14 +116,14 @@ jobs:
           missing += [key for key in ('LEDGER_URL', 'LEDGER_TOKEN', 'AZURE_ENDPOINT', 'AZURE_KEY',
                                       'ELIGIBILITY_EVIDENCE') if not os.environ.get(key, '').strip()]
           if missing:
-              raise SystemExit('Missing or inconsistent preflight bindings: ' + ', '.join(missing))
+              fail('Missing or inconsistent preflight bindings: ' + ', '.join(missing))
           endpoint = os.environ['AZURE_ENDPOINT'].strip().rstrip('/')
           if endpoint != 'https://' + exact['ORIGINAL_HOST']:
-              raise SystemExit('Original Azure endpoint binding is inconsistent')
+              fail('Original Azure endpoint binding is inconsistent')
           ledger = os.environ['LEDGER_URL'].strip().rstrip('/')
           address = urlsplit(ledger)
           if address.scheme != 'https' or not address.hostname or address.username or address.password or address.query or address.fragment:
-              raise SystemExit('Ledger needs an HTTPS base URL without credentials')
+              fail('Ledger needs an HTTPS base URL without credentials')
           opener = urllib.request.build_opener(RejectRedirect())
           probes = [
               ('ledger health', urllib.request.Request(ledger + '/health'), 204),
@@ -133,9 +137,9 @@ jobs:
               except urllib.error.HTTPError as error:
                   status = error.code
               except (OSError, ValueError):
-                  raise SystemExit(name + ' unavailable') from None
+                  fail(name + ' unavailable')
               if status != expected:
-                  raise SystemExit(f'{name} failed (HTTP {status})')
+                  fail(f'{name} failed (HTTP {status})')
               print(f'{name}: HTTP {status}')
           PYTHON
   generate:
