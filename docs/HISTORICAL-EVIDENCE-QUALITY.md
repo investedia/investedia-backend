@@ -36,3 +36,25 @@ curl -fsS "$ledger_url/admin/settle" \
 ```
 
 The expected response is `{"settled":true}`. Share only that status. The reservation stays open if billing cannot yet be attributed.
+
+## Blind review and cost scoring
+
+For two fresh authorized comparison runs, keep their `report.json` and `drafts.json` together in separate Nano and Mini folders. Reports carry the pinned response model, run ID, confirmed usage flag and a digest of the normalized evidence. The two artifacts must share the digest of the reviewed holdout. The private key binds sample content and run identity.
+
+```bash
+python3.12 tools/review_historical_comparison.py blind \
+  --packet reviewed-packet.json --nano nano-review --mini mini-review \
+  --sheet blind-review.json --key private-review-key.json
+```
+
+Give reviewers only the sheet and source packet. Rate accuracy, readability and depth from 1 to 5. Acceptance requires source-accurate content (5), readable prose (at least 4), and sufficient depth (at least 4). Complete every row and record a reason for rejection. Distinct models can each receive credit for the same event in the comparison. Count it once toward overall coverage.
+
+After periodic Azure billing reconciliation, prepare a JSON object keyed by run ID with `settled: true`, `billed_microusd`, and the billing export `evidence` reference. Then score the reviewed sheet.
+
+```bash
+python3.12 tools/review_historical_comparison.py score \
+  --sheet blind-review.json --key private-review-key.json \
+  --debits reconciled-debits.json --output comparison-results.json
+```
+
+Provisional estimated usage can inform protection and reporting. Use only reconciled costs per accepted article for model selection. Review factual accuracy, readability and depth alongside cost and count only unique accepted events toward the first 100.

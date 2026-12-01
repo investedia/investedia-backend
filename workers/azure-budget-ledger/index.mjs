@@ -97,7 +97,7 @@ export class AzureBudgetLedger {
     }
     this.sql.exec('CREATE UNIQUE INDEX IF NOT EXISTS unique_reservation_allocation ON reservation(allocation)');
     const columns = new Set(this.sql.exec('PRAGMA table_info(reservation)').toArray().map(row => row.name));
-    for (const column of ['provisional_microusd', 'input_tokens', 'output_tokens', 'completed_at']) {
+    for (const column of ['provisional_microusd', 'input_tokens', 'output_tokens', 'completed_at', 'usage_conflict']) {
       if (!columns.has(column)) this.sql.exec(`ALTER TABLE reservation ADD COLUMN ${column} INTEGER`);
     }
   }
@@ -123,7 +123,7 @@ export class AzureBudgetLedger {
     const denied = error => json(409, {error});
     const snapshot = this.first('SELECT * FROM credit_snapshot WHERE id = 1');
     const pending = this.sql.exec('SELECT * FROM reservation WHERE billed IS NULL ORDER BY run').toArray();
-    const open = pending.find(row => row.completed_at === null);
+    const open = pending.find(row => row.completed_at === null || row.usage_conflict !== null);
     const totals = this.first(`SELECT COALESCE(SUM(billed), 0) AS usd,
       COALESCE(SUM(billed_microeur), 0) AS eur FROM reservation`);
     const reserveUsd = pending.reduce((total, row) => total + row.ceiling, 0);
@@ -210,6 +210,7 @@ export class AzureBudgetLedger {
         const {run, model, input_tokens, output_tokens, known_calls} = body;
         const row = pending.find(entry => entry.run === run);
         if (!row || row.allocation === 'pilot') return denied('no_completion_eligible_run');
+        if (row.usage_conflict !== null) return denied('completion_usage_conflicts');
         const expected = row.allocation === 'historical-evidence-v1' ? NANO : this.first(
           'SELECT model FROM allocation_authorization WHERE name = ?', row.allocation
         )?.model;
@@ -222,6 +223,7 @@ export class AzureBudgetLedger {
         if (provisional > row.ceiling) return denied('usage_exceeds_reservation');
         if (row.completed_at !== null) {
           if (row.input_tokens !== input_tokens || row.output_tokens !== output_tokens) {
+            this.sql.exec('UPDATE reservation SET usage_conflict = ? WHERE run = ?', now, run);
             return denied('completion_usage_conflicts');
           }
         } else {

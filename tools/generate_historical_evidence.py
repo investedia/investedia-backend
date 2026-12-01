@@ -5,6 +5,7 @@ import os
 from pathlib import Path
 
 from historical_draft_validation import MODEL_CONFIG, draft_packet, load_packet, prepare_evidence
+from review_historical_comparison import evidence_hash
 
 ROOT = Path(__file__).resolve().parents[1]
 ENDPOINT = "https://investedia-openai-resource.openai.azure.com"
@@ -46,6 +47,9 @@ def main():
         draft_packet(editor, evidence, archive_headlines, checkpoint=save_checkpoint)
     finally:
         report = {"allocation": ALLOCATION, "run": run, "generated_reviewable_drafts": len(drafts),
+                  "model": MODEL_CONFIG[model][0], "evidence_sha256": evidence_hash(evidence),
+                  "usage_confirmed": budget.calls > 0 and budget.calls == budget.usage_known_calls
+                      and not any(call.get("usage_unconfirmed") for call in budget.call_log),
                   "accepted_articles": 0, "validation_errors": validation_errors, "calls": budget.calls, "usage": dict(budget.usage),
                   "uncached_upper_estimate_usd": round(editor.spent, 8),
                   "stop_reason": budget.stop_reason, "calls_detail": budget.call_log}
