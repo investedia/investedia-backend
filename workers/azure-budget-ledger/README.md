@@ -27,8 +27,8 @@ pilot_token=$(openssl rand -hex 32)
 admin_token=$(openssl rand -hex 32)
 printf '%s' "$pilot_token" | npx --yes wrangler@4.170.0 secret put AZURE_LEDGER_PILOT
 printf '%s' "$admin_token" | npx --yes wrangler@4.170.0 secret put AZURE_LEDGER_ADMIN
-read -r -p 'Exact HTTPS Worker URL printed by Wrangler: ' ledger_url
-ledger_url=${ledger_url%/}
+printf 'Paste the exact HTTPS Worker base URL (omit the trailing slash), then press Return: '
+IFS= read -r ledger_url
 ```
 
 Use €59.22 only while the 1 December balance evidence is current. The snapshot below expires on 2 December at 23:59 UTC (3 December at 00:59 Brussels time). If this date has passed, use a refreshed, reconciled balance and an expiry less than 48 hours after initialization. Values are in currency millionths. €1.00 per USD is a conservative bound on the verified €0.91153548 rate. The €5 reserve and $0.10 ceiling are enforced by the Worker.
