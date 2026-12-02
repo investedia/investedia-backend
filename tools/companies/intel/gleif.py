@@ -74,18 +74,20 @@ def level1(zip_path: Path, countries: set[str] | None) -> dict:
 
 
 def relationships(zip_path: Path, leis: set[str]) -> dict:
-    parents, children = {}, {}
+    parents, children, group_size = {}, {}, {}
     for r in _rows(zip_path):
         if r.get("Registration.RegistrationStatus") not in {"PUBLISHED", "LAPSED"}:
             continue
         a, b, t = r.get("Relationship.StartNode.NodeID"), r.get("Relationship.EndNode.NodeID"), r.get("Relationship.RelationshipType")
         if t not in {"IS_DIRECTLY_CONSOLIDATED_BY", "IS_ULTIMATELY_CONSOLIDATED_BY"}:
             continue
+        if t == "IS_ULTIMATELY_CONSOLIDATED_BY":
+            group_size[b] = group_size.get(b, 0) + 1  # every entity consolidated by this ultimate parent, worldwide
         if a in leis:
             parents.setdefault(a, {})["direct" if t.startswith("IS_DIRECTLY") else "ultimate"] = b
         if b in leis:
             children.setdefault(b, {"direct": 0, "ultimate": 0})["direct" if t.startswith("IS_DIRECTLY") else "ultimate"] += 1
-    return {"schema": "investedia.gleif-rr/v1", "parents": parents, "children": children}
+    return {"schema": "investedia.gleif-rr/v2", "parents": parents, "children": children, "group_size": group_size}
 
 
 def isin_map(zip_path: Path, leis: set[str]) -> dict:

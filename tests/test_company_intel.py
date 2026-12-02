@@ -27,6 +27,13 @@ class Names(unittest.TestCase):
         self.assertEqual(norm_name("ACISELSAN ACIPAYAM SELÜLOZ SANAYİ VE TİCARET A.Ş."), "aciselsan acipayam seluloz")
         self.assertEqual(norm_name("Žemaitijos Pienas, AB"), "zemaitijos pienas")
 
+    def test_norm_name_keeps_non_latin_scripts(self):
+        self.assertEqual(norm_name("ネクセラファーマ株式会社"), "ネクセラファーマ")
+        self.assertEqual(norm_name("日本グッドイヤー株式会社"), "日本グッドイヤー")
+        self.assertNotEqual(norm_name("ネクセラファーマ株式会社"), norm_name("日本グッドイヤー株式会社"))
+        self.assertEqual(norm_name("בנק הפועלים בע\"מ"), "בנק הפועלים")
+        self.assertTrue(norm_name("شركة أرامكو السعودية"))
+
     def test_norm_domain(self):
         self.assertEqual(norm_domain("https://www.example.com.br/en/about"), "example.com.br")
         self.assertIsNone(norm_domain(None))
@@ -66,6 +73,15 @@ class Classification(unittest.TestCase):
         self.assertEqual(self.cls(name="EURO TREND YATIRIM ORTAKLIĞI ANONİM ŞİRKETİ"), "financing-vehicle")
         self.assertEqual(self.cls(name="Türk Hava Yolları Anonim Ortaklığı"), "commercial")
         self.assertEqual(self.cls(name="D Varlik Kiralama Anonim Şirketi"), "financing-vehicle")
+        self.assertEqual(self.cls(name="RENEW GREEN (UP ONE) PRIVATE LIMITED"), "project-or-holding-vehicle")
+        self.assertEqual(self.cls(name="Technology ONE Limited"), "commercial")
+        self.assertEqual(self.cls(name="One NZ"), "commercial")
+        self.assertEqual(self.cls(name="Equity Trustees Limited"), "commercial")
+        self.assertEqual(self.cls(name="THE Trustee for Charter Hall Retail Reit"), "project-or-holding-vehicle")
+        self.assertEqual(self.cls(name="Tele – Polska Holding Spółka Akcyjna"), "commercial")
+        self.assertEqual(self.cls(name="DB (Malaysia) Nominee (Asing) Sdn. Bhd."), "project-or-holding-vehicle")
+        self.assertEqual(self.cls(name="3M INDIA LIMITED"), "commercial")
+        self.assertEqual(self.cls(name="Navig8 Topco Holdings Inc"), "project-or-holding-vehicle")
 
     def test_commercial(self):
         self.assertEqual(self.cls(), "commercial")

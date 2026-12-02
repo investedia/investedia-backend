@@ -30,10 +30,16 @@ def default_cap(cc: str, group: str) -> int:
 def select(rows: list[dict], target: int, cap=default_cap) -> list[dict]:
     """Round-robin across countries (group order, then larger pools first), best relevance first. Deterministic."""
     by_cc = collections.defaultdict(list)
-    for r in rows:
+    per_group = collections.Counter()
+    for r in sorted(rows, key=lambda r: (str(r.get("tier") or "A")[:1], -r["relevance"], r["id"])):
+        g = (r.get("corporate_group") or {}).get("ultimate_parent")
+        if g and str(r.get("tier") or "").startswith("D"):
+            per_group[(g, r["iso2"])] += 1
+            if per_group[(g, r["iso2"])] > 3:
+                continue  # at most 3 subsidiaries of one group per country
         by_cc[r["iso2"]].append(r)
     for v in by_cc.values():
-        v.sort(key=lambda r: (str(r.get("tier") or "A").startswith("B"), -r["relevance"], r.get("name") or "", r["id"]))  # Tier A first
+        v.sort(key=lambda r: ("ACBD".find(str(r.get("tier") or "A")[:1]), -r["relevance"], r.get("name") or "", r["id"]))  # Tier A, C, B, D
     def gidx(cc):
         g = by_cc[cc][0]["group"]
         return GROUP_ORDER.index(g) if g in GROUP_ORDER else 99

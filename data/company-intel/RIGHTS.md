@@ -31,3 +31,11 @@ Options for the owner:
 - **(c)** Get legal advice first.
 
 Not legal advice.
+
+## Added 3 Dec 2026
+| Source | Licence | Counts? | Shown? |
+|---|---|---|---|
+| Japan NTA corporate-number register (houjin-bangou.nta.go.jp) | Public Data License v1.0 (CC BY 4.0 compatible). Cite "出典：国税庁法人番号公表サイト（国税庁）" and state the data was processed | Yes (Tier C) | Yes, with that credit |
+| GLEIF Level 2 consolidation (accounting parent) | CC0 | Yes (Tier D, with group-size rule) | Yes |
+| Wikidata descriptions (schema:description) | CC0 | n/a | Yes |
+| Wikimedia Commons logos | Per-file licence; Commons returned HTTP 429 during the check | n/a | **No, until each file's licence is checked** |

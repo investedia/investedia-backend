@@ -30,11 +30,29 @@ _SUFFIX = re.compile(
 )
 
 
+# Legal forms in non-Latin scripts, removed for matching only (Japanese, Chinese, Korean, Thai, Arabic, Cyrillic, Hebrew).
+_SUFFIX_INTL = re.compile(r"株式会社|有限会社|合同会社|合名会社|合資会社|股份有限公司|有限责任公司|有限責任公司|有限公司|集团|集團|公司|"
+                          r"주식회사|\(주\)|บริษัท|จำกัด|มหาชน|شركة|ش\.?م\.?ع|ش\.?م\.?ح|ذ\.?م\.?م|"
+                          r"публичное акционерное общество|акционерное общество|общество с ограниченной ответственностью|пао|ао|ооо|בע\"?מ")
+
+
 def norm_name(name: str) -> str:
-    """Lower-case, strip accents, punctuation and common legal forms. Used as a matching key only."""
-    s = unicodedata.normalize("NFKD", str(name or "")).encode("ascii", "ignore").decode().lower()
-    s = s.replace("&", " and ")
-    s = re.sub(r"[^a-z0-9 ]+", " ", s)
+    """Lower-case, strip accents, punctuation and common legal forms. Keeps letters of every script
+    (an ASCII-only key would turn Japanese, Chinese or Arabic names into empty strings). Matching key only."""
+    s = unicodedata.normalize("NFKC", str(name or ""))
+    s = _SUFFIX_INTL.sub(" ", s)
+    s = unicodedata.normalize("NFKD", s)
+    out, base_latin = [], False
+    for ch in s:  # drop accents on Latin letters only (keep Japanese voicing marks, Arabic vowels...)
+        if unicodedata.combining(ch):
+            if not base_latin:
+                out.append(ch)
+            continue
+        base_latin = ord(ch) < 0x0250
+        out.append(ch)
+    s = unicodedata.normalize("NFKC", "".join(out)).casefold()
+    s = s.replace("&", " and ").replace("ı", "i")
+    s = re.sub(r"[^\w ]+|_", " ", s)
     s = re.sub(r"\s+", " ", s).strip()
     s = re.sub(r"\b([a-z])(?: ([a-z]))(?: ([a-z]))?\b(?= |$)", lambda m: "".join(x for x in m.groups() if x), s)  # "s a" -> "sa", "a s" -> "as"
     s = _SUFFIX.sub(" ", s)

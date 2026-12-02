@@ -3,18 +3,19 @@
  "classes": {
   "branch": 325,
   "central-bank": 94,
-  "commercial": 424052,
-  "education": 900,
-  "financing-vehicle": 13713,
+  "commercial": 423047,
+  "education": 895,
+  "financing-vehicle": 9511,
   "fund": 41981,
-  "government": 2189,
+  "government": 2188,
   "international-org": 29,
   "investment-company": 3763,
   "non-commercial": 33,
-  "nonprofit": 1024,
-  "offshore-vehicle": 21419,
-  "pension-or-foundation": 5428,
-  "public-institution": 1918,
+  "nonprofit": 1020,
+  "offshore-vehicle": 21282,
+  "pension-or-foundation": 5415,
+  "project-or-holding-vehicle": 5368,
+  "public-institution": 1917,
   "sole-proprietor": 77489
  },
  "schema": "investedia.company-intel-run/v2",
@@ -64,6 +65,11 @@
    "note": "terms not found",
    "publication_evidence": false
   },
+  "NTA Japan": {
+   "licence": "Public Data License v1.0 (Japan, CC BY 4.0 compatible)",
+   "note": "national corporate-number register; cite the NTA site and say the data was processed",
+   "publication_evidence": true
+  },
   "Wikidata": {
    "licence": "CC0 1.0",
    "note": "structured data only (not images, not Wikipedia text)",
@@ -71,22 +77,22 @@
   }
  },
  "stats": {
-  "discovered_commercial": 424052,
+  "discovered_commercial": 423047,
   "discovered_total": 594357,
-  "duplicate_of_existing": 4495,
-  "held_for_rights_ASX": 1825,
+  "duplicate_of_existing": 1731,
+  "held_for_rights_ASX": 1824,
   "held_for_rights_BRVM": 48,
-  "held_for_rights_Borsa Istanbul / KAP": 194,
-  "held_for_rights_CVM": 421,
-  "held_for_rights_GSE Ghana": 33,
-  "held_for_rights_NGX": 88,
+  "held_for_rights_Borsa Istanbul / KAP": 185,
+  "held_for_rights_CVM": 419,
+  "held_for_rights_GSE Ghana": 32,
+  "held_for_rights_NGX": 87,
   "held_for_rights_NSE Kenya": 61,
   "skipped_outside_target": 20522,
-  "stage_candidate": 189,
-  "stage_discovered": 586166,
-  "stage_publication_ready": 6262,
-  "stage_verified": 1740,
-  "within_run_name_duplicates": 761
+  "stage_candidate": 951,
+  "stage_discovered": 580468,
+  "stage_publication_ready": 11229,
+  "stage_verified": 1709,
+  "within_run_name_duplicates": 40
  },
- "wikidata_items_linked": 17192
+ "wikidata_items_linked": 17191
 }

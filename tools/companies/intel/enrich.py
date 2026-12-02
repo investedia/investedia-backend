@@ -13,6 +13,8 @@ SOURCE_POLICY = {
     "GLEIF": {"publication_evidence": True, "licence": "CC0 1.0", "note": "Golden Copy L1/L2 and ISIN mapping"},
     "Wikidata": {"publication_evidence": True, "licence": "CC0 1.0", "note": "structured data only (not images, not Wikipedia text)"},
     "GeoNames": {"publication_evidence": True, "licence": "CC BY 4.0", "note": "city coordinates; attribution required"},
+    "NTA Japan": {"publication_evidence": True, "licence": "Public Data License v1.0 (Japan, CC BY 4.0 compatible)",
+                  "note": "national corporate-number register; cite the NTA site and say the data was processed"},
     "CVM": {"publication_evidence": False, "licence": "ODbL 1.0 + CVM portal terms",
             "note": "a published directory built from CVM records is a Derivative Database: ODbL 4.4 share-alike + 4.6 offer. Held until the owner decides"},
     "ASX": {"publication_evidence": False, "licence": "site terms", "note": "commercial use needs ASX written consent"},
@@ -156,3 +158,24 @@ class WikidataNameIndex:
         hits = {self.map.get((norm_name(n), cc)) for n in names if n}
         hits.discard(None)
         return hits.pop() if len(hits) == 1 else None
+
+
+# ------------------------------------------------------------------ ownership type (kept distinct, as the owner asked)
+STATE_WORDS = re.compile(r"state[- ]owned|government[- ]owned|national oil|public sector undertaking|crown corporation|"
+                         r"empresa (estatal|p[uú]blica)|state enterprise|ministry of finance|government of", re.I)
+
+
+def ownership_type(listings, isin_domestic: bool, wd_types: list[str], owned_by: list[str], parent_lei_country: str | None,
+                   hq_cc: str, has_parent: bool) -> tuple[str, str]:
+    """listed | state-owned | multinational subsidiary | domestic subsidiary | private (with the reason)."""
+    if any(STATE_WORDS.search(t) for t in wd_types) or any(STATE_WORDS.search(o) for o in owned_by):
+        return "state-owned", "Wikidata type/owner"
+    if listings:
+        return "listed", "stock exchange listing (Wikidata)"
+    if has_parent and parent_lei_country and parent_lei_country != hq_cc:
+        return "multinational subsidiary", f"GLEIF parent registered in {parent_lei_country}"
+    if has_parent:
+        return "domestic subsidiary", "GLEIF parent in the same country"
+    if isin_domestic:
+        return "securities issuer (listing not confirmed)", "issues securities in its home market"
+    return "private", "no listing, no parent reported"
