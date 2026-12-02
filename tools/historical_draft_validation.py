@@ -236,6 +236,32 @@ def prepare_evidence(packet):
     return prepared
 
 
+
+def draft_response_format(prepared):
+    """Ask Azure for a strict schema. The local validator remains authoritative."""
+    paragraph = {
+        "type": "object", "additionalProperties": False,
+        "properties": {
+            "claim_ids": {"type": "array", "items": {"type": "string"}},
+            "context_id": {"type": ["string", "null"]},
+        },
+        "required": ["claim_ids", "context_id"],
+    }
+    draft = {
+        "type": "object", "additionalProperties": False,
+        "properties": {
+            "event_id": {"type": "string", "enum": list(prepared)},
+            "headline": {"type": "string"},
+            "paragraphs": {"type": "array", "items": paragraph},
+        },
+        "required": ["event_id", "headline", "paragraphs"],
+    }
+    return {"type": "json_schema", "json_schema": {
+        "name": "historical_evidence_drafts", "strict": True,
+        "schema": {"type": "object", "additionalProperties": False,
+                   "properties": {"drafts": {"type": "array", "items": draft}}, "required": ["drafts"]},
+    }}
+
 def normalized(text):
     return " ".join(re.findall(r"\w+", text.casefold()))
 
@@ -247,7 +273,7 @@ def validate_drafts(candidates, prepared, archive_headlines=()):
     seen_headlines = {normalized(title) for title in archive_headlines}
     seen_bodies = set()
     if not isinstance(candidates, list):
-        return accepted, ["Return a JSON list of drafts."]
+        return accepted, ["Return an object with a drafts array."]
     event_counts = Counter(item["event_id"] for item in candidates if isinstance(item, dict)
                            and isinstance(item.get("event_id"), str))
     for item in candidates:
@@ -310,7 +336,7 @@ def validate_drafts(candidates, prepared, archive_headlines=()):
                              "paragraphs": rendered, "source_refs": evidence["sources"],
                              "editorial_status": "awaiting_review"})
             continue
-        errors.append(f"{event_id}: each paragraph needs valid claim_ids and a optional approved context_id used at most once.")
+        errors.append(f"{event_id}: each paragraph needs valid claim_ids and an optional approved context_id used at most once.")
     for event_id in prepared:
         if event_id not in seen_events:
             errors.append(f"{event_id}: missing draft.")
@@ -322,8 +348,10 @@ def draft_packet(editor, prepared, archive_headlines=(), revisions=1, checkpoint
     if type(revisions) is not int or revisions not in (0, 1):
         raise ValueError("At most one revision per model is supported")
     prompt = (
-        "Return a JSON list of one draft per event. Each has event_id, a concise descriptive headline, "
-        "and paragraphs containing objects with claim_ids and optional context_id. Use required_order exactly, "
+        "Return an object with a drafts array, one draft per requested event. Each has event_id, a concise headline, "
+        "and paragraphs with claim_ids (a list of strings) and context_id (null when unused). "
+        "Use null for context_id if the event has no context entries. Do not copy claim text into the response. "
+        "Return no fields beyond the schema. Use required_order exactly, "
         "group related facts into natural paragraphs, and use each optional approved context ID at most once. "
         "Keep all figures, dates, comparisons and policy claims in the supplied claims. Avoid unsupported "
         "causes, generic headings and boilerplate. Evidence: " + json.dumps(prepared, ensure_ascii=False)
@@ -335,7 +363,9 @@ def draft_packet(editor, prepared, archive_headlines=(), revisions=1, checkpoint
         pending = {key: evidence for key, evidence in prepared.items() if key not in valid}
         if turn:
             prompt += "\nRevise only these event IDs: " + ", ".join(pending) + ".\nValidation errors:\n" + "\n".join(history[-1])
-        drafts, errors = validate_drafts(editor(prompt), pending, [*archive_headlines, *(d["headline"] for d in valid.values())])
+        response = editor(prompt)
+        payload = response.get("drafts") if isinstance(response, dict) and set(response) == {"drafts"} else response
+        drafts, errors = validate_drafts(payload, pending, [*archive_headlines, *(d["headline"] for d in valid.values())])
         valid.update((draft["event_id"], draft) for draft in drafts)
         history.append(errors)
         if checkpoint:

@@ -109,3 +109,13 @@ curl -fsS "$ledger_url/admin/reconcile" \
   -H 'Content-Type: application/json' \
   --data-binary @reconciled-runs.json
 ```
+
+## Scoped automatic allocations
+
+Automatic allocations are disabled until an operator installs a policy after a successful, reconciled, blinded comparison. The first Kenya/Mexico comparison produced no eligible drafts, so keep the policy disabled. The existing active ledger is unaffected until this Worker revision is deployed.
+
+Set a new, distinct Worker secret `AZURE_LEDGER_AUTOMATION` and give that token only to the reviewed historical generation runner. Keep the administrator token in the operator terminal. The automatic token can call only `POST /automatic/reserve` and `POST /automatic/complete`. It cannot grant allocations, change the EUR snapshot, record billed usage or access manual reservations.
+
+One-time operator policy `POST /admin/automation` requires `enabled: true`, the selected pinned `model`, a per-batch `microusd` ceiling of at most 250,000, the `nano_run` and `mini_run` IDs of a settled comparison, nonzero `accepted_articles`, and the digest `comparison_review_sha256` of the reviewed result. The operator verifies the review. The Worker verifies the two settled, confirmed run identities and matching model grants. Disable any time with `{"enabled":false}`; disabling never clears existing holds.
+
+Reserve with a unique run ID, `microusd`, the policy `model`, `evidence_sha256`, and `packet_review_sha256`. Supply only reviewed, archive-screened evidence. The evidence digest is a one-time reservation key across automatic runs. The runner must verify the packet review before dispatch. The ledger records the digest and prevents replay. It also checks the $5.50 cumulative cap, EUR reserve, current snapshot, outstanding holds, and unknown or conflicting usage. Confirm usage with the same model and token counts on `/automatic/complete`. Periodic admin billing still applies.

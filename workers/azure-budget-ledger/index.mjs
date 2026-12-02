@@ -1,5 +1,7 @@
 const EUR_RESERVE = 5_000_000;
 const CUMULATIVE_CAP = 5_500_000;
+const AUTOMATIC_BATCH_CAP = 250_000;
+const digestPattern = /^[a-f0-9]{64}$/;
 const NANO = 'gpt-4.1-nano-2025-04-14';
 const TARIFF_MULTIPLIER = new Map([[NANO, 1], ['gpt-4.1-mini-2025-04-14', 4]]);
 const ALLOCATION_CAPS = new Map([['pilot', 100_000], ['historical-evidence-v1', 10_000]]);
@@ -9,6 +11,7 @@ const encoder = new TextEncoder();
 const runPattern = /^[a-zA-Z0-9._:/-]{1,160}$/;
 const routes = new Set([
   'GET /health', 'POST /reserve', 'GET /admin/status',
+  'POST /automatic/reserve', 'POST /automatic/complete', 'POST /admin/automation',
   'POST /admin/credit', 'POST /admin/settle', 'POST /complete', 'POST /admin/reconcile', 'POST /admin/authorize',
 ]);
 
@@ -59,11 +62,15 @@ export default {
     const route = request.method + ' ' + path;
     if (!routes.has(route)) return json(404, {error: 'not_found'});
     const admin = path.startsWith('/admin/');
+    const automatic = path.startsWith('/automatic/');
+    const token = automatic ? env.AZURE_LEDGER_AUTOMATION
+      : admin ? env.AZURE_LEDGER_ADMIN : env.AZURE_LEDGER_PILOT;
     if (path !== '/health' || request.headers.has('authorization')) {
-      if (env.AZURE_LEDGER_ADMIN === env.AZURE_LEDGER_PILOT) {
+      if (env.AZURE_LEDGER_ADMIN === env.AZURE_LEDGER_PILOT || (automatic &&
+          (token === env.AZURE_LEDGER_ADMIN || token === env.AZURE_LEDGER_PILOT))) {
         return json(503, {error: 'distinct_tokens_required'});
       }
-      if (!await authorized(request, admin ? env.AZURE_LEDGER_ADMIN : env.AZURE_LEDGER_PILOT)) {
+      if (!await authorized(request, token)) {
         return json(403, {error: 'unauthorized'});
       }
     }
@@ -84,6 +91,10 @@ export class AzureBudgetLedger {
         max_eur_per_usd_micros INTEGER NOT NULL, billed_at_snapshot INTEGER NOT NULL,
         expires_at INTEGER NOT NULL, evidence TEXT NOT NULL
       );
+      CREATE TABLE IF NOT EXISTS automation_policy (
+        id INTEGER PRIMARY KEY CHECK(id=1), model TEXT NOT NULL, ceiling INTEGER NOT NULL,
+        comparison_review_sha256 TEXT NOT NULL
+      );
       CREATE TABLE IF NOT EXISTS allocation_authorization (
         name TEXT PRIMARY KEY, model TEXT NOT NULL, ceiling INTEGER NOT NULL, evidence TEXT NOT NULL
       );
@@ -95,8 +106,10 @@ export class AzureBudgetLedger {
     if (!this.sql.exec('PRAGMA table_info(reservation)').toArray().some(row => row.name === 'allocation')) {
       this.sql.exec("ALTER TABLE reservation ADD COLUMN allocation TEXT NOT NULL DEFAULT 'pilot'");
     }
-    this.sql.exec('CREATE UNIQUE INDEX IF NOT EXISTS unique_reservation_allocation ON reservation(allocation)');
     const columns = new Set(this.sql.exec('PRAGMA table_info(reservation)').toArray().map(row => row.name));
+    if (!columns.has('automatic_model')) this.sql.exec('ALTER TABLE reservation ADD COLUMN automatic_model TEXT');
+    if (!columns.has('packet_review_sha256')) this.sql.exec('ALTER TABLE reservation ADD COLUMN packet_review_sha256 TEXT');
+    this.sql.exec('CREATE UNIQUE INDEX IF NOT EXISTS unique_reservation_allocation ON reservation(allocation)');
     for (const column of ['provisional_microusd', 'input_tokens', 'output_tokens', 'completed_at', 'usage_conflict']) {
       if (!columns.has(column)) this.sql.exec(`ALTER TABLE reservation ADD COLUMN ${column} INTEGER`);
     }
@@ -151,6 +164,7 @@ export class AzureBudgetLedger {
             reserved_microusd: row.ceiling, reserved_microeur: row.reserved_microeur,
           })),
           exposure_overrun: Boolean(overrun),
+          automation_enabled: Boolean(this.first('SELECT 1 FROM automation_policy WHERE id = 1')),
           pilot_claimed: Boolean(this.first("SELECT 1 FROM reservation WHERE allocation = 'pilot'")),
           evidence_test_claimed: Boolean(this.first("SELECT 1 FROM reservation WHERE allocation = 'historical-evidence-v1'")),
         });
@@ -180,15 +194,55 @@ export class AzureBudgetLedger {
         if (!result.rowsWritten) return denied('allocation_already_authorized');
         return json(201, {authorized: true});
       }
+      case 'POST /admin/automation': {
+        if (body.enabled === false) {
+          this.sql.exec('DELETE FROM automation_policy WHERE id = 1');
+          return json(200, {enabled: false});
+        }
+        const {enabled, model, microusd, comparison_review_sha256, accepted_articles} = body;
+        if (enabled !== true || !TARIFF_MULTIPLIER.has(model) || !integer(microusd, 1, AUTOMATIC_BATCH_CAP) || !integer(accepted_articles, 1, 100) ||
+            typeof comparison_review_sha256 !== 'string' || !digestPattern.test(comparison_review_sha256)) {
+          return denied('invalid_automation_policy');
+        }
+        const comparisons = [
+          [body.nano_run, NANO, 'historical-comparison-nano-%'],
+          [body.mini_run, 'gpt-4.1-mini-2025-04-14', 'historical-comparison-mini-%'],
+        ];
+        const confirmed = comparisons.every(([run, expectedModel, pattern]) => typeof run === 'string' &&
+          Boolean(this.first(`SELECT 1 FROM reservation AS r
+            JOIN allocation_authorization AS a ON a.name = r.allocation
+            WHERE r.run = ? AND a.model = ? AND r.allocation LIKE ?
+              AND r.completed_at IS NOT NULL AND r.usage_conflict IS NULL AND r.billed IS NOT NULL`,
+          run, expectedModel, pattern)));
+        if (!confirmed || open || overrun) return denied('reconciled_comparison_required');
+        this.sql.exec('INSERT OR REPLACE INTO automation_policy VALUES (1, ?, ?, ?)',
+          model, microusd, comparison_review_sha256);
+        return json(200, {enabled: true});
+      }
+      case 'POST /automatic/reserve':
       case 'POST /reserve': {
-        const {run, microusd, allocation = 'pilot'} = body;
+        const {run, microusd} = body;
+        const automatic = route === 'POST /automatic/reserve';
+        let allocation = body.allocation ?? 'pilot';
+        let policy;
+        if (automatic) {
+          const {model, evidence_sha256, packet_review_sha256} = body;
+          policy = this.first('SELECT * FROM automation_policy WHERE id = 1');
+          if (!policy || model !== policy.model ||
+              ![evidence_sha256, packet_review_sha256].every(digest => typeof digest === 'string' && digestPattern.test(digest))) {
+            return denied('reviewed_automatic_allocation_required');
+          }
+          allocation = 'auto:' + evidence_sha256;
+        }
         if (typeof run !== 'string' || !runPattern.test(run) || !integer(microusd, 1)) {
           return json(400, {error: 'invalid_reservation'});
         }
         if (!ready) return denied('current_credit_required');
         if (open) return denied(open.run === run ? 'run_already_reserved' : 'another_run_is_unreconciled');
-        if (typeof allocation !== 'string') return json(400, {error: 'invalid_reservation'});
-        const ceiling = ALLOCATION_CAPS.get(allocation) ?? this.first(
+        if (typeof allocation !== 'string' || (!automatic && allocation.startsWith('auto:'))) {
+          return json(400, {error: 'invalid_reservation'});
+        }
+        const ceiling = policy?.ceiling ?? ALLOCATION_CAPS.get(allocation) ?? this.first(
           'SELECT ceiling FROM allocation_authorization WHERE name = ?', allocation
         )?.ceiling;
         if (!ceiling || microusd > ceiling ||
@@ -202,18 +256,20 @@ export class AzureBudgetLedger {
         if (microusd > usdAvailable) return denied('cumulative_budget_exhausted');
         const reserved = Math.ceil(microusd * snapshot.max_eur_per_usd_micros / SCALE);
         if (reserved > available) return denied('eur_reserve_would_be_breached');
-        this.sql.exec('INSERT INTO reservation (run, ceiling, reserved_microeur, allocation) VALUES (?, ?, ?, ?)',
-          run, microusd, reserved, allocation);
+        this.sql.exec(`INSERT INTO reservation (run, ceiling, reserved_microeur, allocation, automatic_model, packet_review_sha256)
+          VALUES (?, ?, ?, ?, ?, ?)`, run, microusd, reserved, allocation,
+          policy?.model ?? null, automatic ? body.packet_review_sha256 : null);
         return json(201, {run, reserved_microusd: microusd, reserved_microeur: reserved});
       }
+      case 'POST /automatic/complete':
       case 'POST /complete': {
         const {run, model, input_tokens, output_tokens, known_calls} = body;
         const row = pending.find(entry => entry.run === run);
-        if (!row || row.allocation === 'pilot') return denied('no_completion_eligible_run');
+        if (!row || row.allocation === 'pilot' || Boolean(row.automatic_model) !== (route === 'POST /automatic/complete')) return denied('no_completion_eligible_run');
         if (row.usage_conflict !== null) return denied('completion_usage_conflicts');
-        const expected = row.allocation === 'historical-evidence-v1' ? NANO : this.first(
+        const expected = row.automatic_model ?? (row.allocation === 'historical-evidence-v1' ? NANO : this.first(
           'SELECT model FROM allocation_authorization WHERE name = ?', row.allocation
-        )?.model;
+        )?.model);
         if (model !== expected || !TARIFF_MULTIPLIER.has(model) || !integer(known_calls, 1, 2) ||
             !integer(input_tokens, 1, 1_000_000) || !integer(output_tokens, 0, 1_000_000)) {
           return denied('verified_usage_required');

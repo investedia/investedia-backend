@@ -626,7 +626,7 @@ class RejectAzureRedirect(urllib.request.HTTPRedirectHandler):
 
 class AzureEditor(ClaudeEditor):
     """Azure OpenAI chat completions via the REST API (no extra package). Endpoint, key and deployment come from the environment."""
-    def __init__(self, endpoint, key, deployment, budget, max_usd, model='gpt-4o-mini', opener=None):
+    def __init__(self, endpoint, key, deployment, budget, max_usd, model='gpt-4o-mini', opener=None, response_format=None):
         if model not in AZURE_PRICES: raise ValueError('unsupported_azure_model')
         endpoint = '/'.join(str(endpoint).strip().split('/')[:3])  # keep https://host only, whatever path was copied from the portal
         if not str(endpoint).startswith('https://') or not key or not re.fullmatch(r'[A-Za-z0-9._-]{1,64}', str(deployment)): raise ValueError('azure_settings_invalid')
@@ -636,14 +636,17 @@ class AzureEditor(ClaudeEditor):
         self.key = key
         self.opener = opener or urllib.request.build_opener(RejectAzureRedirect()).open
         self.expected_model = os.environ.get('AZURE_PILOT_EXPECTED_RESPONSE_MODEL')
+        self.response_format = response_format
 
     def __call__(self, prompt):
         b = self.budget
         if b.deadline is not None and time.monotonic() >= b.deadline: b.stop_reason = 'run_deadline_reached'; raise BudgetExceeded(b.stop_reason)
         if b.calls >= b.limit: b.stop_reason = 'fixed_model_call_budget_exhausted'; raise BudgetExceeded(b.stop_reason)
-        if len(prompt.encode()) > regional.MAX_PROMPT_BYTES: b.stop_reason = 'model_prompt_limit'; raise BudgetExceeded(b.stop_reason)
-        # Reserve one token per UTF-8 byte plus room for chat framing.
-        worst = self.cost(len(prompt.encode()) + 64, AZURE_MAX_TOKENS)
+        schema_bytes = len(json.dumps(self.response_format).encode()) if self.response_format is not None else 0
+        prompt_bytes = len(prompt.encode()) + schema_bytes
+        if prompt_bytes > regional.MAX_PROMPT_BYTES: b.stop_reason = 'model_prompt_limit'; raise BudgetExceeded(b.stop_reason)
+        # Reserve one token per prompt and schema byte, plus room for chat framing.
+        worst = self.cost(prompt_bytes + 64, AZURE_MAX_TOKENS)
         if self.spent + worst > self.max_usd: b.stop_reason = 'dollar_cap_reached'; raise BudgetExceeded(b.stop_reason)
         if b.stop_reason:
             raise BudgetExceeded(b.stop_reason)
@@ -653,6 +656,8 @@ class AzureEditor(ClaudeEditor):
         msg = {'messages': [{'role': 'user', 'content': prompt}]}
         if self.model.startswith('gpt-5'): msg.update(max_completion_tokens=AZURE_MAX_TOKENS, reasoning_effort='minimal')
         else: msg.update(max_tokens=AZURE_MAX_TOKENS, temperature=0.2)
+        if self.response_format is not None:
+            msg['response_format'] = self.response_format
         req = urllib.request.Request(self.url, data=json.dumps(msg).encode(), method='POST',
                                      headers={'Content-Type': 'application/json', 'api-key': self.key})
         try:

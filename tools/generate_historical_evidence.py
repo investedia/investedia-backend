@@ -4,7 +4,7 @@ import json
 import os
 from pathlib import Path
 
-from historical_draft_validation import MODEL_CONFIG, draft_packet, load_packet, prepare_evidence
+from historical_draft_validation import MODEL_CONFIG, draft_packet, draft_response_format, load_packet, prepare_evidence
 from review_historical_comparison import evidence_hash
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -35,7 +35,8 @@ def main():
     os.environ["AZURE_PILOT_EXPECTED_RESPONSE_MODEL"] = MODEL_CONFIG[model][0]
     budget = gdelt.Budget(None, 2)
     editor = gdelt.AzureEditor(ENDPOINT, os.environ["AZURE_OPENAI_API_KEY"],
-                               model, budget, ceiling / 1_000_000, model=model)
+                               model, budget, ceiling / 1_000_000, model=model,
+                               response_format=draft_response_format(evidence))
     output = Path(os.environ["EVIDENCE_OUTPUT"])
     output.mkdir(parents=True, exist_ok=True)
     archive_headlines = [row["title"] for row in gdelt.local_events(ROOT / "assets/globe/events")

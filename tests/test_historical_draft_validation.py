@@ -6,7 +6,7 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
-from historical_draft_validation import compare_models, draft_packet, prepare_evidence, validate_drafts
+from historical_draft_validation import compare_models, draft_packet, draft_response_format, prepare_evidence, validate_drafts
 
 
 class HistoricalDraftValidationTest(unittest.TestCase):
@@ -96,6 +96,18 @@ class HistoricalDraftValidationTest(unittest.TestCase):
             self.assertIn("20 March 2020", prepare_evidence({"articles": [row]})[category]["claims"]["event-1"])
             with self.assertRaisesRegex(ValueError, "verified primary"):
                 prepare_evidence({"articles": [{**row, "verified_claims": [{**fact, "status": "pending"}]}]})
+
+    def test_strict_wrapper_and_null_context(self):
+        for draft in self.drafts:
+            draft["paragraphs"][0]["context_id"] = None
+        schema = draft_response_format(self.evidence)["json_schema"]
+        self.assertTrue(schema["strict"])
+        paragraph = schema["schema"]["properties"]["drafts"]["items"]["properties"]["paragraphs"]["items"]
+        self.assertEqual(paragraph["properties"]["context_id"]["type"], ["string", "null"])
+        self.assertFalse(paragraph["additionalProperties"])
+        drafts, errors = draft_packet(lambda prompt: {"drafts": self.drafts}, self.evidence)
+        self.assertEqual(len(drafts), 2)
+        self.assertEqual(errors, [[]])
 
     def test_compare_models_share_identical_prompt(self):
         calls = []
