@@ -53,6 +53,7 @@ class Classification(unittest.TestCase):
     def test_name_patterns(self):
         self.assertEqual(self.cls(name="XP Fundo de Investimento Imobiliario"), "fund")
         self.assertEqual(self.cls(name="Universidade Federal de Minas"), "education")
+        self.assertEqual(self.cls(name="Monterrey Institute of Technology and Higher Education"), "education")
         self.assertEqual(self.cls(name="Prefeitura Municipal de Campinas"), "government")
         self.assertEqual(self.cls(name="Banco Central do Brasil"), "central-bank")
         self.assertEqual(self.cls(name="Acme Securitizadora SA"), "financing-vehicle")
@@ -89,6 +90,10 @@ class Dedupe(unittest.TestCase):
         self.assertIn("same normalised name", self.d.check(["Vale S.A."], "BR"))
         self.assertIn("possible duplicate", self.d.check(["Banco Bradesco S.A."], "BR"))
         self.assertIn("possible duplicate", self.d.check(["Marfrig Global Foods"], "BR"))
+
+    def test_country_name_counts_as_generic(self):
+        d = pipeline.DupIndex({("nestle", "NG")})
+        self.assertIn("possible duplicate", d.check(["Nestle Nigeria Plc"], "NG", "Nigeria"))
 
     def test_distinct_extra_words_are_not_duplicates(self):
         d = pipeline.DupIndex({("vale", "BR"), ("toyota", "JP")})

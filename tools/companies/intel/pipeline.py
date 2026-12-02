@@ -44,7 +44,7 @@ EXCLUDE_NAME = [
     (r"\bnfi\b|narodowy fundusz|\binvestments? (limited|ltd|s\.?a\.?|plc|ag|as|a\.s\.)\b|global investments|investi[cč]n[ií] spole[cč]nost|investment company", "investment-company"),
     (r"\b(pension|emeklilik|previd[eê]ncia|aposentadoria|fundacja|nadace|stiftung|foundation|fundaci[oó]n|funda[cç][aã]o|vakf[ıi])\b", "pension-or-foundation"),
     (r"\b(nemocnice|hospital|hospitals|szpital|hastane|klinik)\b", "public-institution"),
-    (r"\b(university|universit|universidad|universidade|uniwersytet|college|school|academy|akademi|lyceum|gymnasium)\b", "education"),
+    (r"\b(institute of technology|higher education|instituto tecnol[oó]gico|polytechnic|polit[eé]cnico|university|universit|universidad|universidade|uniwersytet|college|school|academy|akademi|lyceum|gymnasium)\b", "education"),
     (r"\b(ministry|ministerio|minist[eé]rio|government|gobierno|governo|municipal|municipality|munic[ií]pio|prefeitura|city of|county|obec|m[eě]sto|gmina|powiat|republic of|state of|province of|authority)\b", "government"),
     (r"\b(central bank|banco central|bank negara|reserve bank|national bank of)\b", "central-bank"),
     (r"\b(parish|church|farnost|diocese|mosque|temple|association|asociaci[oó]n|associa[cç][aã]o|stowarzyszenie|spolek|club|union|federation|chamber of)\b", "nonprofit"),
@@ -153,8 +153,9 @@ class DupIndex:
                 if len(t) >= 4:
                     self.by_word[(cc, t)].append(toks)
 
-    def check(self, cands: list[str], cc: str):
+    def check(self, cands: list[str], cc: str, country: str | None = None):
         keys = [norm_name(c) for c in cands if c]
+        generic = GENERIC_WORDS | set(norm_name(country or "").split())
         for k in keys:
             if (k, cc) in self.exact:
                 return "same normalised name + country already in Investedia"
@@ -168,9 +169,9 @@ class DupIndex:
             for ex in sorted(seen, key=lambda s: " ".join(sorted(s))):
                 # containment counts only when the extra words are generic ("banco bradesco" ~ "bradesco"),
                 # not when they name something else ("vale fertilizantes" is not "vale")
-                if ex < toks and (toks - ex) <= GENERIC_WORDS:
+                if ex < toks and (toks - ex) <= generic:
                     return "possible duplicate: existing name '%s' is contained in this name (review)" % " ".join(sorted(ex))
-                if toks < ex and (ex - toks) <= GENERIC_WORDS and len(k) >= 4:
+                if toks < ex and (ex - toks) <= generic and len(k) >= 4:
                     return "possible duplicate: this name is contained in existing '%s' (review)" % " ".join(sorted(ex))
         return None
 
@@ -321,7 +322,7 @@ def build(ci: Path, out: Path):
         elif lei in ex_leis:
             dup = "LEI of an existing Investedia company (via Wikidata)"
         else:
-            dup = DUP.check(names, hq_cc) or (("same official domain already in Investedia") if website and norm_domain(website) in ex_domains else None)
+            dup = DUP.check(names, hq_cc, C.name(hq_cc)) or (("same official domain already in Investedia") if website and norm_domain(website) in ex_domains else None)
         offshore_reg = e["jurisdiction"] in OFFSHORE or e["registered_office"]["country"] in OFFSHORE
         country_ok = (e["registered_office"]["country"] == hq_cc) or bool(wd)
         status = decide_status(cls, score, e["validation"], publishable_second, country_ok, hq, hq_check, dup, offshore_reg)
@@ -330,7 +331,7 @@ def build(ci: Path, out: Path):
         if status == "discovered" and cls == "commercial":
             continue
         label = (wd or {}).get("label")
-        name = label if label and not re.match(r"^Q\d+$", label) else display_name(e["name"])
+        name = display_name(label) if label and not re.match(r"^Q\d+$", label) else display_name(e["name"])
         industries = (wd or {}).get("industry") or []
         sector, sector_src = sector_of(industries, e["name"])
         rel = RR["parents"].get(lei, {})
