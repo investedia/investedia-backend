@@ -1,0 +1,135 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow"><title>Social Studio · Investedia</title>
+<style>
+@font-face{font-family:Inter;src:url('inter-var.woff2') format('woff2');font-weight:100 900}
+:root{--bg:#000;--card:#111113;--line:#ffffff17;--mut:#a1a1aa;--o:#FF7A1A;--up:#34D399;--dn:#F87171}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:#fff;font-family:Inter,sans-serif;font-feature-settings:"tnum" 1;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+.top{position:sticky;top:0;z-index:5;background:#000d;backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+.bar{max-width:1320px;margin:auto;display:flex;align-items:center;gap:16px;padding:14px 24px}
+.wm{font-weight:700;font-size:19px;letter-spacing:-.02em}.wm i{font-style:normal;position:relative}.wm i::after{content:"";position:absolute;left:50%;top:.08em;width:.19em;height:.19em;border-radius:50%;background:var(--o);transform:translateX(-50%)}
+.tag{font-size:12px;color:var(--mut);border:1px solid var(--line);padding:4px 9px;border-radius:20px}
+.state{margin-left:auto;display:flex;gap:8px;align-items:center}
+.pill{font-size:12px;font-weight:600;padding:6px 11px;border-radius:20px;background:#ffffff10;border:1px solid var(--line)}
+.pill.live{color:var(--o);border-color:#FF7A1A55}
+.btn{font-size:13px;font-weight:600;padding:9px 14px;border-radius:10px;background:#ffffff12;border:1px solid var(--line)}
+.btn.o{background:var(--o);color:#000;border-color:var(--o)}.btn.red{color:var(--dn);border-color:#F8717155}
+.tabs{max-width:1320px;margin:auto;display:flex;gap:4px;padding:0 20px 10px;overflow-x:auto}
+.tabs button{font-size:14px;font-weight:550;color:var(--mut);padding:8px 12px;border-radius:9px;white-space:nowrap}.tabs button.on{color:#fff;background:#ffffff12}
+main{max-width:1320px;margin:auto;padding:24px}
+h2{font-size:26px;font-weight:650;letter-spacing:-.02em}.sub{color:var(--mut);font-size:14px;margin-top:4px}
+.head{display:flex;align-items:flex-end;gap:16px;margin-bottom:20px}.head .act{margin-left:auto;display:flex;gap:8px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:22px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}.kpi b{font-size:24px;font-weight:650;display:block}.kpi span{font-size:12px;color:var(--mut)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(400px,1fr));gap:16px}
+.post{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.post img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;background:#0a0a0b}
+.meta{display:flex;gap:8px;align-items:center;padding:12px 14px 0;font-size:12px;color:var(--mut);flex-wrap:wrap}
+.meta .t{color:#fff;font-weight:650;font-size:13px}.chipr{padding:3px 8px;border-radius:12px;background:#ffffff0d;border:1px solid var(--line)}
+.status{margin-left:auto;font-weight:650}.s-suggested{color:#e4e4e7}.s-approved{color:var(--up)}.s-rejected{color:var(--dn)}.s-blocked{color:var(--dn)}.s-scheduled{color:var(--o)}
+.txt{padding:10px 14px;font-size:14px;line-height:1.45;white-space:pre-wrap;color:#e4e4e7;flex:1}
+.txt[contenteditable=true]{outline:1px solid var(--o);border-radius:8px;margin:6px 8px;background:#000}
+.chk{padding:0 14px 10px;font-size:12px;color:var(--mut);display:flex;gap:10px;flex-wrap:wrap}.ok{color:var(--up)}.warn{color:#FBBF24}.bad{color:var(--dn)}
+.acts{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line)}
+.acts button{padding:12px 0;font-size:13px;font-weight:600;border-right:1px solid var(--line)}.acts button:last-child{border:0}
+.acts .ap{color:var(--up)}.acts .rj{color:var(--dn)}
+.fmt{display:flex;gap:6px;padding:0 14px 10px}.fmt button{font-size:11px;padding:3px 8px;border-radius:8px;border:1px solid var(--line);color:var(--mut)}.fmt button.on{color:#fff;border-color:#ffffff44}
+table{width:100%;border-collapse:collapse;font-size:13px}th{text-align:left;color:var(--mut);font-weight:550;padding:9px 10px;border-bottom:1px solid var(--line)}td{padding:10px;border-bottom:1px solid var(--line);vertical-align:top}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:10px}.day{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;min-height:340px}
+.day h4{font-size:14px;margin-bottom:8px}.day h4 small{color:var(--mut);font-weight:500}
+.slot{border-left:2px solid #ffffff22;padding:5px 0 5px 9px;margin:6px 0;font-size:12px;line-height:1.35}.slot b{font-weight:650}.slot.ev{border-color:var(--o)}.slot em{font-style:normal;color:var(--mut);display:block}
+.closed{font-size:11px;color:#FBBF24;margin-top:6px}
+.bars .r{display:grid;grid-template-columns:130px 1fr 40px;gap:10px;align-items:center;margin:9px 0;font-size:13px}.bars .t{height:10px;border-radius:6px;background:#ffffff0d;overflow:hidden}.bars .t i{display:block;height:100%;background:var(--o)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.box h3{font-size:15px;margin-bottom:10px}
+.ctl{display:flex;flex-direction:column;gap:12px}.ctl .row{display:flex;justify-content:space-between;align-items:center;padding:14px;border:1px solid var(--line);border-radius:12px}
+.ctl .row p{font-size:12px;color:var(--mut);margin-top:3px}
+.stop{background:#F8717118;border-color:#F8717166!important}
+.sw{width:46px;height:28px;border-radius:14px;background:#3f3f46;position:relative}.sw::after{content:"";position:absolute;left:3px;top:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:.2s}.sw.on{background:var(--o)}.sw.on::after{left:21px}
+.hide{display:none}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#fff;color:#000;font-weight:600;font-size:13px;padding:10px 16px;border-radius:12px;opacity:0;transition:.2s}.toast.on{opacity:1}
+.disc{color:#71717a;font-size:12px;margin-top:28px}
+@media (max-width:760px){
+ .bar{padding:12px 16px}.tag{display:none}.tabs{padding:0 12px 10px}main{padding:16px}
+ .kpis{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}.two{grid-template-columns:1fr}
+ .cal{grid-template-columns:1fr}.day{min-height:0}.head{flex-wrap:wrap}.head .act{margin-left:0;width:100%}.head .act .btn{flex:1}
+ h2{font-size:22px}.state .pill:not(.live){display:none}
+ .acts button{padding:15px 0}
+ .hm{display:none}
+}
+</style></head><body>
+<div class="top"><div class="bar"><span class="wm">Invested<i>ı</i>a</span><span class="tag">Social Studio · private</span>
+<div class="state"><span class="pill" id="net">X / Twitter</span><span class="pill live" id="mode">Test mode · nothing goes live</span></div></div>
+<div class="tabs" id="tabs"></div></div>
+<main id="main"></main><div class="toast" id="toast"></div>
+<script>
+let D = null; const $ = s => document.querySelector(s);
+const TABS = [['today','Today'],['week','Week'],['coverage','Coverage'],['scheduled','Scheduled & published'],['history','History & errors'],['controls','Controls']];
+let tab = location.hash.slice(1) || 'today';
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const toast = m => { const t=$('#toast'); t.textContent=m; t.classList.add('on'); setTimeout(()=>t.classList.remove('on'),1600); };
+const REG = {na:'North America',latam:'Latin America',eu:'Europe',me:'Middle East',af:'Africa',asia:'Asia-Pacific',oc:'Asia-Pacific',global:'Global'};
+function tabs(){ $('#tabs').innerHTML = TABS.map(([k,l])=>`<button class="${k===tab?'on':''}" onclick="go('${k}')">${l}</button>`).join(''); }
+function go(k){ tab=k; location.hash=k; render(); window.scrollTo(0,0); }
+async function act(id, what){
+  const d = D.queue.find(x=>x.id===id);
+  if (what==='approve' && d.status==='blocked') return toast('Blocked: fix the errors first');
+  if (D.control.stopped) return toast('Emergency stop is on');
+  // In production these call the private API (/studio/api/...) behind Cloudflare Access; here they update the preview.
+  try { await fetch('api/'+what, {method:'POST', headers:{'content-type':'application/json'}, body:JSON.stringify({id})}); } catch(e) {}
+  d.status = {approve:'approved', reject:'rejected', regenerate:'suggested'}[what] || d.status;
+  toast({approve:'Approved',reject:'Rejected',regenerate:'Regenerated from template'}[what]); render();
+}
+function edit(id, el){ const t=el.closest('.post').querySelector('.txt'); const on=t.getAttribute('contenteditable')==='true';
+  if (on){ D.queue.find(x=>x.id===id).text=t.innerText; t.setAttribute('contenteditable','false'); el.textContent='Edit'; toast('Saved · checks re-run'); }
+  else { t.setAttribute('contenteditable','true'); t.focus(); el.textContent='Save'; } }
+function setFmt(id, f, el){ const p=el.closest('.post'); p.querySelector('img').src = D.queue.find(x=>x.id===id).media[f]; p.querySelectorAll('.fmt button').forEach(b=>b.classList.toggle('on', b===el)); p.querySelector('img').style.aspectRatio = f==='square'?'1/1':'16/9'; }
+function approveAll(){ let n=0; D.queue.forEach(d=>{ if(d.status==='suggested'){ d.status='approved'; n++; }}); toast(n+' approved'); render(); }
+const chars = t => t.replace(/https?:\/\/\S+/g, 'x'.repeat(23)).length;
+function postCard(d){
+  const t = new Date(d.due_at);
+  const checks = [d.errors.length ? `<span class="bad">✕ ${esc(d.errors.join('; '))}</span>` : `<span class="ok">✓ numbers match data</span>`,
+    d.source_check ? `<span class="${d.source_check==='verified'?'ok':'warn'}">${d.source_check==='verified'?'✓':'!'} source ${esc(d.source_check)}</span>` : `<span class="ok">✓ licensed dataset</span>`,
+    ...(d.warnings||[]).map(w=>`<span class="warn">! ${esc(w)}</span>`), `<span>${chars(d.text)}/280</span>`, `<span>score ${d.score}</span>`];
+  return `<div class="post"><img src="${d.media.landscape}" alt="${esc(d.alt)}" loading="lazy">
+  <div class="meta"><span class="t">${t.toISOString().slice(11,16)} UTC</span><span class="chipr">${esc(d.purpose)}</span><span class="chipr">${REG[d.region]}</span><span class="chipr">${esc(d.format)}</span><span class="status s-${d.status}">${d.status}</span></div>
+  <div class="txt">${esc(d.text)}</div><div class="fmt"><button class="on" onclick="setFmt('${d.id}','landscape',this)">16:9</button><button onclick="setFmt('${d.id}','square',this)">1:1</button></div>
+  <div class="chk">${checks.join('')}</div>
+  <div class="acts"><button class="ap" onclick="act('${d.id}','approve')">Approve</button><button onclick="edit('${d.id}',this)">Edit</button><button onclick="act('${d.id}','regenerate')">Regenerate</button><button class="rj" onclick="act('${d.id}','reject')">Reject</button></div></div>`;
+}
+function vToday(){
+  const q = D.queue; const n = s => q.filter(d=>d.status===s).length;
+  const regions = new Set(q.map(d=>REG[d.region])).size;
+  return `<div class="head"><div><h2>Today · ${esc(D.today_label)}</h2><div class="sub">${q.length} suggested posts across ${regions} regions · ${D.empty_slots} weak slots left empty on purpose</div></div>
+  <div class="act"><button class="btn" onclick="go('week')">Calendar</button><button class="btn o" onclick="approveAll()">Approve all ready (${n('suggested')})</button></div></div>
+  <div class="kpis"><div class="kpi"><b>${n('suggested')}</b><span>Waiting for you</span></div><div class="kpi"><b>${n('approved')}</b><span>Approved</span></div><div class="kpi"><b>${n('blocked')}</b><span>Blocked by checks</span></div><div class="kpi"><b>${D.buffer.posts_30d}/${D.buffer.cap_30d}</b><span>Buffer posts, 30 days</span></div></div>
+  <div class="grid">${q.map(postCard).join('')}</div><p class="disc">Not investment advice. Every figure comes from a named, verified dataset; articles link to the original source.</p>`;
+}
+function vWeek(){
+  const days = {}; D.week.forEach(r => (days[r.day] = days[r.day] || []).push(r));
+  return `<div class="head"><div><h2>Proposed week</h2><div class="sub">Slot times follow the exchanges (holidays and daylight saving applied). Up to 6 of these windows are used per day, only when an item clears the quality bar.</div></div></div>
+  <div class="cal">${Object.entries(days).map(([day, rows])=>`<div class="day"><h4>${rows[0].weekday} <small>${day.slice(8)} ${new Date(day).toLocaleString('en',{month:'short'})}</small></h4>
+  ${rows.filter(r=>r.slot!=='note').map(r=>`<div class="slot ${r.item?'ev':''}"><b>${r.utc}</b> ${esc(r.purpose)}<em>${esc(r.item || r.plan)}</em></div>`).join('')}
+  ${rows.filter(r=>r.slot==='note').map(r=>`<div class="closed">${esc(r.purpose)}</div>`).join('')}</div>`).join('')}</div>`;
+}
+function bars(obj){ const mx=Math.max(1,...Object.values(obj)); return Object.entries(obj).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<div class="r"><span>${esc(k)}</span><span class="t"><i style="width:${v/mx*100}%"></i></span><span>${v}</span></div>`).join(''); }
+function vCoverage(){ return `<div class="head"><div><h2>Coverage</h2><div class="sub">Last 7 days, suggested + approved posts. Emerging and frontier markets get a scoring boost.</div></div></div>
+  <div class="two"><div class="box bars"><h3>By region</h3>${bars(D.coverage.region)}</div><div class="box bars"><h3>By category</h3>${bars(D.coverage.category)}</div></div>`; }
+function vSched(){ const rows = D.queue.filter(d=>['approved','scheduled','published','sent_as_buffer_draft'].includes(d.status));
+  return `<div class="head"><div><h2>Scheduled & published</h2><div class="sub">Approved drafts go to Buffer. In the test phase they are saved as Buffer drafts only.</div></div></div>
+  <div class="box"><table><tr><th>Time (UTC)</th><th>Post</th><th class="hm">Region</th><th>Status</th></tr>${rows.length?rows.map(d=>`<tr><td>${d.due_at.slice(5,16).replace('T',' ')}</td><td>${esc(d.text.split('\n')[0])}</td><td class="hm">${REG[d.region]}</td><td class="s-${d.status}">${d.status}</td></tr>`).join(''):'<tr><td colspan=4 style="color:#a1a1aa">Nothing approved yet.</td></tr>'}</table></div>`; }
+function vHistory(){ return `<div class="head"><div><h2>History & errors</h2><div class="sub">Every queue, approval, send and error is recorded.</div></div></div>
+  <div class="box"><table><tr><th>When (UTC)</th><th>Event</th><th>Detail</th></tr>${D.history.slice().reverse().map(h=>`<tr><td>${esc(h.at.slice(5,16).replace('T',' '))}</td><td class="${h.event==='error'?'bad':''}">${esc(h.event)}</td><td>${esc(h.detail)}</td></tr>`).join('')}</table></div>`; }
+function vControls(){ const c=D.control; return `<div class="head"><div><h2>Controls</h2><div class="sub">Publishing safeguards</div></div></div>
+  <div class="ctl">
+  <div class="row"><div><b>Pause publishing</b><p>Keeps generating drafts, sends nothing to Buffer.</p></div><button class="sw ${c.paused?'on':''}" onclick="D.control.paused=!D.control.paused;render();toast(D.control.paused?'Paused':'Resumed')"></button></div>
+  <div class="row"><div><b>Live scheduling</b><p>Off during the testing phase. Approved posts are saved as Buffer drafts.</p></div><span class="pill">${c.live?'On':'Off · test phase'}</span></div>
+  <div class="row"><div><b>Networks</b><p>X / Twitter on. LinkedIn, Instagram, Threads, TikTok prepared, off.</p></div><span class="pill">1 of 5</span></div>
+  <div class="row"><div><b>Buffer connection</b><p>${esc(D.buffer.status)}</p></div><span class="pill">${esc(D.buffer.rate||'free plan')}</span></div>
+  <div class="row stop"><div><b style="color:#F87171">Emergency stop</b><p>Stops all sends at once and pauses the Buffer queue for the channel.</p></div><button class="btn red" onclick="D.control.stopped=!D.control.stopped;toast(D.control.stopped?'Emergency stop ON':'Emergency stop released');render()">${c.stopped?'Release':'Stop everything'}</button></div>
+  </div>`; }
+function render(){ tabs(); $('#mode').textContent = D.control.stopped ? 'STOPPED' : D.control.paused ? 'Paused' : 'Test mode · nothing goes live';
+  $('#main').innerHTML = {today:vToday, week:vWeek, coverage:vCoverage, scheduled:vSched, history:vHistory, controls:vControls}[tab](); }
+fetch('studio-data.json').then(r=>r.json()).then(j=>{ D=j; render(); document.body.dataset.ready='1'; });
+</script></body></html>

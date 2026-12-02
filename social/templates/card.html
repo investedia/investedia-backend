@@ -1,0 +1,170 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Inter;src:url('INTER_FONT') format('woff2');font-weight:100 900}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:var(--w);height:var(--h);overflow:hidden}
+body{font-family:Inter,sans-serif;font-feature-settings:"tnum" 1,"cv11" 1;-webkit-font-smoothing:antialiased}
+:root{--o:#FF7A1A;--up:#34D399;--dn:#F87171}
+.card{position:relative;width:var(--w);height:var(--h);overflow:hidden}
+.wm{font-weight:700;letter-spacing:-.02em}
+.wm i{font-style:normal;position:relative}
+.wm i::after{content:"";position:absolute;left:50%;top:.08em;width:.19em;height:.19em;border-radius:50%;background:var(--o);transform:translateX(-50%)}
+.wm i.dotless{display:inline-block}
+.kicker{font-weight:600;letter-spacing:.14em;text-transform:uppercase;font-size:calc(var(--u)*1.35)}
+.badge{display:inline-flex;align-items:center;justify-content:center;width:1.3em;height:1.3em;border-radius:50%;font-size:.8em;font-weight:700;color:#000;vertical-align:.08em}
+.badge.up{background:var(--up)}.badge.dn{background:var(--dn)}.badge.fl{background:#a1a1aa}
+.src{font-size:calc(var(--u)*1.05);opacity:.62}
+canvas.globe{position:absolute}
+/* ---- A: Ledger (graphite, ruled, data-first) ---- */
+.A{background:#111113;color:#fff}
+.A .grid{position:absolute;inset:0;background-image:linear-gradient(#ffffff08 1px,transparent 1px);background-size:100% calc(var(--u)*6)}
+.A .top{position:absolute;left:var(--m);right:var(--m);top:var(--m);display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #ffffff22;padding-bottom:calc(var(--u)*1.6)}
+.A .top .kicker{color:var(--o)}
+.A .wm{font-size:calc(var(--u)*2.2)}
+.A .body{position:absolute;left:var(--m);top:calc(var(--m) + var(--u)*7);width:var(--col)}
+.A h1{font-size:var(--hs);line-height:1.06;font-weight:650;letter-spacing:-.025em}
+.A p{margin-top:calc(var(--u)*2);font-size:calc(var(--u)*2);line-height:1.4;color:#c9c9cf;font-weight:400}
+.A .foot{position:absolute;left:var(--m);right:var(--m);bottom:var(--m);display:flex;justify-content:space-between;border-top:1px solid #ffffff22;padding-top:calc(var(--u)*1.4);font-size:calc(var(--u)*1.1);color:#9a9aa2}
+/* ---- B: Atlas (globe-led, cinematic) ---- */
+.B{background:#000;color:#fff}
+.B .shade{position:absolute;inset:0;background:linear-gradient(90deg,#000 0%,#000c 38%,#0000 70%)}
+.B .body{position:absolute;left:var(--m);bottom:calc(var(--m) + var(--u)*5);width:var(--col)}
+.B .kicker{color:var(--o);margin-bottom:calc(var(--u)*1.6)}
+.B h1{font-size:var(--hs);line-height:1.05;font-weight:600;letter-spacing:-.03em}
+.B p{margin-top:calc(var(--u)*1.8);font-size:calc(var(--u)*1.9);line-height:1.4;color:#d4d4d8}
+.B .wm{position:absolute;left:var(--m);top:var(--m);font-size:calc(var(--u)*2.2)}
+.B .place{position:absolute;right:var(--m);top:var(--m);font-size:calc(var(--u)*1.2);color:#a1a1aa;text-align:right}
+.B .foot{position:absolute;left:var(--m);right:var(--m);bottom:var(--m);font-size:calc(var(--u)*1.1);color:#8b8b93;display:flex;justify-content:space-between}
+/* ---- C: Broadsheet (light, editorial) ---- */
+.C{background:#F7F6F3;color:#0b0b0c}
+.C .rule{position:absolute;left:var(--m);right:var(--m);top:var(--m);height:calc(var(--u)*.5);background:#0b0b0c}
+.C .rule::after{content:"";position:absolute;left:0;top:0;height:100%;width:calc(var(--u)*10);background:var(--o)}
+.C .hdr{position:absolute;left:var(--m);right:var(--m);top:calc(var(--m) + var(--u)*1.8);display:flex;justify-content:space-between;align-items:baseline}
+.C .kicker{color:#0b0b0c}
+.C .wm{font-size:calc(var(--u)*2)}
+.C .body{position:absolute;left:var(--m);top:calc(var(--m) + var(--u)*7.5);width:var(--col)}
+.C h1{font-size:var(--hs);line-height:1.04;font-weight:700;letter-spacing:-.035em}
+.C p{margin-top:calc(var(--u)*2);font-size:calc(var(--u)*1.95);line-height:1.42;color:#3f3f46}
+.C .foot{position:absolute;left:var(--m);right:var(--m);bottom:var(--m);font-size:calc(var(--u)*1.1);color:#52525b;display:flex;justify-content:space-between;border-top:1px solid #0b0b0c33;padding-top:calc(var(--u)*1.2)}
+/* data blocks */
+.panel{position:absolute}
+.tbl{width:100%;border-collapse:collapse;font-size:calc(var(--u)*2.1)}
+.tbl td{padding:calc(var(--u)*1.05) 0;border-bottom:1px solid currentColor;border-color:#ffffff1c}
+.C .tbl td{border-color:#0b0b0c1f}
+.tbl td.n{text-align:right;font-weight:600}
+.tbl td.l{font-weight:500}
+.big{font-weight:650;letter-spacing:-.04em;line-height:.9}
+.unit{font-weight:500;opacity:.7;letter-spacing:0}
+.lab{font-size:calc(var(--u)*1.2);letter-spacing:.08em;text-transform:uppercase;opacity:.6;font-weight:600}
+.chip{display:inline-block;margin:0 calc(var(--u)*.8) calc(var(--u)*.8) 0;padding:calc(var(--u)*.7) calc(var(--u)*1.2);border-radius:calc(var(--u)*3);font-size:calc(var(--u)*1.3);background:#ffffff14;border:1px solid #ffffff22;backdrop-filter:blur(8px)}
+.C .chip{background:#0b0b0c0a;border-color:#0b0b0c22}
+svg text{font-family:Inter}
+</style></head><body><div id="root"></div>
+<script>
+const C = window.CARD;
+const [W,H] = C.size; const sq = W/H < 1.3;
+document.documentElement.style.setProperty('--w', W+'px'); document.documentElement.style.setProperty('--h', H+'px');
+const u = Math.min(W,H)/72; const m = u*6;
+const root = document.getElementById('root');
+const card = document.createElement('div'); card.className = 'card ' + C.dir; root.appendChild(card);
+card.style.setProperty('--u', u+'px'); card.style.setProperty('--m', m+'px');
+const esc = s => String(s??'').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const WM = `<span class="wm">Invested<i>ı</i>a</span>`;
+const hl = C.headline || ''; const hsBase = sq ? 5.2 : 4.8;
+const hs = u * hsBase * (hl.length > 70 ? .78 : hl.length > 48 ? .9 : 1);
+card.style.setProperty('--hs', hs+'px');
+const CAT = {geopolitics:'Geopolitics', economy:'Economy', companies:'Companies', technology:'Technology', crypto:'Crypto', commodities:'Commodities', markets:'Markets'};
+const KICK = {breaking:'Breaking', news:(CAT[C.category]||'Markets'), company:'Companies', economic:'Economic data', insight:'Global insight', project:'Infrastructure & energy', history:'On this day', brief:'Morning Brief', market_open:'Market open', market_close:'Market close', education:'Explainer'}[C.format] || 'Investedia';
+const kicker = (KICK + (C.region_label ? ' · ' + C.region_label : '')).toUpperCase();
+const src = 'Source: ' + C.sources.join(', ');
+const date = C.date_label;
+const badge = v => v > 0.004 ? '<span class="badge up">↑</span>' : v < -0.004 ? '<span class="badge dn">↓</span>' : '<span class="badge fl">↔</span>';
+
+// Orthographic globe from the site's own earth texture.
+function globe(cv, lat, lon, opts={}){
+  return new Promise(res => { const img = new Image(); img.onload = () => {
+    const tw = img.width, th = img.height; const t = document.createElement('canvas'); t.width=tw; t.height=th;
+    const tx = t.getContext('2d'); tx.drawImage(img,0,0); const td = tx.getImageData(0,0,tw,th).data;
+    const S = cv.width, R = S/2 - 2, ctx = cv.getContext('2d'); const out = ctx.createImageData(S,S); const o = out.data;
+    const p0 = lat*Math.PI/180, l0 = lon*Math.PI/180, sp=Math.sin(p0), cp=Math.cos(p0);
+    for (let y=0;y<S;y++) for (let x=0;x<S;x++){
+      const X=(x-S/2)/R, Y=(S/2-y)/R, r2=X*X+Y*Y; const i=(y*S+x)*4; if (r2>1) continue;
+      const Z=Math.sqrt(1-r2); const phi=Math.asin(Z*sp+Y*cp); const lam=l0+Math.atan2(X, Z*cp-Y*sp);
+      let u2=((lam/Math.PI+1)/2)%1; if(u2<0)u2+=1; const v2=(0.5-phi/Math.PI);
+      const j=((Math.min(th-1,(v2*th)|0))*tw+((u2*tw)|0))*4; const shade=0.35+0.65*Math.pow(Z,0.6)*(opts.bright||1);
+      o[i]=Math.min(255,td[j]*shade*1.15); o[i+1]=Math.min(255,td[j+1]*shade*1.1); o[i+2]=Math.min(255,td[j+2]*shade*1.2+6*Z); o[i+3]=255;
+    }
+    ctx.putImageData(out,0,0);
+    // rim
+    const g = ctx.createRadialGradient(S/2,S/2,R*.86,S/2,S/2,R); g.addColorStop(0,'rgba(120,160,255,0)'); g.addColorStop(1,'rgba(140,170,255,.28)');
+    ctx.fillStyle=g; ctx.beginPath(); ctx.arc(S/2,S/2,R,0,7); ctx.fill();
+    if (opts.marker !== false){ // marker at centre
+      const c = S/2; ctx.strokeStyle='#FF7A1A'; ctx.lineWidth=S*0.004;
+      for (const [rr,a] of [[S*.06,.35],[S*.035,.7]]){ctx.globalAlpha=a;ctx.beginPath();ctx.arc(c,c,rr,0,7);ctx.stroke();}
+      ctx.globalAlpha=1; ctx.fillStyle='#FF7A1A'; ctx.beginPath(); ctx.arc(c,c,S*.012,0,7); ctx.fill();
+    }
+    res(); }; img.src = C.texture; });
+}
+function addGlobe(size, left, top, lat, lon, o){ const cv=document.createElement('canvas'); cv.className='globe'; cv.width=cv.height=size; cv.style.left=left+'px'; cv.style.top=top+'px'; cv.style.width=cv.style.height=size+'px'; card.appendChild(cv); return globe(cv, lat ?? 20, lon ?? 10, o); }
+
+function bars(series, w, h, dark){
+  const vals = series.map(s=>s[1]); const mx=Math.max(0,...vals), mn=Math.min(0,...vals); const span=(mx-mn)||1;
+  const bw = w/series.length; const zero = h*(mx/span);
+  const fg = dark ? '#fff' : '#0b0b0c', mute = dark ? '#ffffff55' : '#0b0b0c66';
+  const pad=u*2.6; let s = `<svg width="${w}" height="${h+u*6+pad}" viewBox="0 ${-pad} ${w} ${h+u*6+pad}">`;
+  s += `<line x1="0" x2="${w}" y1="${zero}" y2="${zero}" stroke="${mute}" stroke-width="1"/>`;
+  series.forEach(([y,v],i)=>{ const bh=Math.abs(v)/span*h; const x=i*bw+bw*.18; const last=i===series.length-1;
+    s += `<rect x="${x}" y="${v>=0?zero-bh:zero}" width="${bw*.64}" height="${Math.max(1,bh)}" rx="${u*.3}" fill="${last?'#FF7A1A':(v<0?'#F87171':fg)}" opacity="${last?1:(v<0?.9:.82)}"/>`;
+    s += `<text x="${x+bw*.32}" y="${v>=0?zero-bh-u*.8:zero+bh+u*2}" font-size="${u*1.25}" fill="${fg}" text-anchor="middle" font-weight="600">${v.toFixed(1)}</text>`;
+    s += `<text x="${x+bw*.32}" y="${h+u*5.4}" font-size="${u*1.15}" fill="${mute}" text-anchor="middle">${String(y).slice(2)=== '' ? y : "'"+String(y).slice(2)}</text>`; });
+  return s + '</svg>';
+}
+
+function dataPanel(dark){
+  const f = C.facts||[];
+  if (C.kind==='article') return '';
+  if (C.format==='economic') return `<table class="tbl">${f.slice(0,5).map(x=>`<tr><td class="l">${esc(x.label)}</td><td class="n">${x.value.toFixed(4)}</td><td class="n" style="width:28%">${badge(x.change_pct)} ${Math.abs(x.change_pct).toFixed(2)}%</td></tr>`).join('')}</table><div class="src" style="margin-top:${u*1.4}px">Change vs ${esc(f[0].prev_date)} · daily reference rates, not live prices</div>`;
+  if (C.format==='insight') { const s=f[0].series; const pw = sq ? W-2*m : W*0.46; return `<div class="lab">Real GDP growth, % a year</div><div style="margin-top:${u*1.5}px">${bars(s, C.dir==='B' ? (sq? W-2*m : W*0.42) : pw, (sq||C.dir==='B')?H*.24:H*.42, dark)}</div>`; }
+  if (C.format==='project') { const cap=f.find(x=>x.label==='Capacity'); const mw=cap.value; const gw = mw>=1000; return `<div class="lab">Capacity</div><div class="big" style="font-size:${u*(sq?11:12)}px">${gw?(mw/1000).toLocaleString('en',{maximumFractionDigits:1}):mw.toLocaleString('en')}<span class="unit" style="font-size:${u*4}px"> ${gw?'GW':'MW'}</span></div><div style="margin-top:${u*2.4}px">${f.filter(x=>x.label!=='Capacity').map(x=>`<span class="chip">${esc(x.label)}: ${esc(x.value)}</span>`).join('')}</div>`; }
+  if (C.format==='brief') return `<div>${C.items.map((x,i)=>`<div style="display:flex;gap:${u*1.6}px;padding:${u*1.3}px 0;border-bottom:1px solid ${dark?'#ffffff1c':'#0b0b0c1f'}"><div style="color:#FF7A1A;font-weight:700;font-size:${u*2.2}px;min-width:${u*2.4}px">${i+1}</div><div><div class="lab">${esc(x.where)} · ${esc(x.src)}</div><div style="font-size:${u*(sq?2.1:2.2)}px;font-weight:600;line-height:1.25;margin-top:${u*.5}px">${esc(x.h)}</div></div></div>`).join('')}</div>`;
+  if (C.format==='history') { return `<div class="big" style="font-size:${u*12}px">${esc(f[1].value)}<span class="unit" style="font-size:${u*3.6}px"> years</span></div><div class="lab" style="margin-top:${u}px">${esc(f[0].value)}</div>`; }
+  return '';
+}
+
+async function build(){
+  const d = C.dir, hasData = !!dataPanel(true);
+  const isArticle = C.kind==='article';
+  const col = isArticle ? (sq? W-2*m : W*0.56) : (sq ? W-2*m : W*0.42);
+  card.style.setProperty('--col', col+'px');
+  const summary = (isArticle && C.summary) ? `<p>${esc(C.summary)}</p>` : (C.subtitle ? `<p>${esc(C.subtitle)}</p>` : '');
+  if (d==='A'){
+    card.innerHTML = `<div class="grid"></div><div class="top"><span class="kicker">${esc(kicker)}</span>${WM}</div>
+      <div class="body"><h1>${esc(hl)}</h1>${summary}</div>
+      <div class="foot"><span>${esc(src)}</span><span>${esc(date)} · investedia.com</span></div>`;
+    if (hasData){ const p=document.createElement('div'); p.className='panel'; p.innerHTML=dataPanel(true);
+      if (sq){ p.style.left=m+'px'; p.style.right=m+'px'; p.style.bottom=(m+u*5)+'px'; } else { p.style.left=(W*0.52)+'px'; p.style.right=m+'px'; p.style.top=(m+u*7)+'px'; }
+      card.appendChild(p); }
+    if (C.lat!=null && (isArticle || C.format==='history')) { const gs = sq? H*.36 : H*.62; await addGlobe(gs, W-m-gs, H-m-u*4-gs, C.lat, C.lon); }
+    else if (C.lat!=null && C.format==='project' && !sq) { const gs=H*.34; await addGlobe(gs, W-m-gs, H-m-u*4-gs, C.lat, C.lon); }
+  } else if (d==='B'){
+    const gs = sq ? W*1.05 : H*1.25; const gl = sq ? (W-gs)/2 : W - gs*0.78; const gt = sq ? -gs*0.22 : (H-gs)/2;
+    await addGlobe(gs, gl, gt, C.lat ?? 15, C.lon ?? (C.region_lon ?? 20), {bright:1.1, marker: C.lat!=null});
+    const sh=document.createElement('div'); sh.className='shade'; if (sq) sh.style.background='linear-gradient(0deg,#000 0%,#000e 42%,#0000 72%)'; card.appendChild(sh);
+    const b=document.createElement('div'); b.innerHTML = `${WM.replace('class="wm"','class="wm" style="position:absolute;left:'+m+'px;top:'+m+'px;font-size:'+u*2.2+'px"')}
+      <div class="place">${esc(C.place||C.country||'')}<br>${C.lat!=null?Math.abs(C.lat).toFixed(2)+'°'+(C.lat>=0?'N':'S')+' '+Math.abs(C.lon).toFixed(2)+'°'+(C.lon>=0?'E':'W'):''}</div>
+      <div class="body"><div class="kicker">${esc(kicker)}</div><h1>${esc(hl)}</h1>${summary}${hasData?`<div style="margin-top:${u*2.4}px">${dataPanel(true)}</div>`:''}</div>
+      <div class="foot"><span>${esc(src)}</span><span>${esc(date)} · investedia.com</span></div>`;
+    while (b.firstChild) card.appendChild(b.firstChild);
+  } else {
+    card.innerHTML = `<div class="rule"></div><div class="hdr"><span class="kicker">${esc(kicker)}</span>${WM}</div>
+      <div class="body"><h1>${esc(hl)}</h1>${summary}</div>
+      <div class="foot"><span>${esc(src)}</span><span>${esc(date)} · investedia.com</span></div>`;
+    if (hasData){ const p=document.createElement('div'); p.className='panel'; p.innerHTML=dataPanel(false);
+      if (sq){ p.style.left=m+'px'; p.style.right=m+'px'; p.style.bottom=(m+u*5)+'px'; } else { p.style.left=(W*0.52)+'px'; p.style.right=m+'px'; p.style.top=(m+u*7.5)+'px'; }
+      card.appendChild(p); }
+    if (C.lat!=null && (isArticle || C.format==='history')) { const gs = sq? H*.3 : H*.5; await addGlobe(gs, W-m-gs, H-m-u*5-gs, C.lat, C.lon, {bright:1.2}); }
+  }
+  await document.fonts.ready; document.body.dataset.ready='1';
+}
+build();
+</script></body></html>
