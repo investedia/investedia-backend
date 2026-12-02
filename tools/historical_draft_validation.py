@@ -3,7 +3,6 @@
 Figures and comparisons come from the packet renderer. Connective prose is
 screened conservatively and still requires editorial review for implied claims.
 """
-from collections import Counter
 from datetime import date
 from decimal import Decimal
 import json
@@ -195,6 +194,35 @@ def generic_evidence(entry):
     refs.extend(row[2] for row in fact_rows)
     return series, groups, refs, {}, tuple(sorted(seen_facts))
 
+
+def series_paragraph(series):
+    rows = series["rows"]
+    if len(rows) == 1:
+        return next(iter(facts_for(series, "observation").values()))
+    first, last = rows[0], rows[-1]
+    subject, precision, suffix = (series[key] for key in ("subject", "precision", "suffix"))
+    direction, change = compare(first[2], last[2])
+    verb = {"up": "rose", "down": "fell", "unchanged": "was unchanged"}[direction]
+    lead = f"Between {date_label(first, precision)} and {date_label(last, precision)}, {subject} {verb}"
+    if direction == "unchanged":
+        lead += f" at {format_value(first[2])}{suffix}."
+    else:
+        if series["unit"] == "percent":
+            unit = "percentage point" if change == 1 else "percentage points"
+            lead += f" {format_value(change)} {unit}"
+        lead += f" from {format_value(first[2])}{suffix} to {format_value(last[2])}{suffix}."
+
+    # Keep turning points so an endpoint comparison cannot hide a reversal.
+    for before, current, after in zip(rows, rows[1:], rows[2:]):
+        if (current[2] - before[2]) * (after[2] - current[2]) < 0:
+            when = date_label(current, precision)
+            value = format_value(current[2]) + suffix
+            lead += f" The series recorded {value} in {when}." if precision == "year" else (
+                f" The target was {value} effective {when}." if precision == "effective-day"
+                else f" The series recorded {value} on {when}."
+            )
+    return lead
+
 def prepare_evidence(packet):
     """Provide one ordered claim sequence per source series for each distinct event."""
     prepared = {}
@@ -227,152 +255,86 @@ def prepare_evidence(packet):
         for facts in groups:
             moves = tuple(key for key in facts if "-move-" in key)
             required.extend(moves or tuple(facts))
+        notes = entry.get("editorial_context", [])
+        if not isinstance(notes, list) or not all(isinstance(note, str) and note.strip() for note in notes):
+            raise ValueError("Editorial context must contain reviewed text")
+        body = [*groups[0].values()] if not series else [
+            *(groups[0].values() if additional else []), *(series_paragraph(row) for row in series)
+        ]
         prepared[event_id] = {
             "claims": {key: value for group in groups for key, value in group.items()},
             "required_order": required,
             "context": context_ids,
             "sources": refs,
+            "fallback_headline": entry.get("editorial_headline") or event_id.replace("-", " ").capitalize(),
+            "body": [*body, *notes],
         }
     return prepared
 
 
 
+
 def draft_response_format(prepared):
-    """Ask Azure for a strict schema. The local validator remains authoritative."""
-    paragraph = {
-        "type": "object", "additionalProperties": False,
-        "properties": {
-            "claim_ids": {"type": "array", "items": {"type": "string"}},
-            "context_id": {"type": ["string", "null"]},
-        },
-        "required": ["claim_ids", "context_id"],
-    }
-    draft = {
-        "type": "object", "additionalProperties": False,
-        "properties": {
-            "event_id": {"type": "string", "enum": list(prepared)},
-            "headline": {"type": "string"},
-            "paragraphs": {"type": "array", "items": paragraph},
-        },
-        "required": ["event_id", "headline", "paragraphs"],
-    }
+    """Use event IDs as keys and headline text as the only model output."""
     return {"type": "json_schema", "json_schema": {
-        "name": "historical_evidence_drafts", "strict": True,
+        "name": "historical_headlines", "strict": True,
         "schema": {"type": "object", "additionalProperties": False,
-                   "properties": {"drafts": {"type": "array", "items": draft}}, "required": ["drafts"]},
+                   "properties": {event_id: {"type": "string"} for event_id in prepared},
+                   "required": list(prepared)},
     }}
+
 
 def normalized(text):
     return " ".join(re.findall(r"\w+", text.casefold()))
 
 
-def validate_drafts(candidates, prepared, archive_headlines=()):
-    accepted = []
-    errors = []
-    seen_events = set()
-    seen_headlines = {normalized(title) for title in archive_headlines}
-    seen_bodies = set()
-    if not isinstance(candidates, list):
-        return accepted, ["Return an object with a drafts array."]
-    event_counts = Counter(item["event_id"] for item in candidates if isinstance(item, dict)
-                           and isinstance(item.get("event_id"), str))
-    for item in candidates:
-        if not isinstance(item, dict):
-            errors.append("Each draft must be an object.")
+def render_drafts(headlines, prepared, archive_headlines=()):
+    """Render a reviewable body even when the headline response is malformed."""
+    drafts = []
+    issues = []
+    seen = {normalized(headline) for headline in archive_headlines}
+    fallback_titles = {normalized(entry["fallback_headline"]) for entry in prepared.values()}
+    if not isinstance(headlines, dict):
+        issues.append("Headline response was not an object.")
+        headlines = {}
+    elif set(headlines) - set(prepared):
+        issues.append("Headline response contained unknown event keys.")
+        headlines = {}
+    for event_id, evidence in prepared.items():
+        suggestion = headlines.get(event_id)
+        fallback = evidence["fallback_headline"]
+        use_model = (isinstance(suggestion, str) and bool(normalized(suggestion))
+                     and len(suggestion.strip()) <= 120 and "\n" not in suggestion
+                     and not UNSUPPORTED_PROSE.search(suggestion)
+                     and normalized(suggestion) not in seen
+                     and (normalized(suggestion) not in fallback_titles or normalized(suggestion) == normalized(fallback)))
+        # A known archive title is evidence overlap, even with a new suggested headline.
+        if normalized(fallback) in seen:
+            issues.append(f"{event_id}: fallback title overlaps archive or another article.")
             continue
-        event_id = item.get("event_id")
-        if not isinstance(event_id, str) or event_id not in prepared:
-            errors.append("Unknown event_id. Use an ID in the packet.")
+        if not use_model:
+            issues.append(f"{event_id}: used the verified fallback headline.")
+        headline = suggestion.strip() if use_model else fallback
+        if normalized(headline) in seen:
+            issues.append(f"{event_id}: duplicate headline.")
             continue
-        if event_counts[event_id] > 1:
-            if event_id not in seen_events:
-                errors.append(f"{event_id}: duplicate event draft.")
-            seen_events.add(event_id)
-            continue
-        seen_events.add(event_id)
-        evidence = prepared[event_id]
-        headline, paragraphs = item.get("headline"), item.get("paragraphs")
-        if not isinstance(headline, str) or not normalized(headline) or len(headline) > 120:
-            errors.append(f"{event_id}: supply a descriptive headline under 121 characters.")
-            continue
-        if normalized(headline) in seen_headlines:
-            errors.append(f"{event_id}: headline duplicates another draft or archive article.")
-            continue
-        if not isinstance(paragraphs, list) or not 1 <= len(paragraphs) <= 8:
-            errors.append(f"{event_id}: supply one to eight paragraphs of claim references and optional connective prose.")
-            continue
-        claim_ids = []
-        connectors = []
-        seen_context = set()
-        for paragraph in paragraphs:
-            if not isinstance(paragraph, dict) or set(paragraph) - {"claim_ids", "context_id"}:
-                break
-            claims, context_id = paragraph.get("claim_ids"), paragraph.get("context_id")
-            if (not isinstance(claims, list) or not claims
-                    or not all(isinstance(claim, str) for claim in claims)
-                    or (context_id is not None and (not isinstance(context_id, str)
-                        or context_id not in evidence["context"] or context_id in seen_context))):
-                break
-            claim_ids.extend(claims)
-            connectors.append(evidence["context"].get(context_id, ""))
-            seen_context.add(context_id)
-        else:
-            if claim_ids != evidence["required_order"]:
-                errors.append(f"{event_id}: use each required claim once in this order: "
-                              + ", ".join(evidence["required_order"]) + ".")
-                continue
-            if UNSUPPORTED_PROSE.search(headline):
-                errors.append(f"{event_id}: keep dates, numbers, direction and policy motives inside approved claims.")
-                continue
-            rendered = [" ".join(filter(None, [intro, *(evidence["claims"][ref] for ref in paragraph["claim_ids"])]))
-                        for paragraph, intro in zip(paragraphs, connectors, strict=True)]
-            fingerprint = normalized(" ".join(rendered))
-            if fingerprint in seen_bodies:
-                errors.append(f"{event_id}: body duplicates another draft.")
-                continue
-            seen_bodies.add(fingerprint)
-            seen_headlines.add(normalized(headline))
-            accepted.append({"event_id": event_id, "headline": headline.strip(),
-                             "paragraphs": rendered, "source_refs": evidence["sources"],
-                             "editorial_status": "awaiting_review"})
-            continue
-        errors.append(f"{event_id}: each paragraph needs valid claim_ids and an optional approved context_id used at most once.")
-    for event_id in prepared:
-        if event_id not in seen_events:
-            errors.append(f"{event_id}: missing draft.")
-    return accepted, errors
+        seen.update((normalized(headline), normalized(fallback)))
+        drafts.append({"event_id": event_id, "headline": headline, "paragraphs": evidence["body"],
+                       "source_refs": evidence["sources"], "headline_source": "model" if use_model else "fallback",
+                       "editorial_status": "awaiting_review"})
+    return drafts, issues
 
 
-def draft_packet(editor, prepared, archive_headlines=(), revisions=1, checkpoint=None):
-    """Use the same bounded call path for initial and revised drafts."""
-    if type(revisions) is not int or revisions not in (0, 1):
-        raise ValueError("At most one revision per model is supported")
-    prompt = (
-        "Return an object with a drafts array, one draft per requested event. Each has event_id, a concise headline, "
-        "and paragraphs with claim_ids (a list of strings) and context_id (null when unused). "
-        "Use null for context_id if the event has no context entries. Do not copy claim text into the response. "
-        "Return no fields beyond the schema. Use required_order exactly, "
-        "group related facts into natural paragraphs, and use each optional approved context ID at most once. "
-        "Keep all figures, dates, comparisons and policy claims in the supplied claims. Avoid unsupported "
-        "causes, generic headings and boilerplate. Evidence: " + json.dumps(prepared, ensure_ascii=False)
+def draft_packet(editor, prepared, archive_headlines=()):
+    context = {event_id: {"headline": entry["fallback_headline"], "body": entry["body"]}
+               for event_id, entry in prepared.items()}
+    response = editor(
+        "Suggest one concise editorial headline per event. Use the event IDs as object keys and headlines "
+        "as string values. Stay within the supplied evidence and avoid numbers, dates, rankings or causal claims. "
+        "Suggest no article body or additional fields. Evidence: " + json.dumps(context, ensure_ascii=False)
     )
-    archive_headlines = tuple(archive_headlines)
-    history = []
-    valid = {}
-    for turn in range(revisions + 1):
-        pending = {key: evidence for key, evidence in prepared.items() if key not in valid}
-        if turn:
-            prompt += "\nRevise only these event IDs: " + ", ".join(pending) + ".\nValidation errors:\n" + "\n".join(history[-1])
-        response = editor(prompt)
-        payload = response.get("drafts") if isinstance(response, dict) and set(response) == {"drafts"} else response
-        drafts, errors = validate_drafts(payload, pending, [*archive_headlines, *(d["headline"] for d in valid.values())])
-        valid.update((draft["event_id"], draft) for draft in drafts)
-        history.append(errors)
-        if checkpoint:
-            checkpoint(list(valid.values()), list(history))
-        if not errors or len(valid) == len(prepared):
-            break
-    return list(valid.values()), history
+    return render_drafts(response, prepared, archive_headlines)
+
 
 def compare_models(editors, prepared, archive_headlines=()):
     """Evaluate equal evidence. Callers must supply separately authorized editors."""

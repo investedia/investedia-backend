@@ -109,7 +109,7 @@ jobs:
           )"
           curl --fail-with-body --silent --show-error --user-agent 'Investedia-Azure-Pilot/1.0' --max-time 30 --proto '=https' --header "Authorization: Bearer $LEDGER_TOKEN" --header 'Content-Type: application/json' --data-binary "$payload" "${LEDGER_URL%/}/complete"
   evidence-test:
-    if: inputs.dry_run && inputs.writer == 'azure-openai' && inputs.azure_model == inputs.azure_deployment && github.ref == 'refs/heads/codex/historical-intelligence-pilot' && ((inputs.confirm == 'EVIDENCE' && inputs.azure_model == 'gpt-4.1-nano' && inputs.max_usd == '0.01') || (inputs.confirm == 'COMPARE' && ((inputs.azure_model == 'gpt-4.1-nano' && inputs.max_usd == '0.02') || (inputs.azure_model == 'gpt-4.1-mini' && inputs.max_usd == '0.07'))))
+    if: inputs.dry_run && inputs.writer == 'azure-openai' && inputs.azure_model == inputs.azure_deployment && github.ref == 'refs/heads/codex/historical-intelligence-pilot' && ((inputs.confirm == 'EVIDENCE' && inputs.azure_model == 'gpt-4.1-nano' && inputs.max_usd == '0.01') || (inputs.confirm == 'COMPARE' && ((inputs.azure_model == 'gpt-4.1-nano' && inputs.max_usd == '0.005') || (inputs.azure_model == 'gpt-4.1-mini' && inputs.max_usd == '0.01'))))
     runs-on: ubuntu-latest
     timeout-minutes: 8
     steps:
@@ -134,8 +134,8 @@ jobs:
           [[ -n "$AZURE_OPENAI_API_KEY" && -n "$LEDGER_TOKEN" ]]
           case "$MODE/$MODEL" in
             EVIDENCE/gpt-4.1-nano) export EVIDENCE_ALLOCATION=historical-evidence-v1; ceiling=10000 ;;
-            COMPARE/gpt-4.1-nano) export EVIDENCE_ALLOCATION=historical-comparison-nano-v1; ceiling=20000 ;;
-            COMPARE/gpt-4.1-mini) export EVIDENCE_ALLOCATION=historical-comparison-mini-v1; ceiling=70000 ;;
+            COMPARE/gpt-4.1-nano) export EVIDENCE_ALLOCATION=historical-comparison-nano-v2; ceiling=5000 ;;
+            COMPARE/gpt-4.1-mini) export EVIDENCE_ALLOCATION=historical-comparison-mini-v2; ceiling=10000 ;;
             *) exit 1 ;;
           esac
           export EVIDENCE_RESERVATION="$(mktemp)"

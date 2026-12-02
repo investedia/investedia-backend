@@ -75,3 +75,22 @@ curl -fsS "$ledger_url/admin/authorize" \
 ```
 
 The expected result is `{"authorized":true}` for each grant. Dispatch the two models sequentially through the existing workflow with `confirm=COMPARE` and `dry_run=true`. Set `writer=azure-openai` and use the exact model name for both `azure_model` and `azure_deployment`. Use `max_usd=0.02` for Nano and `max_usd=0.07` for Mini. If either usage becomes uncertain, stop. The runner submits confirmed usage before returning. No production ingest route is enabled for `COMPARE`.
+
+## Headline-only contract and comparison v2
+
+The v1 runs exposed aggregate paragraph-validation errors. The runner retained accepted drafts and validation notes only, so the exact rejected payload and field are unavailable. The live v1 holds and usage are preserved.
+
+The only model response for v2 is a JSON object with each event ID as a key and a headline string as its value. Code renders the factual body and source references. An invalid, unsupported, or missing headline falls back to the reviewed packet headline. Archive overlap still suppresses the article. The artifacts distinguish model headlines and fallbacks. Blind reviewers see the complete text after that label is removed. With the body held constant, the live comparison measures headline usefulness and fallback rate. It does not measure model-generated article bodies.
+
+Both model runs use one call and a 512-token output ceiling. The old comparison allocations cannot be reused. In the authenticated ledger terminal, grant the two v2 allocations once.
+
+```bash
+curl -fsS "$ledger_url/admin/authorize" \
+  -H "Authorization: Bearer $admin_token" -H 'Content-Type: application/json' \
+  --data '{"allocation":"historical-comparison-nano-v2","model":"gpt-4.1-nano-2025-04-14","microusd":5000,"evidence":"Approved $5.50 cumulative historical generation; headline-only comparison v2"}'
+curl -fsS "$ledger_url/admin/authorize" \
+  -H "Authorization: Bearer $admin_token" -H 'Content-Type: application/json' \
+  --data '{"allocation":"historical-comparison-mini-v2","model":"gpt-4.1-mini-2025-04-14","microusd":10000,"evidence":"Approved $5.50 cumulative historical generation; headline-only comparison v2"}'
+```
+
+Dispatch `COMPARE` in review-only mode with `max_usd=0.005` for Nano and `max_usd=0.01` for Mini. If the deterministic baseline clears editorial review without model headlines, prefer that path for comparable evidence and keep scarce model spend for editorial tasks that add measurable value.

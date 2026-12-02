@@ -1,4 +1,3 @@
-import copy
 import json
 from pathlib import Path
 import sys
@@ -6,7 +5,7 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
-from historical_draft_validation import compare_models, draft_packet, draft_response_format, prepare_evidence, validate_drafts
+from historical_draft_validation import compare_models, draft_packet, draft_response_format, prepare_evidence, render_drafts
 
 
 class HistoricalDraftValidationTest(unittest.TestCase):
@@ -14,54 +13,37 @@ class HistoricalDraftValidationTest(unittest.TestCase):
         path = ROOT / "data/coverage/historical-evidence-v1.json"
         self.packet = json.loads(path.read_text())
         self.evidence = prepare_evidence(self.packet)
-        self.drafts = [
-            {"event_id": event_id, "headline": headline,
-             "paragraphs": [{"claim_ids": row["required_order"]}]}
-            for (event_id, row), headline in zip(self.evidence.items(), (
-                "Brazil’s Selic target during an easing cycle",
-                "The Selic target in the pandemic era",
-            ), strict=True)
-        ]
+        self.headlines = dict(zip(self.evidence, (
+            "Brazil’s Selic target during an easing cycle",
+            "The Selic target in the pandemic era",
+        ), strict=True))
 
-    def test_correct_direction_and_amount_rendered_from_source(self):
-        drafts, errors = validate_drafts(self.drafts, self.evidence)
+    def test_body_preserves_values_and_turning_point(self):
+        drafts, errors = render_drafts(self.headlines, self.evidence)
         self.assertEqual(errors, [])
-        self.assertIn("rose 0.21 percentage points, from 3.45% to 3.66%", drafts[0]["paragraphs"][0])
-        self.assertIn("fell 1.5 percentage points, from 6% to 4.5%", drafts[1]["paragraphs"][0])
+        self.assertIn("from 9.03% to 3.66%", drafts[0]["paragraphs"][1])
+        self.assertIn("3.45% in 2017", drafts[0]["paragraphs"][1])
+        self.assertIn("from 6% to 2%", drafts[1]["paragraphs"][0])
+        self.assertNotIn("initial cut", " ".join(drafts[1]["paragraphs"]))
         self.assertTrue(all(d["editorial_status"] == "awaiting_review" for d in drafts))
 
-    def test_wrong_order_and_unsupported_headline(self):
-        self.drafts[0]["paragraphs"][0]["claim_ids"] = list(reversed(self.drafts[0]["paragraphs"][0]["claim_ids"]))
-        self.drafts[1]["headline"] = "Brazil made its initial cut to support growth"
-        drafts, errors = validate_drafts(self.drafts, self.evidence)
-        self.assertEqual(drafts, [])
-        self.assertIn("in this order", errors[0])
-        self.assertIn("policy motives", errors[1])
-
-    def test_duplicate_and_unsupported_context(self):
-        bad = copy.deepcopy(self.drafts)
-        bad[1]["paragraphs"][0]["context_id"] = "The pandemic caused the cut"
-        _, archive_errors = validate_drafts(bad, self.evidence, [bad[0]["headline"]])
-        self.assertTrue(any("duplicates" in e for e in archive_errors))
-        _, errors = validate_drafts([*bad, bad[0]], self.evidence)
-        self.assertTrue(any("duplicate event" in e for e in errors))
-        self.assertTrue(any("approved context_id" in e for e in errors))
-
-    def test_revision_requests_only_pending_events(self):
-        bad = copy.deepcopy(self.drafts)
-        bad[1]["headline"] = "Brazil cut rates in response to the pandemic"
-        calls = []
-
-        def editor(prompt):
-            calls.append(prompt)
-            return bad if len(calls) == 1 else [self.drafts[1]]
-
-        drafts, errors = draft_packet(editor, self.evidence)
-        self.assertEqual(len(calls), 2)
-        self.assertIn("Revise only these event IDs: br-copom-easing-2019-2020", calls[-1])
-        self.assertIn("policy motives", calls[-1])
+    def test_malformed_and_unsupported_headlines_fall_back(self):
+        for response in ([{"headline": "Old schema"}], {"unknown": "wrong event"}, None):
+            with self.subTest(response=response):
+                drafts, errors = render_drafts(response, self.evidence)
+                self.assertEqual(len(drafts), 2)
+                self.assertTrue(errors)
+                self.assertTrue(all(d["headline_source"] == "fallback" for d in drafts))
+        malformed = {event: "Brazil made its initial cut to support growth" for event in self.evidence}
+        drafts, errors = render_drafts(malformed, self.evidence)
         self.assertEqual(len(drafts), 2)
-        self.assertEqual(errors[-1], [])
+        self.assertTrue(all(d["headline_source"] == "fallback" for d in drafts))
+
+    def test_archive_title_blocks_overlap_even_when_model_renames(self):
+        existing = [next(iter(self.evidence.values()))["fallback_headline"]]
+        drafts, errors = render_drafts(self.headlines, self.evidence, existing)
+        self.assertEqual(len(drafts), 1)
+        self.assertIn("overlaps archive", errors[0])
 
     def test_multicategory_intake_units_and_date_precision(self):
         ref = {"source": "Fixture", "url": "https://example.com/data", "rights": {"reuse": "approved"}}
@@ -97,24 +79,21 @@ class HistoricalDraftValidationTest(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "verified primary"):
                 prepare_evidence({"articles": [{**row, "verified_claims": [{**fact, "status": "pending"}]}]})
 
-    def test_strict_wrapper_and_null_context(self):
-        for draft in self.drafts:
-            draft["paragraphs"][0]["context_id"] = None
+    def test_strict_schema_has_one_string_per_event(self):
         schema = draft_response_format(self.evidence)["json_schema"]
         self.assertTrue(schema["strict"])
-        paragraph = schema["schema"]["properties"]["drafts"]["items"]["properties"]["paragraphs"]["items"]
-        self.assertEqual(paragraph["properties"]["context_id"]["type"], ["string", "null"])
-        self.assertFalse(paragraph["additionalProperties"])
-        drafts, errors = draft_packet(lambda prompt: {"drafts": self.drafts}, self.evidence)
+        self.assertEqual(schema["schema"]["properties"], {key: {"type": "string"} for key in self.evidence})
+        self.assertFalse(schema["schema"]["additionalProperties"])
+        drafts, errors = draft_packet(lambda prompt: self.headlines, self.evidence)
         self.assertEqual(len(drafts), 2)
-        self.assertEqual(errors, [[]])
+        self.assertEqual(errors, [])
 
     def test_compare_models_share_identical_prompt(self):
         calls = []
 
         def editor(prompt):
             calls.append(prompt)
-            return self.drafts
+            return self.headlines
 
         results = compare_models({"gpt-4.1-nano": editor, "gpt-4.1-mini": editor}, self.evidence)
         self.assertEqual(len(calls), 2)

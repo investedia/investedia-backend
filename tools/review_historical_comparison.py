@@ -41,9 +41,11 @@ def blind_review(prepared, outputs):
     reviews = []
     for index, (model, draft) in enumerate(rows, 1):
         sample = f"sample-{index:03d}"
+        visible_draft = {key: value for key, value in draft.items() if key != "headline_source"}
         mapping[sample] = {"model": model, "event_id": draft["event_id"], "run": outputs[model]["run"],
-                           "draft_sha256": evidence_hash(draft)}
-        reviews.append({"sample": sample, "draft": draft,
+                           "draft_sha256": evidence_hash(visible_draft),
+                           "headline_source": draft.get("headline_source")}
+        reviews.append({"sample": sample, "draft": visible_draft,
                         "assessment": {"accepted": None, **dict.fromkeys(DIMENSIONS), "reason": ""}})
     return {"evidence_sha256": digest, "reviews": reviews}, {
         "evidence_sha256": digest, "mapping": mapping, "runs": {m: r["run"] for m, r in outputs.items()}
@@ -66,6 +68,7 @@ def score_review(sheet, key, reconciled_debits):
             raise ValueError("An actual settled USD debit with billing evidence is required")
         accepted = set()
         accepted_headlines = set()
+        accepted_model_headlines = 0
         ratings = []
         rejected = []
         for item in items:
@@ -88,13 +91,14 @@ def score_review(sheet, key, reconciled_debits):
                         or event_id in accepted or headline in accepted_headlines):
                     raise ValueError("Accepted samples must clear the quality bars and be unique per model")
                 accepted.add(event_id)
+                accepted_model_headlines += mapping[sample].get("headline_source") == "model"
                 accepted_headlines.add(headline)
             else:
                 if not assessment["reason"].strip():
                     raise ValueError("Rejections require a reason")
                 rejected.append({"sample": sample, "reason": assessment["reason"]})
         results[model] = {
-            "accepted": len(accepted), "accepted_event_ids": sorted(accepted), "reviewed": len(ratings),
+            "accepted": len(accepted), "accepted_model_headlines": accepted_model_headlines, "accepted_event_ids": sorted(accepted), "reviewed": len(ratings),
             "rejected": rejected, "billed_microusd": debit,
             "usd_per_accepted": str(Decimal(debit) / 1_000_000 / len(accepted)) if accepted else None,
             "mean_ratings": {d: sum(row[i] for row in ratings) / len(ratings)

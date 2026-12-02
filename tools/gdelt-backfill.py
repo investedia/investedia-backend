@@ -626,7 +626,7 @@ class RejectAzureRedirect(urllib.request.HTTPRedirectHandler):
 
 class AzureEditor(ClaudeEditor):
     """Azure OpenAI chat completions via the REST API (no extra package). Endpoint, key and deployment come from the environment."""
-    def __init__(self, endpoint, key, deployment, budget, max_usd, model='gpt-4o-mini', opener=None, response_format=None):
+    def __init__(self, endpoint, key, deployment, budget, max_usd, model='gpt-4o-mini', opener=None, response_format=None, max_output_tokens=None):
         if model not in AZURE_PRICES: raise ValueError('unsupported_azure_model')
         endpoint = '/'.join(str(endpoint).strip().split('/')[:3])  # keep https://host only, whatever path was copied from the portal
         if not str(endpoint).startswith('https://') or not key or not re.fullmatch(r'[A-Za-z0-9._-]{1,64}', str(deployment)): raise ValueError('azure_settings_invalid')
@@ -637,6 +637,9 @@ class AzureEditor(ClaudeEditor):
         self.opener = opener or urllib.request.build_opener(RejectAzureRedirect()).open
         self.expected_model = os.environ.get('AZURE_PILOT_EXPECTED_RESPONSE_MODEL')
         self.response_format = response_format
+        self.max_output_tokens = AZURE_MAX_TOKENS if max_output_tokens is None else max_output_tokens
+        if type(self.max_output_tokens) is not int or not 1 <= self.max_output_tokens <= AZURE_MAX_TOKENS:
+            raise ValueError('invalid_azure_output_limit')
 
     def __call__(self, prompt):
         b = self.budget
@@ -646,7 +649,7 @@ class AzureEditor(ClaudeEditor):
         prompt_bytes = len(prompt.encode()) + schema_bytes
         if prompt_bytes > regional.MAX_PROMPT_BYTES: b.stop_reason = 'model_prompt_limit'; raise BudgetExceeded(b.stop_reason)
         # Reserve one token per prompt and schema byte, plus room for chat framing.
-        worst = self.cost(prompt_bytes + 64, AZURE_MAX_TOKENS)
+        worst = self.cost(prompt_bytes + 64, self.max_output_tokens)
         if self.spent + worst > self.max_usd: b.stop_reason = 'dollar_cap_reached'; raise BudgetExceeded(b.stop_reason)
         if b.stop_reason:
             raise BudgetExceeded(b.stop_reason)
@@ -654,8 +657,8 @@ class AzureEditor(ClaudeEditor):
         call = {'call': b.calls, 'model': self.model, **b.context, 'reserved_usd': worst}
         b.call_log.append(call)
         msg = {'messages': [{'role': 'user', 'content': prompt}]}
-        if self.model.startswith('gpt-5'): msg.update(max_completion_tokens=AZURE_MAX_TOKENS, reasoning_effort='minimal')
-        else: msg.update(max_tokens=AZURE_MAX_TOKENS, temperature=0.2)
+        if self.model.startswith('gpt-5'): msg.update(max_completion_tokens=self.max_output_tokens, reasoning_effort='minimal')
+        else: msg.update(max_tokens=self.max_output_tokens, temperature=0.2)
         if self.response_format is not None:
             msg['response_format'] = self.response_format
         req = urllib.request.Request(self.url, data=json.dumps(msg).encode(), method='POST',
