@@ -80,11 +80,17 @@ async function members(env, userIds) {
   return contacts.map(c => ({ ...c, items: W.get(c.user_id) || {}, plan: P.get(c.user_id) || 'free', push: subs.filter(s => s.user_id === c.user_id) }));
 }
 async function emailsToday(env, now) {
-  const r = await sb(env, 'alert_sends?select=user_id&channel=eq.email&sent_at=gte.' + new Date(now).toISOString().slice(0, 10), { headers: { Prefer: 'count=exact', Range: '0-0' } }).catch(() => null);
-  const n = r && Number((r.headers.get('content-range') || '').split('/')[1]); return Number.isFinite(n) ? n : 0;
+  const response = await sb(env, 'alert_sends?select=user_id&channel=eq.email&limit=1&sent_at=gte.' + new Date(now).toISOString().slice(0, 10), { headers: { Prefer: 'count=exact' } }).catch(() => null);
+  const total = response?.ok && /\/(\d+)$/.exec(response.headers.get('content-range') || '');
+  const count = total ? Number(total[1]) : NaN;
+  return Number.isSafeInteger(count) ? count : null;
 }
 async function deliver(env, groups, now) {
-  const limit = Number(env.BREVO_DAILY_LIMIT || 280); let budget = limit - await emailsToday(env, now), emails = 0, pushes = 0, calls = 0; const rows = [];
+  const limit = Number(env.BREVO_DAILY_LIMIT || 280);
+  const sentToday = await emailsToday(env, now);
+  let budget = sentToday === null ? 0 : Math.max(0, limit - sentToday);
+  let emails = 0, pushes = 0, calls = 0;
+  const rows = [];
   for (const g of groups) {
     if (calls > 40) break;  // Worker subrequest budget
     const m = g.member, unsub = `https://api.investedia.com/v1/alerts/unsubscribe?u=${encodeURIComponent(m.user_id)}&t=${encodeURIComponent(m.unsubscribe_token)}`;
