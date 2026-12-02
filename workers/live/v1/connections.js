@@ -1,6 +1,6 @@
 // Evidence-backed lines only. Authenticated writes; reads never generate or infer links.
 import { timingSafeEqual } from './news.js';
-export const SCHEMA='investedia.connections.v1', RETENTION_MS=30*86400e3;
+export const SCHEMA='investedia.connections.v1', RETENTION_MS=30*86400e3, RECENT_MS=2*86400e3;
 export const MAX_BODY=2*1024*1024, MAX_ROWS=10000, MAX_STORED=8*1024*1024;
 const TYPES=new Set(['direct','acquisition','supply-chain','partnership','central-bank','currency','market','commodity','regulatory','named-peer']);
 const RELATIONS=new Set(['subject','parent','acquirer','target','supplier','customer','partner','counterparty','policy-rate','yield','currency','market-benchmark','commodity-output','commodity-input','regulator-action','competitor','index-constituent','other','subsidiary','named-in-headline']);
@@ -53,9 +53,9 @@ export async function ingestConnections(req,env,now=Date.now()){
   return {status:200,body:{ok:true,written:written||metaChanged,count:connections.length,generated_at:merged.generated_at}};
  }catch{return result(503,'connections storage unavailable');}
 }
-export async function readConnections(env,now=Date.now()){
+export async function readConnections(env,now=Date.now(),recent=false){
  try{const raw=await env.PRICES.get('connections');if(!raw)return result(503,'connections unavailable');
-  const body=clean(JSON.parse(raw),now);body.connections=body.connections.filter(c=>Date.parse(c.published_at)>=now-RETENTION_MS);
-  return {status:200,body:{...body,meta:{connections_generated_at:body.generated_at,count:body.connections.length,retention_days:30}}};
+  const body=clean(JSON.parse(raw),now);body.connections=body.connections.filter(c=>Date.parse(c.published_at)>=now-(recent?RECENT_MS:RETENTION_MS));
+  return {status:200,body:{...body,meta:{connections_generated_at:body.generated_at,count:body.connections.length,retention_days:30,...(recent?{window:'48h'}:{})}}};
  }catch{return result(503,'connections unavailable');}
 }

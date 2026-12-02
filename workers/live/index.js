@@ -61,14 +61,15 @@ export default {
     }
     if (req.method === 'POST' && url.pathname === '/v1/ingest/connections') {
       const r=await ingestConnections(req,env);
-      if(r.status===200&&r.body.written)ctx.waitUntil(Promise.all(['/v1/connections','/v1/news','/v1/globe','/v1/status'].map(path=>caches.default.delete(new Request(url.origin+path+'#v1')))));
+      if(r.status===200&&r.body.written)ctx.waitUntil(Promise.all(['/v1/connections','/v1/connections?window=48h','/v1/news','/v1/globe','/v1/status'].map(path=>caches.default.delete(new Request(url.origin+path+'#v1')))));
       return json({},r.status,r.body);
     }
     if (req.method === 'GET' && url.pathname === '/v1/connections') {
-      if(url.search)return json(h,400,{error:'query parameters are not supported'});
-      const cache=caches.default,key=new Request(url.origin+'/v1/connections#v1'),hit=await cache.match(key);
+      if(url.search&&url.search!=='?window=48h')return json(h,400,{error:'unsupported connections window'});
+      const recent=url.search==='?window=48h';
+      const cache=caches.default,key=new Request(url.origin+'/v1/connections'+url.search+'#v1'),hit=await cache.match(key);
       if(hit){const res=new Response(hit.body,hit);for(const [k,v] of Object.entries(h))res.headers.set(k,v);res.headers.set('Cache-Control','public, max-age=300');res.headers.set('Cloudflare-CDN-Cache-Control','public, max-age=300');return res;}
-      const r=await readConnections(env),res=json(h,r.status,r.body,r.status===200?'public, max-age=300':'no-store');
+      const r=await readConnections(env,Date.now(),recent),res=json(h,r.status,r.body,r.status===200?'public, max-age=300':'no-store');
       res.headers.set('Cloudflare-CDN-Cache-Control',r.status===200?'public, max-age=300':'no-store');
       if(r.status===200)ctx.waitUntil(cache.put(key,res.clone()));return res;
     }
