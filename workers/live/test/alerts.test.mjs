@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { encrypt, _test } from '../v1/webpush.js';
-import { plan, match, alertsReady } from '../v1/alerts.js';
+import { plan, match, alertsReady, runAlerts } from '../v1/alerts.js';
 const { b64u, unb64u, hkdf } = _test, te = new TextEncoder();
 test('push payload decrypts like a browser would (RFC 8291 aes128gcm)', async () => {
   const ua = await crypto.subtle.generateKey({ name: 'ECDH', namedCurve: 'P-256' }, true, ['deriveBits']);
@@ -65,4 +65,48 @@ test('email: Brevo request shape, unsubscribe link and headers, no real send', a
 test('alerts stay off without the switch and keys', () => {
   assert.ok(!alertsReady({})); assert.ok(!alertsReady({ ALERTS_ENABLED: 'true', SUPABASE_URL: 'x', SUPABASE_SERVICE_KEY: 'x' }));
   assert.ok(alertsReady({ ALERTS_ENABLED: 'true', SUPABASE_URL: 'x', SUPABASE_SERVICE_KEY: 'x', BREVO_API_KEY: 'k', BREVO_SENDER_EMAIL: 'a@b.c' }));
+});
+
+test('email dispatch requires a confirmed count below the daily cap', async t => {
+  const cases = [
+    { name: 'confirmed empty day', range: '*/0', status: 200, emails: 1 },
+    { name: 'confirmed cap reached', range: '0-0/280', status: 206, emails: 0 },
+    { name: 'unknown total', range: '0-0/*', status: 206, emails: 0 },
+    { name: 'missing total', status: 200, emails: 0 },
+    { name: 'database failure', range: '*/0', status: 503, emails: 0 },
+    { name: 'network failure', emails: 0 },
+  ];
+  const now = Date.parse('2026-11-12T10:00:00Z');
+  const env = {
+    ALERTS_ENABLED: 'true', SUPABASE_URL: 'https://db.example.test',
+    SUPABASE_SERVICE_KEY: 'test-key', BREVO_API_KEY: 'test-mail',
+    BREVO_SENDER_EMAIL: 'alerts@example.test',
+  };
+  for (const example of cases) {
+    await t.test(example.name, async st => {
+      let emails = 0;
+      st.mock.method(globalThis, 'fetch', async (input, init) => {
+        const url = new URL(input);
+        if (url.hostname === 'api.brevo.com') {
+          emails++;
+          return new Response(null, { status: 201 });
+        }
+        assert.equal(url.hostname, 'db.example.test');
+        if (init.headers.Prefer === 'count=exact') {
+          assert.equal(url.searchParams.get('limit'), '1');
+          if (!example.status) throw new Error('test network failure');
+          return new Response(null, {
+            status: example.status,
+            headers: example.range ? { 'content-range': example.range } : {},
+          });
+        }
+        if (url.pathname.endsWith('/alert_contacts')) return Response.json([member('u1')]);
+        if (url.pathname.endsWith('/watchlists')) return Response.json([{ user_id: 'u1', items: member('u1').items }]);
+        return Response.json([]);
+      });
+      const result = await runAlerts(env, [story('a', '2026-11-12T09:00:00Z')], now);
+      assert.equal(emails, example.emails);
+      assert.equal(result.emails, example.emails);
+    });
+  }
 });
