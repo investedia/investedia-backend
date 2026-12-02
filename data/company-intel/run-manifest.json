@@ -1,0 +1,36 @@
+{
+ "built": "2026-12-02",
+ "classes": {
+  "branch": 226,
+  "central-bank": 51,
+  "commercial": 161236,
+  "education": 178,
+  "financing-vehicle": 7220,
+  "fund": 25544,
+  "government": 1937,
+  "international-org": 26,
+  "investment-company": 3364,
+  "non-commercial": 31,
+  "nonprofit": 460,
+  "offshore-vehicle": 21457,
+  "pension-or-foundation": 3699,
+  "public-institution": 66,
+  "sole-proprietor": 2884
+ },
+ "schema": "investedia.company-intel-run/v1",
+ "sources": null,
+ "stats": {
+  "discovered_commercial": 161236,
+  "discovered_total": 228379,
+  "duplicate_of_existing": 2338,
+  "official_only_discovered": 2694,
+  "official_only_publication_ready": 446,
+  "official_only_verified": 1904,
+  "skipped_hq_outside_priority": 19008,
+  "stage_candidate": 423,
+  "stage_discovered": 225673,
+  "stage_publication_ready": 2369,
+  "stage_verified": 2436,
+  "within_run_name_duplicates": 78
+ }
+}

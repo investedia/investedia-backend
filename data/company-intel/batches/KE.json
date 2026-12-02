@@ -1,0 +1,137 @@
+{
+ "companies": [
+  {
+   "class": "commercial",
+   "class_reason": null,
+   "country": "Kenya",
+   "duplicate": null,
+   "employees": null,
+   "enwiki": null,
+   "evidence": [
+    {
+     "id": "BKG",
+     "retrieved": "2026-11-17",
+     "source": "Nairobi Securities Exchange issuer directory",
+     "source_url": "https://www.nse.co.ke/listed-companies/"
+    }
+   ],
+   "founded": null,
+   "future": {
+    "events": [],
+    "news_links": [],
+    "projects": [],
+    "subsidiaries": []
+   },
+   "group": "Africa",
+   "hq": {
+    "address_country": "KE",
+    "city": null
+   },
+   "id": "listing:KE:BKG",
+   "ids": {
+    "cnpj": null,
+    "cvm": null,
+    "isin_count": 0,
+    "lei": null,
+    "registry": null,
+    "wikidata": null
+   },
+   "industry": null,
+   "iso2": "KE",
+   "legal_name": "BK Group PLC",
+   "listings": [
+    {
+     "exchange": "Nairobi Securities Exchange",
+     "source": "exchange directory",
+     "ticker": "BKG"
+    }
+   ],
+   "name": "BK Group PLC",
+   "needs": [
+    "headquarters city"
+   ],
+   "registered_office": null,
+   "relationships": {},
+   "relevance": 3,
+   "rights": {
+    "coordinates": null,
+    "cvm": null,
+    "description": "not generated (no AI spend)",
+    "identity": "official regulator/exchange record (facts)",
+    "logo": "not collected"
+   },
+   "status": "verified",
+   "website": null
+  },
+  {
+   "class": "commercial",
+   "class_reason": null,
+   "country": "Kenya",
+   "duplicate": null,
+   "employees": null,
+   "enwiki": null,
+   "evidence": [
+    {
+     "id": "GLD",
+     "retrieved": "2026-11-17",
+     "source": "Nairobi Securities Exchange issuer directory",
+     "source_url": "https://www.nse.co.ke/listed-companies/"
+    }
+   ],
+   "founded": null,
+   "future": {
+    "events": [],
+    "news_links": [],
+    "projects": [],
+    "subsidiaries": []
+   },
+   "group": "Africa",
+   "hq": {
+    "address_country": "KE",
+    "city": null
+   },
+   "id": "listing:KE:GLD",
+   "ids": {
+    "cnpj": null,
+    "cvm": null,
+    "isin_count": 0,
+    "lei": null,
+    "registry": null,
+    "wikidata": null
+   },
+   "industry": null,
+   "iso2": "KE",
+   "legal_name": "New Gold Issuer (RP) Ltd",
+   "listings": [
+    {
+     "exchange": "Nairobi Securities Exchange",
+     "source": "exchange directory",
+     "ticker": "GLD"
+    }
+   ],
+   "name": "New Gold Issuer (RP) Ltd",
+   "needs": [
+    "headquarters city"
+   ],
+   "registered_office": null,
+   "relationships": {},
+   "relevance": 3,
+   "rights": {
+    "coordinates": null,
+    "cvm": null,
+    "description": "not generated (no AI spend)",
+    "identity": "official regulator/exchange record (facts)",
+    "logo": "not collected"
+   },
+   "status": "verified",
+   "website": null
+  }
+ ],
+ "country": "Kenya",
+ "counts": {
+  "verified": 2
+ },
+ "group": "Africa",
+ "iso2": "KE",
+ "schema": "investedia.company-batch/v1"
+}

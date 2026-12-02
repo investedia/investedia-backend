@@ -1,0 +1,101 @@
+{
+ "companies": [
+  {
+   "class": "commercial",
+   "class_reason": null,
+   "country": "Ukraine",
+   "duplicate": null,
+   "employees": null,
+   "enwiki": "https://en.wikipedia.org/wiki/Dragon_Capital_(firm)",
+   "evidence": [
+    {
+     "id": "2549006L4JDWZU8JBG94",
+     "lei_status": "ISSUED",
+     "licence": "CC0 1.0",
+     "retrieved": "2026-12-02",
+     "source": "GLEIF Golden Copy L1",
+     "validation": "FULLY_CORROBORATED"
+    },
+    {
+     "id": "Q4037598",
+     "licence": "CC0 1.0",
+     "match": "P1278 LEI",
+     "retrieved": "2026-12-02",
+     "source": "Wikidata"
+    }
+   ],
+   "founded": "2000-01-01",
+   "future": {
+    "events": [],
+    "news_links": [],
+    "projects": [],
+    "subsidiaries": []
+   },
+   "group": "Eastern Europe",
+   "hq": {
+    "address_country": "UA",
+    "city": "Київ",
+    "confidence": "wikidata-p159",
+    "lat": 50.45,
+    "lon": 30.5236,
+    "matched": "Kyiv",
+    "precision": "city-or-site",
+    "source": "Wikidata P159/P625 (CC0)",
+    "wikidata_hq": "Q1899"
+   },
+   "id": "lei:2549006L4JDWZU8JBG94",
+   "ids": {
+    "cnpj": null,
+    "cvm": null,
+    "isin_count": 0,
+    "lei": "2549006L4JDWZU8JBG94",
+    "registry": {
+     "authority": "RA000567",
+     "id": "30965875"
+    },
+    "wikidata": "Q4037598",
+    "wikidata_candidates": null
+   },
+   "industry": [
+    "financial services"
+   ],
+   "iso2": "UA",
+   "legal_name": "СПІЛЬНЕ ПІДПРИЄМСТВО ТОВАРИСТВО З ОБМЕЖЕНОЮ ВІДПОВІДАЛЬНІСТЮ \"ДРАГОН КАПІТАЛ\"",
+   "listings": [],
+   "name": "Dragon Capital",
+   "needs": [],
+   "registered_office": {
+    "city": "Київ",
+    "country": "UA",
+    "postal": "01033",
+    "region": "UA-32"
+   },
+   "relationships": {
+    "gleif_children": {
+     "direct": 0,
+     "ultimate": 0
+    },
+    "gleif_direct_parent": null,
+    "gleif_ultimate_parent": null,
+    "wikidata_parent": null
+   },
+   "relevance": 5,
+   "rights": {
+    "coordinates": "Wikidata P159/P625 (CC0)",
+    "cvm": null,
+    "description": "not generated (no AI spend)",
+    "identity": "CC0 (GLEIF, Wikidata)",
+    "logo": "not collected (needs per-file licence and trademark review)"
+   },
+   "status": "publication_ready",
+   "website": "https://dragon-capital.com/"
+  }
+ ],
+ "country": "Ukraine",
+ "counts": {
+  "publication_ready": 1
+ },
+ "group": "Eastern Europe",
+ "iso2": "UA",
+ "schema": "investedia.company-batch/v1"
+}

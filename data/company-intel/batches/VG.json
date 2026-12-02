@@ -1,0 +1,108 @@
+{
+ "companies": [
+  {
+   "class": "commercial",
+   "class_reason": null,
+   "country": "British Virgin Islands",
+   "duplicate": null,
+   "employees": null,
+   "enwiki": null,
+   "evidence": [
+    {
+     "id": "52990002N6UQUBN3YE10",
+     "lei_status": "ISSUED",
+     "licence": "CC0 1.0",
+     "retrieved": "2026-12-02",
+     "source": "GLEIF Golden Copy L1",
+     "validation": "FULLY_CORROBORATED"
+    },
+    {
+     "id": "Q11055610",
+     "licence": "CC0 1.0",
+     "match": "P1278 LEI",
+     "retrieved": "2026-12-02",
+     "source": "Wikidata"
+    }
+   ],
+   "founded": "2016-04-11T00:00:00+02:00",
+   "future": {
+    "events": [],
+    "news_links": [],
+    "projects": [],
+    "subsidiaries": []
+   },
+   "group": "Caribbean",
+   "hq": {
+    "address_country": "VG",
+    "city": "Road Town, Tortola",
+    "confidence": "unique",
+    "from_address": "GLEIF headquarters address",
+    "geonames_id": "3577430",
+    "lat": 18.4269,
+    "lon": -64.6208,
+    "matched": "Road Town",
+    "precision": "city",
+    "source": "GeoNames cities1000 (CC BY 4.0)"
+   },
+   "id": "lei:52990002N6UQUBN3YE10",
+   "ids": {
+    "cnpj": null,
+    "cvm": null,
+    "isin_count": 0,
+    "lei": "52990002N6UQUBN3YE10",
+    "registry": {
+     "authority": "RA000063",
+     "id": "1911053"
+    },
+    "wikidata": "Q11055610",
+    "wikidata_candidates": null
+   },
+   "industry": null,
+   "iso2": "VG",
+   "legal_name": "Unitas Holdings Limited",
+   "listings": [
+    {
+     "exchange": "Hong Kong Stock Exchange",
+     "source": "Wikidata P414/P249",
+     "ticker": "8020"
+    }
+   ],
+   "name": "Unitas Holdings Limited",
+   "needs": [
+    "review: registered offshore, operating HQ elsewhere"
+   ],
+   "registered_office": {
+    "city": "Road Town",
+    "country": "VG",
+    "postal": "VG1110",
+    "region": null
+   },
+   "relationships": {
+    "gleif_children": {
+     "direct": 0,
+     "ultimate": 0
+    },
+    "gleif_direct_parent": null,
+    "gleif_ultimate_parent": null,
+    "wikidata_parent": null
+   },
+   "relevance": 4,
+   "rights": {
+    "coordinates": "GeoNames cities1000 (CC BY 4.0)",
+    "cvm": null,
+    "description": "not generated (no AI spend)",
+    "identity": "CC0 (GLEIF, Wikidata)",
+    "logo": "not collected (needs per-file licence and trademark review)"
+   },
+   "status": "verified",
+   "website": null
+  }
+ ],
+ "country": "British Virgin Islands",
+ "counts": {
+  "verified": 1
+ },
+ "group": "Caribbean",
+ "iso2": "VG",
+ "schema": "investedia.company-batch/v1"
+}

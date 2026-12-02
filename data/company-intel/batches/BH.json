@@ -1,0 +1,101 @@
+{
+ "companies": [
+  {
+   "class": "commercial",
+   "class_reason": null,
+   "country": "Bahrain",
+   "duplicate": null,
+   "employees": null,
+   "enwiki": "https://en.wikipedia.org/wiki/Aluminium_Bahrain",
+   "evidence": [
+    {
+     "id": "213800YLHRSLSVOHFH73",
+     "lei_status": "ISSUED",
+     "licence": "CC0 1.0",
+     "retrieved": "2026-12-02",
+     "source": "GLEIF Golden Copy L1",
+     "validation": "FULLY_CORROBORATED"
+    },
+    {
+     "id": "Q447457",
+     "licence": "CC0 1.0",
+     "match": "P1278 LEI",
+     "retrieved": "2026-12-02",
+     "source": "Wikidata"
+    }
+   ],
+   "founded": "1968-01-01",
+   "future": {
+    "events": [],
+    "news_links": [],
+    "projects": [],
+    "subsidiaries": []
+   },
+   "group": "Middle East",
+   "hq": {
+    "address_country": "BH",
+    "city": "ASKAR",
+    "confidence": "wikidata-p159",
+    "lat": 26.0569,
+    "lon": 50.6163,
+    "matched": "Askar",
+    "precision": "city-or-site",
+    "source": "Wikidata P159/P625 (CC0)",
+    "wikidata_hq": "Q4807125"
+   },
+   "id": "lei:213800YLHRSLSVOHFH73",
+   "ids": {
+    "cnpj": null,
+    "cvm": null,
+    "isin_count": 1,
+    "lei": "213800YLHRSLSVOHFH73",
+    "registry": {
+     "authority": "RA000021",
+     "id": "999-1"
+    },
+    "wikidata": "Q447457",
+    "wikidata_candidates": null
+   },
+   "industry": [
+    "aluminium industry"
+   ],
+   "iso2": "BH",
+   "legal_name": "شركة المنيوم البحرين ش.م.ب",
+   "listings": [],
+   "name": "Aluminum Bahrain",
+   "needs": [],
+   "registered_office": {
+    "city": "ASKAR",
+    "country": "BH",
+    "postal": "951",
+    "region": "BH-14"
+   },
+   "relationships": {
+    "gleif_children": {
+     "direct": 0,
+     "ultimate": 0
+    },
+    "gleif_direct_parent": null,
+    "gleif_ultimate_parent": null,
+    "wikidata_parent": null
+   },
+   "relevance": 7,
+   "rights": {
+    "coordinates": "Wikidata P159/P625 (CC0)",
+    "cvm": null,
+    "description": "not generated (no AI spend)",
+    "identity": "CC0 (GLEIF, Wikidata)",
+    "logo": "not collected (needs per-file licence and trademark review)"
+   },
+   "status": "publication_ready",
+   "website": "http://www.albasmelter.com/Pages/default.aspx"
+  }
+ ],
+ "country": "Bahrain",
+ "counts": {
+  "publication_ready": 1
+ },
+ "group": "Middle East",
+ "iso2": "BH",
+ "schema": "investedia.company-batch/v1"
+}

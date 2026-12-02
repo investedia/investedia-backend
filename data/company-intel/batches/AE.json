@@ -1,0 +1,189 @@
+{
+ "companies": [
+  {
+   "class": "commercial",
+   "class_reason": null,
+   "country": "United Arab Emirates",
+   "duplicate": null,
+   "employees": null,
+   "enwiki": "https://en.wikipedia.org/wiki/Abu_Dhabi_National_Oil_Company",
+   "evidence": [
+    {
+     "id": "5493009O1JMLWDLTIC26",
+     "lei_status": "ISSUED",
+     "licence": "CC0 1.0",
+     "retrieved": "2026-12-02",
+     "source": "GLEIF Golden Copy L1",
+     "validation": "FULLY_CORROBORATED"
+    },
+    {
+     "id": "Q166729",
+     "licence": "CC0 1.0",
+     "match": "P1278 LEI",
+     "retrieved": "2026-12-02",
+     "source": "Wikidata"
+    }
+   ],
+   "founded": "1971-01-01",
+   "future": {
+    "events": [],
+    "news_links": [],
+    "projects": [],
+    "subsidiaries": []
+   },
+   "group": "Middle East",
+   "hq": {
+    "address_country": "AE",
+    "city": "Abu Dhabi",
+    "confidence": "wikidata-p159",
+    "lat": 24.4511,
+    "lon": 54.3969,
+    "matched": "Abu Dhabi",
+    "precision": "city-or-site",
+    "source": "Wikidata P159/P625 (CC0)",
+    "wikidata_hq": "Q1519"
+   },
+   "id": "lei:5493009O1JMLWDLTIC26",
+   "ids": {
+    "cnpj": null,
+    "cvm": null,
+    "isin_count": 0,
+    "lei": "5493009O1JMLWDLTIC26",
+    "registry": {
+     "authority": "RA000568",
+     "id": "CN-1250984"
+    },
+    "wikidata": "Q166729",
+    "wikidata_candidates": null
+   },
+   "industry": [
+    "petroleum industry"
+   ],
+   "iso2": "AE",
+   "legal_name": "Abu Dhabi National Oil Company",
+   "listings": [],
+   "name": "Abu Dhabi National Oil Company",
+   "needs": [],
+   "registered_office": {
+    "city": "Abu Dhabi",
+    "country": "AE",
+    "postal": null,
+    "region": "AE-AZ"
+   },
+   "relationships": {
+    "gleif_children": {
+     "direct": 5,
+     "ultimate": 25
+    },
+    "gleif_direct_parent": null,
+    "gleif_ultimate_parent": null,
+    "wikidata_parent": null
+   },
+   "relevance": 7,
+   "rights": {
+    "coordinates": "Wikidata P159/P625 (CC0)",
+    "cvm": null,
+    "description": "not generated (no AI spend)",
+    "identity": "CC0 (GLEIF, Wikidata)",
+    "logo": "not collected (needs per-file licence and trademark review)"
+   },
+   "status": "publication_ready",
+   "website": "https://www.adnoc.ae/"
+  },
+  {
+   "class": "commercial",
+   "class_reason": null,
+   "country": "United Arab Emirates",
+   "duplicate": null,
+   "employees": 10000,
+   "enwiki": "https://en.wikipedia.org/wiki/Etihad_Airways",
+   "evidence": [
+    {
+     "id": "DF0BVHAOM8TIXBR3S960",
+     "lei_status": "ISSUED",
+     "licence": "CC0 1.0",
+     "retrieved": "2026-12-02",
+     "source": "GLEIF Golden Copy L1",
+     "validation": "FULLY_CORROBORATED"
+    },
+    {
+     "id": "Q212304",
+     "licence": "CC0 1.0",
+     "match": "P1278 LEI",
+     "retrieved": "2026-12-02",
+     "source": "Wikidata"
+    }
+   ],
+   "founded": "2003-01-01",
+   "future": {
+    "events": [],
+    "news_links": [],
+    "projects": [],
+    "subsidiaries": []
+   },
+   "group": "Middle East",
+   "hq": {
+    "address_country": "AE",
+    "city": "ABU DHABI",
+    "confidence": "wikidata-p159",
+    "lat": 24.4511,
+    "lon": 54.3969,
+    "matched": "Abu Dhabi",
+    "precision": "city-or-site",
+    "source": "Wikidata P159/P625 (CC0)",
+    "wikidata_hq": "Q1519"
+   },
+   "id": "lei:DF0BVHAOM8TIXBR3S960",
+   "ids": {
+    "cnpj": null,
+    "cvm": null,
+    "isin_count": 0,
+    "lei": "DF0BVHAOM8TIXBR3S960",
+    "registry": {
+     "authority": "RA000752",
+     "id": "111100000ADAFZ00315"
+    },
+    "wikidata": "Q212304",
+    "wikidata_candidates": null
+   },
+   "industry": null,
+   "iso2": "AE",
+   "legal_name": "الاتحاد للطيران ش م ع",
+   "listings": [],
+   "name": "Etihad Airways",
+   "needs": [],
+   "registered_office": {
+    "city": "ABU DHABI",
+    "country": "AE",
+    "postal": null,
+    "region": "AE-AZ"
+   },
+   "relationships": {
+    "gleif_children": {
+     "direct": 0,
+     "ultimate": 0
+    },
+    "gleif_direct_parent": null,
+    "gleif_ultimate_parent": null,
+    "wikidata_parent": null
+   },
+   "relevance": 6,
+   "rights": {
+    "coordinates": "Wikidata P159/P625 (CC0)",
+    "cvm": null,
+    "description": "not generated (no AI spend)",
+    "identity": "CC0 (GLEIF, Wikidata)",
+    "logo": "not collected (needs per-file licence and trademark review)"
+   },
+   "status": "publication_ready",
+   "website": "https://www.etihad.com/"
+  }
+ ],
+ "country": "United Arab Emirates",
+ "counts": {
+  "publication_ready": 2
+ },
+ "group": "Middle East",
+ "iso2": "AE",
+ "schema": "investedia.company-batch/v1"
+}
