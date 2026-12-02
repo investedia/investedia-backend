@@ -35,6 +35,8 @@ def norm_name(name: str) -> str:
     s = unicodedata.normalize("NFKD", str(name or "")).encode("ascii", "ignore").decode().lower()
     s = s.replace("&", " and ")
     s = re.sub(r"[^a-z0-9 ]+", " ", s)
+    s = re.sub(r"\s+", " ", s).strip()
+    s = re.sub(r"\b([a-z])(?: ([a-z]))(?: ([a-z]))?\b(?= |$)", lambda m: "".join(x for x in m.groups() if x), s)  # "s a" -> "sa", "a s" -> "as"
     s = _SUFFIX.sub(" ", s)
     return re.sub(r"\s+", " ", s).strip()
 
@@ -131,6 +133,8 @@ class Countries:
         wb = self.by_iso2.get(iso2, {}).get("wb_region", "").strip()
         if wb.startswith("Sub-Saharan") or iso2 in {"DZ", "LY", "MA", "TN", "MR", "SD", "DJ"}:
             return "Africa"
+        if iso2 in {"MT", "CY", "GI"}:
+            return "Western Europe & Central Asia"  # World Bank files Malta under MENA; it is an EU financial centre
         if wb.startswith("Middle East"):
             return "South Asia" if iso2 in {"AF", "PK"} else "Middle East"
         if wb.startswith("Latin America"):

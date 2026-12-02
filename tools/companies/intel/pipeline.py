@@ -33,6 +33,10 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from common import PRIORITY_ORDER, Countries, dump_json, load_json, norm_domain, norm_name  # noqa: E402
+from enrich import (SOURCE_POLICY, WikidataNameIndex, allowed, display_name, exchange_policy_key,  # noqa: E402
+                    hq_verification, sector_of)
+
+TARGET_GROUPS = PRIORITY_ORDER + ["East Asia", "South Asia"]
 
 # ---------------------------------------------------------------- classification
 EXCLUDE_NAME = [
@@ -44,28 +48,11 @@ EXCLUDE_NAME = [
     (r"\b(ministry|ministerio|minist[eé]rio|government|gobierno|governo|municipal|municipality|munic[ií]pio|prefeitura|city of|county|obec|m[eě]sto|gmina|powiat|republic of|state of|province of|authority)\b", "government"),
     (r"\b(central bank|banco central|bank negara|reserve bank|national bank of)\b", "central-bank"),
     (r"\b(parish|church|farnost|diocese|mosque|temple|association|asociaci[oó]n|associa[cç][aã]o|stowarzyszenie|spolek|club|union|federation|chamber of)\b", "nonprofit"),
-    (r"securiti[sz]|securitiza[cç]|titulariza|\bspv\b|special purpose|\bdac\b|issuer designated|\bfunding\b|\bfinance (b\.?v|ltd|limited|plc|corp)|capital markets? (dac|ltd)|receivables|\btrust\b", "financing-vehicle"),
+    (r"securiti[sz]|securitiza[cç]|\(rf\)|\bissuer\b|\bscc\b|\bpcc\b|\bicc\b|collective investment|varl[iı]k kiralama|yat[iı]r[iı]m ortakl[iı][gğ][iı]|titulariza|\bspv\b|special purpose|\bdac\b|issuer designated|\bfunding\b|\bfinance (b\.?v|ltd|limited|plc|corp)|capital markets? (dac|ltd)|receivables|\btrust\b", "financing-vehicle"),
 ]
 EXCLUDE_NAME = [(re.compile(p, re.I), c) for p, c in EXCLUDE_NAME]
 OFFSHORE = set("KY VG BM BS MH JE GG IM AI TC".split())
 WD_BAD_TYPE_WORDS = re.compile(r"municipal|parish|church|fund|university|school|hospital|government|ministry|central bank|nonprofit|foundation|association|city|town|district|village|kirch|research institution|stock exchange|regulated market|political|club|svěřenský", re.I)
-
-
-def display_name(s: str | None) -> str | None:
-    """Readable name for ALL-CAPS registry names; legal name is always kept separately."""
-    if not s or sum(c.isupper() for c in s) < 0.7 * sum(c.isalpha() for c in s):
-        return s
-    small = {"ve", "and", "de", "da", "do", "dos", "das", "e", "of", "the", "y", "i"}
-    keep = {"A.Ş.", "S.A.", "S.A", "SA", "AB", "AS", "PLC", "LTD", "NV", "AG", "SE"}
-    out = []
-    for i, w in enumerate(s.split()):
-        if w in keep:
-            out.append(w)
-        elif i and w.lower() in small:
-            out.append(w.lower())
-        else:
-            out.append(w[:1] + w[1:].replace("I", "ı").lower().replace("ı", "i") if "İ" not in w else w[:1] + w[1:].lower().replace("i̇", "i"))
-    return " ".join(out)
 
 
 def ascii_lower(s: str) -> str:
@@ -147,32 +134,43 @@ def existing_keys(raw: Path, C: Countries):
     return qids, names, domains
 
 
+GENERIC_WORDS = set("""banco bank banka banca bancorp group grupo groupe holding holdings global international internacional
+national nacional industries industrias industria industrial company companhia compania corporation corp foods food
+de do da del la le the and of y e et participacoes participaciones investimentos financial finance financeira
+services servicos servicios co inc limited plc sa ltd tbk bhd pcl jsc""".split())
+
+
 class DupIndex:
     """Exact and conservative fuzzy duplicate detection against existing Investedia companies (never merges, only flags)."""
 
     def __init__(self, names: set):
         self.exact = names
-        self.by_cc_first = collections.defaultdict(list)
+        # index every significant word (>= 4 letters) so 'banco bradesco' finds existing 'bradesco'
+        self.by_word = collections.defaultdict(list)
         for n, cc in names:
-            toks = n.split()
-            if toks:
-                self.by_cc_first[(cc, toks[0])].append(set(toks))
+            toks = set(n.split())
+            for t in toks:
+                if len(t) >= 4:
+                    self.by_word[(cc, t)].append(toks)
 
     def check(self, cands: list[str], cc: str):
         keys = [norm_name(c) for c in cands if c]
         for k in keys:
             if (k, cc) in self.exact:
                 return "same normalised name + country already in Investedia"
-        for k in keys:
-            toks = k.split()
+        for k in sorted(set(keys)):
+            toks = set(k.split())
             if not toks:
                 continue
-            for ex in self.by_cc_first.get((cc, toks[0]), []):
-                if ex <= set(toks) and len(" ".join(sorted(ex))) >= 4:
+            seen = []
+            for t in sorted(toks):
+                seen += self.by_word.get((cc, t), [])
+            for ex in sorted(seen, key=lambda s: " ".join(sorted(s))):
+                # containment counts only when the extra words are generic ("banco bradesco" ~ "bradesco"),
+                # not when they name something else ("vale fertilizantes" is not "vale")
+                if ex < toks and (toks - ex) <= GENERIC_WORDS:
                     return "possible duplicate: existing name '%s' is contained in this name (review)" % " ".join(sorted(ex))
-            # also: this name's tokens contained in an existing longer name (e.g. 'bradesco' vs existing 'banco bradesco')
-            for ex in self.by_cc_first.get((cc, toks[0]), []):
-                if set(toks) <= ex and len(k) >= 4:
+                if toks < ex and (ex - toks) <= GENERIC_WORDS and len(k) >= 4:
                     return "possible duplicate: this name is contained in existing '%s' (review)" % " ".join(sorted(ex))
         return None
 
@@ -211,6 +209,30 @@ def cvm_registry(path: Path):
 
 
 # ---------------------------------------------------------------- main build
+# ---------------------------------------------------------------- record building (v2)
+def relevance(listings, wd, isin_n, kids, emp) -> int:
+    score = 3 if listings else 0
+    score += 2 if wd and wd.get("enwiki") else 0
+    score += 2 if isin_n else 0
+    score += 2 if kids["direct"] + kids["ultimate"] >= 2 else 0
+    score += 2 if emp >= 250 else (1 if emp >= 50 else 0)
+    score += 1 if wd and wd.get("web") else 0
+    score += 1 if wd and wd.get("industry") else 0
+    score += 1 if wd else 0
+    return score
+
+
+def decide_status(cls, score, validation, publishable_second, country_ok, hq, hq_check, dup, offshore_reg) -> str:
+    """The status ladder. Only publication-permitted sources can make a record 'verified'."""
+    if cls != "commercial" or score < 4:
+        return "discovered"
+    if not (validation == "FULLY_CORROBORATED" and publishable_second and country_ok):
+        return "candidate"
+    if hq and hq.get("lat") is not None and not dup and not offshore_reg and hq_check["state"] != "conflict":
+        return "publication_ready"
+    return "verified"
+
+
 def build(ci: Path, out: Path):
     C = Countries(ci / "raw/wb-countries.json")
     W = ci / "work"
@@ -218,171 +240,136 @@ def build(ci: Path, out: Path):
     RR = load_json(W / "gleif-rr.json")
     ISIN = load_json(W / "gleif-isin.json")["issuers"]
     WDM = load_json(W / "wd-lei-match.json")
+    JPM = load_json(W / "wd-jp-match.json") if (W / "wd-jp-match.json").exists() else {}
     WDD = load_json(W / "wd-details.json"); WDD.pop("_meta", None)
     TL = load_json(W / "wd-type-labels.json")
+    NAMEIDX = WikidataNameIndex([tuple(x) for x in load_json(W / "wd-listed-target.json")], WDD) if (W / "wd-listed-target.json").exists() else None
     geo = Geo(ci / "dl/cities1000.zip")
     ex_qids, ex_names, ex_domains = existing_keys(ci / "raw", C)
     DUP = DupIndex(ex_names)
+    ex_leis = set()  # LEIs of companies already in Investedia, through their Wikidata items (catches other-language names)
+    if (W / "wd-lei.tsv").exists():
+        for line in (W / "wd-lei.tsv").read_text().splitlines()[1:]:
+            a, b = (line.split("\t") + [""])[:2]
+            if a.strip("<>").rsplit("/", 1)[-1] in ex_qids:
+                ex_leis.add(b.strip('"'))
+    reuse = {x["q"]: {"description": x.get("d"), "logo": x.get("lg")} for x in load_json(ci / "raw/companies-wd.json")["companies"] if x.get("d") or x.get("lg")}
     exch = exchange_lists(ci / "raw", C)
     cvm = cvm_registry(ci / "dl/cvm_cad.csv")
     today = dt.date.today().isoformat()
-
-    stats = collections.Counter()
-    classes = collections.Counter()
+    stats, classes = collections.Counter(), collections.Counter()
     records = []
+    linked_qids = set()
+
     for lei in sorted(L1):
         e = L1[lei]
         hq_cc = e["headquarters"]["country"] or e["registered_office"]["country"]
-        if C.group(hq_cc) not in PRIORITY_ORDER:
-            stats["skipped_hq_outside_priority"] += 1
+        if C.group(hq_cc) not in TARGET_GROUPS:
+            stats["skipped_outside_target"] += 1
             continue
-        qids = WDM.get(lei, [])
+        stats["discovered_total"] += 1
+        # Wikidata identity: LEI link > Japan corporate number > unique exact name (listed/public companies)
+        qids, how = WDM.get(lei, []), "P1278 LEI"
+        if not qids and lei in JPM:
+            qids, how = [JPM[lei]], "P3225 Japanese corporate number = GLEIF registry ID"
+        if not qids and NAMEIDX:
+            q = NAMEIDX.get([e["name"]] + (e.get("other_names") or []), hq_cc)
+            if q:
+                qids, how = [q], "unique exact normalised name + country (listed/public company)"
         wd = WDD.get(qids[0]) if len(qids) == 1 else None
+        if wd:
+            linked_qids.add(qids[0])
         kids = RR["children"].get(lei, {"direct": 0, "ultimate": 0})
         cls, why = classify(e, wd, TL, kids["direct"] + kids["ultimate"] >= 2)
+        exl = exch.get((norm_name(e["name"]), hq_cc), [])
+        if cls == "commercial" and any((x.get("industry") or "").startswith("Not Applic") for x in exl):
+            cls, why = "investment-company", "listed investment vehicle (exchange industry 'Not Applicable')"
         classes[cls] += 1
-        stats["discovered_total"] += 1
         stats["discovered_commercial"] += cls == "commercial"
-        # independent identity evidence
-        evidence = [{"source": "GLEIF Golden Copy L1", "id": lei, "validation": e["validation"], "lei_status": e["lei_status"],
-                     "licence": "CC0 1.0", "retrieved": today}]
-        if wd:
-            evidence.append({"source": "Wikidata", "id": qids[0], "match": "P1278 LEI", "licence": "CC0 1.0", "retrieved": today})
         cnpj = re.sub(r"\D", "", e["registry"]["id"] or "") if hq_cc == "BR" else ""
         cv = cvm.get(cnpj) if cnpj else None
-        if cv:
-            evidence.append({"source": "CVM cadastro de companhias abertas", "id": f"CNPJ {cnpj} / CVM {cv['cvm_code']}", "match": "CNPJ",
-                             "licence": "ODbL 1.0", "retrieved": today})
-        exl = exch.get((norm_name(e["name"]), hq_cc), [])
-        for x in exl:
-            evidence.append({"source": x["exchange"] + " issuer directory", "id": x["ticker"], "match": "normalised name + country",
-                             "source_url": x["source_url"], "retrieved": x["checked_at"]})
-        listings = []
+        # evidence, with the rights policy applied per source
+        evidence = [{"source": "GLEIF Golden Copy L1", "policy": "GLEIF", "id": lei, "validation": e["validation"], "counts": True, "retrieved": today}]
         if wd:
-            listings += [{"exchange": a, "ticker": b or None, "source": "Wikidata P414/P249"} for a, b in wd["listings"]]
-        listings += [{"exchange": x["exchange"], "ticker": x["ticker"], "source": "exchange directory"} for x in exl]
-        if cv and cv["category"] == "Categoria A":
-            listings.append({"exchange": "CVM Categoria A (B3-eligible)", "ticker": None, "source": "CVM", "market": cv["market"]})
-        # relevance score (deterministic)
+            evidence.append({"source": "Wikidata", "policy": "Wikidata", "id": qids[0], "match": how, "counts": True, "retrieved": today})
+        if ISIN.get(lei):
+            evidence.append({"source": "GLEIF–ANNA ISIN-LEI mapping", "policy": "GLEIF", "id": f"{len(ISIN[lei])} ISIN(s)", "counts": True, "retrieved": today})
+        internal = []
+        if cv:
+            internal.append({"source": "CVM cadastro (internal check only)", "policy": "CVM", "id": f"CNPJ {cnpj}", "counts": False})
+        for x in exl:
+            internal.append({"source": x["exchange"] + " directory (internal check only)", "policy": exchange_policy_key(x["exchange"]), "id": x["ticker"], "counts": False})
+        publishable_second = any(ev["counts"] for ev in evidence[1:])
+        listings = [{"exchange": a, "ticker": b or None, "source": "Wikidata P414/P249"} for a, b in (wd or {}).get("listings", [])]
         emp = max([float(x) for x in (wd or {}).get("emp", []) if re.match(r"^[\d.]+$", x)] or [0])
-        score = 0
-        score += 3 if listings else 0
-        score += 2 if wd and wd.get("enwiki") else 0
-        score += 2 if lei in ISIN else 0
-        score += 2 if kids["direct"] + kids["ultimate"] >= 2 else 0
-        score += 2 if emp >= 250 else (1 if emp >= 50 else 0)
-        score += 1 if wd and wd.get("web") else 0
-        score += 1 if wd and wd.get("industry") else 0
-        score += 1 if wd else 0
-        # locations
-        hq_geo = wd_coord(wd) or geo.city(hq_cc, e["headquarters"]["city"]) or next((geo.city(hq_cc, x["city"]) for x in exl if x.get("city")), None)
-        if hq_geo and wd_coord(wd) is None:
-            hq_geo["from_address"] = "GLEIF headquarters address"
-        website = (wd or {}).get("web", [None])[0] if wd and wd.get("web") else None
-        name_key = (norm_name(e["name"]), hq_cc)
+        score = relevance(listings, wd, len(ISIN.get(lei, [])), kids, emp)
+        if any(i[:2] == hq_cc for i in ISIN.get(lei, [])):
+            score += 2  # issues securities in its home market (exchange-listed shares or local bonds)
+        # locations: HQ verified separately from registered office
+        wd_geo = wd_coord(wd)
+        gl_hq = geo.city(hq_cc, e["headquarters"]["city"])
+        ro = geo.city(e["registered_office"]["country"], e["registered_office"]["city"])
+        hq_check = hq_verification(wd_geo, gl_hq, ro)
+        hq = wd_geo or gl_hq
+        if hq and not wd_geo:
+            hq = dict(hq, from_address="GLEIF headquarters address")
+        names = [e["name"], (wd or {}).get("label")] + (e.get("other_names") or [])
+        website = sorted((wd or {}).get("web") or [None])[0]
         dup = None
         if wd and qids[0] in ex_qids:
             dup = "wikidata-id already in Investedia"
-        elif DUP.check([e["name"], (wd or {}).get("label")] + (e.get("other_names") or []) + [x["name"] for x in exl] + ([cv["trade_name"], cv["name"]] if cv else []), hq_cc):
-            dup = DUP.check([e["name"], (wd or {}).get("label")] + (e.get("other_names") or []) + [x["name"] for x in exl] + ([cv["trade_name"], cv["name"]] if cv else []), hq_cc)
-        elif website and norm_domain(website) in ex_domains:
-            dup = "same official domain already in Investedia"
-        independent = len([x for x in evidence if x["source"] != "GLEIF Golden Copy L1"]) > 0
-        country_ok = (e["registered_office"]["country"] == hq_cc) or bool(wd) or bool(cv)
-        if cls == "commercial" and any((x.get("industry") or "").startswith("Not Applic") for x in exl):
-            cls, why = "investment-company", "ASX industry 'Not Applicable' (listed investment vehicle)"
+        elif lei in ex_leis:
+            dup = "LEI of an existing Investedia company (via Wikidata)"
+        else:
+            dup = DUP.check(names, hq_cc) or (("same official domain already in Investedia") if website and norm_domain(website) in ex_domains else None)
         offshore_reg = e["jurisdiction"] in OFFSHORE or e["registered_office"]["country"] in OFFSHORE
-        status = "discovered"
-        if cls == "commercial" and score >= 4:
-            status = "candidate"
-            if e["validation"] == "FULLY_CORROBORATED" and independent and country_ok:
-                status = "verified"
-                if hq_geo and not dup and not offshore_reg:
-                    status = "publication_ready"
+        country_ok = (e["registered_office"]["country"] == hq_cc) or bool(wd)
+        status = decide_status(cls, score, e["validation"], publishable_second, country_ok, hq, hq_check, dup, offshore_reg)
         stats["stage_" + status] += 1
-        if dup:
-            stats["duplicate_of_existing"] += 1
+        stats["duplicate_of_existing"] += bool(dup)
         if status == "discovered" and cls == "commercial":
-            continue  # keep the output small: low-relevance commercial entities stay in the raw snapshot only
+            continue
+        label = (wd or {}).get("label")
+        name = label if label and not re.match(r"^Q\d+$", label) else display_name(e["name"])
+        industries = (wd or {}).get("industry") or []
+        sector, sector_src = sector_of(industries, e["name"])
+        rel = RR["parents"].get(lei, {})
         records.append({
-            "id": f"lei:{lei}", "name": (wd or {}).get("label") if wd and wd.get("label") and not re.match(r"^Q\d+$", wd["label"]) else display_name(e["name"]),
-            "needs": (["review: registered offshore, operating HQ elsewhere"] if offshore_reg else []),
-            "legal_name": e["name"], "iso2": hq_cc, "country": C.name(hq_cc), "group": C.group(hq_cc),
+            "id": f"lei:{lei}", "name": name, "legal_name": e["name"], "iso2": hq_cc, "country": C.name(hq_cc), "group": C.group(hq_cc),
             "class": cls, "class_reason": why, "status": status, "relevance": score, "duplicate": dup,
-            "ids": {"lei": lei, "wikidata": qids[0] if len(qids) == 1 else None, "wikidata_candidates": qids if len(qids) > 1 else None,
-                    "registry": e["registry"], "cnpj": cnpj or None, "cvm": cv["cvm_code"] if cv else None, "isin_count": len(ISIN.get(lei, []))},
-            "hq": {"city": e["headquarters"]["city"], "address_country": hq_cc, **(hq_geo or {})},
+            "tier": "A: registry + Wikidata" if wd else ("B: registry + securities-issuer mapping" if ISIN.get(lei) else None),
+            "ids": {"lei": lei, "wikidata": qids[0] if len(qids) == 1 else None, "wikidata_match": how if wd else None,
+                    "registry": e["registry"], "isin_count": len(ISIN.get(lei, []))},
+            "hq": {"city": e["headquarters"]["city"], "address_country": hq_cc, **(hq or {}), "verification": hq_check},
             "registered_office": {k: e["registered_office"][k] for k in ("city", "region", "country", "postal")},
-            "listings": listings, "website": website,
-            "industry": ((wd or {}).get("industry") or ([cv["sector"]] if cv and cv["sector"] else []) or [x["industry"] for x in exl if x.get("industry")][:1]) or None,
-            "employees": int(emp) or None, "founded": ((wd or {}).get("inception") or [e["created"]])[0] if (wd and wd.get("inception")) or e["created"] else None,
-            "relationships": {"gleif_direct_parent": RR["parents"].get(lei, {}).get("direct"), "gleif_ultimate_parent": RR["parents"].get(lei, {}).get("ultimate"),
+            "listings": listings, "website": website, "industry": industries or None, "sector": sector, "sector_source": sector_src,
+            "employees": int(emp) or None,
+            "founded": (sorted(wd["inception"])[0] if wd and wd.get("inception") else e["created"]),
+            "private": not listings and not ISIN.get(lei),
+            "relationships": {"gleif_direct_parent": rel.get("direct"), "gleif_ultimate_parent": rel.get("ultimate"),
                               "gleif_children": kids, "wikidata_parent": (wd or {}).get("parent") or None},
             "enwiki": (wd or {}).get("enwiki"),
-            "evidence": evidence,
-            "rights": {"identity": "CC0 (GLEIF, Wikidata)", "cvm": "ODbL 1.0: attribute CVM; share-alike applies to derived databases" if cv else None,
-                       "coordinates": hq_geo["source"] if hq_geo else None, "logo": "not collected (needs per-file licence and trademark review)",
-                       "description": "not generated (no AI spend)"},
-            "future": {"news_links": [], "events": [], "projects": [], "subsidiaries": []},
+            "evidence": evidence, "internal_evidence": internal,
+            "reused": reuse.get(qids[0]) if wd else None,
+            "needs": (["review: registered offshore, operating HQ elsewhere"] if offshore_reg else []) + (["review: HQ sources conflict"] if hq_check["state"] == "conflict" else []),
+            "rights": {"identity": "CC0 (GLEIF, Wikidata)", "coordinates": hq["source"] if hq else None,
+                       "logo": "reused from existing Investedia record" if wd and reuse.get(qids[0], {}).get("logo") else "not collected",
+                       "description": "reused" if wd and reuse.get(qids[0], {}).get("description") else "not generated (no AI spend)"},
+            "links": {"news": [], "events": [], "projects": [], "parent_in_directory": None, "subsidiaries_in_directory": []},
         })
-    # ---------------- second pass: official regulator / exchange records with no GLEIF match (no LEI)
-    used_names = {(norm_name(r["legal_name"]), r["iso2"]) for r in records}
-    used_cnpj = {r["ids"]["cnpj"] for r in records if r["ids"].get("cnpj")}
-    wd_cnpj = {}
-    if (W / "wd-cnpj.tsv").exists():
-        for line in (W / "wd-cnpj.tsv").read_text().splitlines()[1:]:
-            a, b = line.split("\t")
-            wd_cnpj[re.sub(r"\D", "", b)] = a.strip("<>").rsplit("/", 1)[-1]
-    official = []
-    for cnpj, cv in sorted(cvm.items()):
-        if cnpj in used_cnpj or cv["category"] != "Categoria A" or "OPERACIONAL" not in (cv["issuer_status"] or "").upper():
-            continue
-        official.append(("BR", cv["trade_name"] or cv["name"], cv["name"], cv["city"], [cv["sector"]] if cv["sector"] else None,
-                          [{"exchange": "CVM Categoria A (B3-eligible)", "ticker": None, "source": "CVM", "market": cv["market"]}],
-                          [{"source": "CVM cadastro de companhias abertas", "id": f"CNPJ {cnpj} / CVM {cv['cvm_code']}", "status": "ATIVO, fase operacional",
-                            "licence": "ODbL 1.0", "retrieved": today}], {"cnpj": cnpj, "cvm": cv["cvm_code"], "wikidata": wd_cnpj.get(cnpj)}, None))
-    for (nk, cc), xs in sorted(exch.items()):
-        if not cc or (nk, cc) in used_names or C.group(cc) not in PRIORITY_ORDER:
-            continue
-        x = xs[0]
-        official.append((cc, x["name"], x["name"], x.get("city"), [x["industry"]] if x.get("industry") else None,
-                         [{"exchange": y["exchange"], "ticker": y["ticker"], "source": "exchange directory"} for y in xs],
-                         [{"source": y["exchange"] + " issuer directory", "id": y["ticker"], "source_url": y["source_url"], "retrieved": y["checked_at"]} for y in xs],
-                         {"cnpj": None, "cvm": None, "wikidata": None}, None))
-    for cc, name, legal, city, industry, listings, evidence, ids, _ in official:
-        stats["official_only_discovered"] += 1
-        e_like = {"category": "GENERAL", "name": legal, "other_names": [name], "jurisdiction": cc, "headquarters": {"country": cc}, "registered_office": {"country": cc}}
-        cls, why = classify(e_like, None, TL, False)
-        key = (norm_name(legal), cc)
-        dup = DUP.check([legal, name], cc)
-        if ids.get("wikidata") and ids["wikidata"] in ex_qids:
-            dup = "wikidata-id already in Investedia"
-        geo_hit = geo.city(cc, city)
-        status = "discovered"
-        if cls == "commercial":
-            status = "verified"
-            if geo_hit and not dup:
-                status = "publication_ready"
-        stats["official_only_" + status] += 1
-        stats["stage_" + status] += 1
-        if dup:
-            stats["duplicate_of_existing"] += 1
-        records.append({
-            "id": ("cnpj:" + ids["cnpj"]) if ids.get("cnpj") else f"listing:{cc}:{listings[0].get('ticker') or norm_name(name)}",
-            "name": display_name(str(name)),
-            "legal_name": legal, "iso2": cc, "country": C.name(cc), "group": C.group(cc),
-            "class": cls, "class_reason": why, "status": status, "relevance": 3 + (1 if industry else 0), "duplicate": dup,
-            "ids": {"lei": None, "wikidata": ids.get("wikidata"), "cnpj": ids.get("cnpj"), "cvm": ids.get("cvm"), "registry": None, "isin_count": 0},
-            "hq": {"city": city.title() if city else None, "address_country": cc, **(geo_hit or {}), **({"from_address": "regulator/exchange record"} if geo_hit else {})},
-            "registered_office": None, "listings": listings, "website": None, "industry": industry, "employees": None, "founded": None,
-            "relationships": {}, "enwiki": None, "evidence": evidence,
-            "rights": {"identity": "official regulator/exchange record (facts)", "cvm": "ODbL 1.0: attribute CVM" if ids.get("cnpj") else None,
-                       "coordinates": geo_hit["source"] if geo_hit else None, "logo": "not collected", "description": "not generated (no AI spend)"},
-            "needs": [] if geo_hit else ["headquarters city"],
-            "future": {"news_links": [], "events": [], "projects": [], "subsidiaries": []},
-        })
-    records.sort(key=lambda r: (PRIORITY_ORDER.index(r["group"]) if r["group"] in PRIORITY_ORDER else 99, r["country"], -r["relevance"], r["name"] or ""))
-    # within-run duplicate groups (same normalised name + country across LEIs): keep the highest score as primary
+
+    # rights-held records: official registers/exchanges whose terms do not allow publication use (kept for the owner, never verified)
+    used = {(norm_name(r["legal_name"]), r["iso2"]) for r in records}
+    held = collections.Counter()
+    for cnpj, cv in cvm.items():
+        if cv["category"] == "Categoria A" and (norm_name(cv["name"]), "BR") not in used:
+            held["CVM"] += 1
+    for (nk, cc), xs in exch.items():
+        if (nk, cc) not in used:
+            held[exchange_policy_key(xs[0]["exchange"])] += 1
+    stats.update({f"held_for_rights_{k}": v for k, v in held.items()})
+
+    # within-run duplicates (same name + country across LEIs): keep the best, others related
     groups = collections.defaultdict(list)
     for r in records:
         if r["status"] in ("verified", "publication_ready"):
@@ -392,16 +379,15 @@ def build(ci: Path, out: Path):
             g.sort(key=lambda r: (-r["relevance"], r["ids"]["lei"]))
             for r in g[1:]:
                 if r["status"] == "publication_ready":
-                    stats["stage_publication_ready"] -= 1
-                    stats["stage_verified"] += 1
-                r["status"] = "verified"
-                r["duplicate"] = f"same name + country as {g[0]['ids']['lei']} (kept as related entity)"
+                    stats["stage_publication_ready"] -= 1; stats["stage_verified"] += 1
+                r["status"], r["duplicate"] = "verified", f"same name + country as {g[0]['ids']['lei']} (related entity)"
                 stats["within_run_name_duplicates"] += 1
+    records.sort(key=lambda r: (r["group"], r["country"], -r["relevance"], r["name"] or "", r["id"]))
     out.mkdir(parents=True, exist_ok=True)
-    manifest = {"schema": "investedia.company-intel-run/v1", "built": today, "stats": dict(stats), "classes": dict(classes),
-                "sources": json.loads((ci / "dl/SOURCES.json").read_text()) if (ci / "dl/SOURCES.json").exists() else None}
+    manifest = {"schema": "investedia.company-intel-run/v2", "built": today, "stats": dict(stats), "classes": dict(classes),
+                "source_policy": SOURCE_POLICY, "wikidata_items_linked": len(linked_qids)}
     dump_json(manifest, out / "run-manifest.json")
-    dump_json({"schema": "investedia.company-intel/v1", "companies": records}, out / "companies-intel.json", compact=True)
+    dump_json({"schema": "investedia.company-intel/v2", "companies": records}, out / "companies-intel.json", compact=True)
     return manifest
 
 
@@ -411,8 +397,7 @@ def main():
     ap.add_argument("out", type=Path)
     a = ap.parse_args()
     m = build(a.ci, a.out)
-    print(json.dumps(m["stats"], indent=1))
-    print(json.dumps(m["classes"], indent=1))
+    print(json.dumps(m["stats"], indent=1, sort_keys=True))
 
 
 if __name__ == "__main__":

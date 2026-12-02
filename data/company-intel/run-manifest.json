@@ -1,36 +1,92 @@
 {
  "built": "2026-12-02",
  "classes": {
-  "branch": 226,
-  "central-bank": 51,
-  "commercial": 161236,
-  "education": 178,
-  "financing-vehicle": 7220,
-  "fund": 25544,
-  "government": 1937,
-  "international-org": 26,
-  "investment-company": 3364,
-  "non-commercial": 31,
-  "nonprofit": 460,
-  "offshore-vehicle": 21457,
-  "pension-or-foundation": 3699,
-  "public-institution": 66,
-  "sole-proprietor": 2884
+  "branch": 325,
+  "central-bank": 94,
+  "commercial": 424097,
+  "education": 845,
+  "financing-vehicle": 13723,
+  "fund": 41981,
+  "government": 2189,
+  "international-org": 29,
+  "investment-company": 3763,
+  "non-commercial": 33,
+  "nonprofit": 1024,
+  "offshore-vehicle": 21419,
+  "pension-or-foundation": 5428,
+  "public-institution": 1918,
+  "sole-proprietor": 77489
  },
- "schema": "investedia.company-intel-run/v1",
- "sources": null,
+ "schema": "investedia.company-intel-run/v2",
+ "source_policy": {
+  "ASX": {
+   "licence": "site terms",
+   "note": "commercial use needs ASX written consent",
+   "publication_evidence": false
+  },
+  "BRVM": {
+   "licence": "site terms",
+   "note": "reproduction needs written authorisation",
+   "publication_evidence": false
+  },
+  "Borsa Istanbul / KAP": {
+   "licence": "site terms",
+   "note": "information purposes only; KAP terms not determined",
+   "publication_evidence": false
+  },
+  "CVM": {
+   "licence": "ODbL 1.0 + CVM portal terms",
+   "note": "a published directory built from CVM records is a Derivative Database: ODbL 4.4 share-alike + 4.6 offer. Held until the owner decides",
+   "publication_evidence": false
+  },
+  "GLEIF": {
+   "licence": "CC0 1.0",
+   "note": "Golden Copy L1/L2 and ISIN mapping",
+   "publication_evidence": true
+  },
+  "GSE Ghana": {
+   "licence": "not determined",
+   "note": "terms PDF unreadable",
+   "publication_evidence": false
+  },
+  "GeoNames": {
+   "licence": "CC BY 4.0",
+   "note": "city coordinates; attribution required",
+   "publication_evidence": true
+  },
+  "NGX": {
+   "licence": "site terms",
+   "note": "republication prohibited without written permission",
+   "publication_evidence": false
+  },
+  "NSE Kenya": {
+   "licence": "not determined",
+   "note": "terms not found",
+   "publication_evidence": false
+  },
+  "Wikidata": {
+   "licence": "CC0 1.0",
+   "note": "structured data only (not images, not Wikipedia text)",
+   "publication_evidence": true
+  }
+ },
  "stats": {
-  "discovered_commercial": 161236,
-  "discovered_total": 228379,
-  "duplicate_of_existing": 2338,
-  "official_only_discovered": 2694,
-  "official_only_publication_ready": 446,
-  "official_only_verified": 1904,
-  "skipped_hq_outside_priority": 19008,
-  "stage_candidate": 423,
-  "stage_discovered": 225673,
-  "stage_publication_ready": 2369,
-  "stage_verified": 2436,
-  "within_run_name_duplicates": 78
- }
+  "discovered_commercial": 424097,
+  "discovered_total": 594357,
+  "duplicate_of_existing": 4450,
+  "held_for_rights_ASX": 1825,
+  "held_for_rights_BRVM": 48,
+  "held_for_rights_Borsa Istanbul / KAP": 194,
+  "held_for_rights_CVM": 421,
+  "held_for_rights_GSE Ghana": 33,
+  "held_for_rights_NGX": 88,
+  "held_for_rights_NSE Kenya": 61,
+  "skipped_outside_target": 20522,
+  "stage_candidate": 189,
+  "stage_discovered": 586164,
+  "stage_publication_ready": 6274,
+  "stage_verified": 1730,
+  "within_run_name_duplicates": 761
+ },
+ "wikidata_items_linked": 17192
 }
