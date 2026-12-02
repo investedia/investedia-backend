@@ -9,7 +9,9 @@ import json
 from pathlib import Path
 import re
 import sqlite3
+from urllib.error import HTTPError, URLError
 from urllib.parse import urlsplit
+from urllib.request import HTTPRedirectHandler, Request, build_opener
 
 from historical_draft_validation import prepare_evidence, render_drafts
 from historical_wdi_intake import archive_rows, load_series, search
@@ -185,10 +187,71 @@ def intake_packet(db, args):
                    (key, json.dumps(article, ensure_ascii=False), state))
 
 
+class SourceRedirects(HTTPRedirectHandler):
+    def __init__(self, hosts):
+        self.hosts = hosts
+
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        address = urlsplit(newurl)
+        if address.scheme != "https" or address.hostname not in self.hosts or address.username:
+            raise HTTPError(req.full_url, code, "Redirect outside allowed source hosts", headers, fp)
+        return super().redirect_request(req, fp, code, msg, headers, newurl)
+
+
+def fetch_sources(db, args):
+    hosts = set(args.host)
+    opener = build_opener(SourceRedirects(hosts))
+    args.cache.mkdir(parents=True, exist_ok=True)
+    previous = db.execute("SELECT url, result FROM source_fetches").fetchall()
+    blocked = {"connection_denied", "connection_error", "http_401", "http_403", "http_429"}
+    done = {url for url, result in previous if not args.retry_blocked or result not in blocked}
+    paused = {urlsplit(url).hostname for url, result in previous
+              if not args.retry_blocked and result in blocked}
+    attempted = 0
+    size_limit = 5 * 1024 * 1024
+    leads = db.execute("SELECT payload FROM queue WHERE state='primary_check' ORDER BY id").fetchall()
+    for (payload,) in leads:
+        for url in json.loads(payload)["candidate_source_urls"]:
+            address = urlsplit(url)
+            host = address.hostname
+            if (address.scheme != "https" or host not in hosts or host in paused or url in done):
+                continue
+            if attempted >= args.limit:
+                return
+            attempted += 1
+            checksum = None
+            try:
+                request = Request(url, headers={"User-Agent": "Investedia Historical Source Review"})
+                with opener.open(request, timeout=8) as response:
+                    content = response.read(size_limit + 1)
+                if len(content) > size_limit:
+                    result = "size_limit"
+                else:
+                    checksum = hashlib.sha256(content).hexdigest()
+                    (args.cache / checksum).write_bytes(content)
+                    result = "captured"
+            except HTTPError as exc:
+                result = f"http_{exc.code}"
+                if exc.code in {401, 403, 429}:
+                    paused.add(host)
+            except (URLError, TimeoutError) as exc:
+                result = "connection_denied" if "403" in str(exc) else "connection_error"
+                paused.add(host)
+            db.execute("""INSERT INTO source_fetches VALUES (?, ?, ?)
+                          ON CONFLICT(url) DO UPDATE SET result=excluded.result, sha256=excluded.sha256""",
+                       (url, result, checksum))
+            db.commit()
+            done.add(url)
+            print(f"{host}: {result}")
+
+
 def initialize(db):
     db.execute("""CREATE TABLE IF NOT EXISTS queue (
         id TEXT PRIMARY KEY, payload TEXT NOT NULL, state TEXT NOT NULL,
         review_reason TEXT
+    )""")
+    db.execute("""CREATE TABLE IF NOT EXISTS source_fetches (
+        url TEXT PRIMARY KEY, result TEXT NOT NULL, sha256 TEXT
     )""")
 
 
@@ -260,6 +323,11 @@ def main():
     packet = commands.add_parser("intake-verified")
     packet.add_argument("--archive", required=True, type=Path)
     packet.add_argument("--packet", required=True, type=Path)
+    fetch = commands.add_parser("fetch-sources")
+    fetch.add_argument("--host", action="append", required=True)
+    fetch.add_argument("--cache", type=Path, required=True)
+    fetch.add_argument("--limit", type=int, default=20)
+    fetch.add_argument("--retry-blocked", action="store_true")
     commands.add_parser("review").add_argument("decisions", type=Path)
     export = commands.add_parser("export")
     export.add_argument("--output", type=Path, required=True)
@@ -274,6 +342,8 @@ def main():
             discover_projects(db, args)
         elif args.command == "intake-verified":
             intake_packet(db, args)
+        elif args.command == "fetch-sources":
+            fetch_sources(db, args)
         elif args.command == "review":
             review(db, args.decisions)
         elif args.command == "export":
@@ -285,6 +355,8 @@ def main():
         else:
             for state, count in db.execute("SELECT state, COUNT(*) FROM queue GROUP BY state ORDER BY state"):
                 print(f"{state}: {count}")
+            for result, count in db.execute("SELECT result, COUNT(*) FROM source_fetches GROUP BY result"):
+                print(f"source_fetch {result}: {count}")
 
 
 if __name__ == "__main__":
