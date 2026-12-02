@@ -33,3 +33,13 @@ jobs:
           ch = ', '.join(f"{c['service']}{' (paused)' if c['paused'] else ''}{' (disconnected)' if c['disconnected'] else ''}" for c in d['channels']) or 'none'
           print(f"::notice title=Buffer connected::organizations={d['organizations']} channels={len(d['channels'])} [{ch}] rate={d['rate_limit']}")
           P
+      - name: End-to-end demo (one Buffer *draft*, only when the commit message asks)
+        if: contains(github.event.head_commit.message, '[buffer-draft-demo]')
+        env:
+          INVESTEDIA_BUFFER: ${{ secrets.INVESTEDIA_BUFFER }}
+          FRONTEND_TOKEN: ${{ secrets.FRONTEND_PUSH_TOKEN }}
+          SOCIAL_DATA_DIR: ${{ github.workspace }}/frontend/assets/globe
+        run: |
+          git clone -q --depth 1 "https://x-access-token:${FRONTEND_TOKEN}@github.com/investedia/investedia-frontend.git" frontend
+          python -m social.e2e_demo > e2e.txt 2>&1 || { echo "::error title=E2E::$(tail -c 400 e2e.txt | tr '\n' ' ')"; exit 1; }
+          echo "::notice title=E2E demo::$(tail -c 600 e2e.txt | tr '\n' ' ')"
