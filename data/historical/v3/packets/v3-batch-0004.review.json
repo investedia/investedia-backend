@@ -1,7 +1,7 @@
 {
  "packet": "v3-batch-0004.jsonl.gz",
- "packet_sha256": "79d6656a890b348169710f0dff00e3f18563c83eaec0bf23b645fa08fbc51204",
- "records": 98,
+ "packet_sha256": "6552a336e236658bd67ae96824b00f32d203a52f6188af2004930bb4c386a5c2",
+ "records": 97,
  "prompt_version": "historical-v3.2",
  "event_ids": [
   "pink-dubai-crude-2007-11",
@@ -100,8 +100,7 @@
   "pink-silver-2001-07",
   "pink-dubai-crude-2009-05",
   "pink-sugar-2002-02",
-  "pink-aus-coal-2017-05",
-  "wdi-stress-EG-2003"
+  "pink-aus-coal-2017-05"
  ],
  "themes": {
   "commodities": 51,
@@ -142,16 +141,16 @@
  "all_eligible_after_dedupe": true,
  "review": "Production packet: eligible after deduplication; machine checks plus editorial sample.",
  "estimate": {
-  "records": 98,
-  "expected_input_tokens": 49398,
-  "expected_output_tokens": 41160,
+  "records": 97,
+  "expected_input_tokens": 48884,
+  "expected_output_tokens": 40740,
   "gpt-4.1-nano": {
-   "expected_usd": 0.021404,
-   "ceiling_microusd": 55054
+   "expected_usd": 0.021184,
+   "ceiling_microusd": 54488
   },
   "gpt-4.1-mini": {
-   "expected_usd": 0.085615,
-   "ceiling_microusd": 220214
+   "expected_usd": 0.084738,
+   "ceiling_microusd": 217950
   }
  }
 }

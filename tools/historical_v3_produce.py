@@ -118,6 +118,8 @@ def ingest(packet, drafts_path=None, review_path=None, writer="claude", model="c
     if not scr or time.time() - scr["epoch"] > MAX_AGE:
         raise SystemExit("run `screen` first (registry older than 6 h or missing)")
     drafts = {d["event_id"]: d for d in read_jsonl(drafts_path)} if drafts_path else {}
+    stale = set(json.loads((V3 / "stale-drafts.json").read_text())) if (V3 / "stale-drafts.json").exists() else set()
+    drafts = {k: v for k, v in drafts.items() if k not in stale}  # evidence changed after the draft was written
     if drafts_path:  # keep the drafts with the packet for reproducibility
         write_jsonl(V3 / "drafts" / f"{packet}.jsonl.gz", sorted(drafts.values(), key=lambda d: d["event_id"]))
     review = {r["event_id"]: r for r in read_jsonl(review_path)} if review_path else {}

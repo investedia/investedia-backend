@@ -24,10 +24,14 @@ EURO_CHANGEOVER = {"GR": 2001, "SI": 2007, "CY": 2008, "MT": 2008, "SK": 2009, "
                    "LT": 2015, "HR": 2023}
 
 
+# Official-rate resets and unifications that WDI records as annual "moves" (editorial review, Dec 2026).
+OFFICIAL_RATE_BREAKS = {("EG", 2003), ("VE", 2010), ("LB", 2023), ("LB", 2024)}
+
+
 def regime_break(iso2, year, depreciation, cpi):
     """True when an annual FX change is a unit or regime change rather than a market move:
     euro changeover years, and moves above 100% with inflation under 25% (e.g. Myanmar 2012)."""
-    if EURO_CHANGEOVER.get(iso2) in (year, year + 1):
+    if EURO_CHANGEOVER.get(iso2) in (year, year + 1) or (iso2, year) in OFFICIAL_RATE_BREAKS:
         return True
     return depreciation is not None and depreciation > 1.0 and (cpi is None or cpi < 25)
 
@@ -88,7 +92,8 @@ def build_country(wdi, info, start, end):
                                f"Real GDP {'contracted' if gdp < 0 else 'grew'} by {abs(gdp):.1f}% in {year}."),
                               cite(GDP), "context"))
         if lead != "inflation" and cpi is not None:
-            facts.append(fact("FC", f"Consumer prices {'rose' if cpi >= 0 else 'fell'} {abs(cpi):.1f}% in {year}.",
+            facts.append(fact("FC", (f"Consumer prices were unchanged, at 0.0% inflation, in {year}." if round(cpi, 1) == 0 else
+                               f"Consumer prices {'rose' if cpi >= 0 else 'fell'} {abs(cpi):.1f}% in {year}."),
                               cite(CPI), "context"))
         n = 2
         prior = [(y, wdi.get(GDP, iso2, y)) for y in (year - 2, year - 1)]

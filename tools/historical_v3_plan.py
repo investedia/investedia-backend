@@ -105,13 +105,48 @@ def estimate(rows):
     return result
 
 
+def refresh(candidate_files, prefix):
+    """Replace packet records whose evidence changed in regenerated candidates (same event_id);
+    drop records the adapter no longer emits. Rewrites packet SHA-256 in the manifests."""
+    new = {r["event_id"]: r for f in candidate_files for r in read_jsonl(f)}
+    changed, dropped = [], []
+    for path in sorted((V3 / "packets").glob("*.jsonl.gz")):
+        rows, out = read_jsonl(path), []
+        for r in rows:
+            e = r["event_id"]
+            if not e.startswith(prefix):
+                out.append(r)
+            elif e not in new:
+                dropped.append(e)
+            else:
+                n = new[e]
+                if n["facts"] != r["facts"] or n["headline_seed"] != r["headline_seed"]:
+                    changed.append(e)
+                    r = dict(n, status=r.get("status", "eligible"), dedupe=r.get("dedupe"))
+                out.append(r)
+        if out != rows:
+            write_jsonl(path, out)
+            manifest = path.with_name(path.name.replace(".jsonl.gz", ".review.json"))
+            m = json.loads(manifest.read_text())
+            m.update(packet_sha256=sha256(path), records=len(out), event_ids=[r["event_id"] for r in out],
+                     estimate=estimate(out))
+            manifest.write_text(json.dumps(m, indent=1) + "\n")
+    return changed, dropped
+
+
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("command", choices=["pilot", "packets", "estimate"])
+    parser.add_argument("command", choices=["pilot", "packets", "estimate", "refresh"])
     parser.add_argument("--size", type=int, default=100)
     parser.add_argument("--limit", type=int, default=0, help="max packets to write (0 = all)")
     parser.add_argument("--extra", default="", help="pilot only: extra comparison records (e.g. PR #370 sample)")
+    parser.add_argument("--files", nargs="*", default=[])
+    parser.add_argument("--prefix", default="wdi-stress-")
     args = parser.parse_args()
+    if args.command == "refresh":
+        changed, dropped = refresh(args.files, args.prefix)
+        print(json.dumps({"changed": changed, "dropped": dropped}))
+        return
     rows = eligible()
     if args.command == "pilot":
         extra = read_jsonl(args.extra) if args.extra else []
