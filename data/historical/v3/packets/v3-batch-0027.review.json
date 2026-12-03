@@ -1,7 +1,7 @@
 {
  "packet": "v3-batch-0027.jsonl.gz",
- "packet_sha256": "c3557dd12e172cc3fec6553d0d37b9ad1bbbe829461abc40562d51927d4fbc52",
- "records": 100,
+ "packet_sha256": "3592988ab6cb712057579f0aaeef52a99631f58971c257b8089eee5062ccfa4a",
+ "records": 99,
  "prompt_version": "historical-v3.2",
  "event_ids": [
   "pink-dap-2020-01",
@@ -42,7 +42,6 @@
   "pink-tin-2012-01",
   "pink-sugar-us-2021-10",
   "pink-fish-meal-2012-02",
-  "pink-wheat-srw-2021-11",
   "pink-banana-eu-2012-02",
   "pink-wheat-srw-2022-02",
   "pink-tin-2012-02",
@@ -129,16 +128,16 @@
  "all_eligible_after_dedupe": true,
  "review": "Production packet: eligible after deduplication; machine checks plus editorial sample.",
  "estimate": {
-  "records": 100,
-  "expected_input_tokens": 51990,
-  "expected_output_tokens": 42000,
+  "records": 99,
+  "expected_input_tokens": 51484,
+  "expected_output_tokens": 41580,
   "gpt-4.1-nano": {
-   "expected_usd": 0.021999,
-   "ceiling_microusd": 56812
+   "expected_usd": 0.02178,
+   "ceiling_microusd": 56249
   },
   "gpt-4.1-mini": {
-   "expected_usd": 0.087996,
-   "ceiling_microusd": 227247
+   "expected_usd": 0.087122,
+   "ceiling_microusd": 224996
   }
  }
 }

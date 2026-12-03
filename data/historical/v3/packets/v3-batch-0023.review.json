@@ -1,6 +1,6 @@
 {
  "packet": "v3-batch-0023.jsonl.gz",
- "packet_sha256": "1b78a9c79569f330fc4bebc49dcebf9cd7be90708aeb1ccb9ee9b57e224577f7",
+ "packet_sha256": "06ea688d38bb0afc7d6985934ceab8f5bb3c2d0dd3c5f7778d2748e6d7e65260",
  "records": 100,
  "prompt_version": "historical-v3.2",
  "event_ids": [
@@ -132,11 +132,11 @@
   "expected_output_tokens": 42000,
   "gpt-4.1-nano": {
    "expected_usd": 0.021977,
-   "ceiling_microusd": 56721
+   "ceiling_microusd": 56722
   },
   "gpt-4.1-mini": {
    "expected_usd": 0.087908,
-   "ceiling_microusd": 226884
+   "ceiling_microusd": 226886
   }
  }
 }

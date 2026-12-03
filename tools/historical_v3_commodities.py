@@ -140,6 +140,13 @@ def episodes(points, start, end, first_usable=None):
     return found
 
 
+def shift_month(stamp, months):
+    """'2008-06' shifted by n months (stamps may carry a day suffix, which is dropped)."""
+    y, m = int(stamp[:4]), int(stamp[5:7])
+    total = y * 12 + (m - 1) + months
+    return f"{total // 12:04d}-{total % 12 + 1:02d}"
+
+
 def build(name, points, start, end, *, pink_source):
     label, unit, iso2, place, asset, first_usable = SERIES[name]
     out = []
@@ -148,6 +155,8 @@ def build(name, points, start, end, *, pink_source):
         if stamp in SPEC_BREAKS.get(name, ()):
             continue
         prev_stamp, prev = series[i - 1]
+        if prev_stamp[:7] != shift_month(stamp, -1):
+            continue  # gap in the series: the "monthly" change would span several months
         direction = "rose" if change > 0 else "fell"
         facts = [fact("F1", f"The World Bank's monthly commodity price data put the average price of {label} at "
                             f"{money(value)} {unit} in {month_label(stamp)}, compared with {money(prev)} in "
@@ -160,8 +169,9 @@ def build(name, points, start, end, *, pink_source):
             text = (f"It was the {word} monthly average since {month_label(target[-1])}." if target
                     else f"It was the {word} monthly average in the series, which starts in {series[0][0][:4]}.")
             facts.append(fact(f"F{n}", text, "S1", "context")); n += 1
-        if i >= 12:
-            year_ago_stamp, year_ago = series[i - 12]
+        by_month = {st[:7]: (st, v) for st, v in series[:i]}
+        if shift_month(stamp, -12) in by_month:
+            year_ago_stamp, year_ago = by_month[shift_month(stamp, -12)]
             facts.append(fact(f"F{n}", f"A year earlier, in {month_label(year_ago_stamp)}, the average was "
                                        f"{money(year_ago)}, so prices had moved {(value / year_ago - 1) * 100:+.1f}% "
                                        f"over twelve months.", "S1", "context")); n += 1

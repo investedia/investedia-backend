@@ -1,7 +1,7 @@
 {
  "packet": "v3-batch-0022.jsonl.gz",
- "packet_sha256": "2157c3b66fa17b14db375a7aeda069325957a16bbacd507cd6798c84cc3281da",
- "records": 100,
+ "packet_sha256": "b0161afdd063376991500a4572851b698036e4af90a437117636a9a1517c3f00",
+ "records": 98,
  "prompt_version": "historical-v3.2",
  "event_ids": [
   "pink-tsp-2004-11",
@@ -78,7 +78,6 @@
   "pink-lead-2004-02",
   "pink-sugar-us-2006-12",
   "pink-phosphate-2022-04",
-  "pink-rice-vn-2008-06",
   "pink-soybean-meal-2004-03",
   "pink-dap-2007-01",
   "pink-phosphate-2022-06",
@@ -101,7 +100,6 @@
   "pink-rice-vn-2008-10",
   "pink-soybean-meal-2004-05",
   "pink-sorghum-2007-04",
-  "pink-phosphate-2023-12",
   "pink-coconut-oil-2008-10",
   "pink-soybean-meal-2004-06"
  ],
@@ -134,16 +132,16 @@
  "all_eligible_after_dedupe": true,
  "review": "Production packet: eligible after deduplication; machine checks plus editorial sample.",
  "estimate": {
-  "records": 100,
-  "expected_input_tokens": 51954,
-  "expected_output_tokens": 42000,
+  "records": 98,
+  "expected_input_tokens": 50954,
+  "expected_output_tokens": 41160,
   "gpt-4.1-nano": {
-   "expected_usd": 0.021995,
-   "ceiling_microusd": 56798
+   "expected_usd": 0.021559,
+   "ceiling_microusd": 55677
   },
   "gpt-4.1-mini": {
-   "expected_usd": 0.087982,
-   "ceiling_microusd": 227190
+   "expected_usd": 0.086238,
+   "ceiling_microusd": 222707
   }
  }
 }
