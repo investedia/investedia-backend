@@ -57,7 +57,7 @@ def build(reg: Path, facilities: Path, wb: Path, out: Path) -> dict:
         buckets[bucket(g["group_id"])][g["group_id"]] = {
             "parent": g.get("parent"), "presence": g.get("presence"), "countries": g.get("countries"), "roles": g.get("roles"),
             "children": dict(tree),
-            "members": {m["id"]: {"n": m["name"], "r": m["role"], "o": m["office"]["type"], "cc": m["iso2"],
+            "members": {m["id"]: {"n": m["name"], "r": m["role"], "o": m["office"]["type"], "s": m["significance"]["level"], "cc": m["iso2"],
                                   "city": m["hq"].get("city"), "la": m["hq"].get("lat"), "lo": m["hq"].get("lon")} for m in members}}
     for b, rows in buckets.items():
         dump({"schema": "investedia.company-group-trees/v1", "bucket": b, "groups": rows}, out / "groups" / f"{b}.json")
@@ -67,7 +67,8 @@ def build(reg: Path, facilities: Path, wb: Path, out: Path) -> dict:
     for f in fd["facilities"]:
         if f["iso2"]:
             fac[f["iso2"]]["power_plants"].append([f["id"], f["name"], f["fuel"], f["capacity_mw"], f["commissioned"], f["la"], f["lo"],
-                                                   [c["id"] for c in f["owner_candidates"]]])
+                                                   f.get("status", "reported_operating"), f.get("status_display"),
+                                                   [o["id"] for o in f.get("owners_verified") or []]])
     wd = json.load(open(wb)) if wb.exists() else {"programmes": []}
     for p in wd["programmes"]:
         if p.get("iso2"):
@@ -75,7 +76,9 @@ def build(reg: Path, facilities: Path, wb: Path, out: Path) -> dict:
                                                     (p.get("source") or {}).get("url")])
     for cc, v in fac.items():
         dump({"schema": "investedia.country-facilities/v1", "iso2": cc,
-              "power_plants_fields": ["id", "name", "fuel", "mw", "commissioned", "lat", "lon", "owner_candidates_unverified"],
+              "power_plants_fields": ["id", "name", "fuel", "mw", "commissioned", "lat", "lon", "status", "status_display",
+                                      "owners_verified_by_id"],
+              "note": "unverified owner-name candidates are not shipped to the frontend",
               "wb_programmes_fields": ["id", "name", "type", "status", "approved", "commitment_usd", "url"],
               "attribution": [fd.get("attribution"), wd.get("attribution")], **v}, out / "facilities" / f"{cc}.json")
     per_cc = collections.Counter(e["iso2"] for e in ents)

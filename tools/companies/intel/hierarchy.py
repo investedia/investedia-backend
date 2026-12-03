@@ -105,6 +105,25 @@ OFFICE = {"parent": "global_headquarters", "independent": "global_headquarters",
           "operating_subsidiary": "subsidiary_headquarters", "local_entity": "subsidiary_headquarters", "branch": "branch"}
 
 
+def significance(r: dict, role: str) -> tuple[str, str]:
+    """Economic significance from recorded facts only (no revenue data is used or guessed)."""
+    kids = ((r.get("relationships") or {}).get("gleif_children") or {}).get("direct", 0)
+    emp = 0
+    try:
+        emp = int(float(r.get("employees") or 0))
+    except (TypeError, ValueError):
+        pass
+    listed = bool(r.get("listings")) or (r.get("ownership") or "").startswith("listed")
+    home_isin = (r.get("ids") or {}).get("isin_count", 0) > 0 and (r.get("tier") or "").startswith("B")
+    if listed or emp >= 1000 or r.get("enwiki") or (role == "parent" and kids >= 5):
+        why = "listed" if listed else f"{emp} employees" if emp >= 1000 else "Wikipedia article" if r.get("enwiki") else f"parent of {kids} subsidiaries"
+        return "major", why
+    if role in ("parent", "regional_hq", "independent", "operating_subsidiary") or emp >= 250 or kids >= 1 or home_isin \
+            or (r.get("ids") or {}).get("wikidata"):
+        return "operating", "own subsidiaries, Wikidata item, securities issuer or operating role"
+    return "minor_subsidiary", "local unit of a group without further signals"
+
+
 def _city_eq(a: str | None, b: str | None) -> bool:
     import difflib
     import unicodedata
@@ -191,7 +210,8 @@ def build(ci: Path, batches: list[Path], out: Path) -> dict:
                "iso2": r["iso2"], "country": r.get("country"), "region": r.get("group"),
                "hq": {k: hq.get(k) for k in ("city", "lat", "lon", "precision", "source")},
                "registered_office": r.get("registered_office"),
-               "office": office_of(role, l1.get((r.get("ids") or {}).get("lei"))), "group_id": group_id, "relationship": relationship,
+               "office": office_of(role, l1.get((r.get("ids") or {}).get("lei"))),
+               "significance": dict(zip(("level", "reason"), significance(r, role))), "group_id": group_id, "relationship": relationship,
                "sector": r.get("sector"), "sector_source": r.get("sector_source"),
                "ids": {"lei": (r.get("ids") or {}).get("lei"), "wikidata": (r.get("ids") or {}).get("wikidata")},
                "projects": (r.get("links") or {}).get("projects") or [],
@@ -293,7 +313,8 @@ def build(ci: Path, batches: list[Path], out: Path) -> dict:
         ms = members[g["group_id"]]
         coll = collections.Counter(e["iso2"] for e in ms if e["globe"] == "collapsed")
         globe.append({"g": g["group_id"], "p": (g["parent"] or {}).get("name"), "pi": (g["parent"] or {}).get("investedia_id"),
-                      "m": [[e["id"], e["name"], e["role"], e["hq"]["lat"], e["hq"]["lon"], e["iso2"]] for e in ms if e["globe"] == "point"],
+                      "m": [[e["id"], e["name"], e["role"], e["hq"]["lat"], e["hq"]["lon"], e["iso2"], e["significance"]["level"][0]]
+                            for e in ms if e["globe"] == "point"],
                       "c": [[cc, n] for cc, n in sorted(coll.items())]})
     json.dump({"schema": "investedia.globe-groups/v1", "groups": globe}, open(out / "globe-groups.json", "w"), ensure_ascii=False,
               separators=(",", ":"))
@@ -305,7 +326,7 @@ def build(ci: Path, batches: list[Path], out: Path) -> dict:
     by_cc = collections.defaultdict(list)
     for e in entities:
         by_cc[e["iso2"]].append({k: e[k] for k in ("id", "name", "legal_name", "role", "hq", "group_id", "relationship", "sector",
-                                                    "sector_source", "description", "projects", "ids", "logo", "office")} | (
+                                                    "sector_source", "description", "projects", "ids", "logo", "office", "significance")} | (
                                                     {"group_logo": e["group_logo"]} if e.get("group_logo") else {}))
     for cc, rows_cc in by_cc.items():
         json.dump({"schema": "investedia.company-profiles/v1", "iso2": cc, "count": len(rows_cc), "profiles": rows_cc},
@@ -317,6 +338,7 @@ def build(ci: Path, batches: list[Path], out: Path) -> dict:
                "sector_inherited": sum(1 for e in entities if "inherited" in (e["sector_source"] or "")),
                "logos_licensed": sum(1 for e in entities if e.get("logo")),
                "group_logos": sum(1 for e in entities if e.get("group_logo")),
+               "significance": dict(collections.Counter(e["significance"]["level"] for e in entities)),
                "offices": dict(collections.Counter(e["office"]["type"] for e in entities)),
                "registered_office_elsewhere": sum(1 for e in entities if e["office"].get("registered_office_only")),
                "description_sourced": sum(1 for e in entities if "registry facts" not in e["description"]["source"]),
