@@ -67,6 +67,13 @@ on:
         description: 'Claude spending cap for this run in US dollars (the run stops before passing it)'
         default: '3'
         required: true
+      packet:
+        description: 'Historical v3 only: packet name under data/historical/v3/packets (e.g. v3-compare-001, v3-batch-0001)'
+        default: ''
+      chain:
+        description: 'Historical v3 automatic batches only: start the next packet when this one passes its gates'
+        type: boolean
+        default: false
 permissions:
   contents: read
   actions: read
@@ -180,6 +187,108 @@ jobs:
           name: historical-evidence-review
           path: ${{ runner.temp }}/historical-evidence-review/
           retention-days: 14
+  historical-v3:
+    # Azure-written historical articles from reviewed evidence packets (Claude, 3 Dec 2026).
+    # Review artifact only: no ingestion, no publication. Every run reserves its ceiling on the
+    # dedicated ledger first: V3_COMPARE uses a named allocation the owner granted with
+    # /admin/authorize; V3_AUTO uses the owner-installed automatic policy and its separate token.
+    if: (inputs.confirm == 'V3_COMPARE' || inputs.confirm == 'V3_AUTO') && inputs.dry_run && inputs.writer == 'azure-openai' && inputs.azure_model == inputs.azure_deployment && (inputs.azure_model == 'gpt-4.1-nano' || inputs.azure_model == 'gpt-4.1-mini') && github.ref == 'refs/heads/claude/intelligent-maxwell-olydby'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: read
+      actions: write
+    concurrency:
+      group: historical-v3
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Reserve the packet ceiling and generate review drafts
+        env:
+          MODE: ${{ inputs.confirm }}
+          MODEL: ${{ inputs.azure_model }}
+          PACKET: ${{ inputs.packet }}
+          MAX_USD: ${{ inputs.max_usd }}
+          LEDGER_URL: ${{ vars.AZURE_BUDGET_LEDGER_URL }}
+          PILOT_TOKEN: ${{ secrets.AZURE_LEDGER_PILOT }}
+          AUTOMATION_TOKEN: ${{ secrets.AZURE_LEDGER_AUTOMATION }}
+          AZURE_OPENAI_ENDPOINT: ${{ secrets.AZURE_OPENAI_ENDPOINT }}
+          AZURE_OPENAI_API_KEY: ${{ secrets.AZURE_OPENAI_API_KEY }}
+        run: |
+          set -euo pipefail
+          [[ "$PACKET" =~ ^v3-(compare-[0-9]{3}|batch-[0-9]{4})$ ]] || { echo "::error::Invalid packet name"; exit 1; }
+          [[ "${LEDGER_URL%/}" == https://investedia-azure-budget-ledger.adonaykabeya10.workers.dev ]]
+          [[ "${AZURE_OPENAI_ENDPOINT%/}" == https://investedia-openai-resource.openai.azure.com ]]
+          packet="data/historical/v3/packets/$PACKET.jsonl.gz"; review="data/historical/v3/packets/$PACKET.review.json"
+          [[ -f "$packet" && -f "$review" ]]
+          [[ "$(sha256sum "$packet" | cut -d' ' -f1)" == "$(jq -r .packet_sha256 "$review")" ]] || { echo "::error::Packet does not match its review"; exit 1; }
+          [[ "$(jq -r .all_eligible_after_dedupe "$review")" == true ]]
+          ceiling="$(jq -r --arg m "$MODEL" '.estimate[$m].ceiling_microusd' "$review")"
+          cap="$(python3 -c "import decimal,sys; print(int(decimal.Decimal(sys.argv[1]) * 1000000))" "$MAX_USD")"
+          (( ceiling > 0 && ceiling <= cap )) || { echo "::error::Packet ceiling $ceiling micro-USD exceeds max_usd"; exit 1; }
+          run="$GITHUB_REPOSITORY/$GITHUB_RUN_ID/$GITHUB_RUN_ATTEMPT"
+          export HISTORICAL_V3_RESERVATION="$(mktemp)" HISTORICAL_V3_OUTPUT="$RUNNER_TEMP/historical-v3"
+          export HISTORICAL_V3_MODEL="$MODEL" HISTORICAL_V3_MICROUSD="$ceiling" HISTORICAL_V3_PACKET="$packet"
+          if [[ "$MODE" == V3_COMPARE ]]; then
+            token="$PILOT_TOKEN"; route=reserve; done_route=complete
+            payload="$(jq -cn --arg run "$run" --arg a "historical-v3-$PACKET-${MODEL#gpt-4.1-}" --argjson c "$ceiling" '{run:$run,microusd:$c,allocation:$a}')"
+          else
+            token="$AUTOMATION_TOKEN"; route=automatic/reserve; done_route=automatic/complete
+            payload="$(jq -cn --arg run "$run" --argjson c "$ceiling" --arg m "$MODEL" --arg e "$(jq -r .packet_sha256 "$review")" \
+              --arg r "$(sha256sum "$review" | cut -d' ' -f1)" '{run:$run,microusd:$c,model:$m,evidence_sha256:$e,packet_review_sha256:$r}')"
+          fi
+          [[ -n "$token" && -n "$AZURE_OPENAI_API_KEY" ]]
+          status="$(curl --silent --show-error --user-agent 'Investedia-Historical-V3/1.0' --max-time 30 --proto '=https' \
+              --output "$HISTORICAL_V3_RESERVATION" --write-out '%{http_code}' --header "Authorization: Bearer $token" \
+              --header 'Content-Type: application/json' --data-binary "$payload" "${LEDGER_URL%/}/$route")"
+          if [[ "$status" != 201 ]]; then
+            echo "::error::Ledger refused the reservation (HTTP $status): $(jq -c '{error}' "$HISTORICAL_V3_RESERVATION" 2>/dev/null)"
+            exit 1
+          fi
+          generation_status=0
+          (cd tools && python historical_v3_generate.py) || generation_status=$?
+          report="$HISTORICAL_V3_OUTPUT/report.json"
+          if [[ -f "$report" ]] && jq -e '.usage_confirmed == true' "$report" >/dev/null; then
+            completion="$(jq -c --arg run "$run" --arg m "$MODEL" '{run:$run,model:$m,known_calls:.calls,input_tokens:.usage.input_tokens,output_tokens:.usage.output_tokens}' "$report")"
+            curl --fail-with-body --silent --show-error --user-agent 'Investedia-Historical-V3/1.0' --max-time 30 --proto '=https' \
+              --header "Authorization: Bearer $token" --header 'Content-Type: application/json' --data-binary "$completion" "${LEDGER_URL%/}/$done_route"
+          else
+            echo "::error::Usage not confirmed: the reservation stays held for billing reconciliation."
+            generation_status=1
+          fi
+          jq -c '{model,records,accepted_by_checks,acceptance_rate,cost_usd_upper,cost_per_accepted_usd,seconds,rejection_reasons}' "$report" | tee -a "$GITHUB_STEP_SUMMARY"
+          exit "$generation_status"
+        working-directory: .
+      - name: Upload review artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: historical-v3-${{ inputs.packet }}-${{ inputs.azure_model }}
+          path: ${{ runner.temp }}/historical-v3/
+          retention-days: 30
+      - name: Start the next automatic packet when this one passed its gates
+        if: success() && inputs.confirm == 'V3_AUTO' && inputs.chain
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PACKET: ${{ inputs.packet }}
+          MODEL: ${{ inputs.azure_model }}
+          MAX_USD: ${{ inputs.max_usd }}
+        run: |
+          set -euo pipefail
+          report="$RUNNER_TEMP/historical-v3/report.json"
+          # Gates: confirmed usage, no early stop, at least 60% of drafts pass the machine checks.
+          jq -e '.usage_confirmed == true and (.stop | length) == 0 and .acceptance_rate >= 0.6' "$report" >/dev/null \
+            || { echo "Gates not met: chain stops here for review."; exit 0; }
+          number="${PACKET#v3-batch-}"; next="$(printf 'v3-batch-%04d' $((10#$number + 1)))"
+          [[ -f "data/historical/v3/packets/$next.review.json" ]] || { echo "No further packet."; exit 0; }
+          gh workflow run gdelt-backfill.yml -R "$GITHUB_REPOSITORY" --ref "$GITHUB_REF_NAME" -f confirm=V3_AUTO -F dry_run=true \
+            -f writer=azure-openai -f azure_model="$MODEL" -f azure_deployment="$MODEL" -f max_usd="$MAX_USD" -f packet="$next" -F chain=true
+          echo "Started $next" | tee -a "$GITHUB_STEP_SUMMARY"
   pilot-preflight:
     if: inputs.confirm == 'PREFLIGHT' && inputs.dry_run && github.ref == 'refs/heads/codex/historical-intelligence-pilot'
     runs-on: ubuntu-latest
