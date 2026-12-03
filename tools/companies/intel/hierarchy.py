@@ -103,6 +103,10 @@ def build(ci: Path, batches: list[Path], out: Path) -> dict:
             sec, src = sector_of(labs)
             if sec:
                 parent_industry[q] = (sec, src.replace("industry: ", ""))
+    logo_ok = {}
+    lic_path = Path(__file__).resolve().parents[3] / "data/company-intel/registry-logo-licences.json"
+    if lic_path.exists():
+        logo_ok = {k: v for k, v in json.load(open(lic_path)).items() if v.get("status") == "ok"}
     parent_desc = json.load(open(W / "wd-parent-desc.json")) if (W / "wd-parent-desc.json").exists() else {}
     rows = [r for b in batches for r in json.load(open(b))["companies"]]
     ids = {r["id"] for r in rows}
@@ -145,7 +149,13 @@ def build(ci: Path, batches: list[Path], out: Path) -> dict:
                "registered_office": r.get("registered_office"), "group_id": group_id, "relationship": relationship,
                "sector": r.get("sector"), "sector_source": r.get("sector_source"),
                "ids": {"lei": (r.get("ids") or {}).get("lei"), "wikidata": (r.get("ids") or {}).get("wikidata")},
-               "projects": (r.get("links") or {}).get("projects") or [], "tier": r.get("tier"), "batch": r.get("_batch")}
+               "projects": (r.get("links") or {}).get("projects") or [],
+               "logo": ({"file": (r.get("logo") or {}).get("file"), "url": logo_ok[(r.get("logo") or {}).get("file")].get("url"),
+                         "licence": logo_ok[(r.get("logo") or {}).get("file")]["licence"],
+                         "artist": logo_ok[(r.get("logo") or {}).get("file")].get("artist"),
+                         "page": logo_ok[(r.get("logo") or {}).get("file")].get("page"),
+                         "note": "logos may be trademarks; shown to identify the company only"}
+                        if (r.get("logo") or {}).get("file") in logo_ok else None), "tier": r.get("tier"), "batch": r.get("_batch")}
         entities.append(ent)
         if group_id:
             g = groups.setdefault(group_id, {"group_id": group_id, "members": [], "countries": collections.Counter(),
@@ -234,7 +244,7 @@ def build(ci: Path, batches: list[Path], out: Path) -> dict:
     by_cc = collections.defaultdict(list)
     for e in entities:
         by_cc[e["iso2"]].append({k: e[k] for k in ("id", "name", "legal_name", "role", "hq", "group_id", "relationship", "sector",
-                                                    "sector_source", "description", "projects", "ids")})
+                                                    "sector_source", "description", "projects", "ids", "logo")})
     for cc, rows_cc in by_cc.items():
         json.dump({"schema": "investedia.company-profiles/v1", "iso2": cc, "count": len(rows_cc), "profiles": rows_cc},
                   open(shard_dir / f"{cc}.json", "w"), ensure_ascii=False, separators=(",", ":"))
@@ -243,6 +253,7 @@ def build(ci: Path, batches: list[Path], out: Path) -> dict:
                "multi_country_groups": sum(1 for g in gl if g["presence"]["countries"] > 1),
                "sector_missing": sum(1 for e in entities if not e["sector"]),
                "sector_inherited": sum(1 for e in entities if "inherited" in (e["sector_source"] or "")),
+               "logos_licensed": sum(1 for e in entities if e.get("logo")),
                "description_sourced": sum(1 for e in entities if "registry facts" not in e["description"]["source"]),
                "entities_with_relationship": sum(1 for e in entities if e["relationship"]),
                "globe_points": sum(1 for e in entities if e["globe"] == "point"),
