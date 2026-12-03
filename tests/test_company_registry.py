@@ -10,6 +10,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools" / "companie
 
 import hierarchy  # noqa: E402
 import links_ids  # noqa: E402
+import logos  # noqa: E402
 import release  # noqa: E402
 import release_batches  # noqa: E402
 
@@ -168,6 +169,17 @@ class Hierarchy(unittest.TestCase):
             self.assertEqual(ents["lei:SOLO"]["description"]["source"], "composed from registry facts (GLEIF Level 1/2, CC0)")
             op = dict(ents["lei:OP"])
             self.assertIn("operating subsidiary of Parent Group", op["description"]["text"])
+
+
+class Logos(unittest.TestCase):
+    def test_licence_allow_list(self):
+        ok = lambda lic: logos.classify({"LicenseShortName": {"value": lic}})[0]  # noqa: E731
+        for lic in ("Public domain", "PD-textlogo", "CC0", "CC BY-SA 4.0", "CC BY 3.0"):
+            self.assertEqual(ok(lic), "ok", lic)
+        for lic in ("Fair use", "Copyrighted", ""):
+            self.assertEqual(ok(lic), "hold", lic)
+        self.assertEqual(logos.classify(None)[0], "hold")
+        self.assertEqual(logos.classify({"LicenseShortName": {"value": "CC0"}, "NonFree": {"value": "true"}})[0], "hold")
 
 
 class IdLinks(unittest.TestCase):
