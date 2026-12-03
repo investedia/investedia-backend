@@ -1,17 +1,47 @@
 {
   "schema": "investedia.projects.scale-fetch.v1",
   "requests": 0,
-  "cache_hits": 0,
+  "cache_hits": 5,
   "bytes": 0,
   "sources": [
     {
       "class": "mine",
+      "listed_ids": 11,
+      "list_complete": true,
+      "completed_batches": 1,
+      "pending_ids": 0,
+      "slow_ids": [],
+      "reason": null,
+      "cached_source_retained": false
+    },
+    {
+      "class": "coalmine",
       "listed_ids": 0,
-      "list_complete": false,
+      "list_complete": true,
       "completed_batches": 0,
       "pending_ids": 0,
       "slow_ids": [],
-      "reason": "Source cooldown until 2026-12-03T02:02:54.564580+00:00",
+      "reason": null,
+      "cached_source_retained": false
+    },
+    {
+      "class": "ugmine",
+      "listed_ids": 0,
+      "list_complete": true,
+      "completed_batches": 0,
+      "pending_ids": 0,
+      "slow_ids": [],
+      "reason": null,
+      "cached_source_retained": false
+    },
+    {
+      "class": "coppermine",
+      "listed_ids": 1,
+      "list_complete": true,
+      "completed_batches": 0,
+      "pending_ids": 1,
+      "slow_ids": [],
+      "reason": "Source cooldown until 2026-12-03T03:30:56.315630+00:00",
       "cached_source_retained": false
     }
   ],
@@ -30,9 +60,6 @@
     "skyscraper",
     "datacentre",
     "semiconductor",
-    "coalmine",
-    "ugmine",
-    "coppermine",
     "factory",
     "carfactory",
     "steel",

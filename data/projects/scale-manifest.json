@@ -328,6 +328,29 @@
         "reviewer": "Owner-approved source (Wikidata CC0, decision 10 Nov 2026); terms captured by Claude",
         "reviewed_at": "2026-11-11"
       }
+    },
+    {
+      "source": "wikidata",
+      "name": "Wikidata (CC0), current mine",
+      "class_key": "mine",
+      "enabled": true,
+      "scale_v1": true,
+      "type": "Mining",
+      "record_level": "site",
+      "file": "cache/scale-mine.json",
+      "sha256": "f85d7bcb807118513fb71374dd19a70aece7eb5eff76e9bb22c5bc5364837c98",
+      "licence": "CC0 1.0",
+      "checked_at": "2026-12-03",
+      "url": "https://query.wikidata.org/sparql",
+      "licence_review": {
+        "commercial_use": true,
+        "redistribution": true,
+        "url": "https://www.wikidata.org/wiki/Wikidata:Licensing",
+        "evidence_file": "evidence/wikidata-licensing-2026-11-11.txt",
+        "sha256": "f371157d3d900fd8fa0c1802e5e4eccb4a577ca1f6a7428609ff8fa2dc3ec185",
+        "reviewer": "Owner-approved source (Wikidata CC0, decision 10 Nov 2026); terms captured by Claude",
+        "reviewed_at": "2026-11-11"
+      }
     }
   ]
 }
