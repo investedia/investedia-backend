@@ -1,8 +1,8 @@
 {
   "schema": "investedia.projects.scale-fetch.v1",
-  "requests": 2,
-  "cache_hits": 14,
-  "bytes": 205,
+  "requests": 1,
+  "cache_hits": 22,
+  "bytes": 0,
   "sources": [
     {
       "class": "mine",
@@ -108,8 +108,48 @@
       "class": "shipyard",
       "listed_ids": 1,
       "list_complete": true,
+      "completed_batches": 1,
+      "pending_ids": 0,
+      "slow_ids": [],
+      "reason": null,
+      "cached_source_retained": false
+    },
+    {
+      "class": "refinery",
+      "listed_ids": 5,
+      "list_complete": true,
+      "completed_batches": 1,
+      "pending_ids": 0,
+      "slow_ids": [],
+      "reason": null,
+      "cached_source_retained": false
+    },
+    {
+      "class": "lng",
+      "listed_ids": 1,
+      "list_complete": true,
+      "completed_batches": 1,
+      "pending_ids": 0,
+      "slow_ids": [],
+      "reason": null,
+      "cached_source_retained": false
+    },
+    {
+      "class": "container",
+      "listed_ids": 2,
+      "list_complete": true,
+      "completed_batches": 1,
+      "pending_ids": 0,
+      "slow_ids": [],
+      "reason": null,
+      "cached_source_retained": false
+    },
+    {
+      "class": "dryport",
+      "listed_ids": 0,
+      "list_complete": false,
       "completed_batches": 0,
-      "pending_ids": 1,
+      "pending_ids": 0,
       "slow_ids": [],
       "reason": "HTTP 429; source requests a 1000 second cooldown",
       "cached_source_retained": false
@@ -130,10 +170,6 @@
     "skyscraper",
     "datacentre",
     "semiconductor",
-    "refinery",
-    "lng",
-    "container",
-    "dryport",
     "desal"
   ],
   "queued": {

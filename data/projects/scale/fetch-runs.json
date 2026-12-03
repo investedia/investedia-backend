@@ -6367,5 +6367,2939 @@
     "max_items_per_class": 500,
     "no_publication": true,
     "gemini_calls": 0
+  },
+  {
+    "schema": "investedia.projects.scale-fetch.v1",
+    "requests": 0,
+    "cache_hits": 15,
+    "bytes": 0,
+    "sources": [
+      {
+        "class": "mine",
+        "listed_ids": 11,
+        "list_complete": true,
+        "completed_batches": 1,
+        "pending_ids": 0,
+        "slow_ids": [],
+        "reason": null,
+        "cached_source_retained": false
+      },
+      {
+        "class": "coalmine",
+        "listed_ids": 0,
+        "list_complete": true,
+        "completed_batches": 0,
+        "pending_ids": 0,
+        "slow_ids": [],
+        "reason": null,
+        "cached_source_retained": false
+      },
+      {
+        "class": "ugmine",
+        "listed_ids": 0,
+        "list_complete": true,
+        "completed_batches": 0,
+        "pending_ids": 0,
+        "slow_ids": [],
+        "reason": null,
+        "cached_source_retained": false
+      },
+      {
+        "class": "coppermine",
+        "listed_ids": 1,
+        "list_complete": true,
+        "completed_batches": 1,
+        "pending_ids": 0,
+        "slow_ids": [],
+        "reason": null,
+        "cached_source_retained": false
+      },
+      {
+        "class": "factory",
+        "listed_ids": 1,
+        "list_complete": true,
+        "completed_batches": 1,
+        "pending_ids": 0,
+        "slow_ids": [],
+        "reason": null,
+        "cached_source_retained": false
+      },
+      {
+        "class": "carfactory",
+        "listed_ids": 1,
+        "list_complete": true,
+        "completed_batches": 1,
+        "pending_ids": 0,
+        "slow_ids": [],
+        "reason": null,
+        "cached_source_retained": false
+      },
+      {
+        "class": "steel",
+        "listed_ids": 0,
+        "list_complete": true,
+        "completed_batches": 0,
+        "pending_ids": 0,
+        "slow_ids": [],
+        "reason": null,
+        "cached_source_retained": false
+      },
+      {
+        "class": "chemical",
+        "listed_ids": 0,
+        "list_complete": true,
+        "completed_batches": 0,
+        "pending_ids": 0,
+        "slow_ids": [],
+        "reason": null,
+        "cached_source_retained": false
+      },
+      {
+        "class": "cement",
+        "listed_ids": 0,
+        "list_complete": true,
+        "completed_batches": 0,
+        "pending_ids": 0,
+        "slow_ids": [],
+        "reason": null,
+        "cached_source_retained": false
+      },
+      {
+        "class": "smelter",
+        "listed_ids": 0,
+        "list_complete": true,
+        "completed_batches": 0,
+        "pending_ids": 0,
+        "slow_ids": [],
+        "reason": null,
+        "cached_source_retained": false
+      },
+      {
+        "class": "shipyard",
+        "listed_ids": 1,
+        "list_complete": true,
+        "completed_batches": 0,
+        "pending_ids": 1,
+        "slow_ids": [],
+        "reason": "Source cooldown until 2026-12-03T14:04:27.788636+00:00",
+        "cached_source_retained": false
+      }
+    ],
+    "unvisited_classes": [
+      "wind",
+      "solar",
+      "hydro",
+      "nuclear",
+      "gas",
+      "coal",
+      "geothermal",
+      "ports",
+      "airports",
+      "dam",
+      "water",
+      "skyscraper",
+      "datacentre",
+      "semiconductor",
+      "refinery",
+      "lng",
+      "container",
+      "dryport",
+      "desal"
+    ],
+    "queued": {
+      "batteries_hydrogen": "No reviewed physical-project class yet; GEM owner files pending",
+      "rail_metro": "A line coordinate may be a representative route point, not a verified physical development site; await reviewed site/route geometry."
+    },
+    "budget_seconds": 600,
+    "max_items_per_class": 500,
+    "no_publication": true,
+    "gemini_calls": 0
+  },
+  {
+    "schema": "investedia.projects.scale-fetch.v1",
+    "requests": 0,
+    "cache_hits": 15,
+    "bytes": 0,
+    "sources": [
+      {
+        "class": "mine",
+        "listed_ids": 11,
+        "list_complete": true,
+        "completed_batches": 1,
+        "pending_ids": 0,
+        "slow_ids": [],
+        "reason": null,
+        "cached_source_retained": false
+      },
+      {
+        "class": "coalmine",
+        "listed_ids": 0,
+        "list_complete": true,
+        "completed_batches": 0,
+        "pending_ids": 0,
+        "slow_ids": [],
+        "reason": null,
+        "cached_source_retained": false
+      },
+      {
+        "class": "ugmine",
+        "listed_ids": 0,
+        "list_complete": true,
+        "completed_batches": 0,
+        "pending_ids": 0,
+        "slow_ids": [],
+        "reason": null,
+        "cached_source_retained": false
+      },
+      {
+        "class": "coppermine",
+        "listed_ids": 1,
+        "list_complete": true,
+        "completed_batches": 1,
+        "pending_ids": 0,
+        "slow_ids": [],
+        "reason": null,
+        "cached_source_retained": false
+      },
+      {
+        "class": "factory",
+        "listed_ids": 1,
+        "list_complete": true,
+        "completed_batches": 1,
+        "pending_ids": 0,
+        "slow_ids": [],
+        "reason": null,
+        "cached_source_retained": false
+      },
+      {
+        "class": "carfactory",
+        "listed_ids": 1,
+        "list_complete": true,
+        "completed_batches": 1,
+        "pending_ids": 0,
+        "slow_ids": [],
+        "reason": null,
+        "cached_source_retained": false
+      },
+      {
+        "class": "steel",
+        "listed_ids": 0,
+        "list_complete": true,
+        "completed_batches": 0,
+        "pending_ids": 0,
+        "slow_ids": [],
+        "reason": null,
+        "cached_source_retained": false
+      },
+      {
+        "class": "chemical",
+        "listed_ids": 0,
+        "list_complete": true,
+        "completed_batches": 0,
+        "pending_ids": 0,
+        "slow_ids": [],
+        "reason": null,
+        "cached_source_retained": false
+      },
+      {
+        "class": "cement",
+        "listed_ids": 0,
+        "list_complete": true,
+        "completed_batches": 0,
+        "pending_ids": 0,
+        "slow_ids": [],
+        "reason": null,
+        "cached_source_retained": false
+      },
+      {
+        "class": "smelter",
+        "listed_ids": 0,
+        "list_complete": true,
+        "completed_batches": 0,
+        "pending_ids": 0,
+        "slow_ids": [],
+        "reason": null,
+        "cached_source_retained": false
+      },
+      {
+        "class": "shipyard",
+        "listed_ids": 1,
+        "list_complete": true,
+        "completed_batches": 0,
+        "pending_ids": 1,
+        "slow_ids": [],
+        "reason": "Source cooldown until 2026-12-03T14:04:27.788636+00:00",
+        "cached_source_retained": false
+      }
+    ],
+    "unvisited_classes": [
+      "wind",
+      "solar",
+      "hydro",
+      "nuclear",
+      "gas",
+      "coal",
+      "geothermal",
+      "ports",
+      "airports",
+      "dam",
+      "water",
+      "skyscraper",
+      "datacentre",
+      "semiconductor",
+      "refinery",
+      "lng",
+      "container",
+      "dryport",
+      "desal"
+    ],
+    "queued": {
+      "batteries_hydrogen": "No reviewed physical-project class yet; GEM owner files pending",
+      "rail_metro": "A line coordinate may be a representative route point, not a verified physical development site; await reviewed site/route geometry."
+    },
+    "budget_seconds": 600,
+    "max_items_per_class": 500,
+    "no_publication": true,
+    "gemini_calls": 0
+  },
+  {
+    "schema": "investedia.projects.scale-fetch.v1",
+    "requests": 0,
+    "cache_hits": 15,
+    "bytes": 0,
+    "sources": [
+      {
+        "class": "mine",
+        "listed_ids": 11,
+        "list_complete": true,
+        "completed_batches": 1,
+        "pending_ids": 0,
+        "slow_ids": [],
+        "reason": null,
+        "cached_source_retained": false
+      },
+      {
+        "class": "coalmine",
+        "listed_ids": 0,
+        "list_complete": true,
+        "completed_batches": 0,
+        "pending_ids": 0,
+        "slow_ids": [],
+        "reason": null,
+        "cached_source_retained": false
+      },
+      {
+        "class": "ugmine",
+        "listed_ids": 0,
+        "list_complete": true,
+        "completed_batches": 0,
+        "pending_ids": 0,
+        "slow_ids": [],
+        "reason": null,
+        "cached_source_retained": false
+      },
+      {
+        "class": "coppermine",
+        "listed_ids": 1,
+        "list_complete": true,
+        "completed_batches": 1,
+        "pending_ids": 0,
+        "slow_ids": [],
+        "reason": null,
+        "cached_source_retained": false
+      },
+      {
+        "class": "factory",
+        "listed_ids": 1,
+        "list_complete": true,
+        "completed_batches": 1,
+        "pending_ids": 0,
+        "slow_ids": [],
+        "reason": null,
+        "cached_source_retained": false
+      },
+      {
+        "class": "carfactory",
+        "listed_ids": 1,
+        "list_complete": true,
+        "completed_batches": 1,
+        "pending_ids": 0,
+        "slow_ids": [],
+        "reason": null,
+        "cached_source_retained": false
+      },
+      {
+        "class": "steel",
+        "listed_ids": 0,
+        "list_complete": true,
+        "completed_batches": 0,
+        "pending_ids": 0,
+        "slow_ids": [],
+        "reason": null,
+        "cached_source_retained": false
+      },
+      {
+        "class": "chemical",
+        "listed_ids": 0,
+        "list_complete": true,
+        "completed_batches": 0,
+        "pending_ids": 0,
+        "slow_ids": [],
+        "reason": null,
+        "cached_source_retained": false
+      },
+      {
+        "class": "cement",
+        "listed_ids": 0,
+        "list_complete": true,
+        "completed_batches": 0,
+        "pending_ids": 0,
+        "slow_ids": [],
+        "reason": null,
+        "cached_source_retained": false
+      },
+      {
+        "class": "smelter",
+        "listed_ids": 0,
+        "list_complete": true,
+        "completed_batches": 0,
+        "pending_ids": 0,
+        "slow_ids": [],
+        "reason": null,
+        "cached_source_retained": false
+      },
+      {
+        "class": "shipyard",
+        "listed_ids": 1,
+        "list_complete": true,
+        "completed_batches": 0,
+        "pending_ids": 1,
+        "slow_ids": [],
+        "reason": "Source cooldown until 2026-12-03T14:04:27.788636+00:00",
+        "cached_source_retained": false
+      }
+    ],
+    "unvisited_classes": [
+      "wind",
+      "solar",
+      "hydro",
+      "nuclear",
+      "gas",
+      "coal",
+      "geothermal",
+      "ports",
+      "airports",
+      "dam",
+      "water",
+      "skyscraper",
+      "datacentre",
+      "semiconductor",
+      "refinery",
+      "lng",
+      "container",
+      "dryport",
+      "desal"
+    ],
+    "queued": {
+      "batteries_hydrogen": "No reviewed physical-project class yet; GEM owner files pending",
+      "rail_metro": "A line coordinate may be a representative route point, not a verified physical development site; await reviewed site/route geometry."
+    },
+    "budget_seconds": 600,
+    "max_items_per_class": 500,
+    "no_publication": true,
+    "gemini_calls": 0
+  },
+  {
+    "schema": "investedia.projects.scale-fetch.v1",
+    "requests": 2,
+    "cache_hits": 15,
+    "bytes": 3899,
+    "sources": [
+      {
+        "class": "mine",
+        "listed_ids": 11,
+        "list_complete": true,
+        "completed_batches": 1,
+        "pending_ids": 0,
+        "slow_ids": [],
+        "reason": null,
+        "cached_source_retained": false
+      },
+      {
+        "class": "coalmine",
+        "listed_ids": 0,
+        "list_complete": true,
+        "completed_batches": 0,
+        "pending_ids": 0,
+        "slow_ids": [],
+        "reason": null,
+        "cached_source_retained": false
+      },
+      {
+        "class": "ugmine",
+        "listed_ids": 0,
+        "list_complete": true,
+        "completed_batches": 0,
+        "pending_ids": 0,
+        "slow_ids": [],
+        "reason": null,
+        "cached_source_retained": false
+      },
+      {
+        "class": "coppermine",
+        "listed_ids": 1,
+        "list_complete": true,
+        "completed_batches": 1,
+        "pending_ids": 0,
+        "slow_ids": [],
+        "reason": null,
+        "cached_source_retained": false
+      },
+      {
+        "class": "factory",
+        "listed_ids": 1,
+        "list_complete": true,
+        "completed_batches": 1,
+        "pending_ids": 0,
+        "slow_ids": [],
+        "reason": null,
+        "cached_source_retained": false
+      },
+      {
+        "class": "carfactory",
+        "listed_ids": 1,
+        "list_complete": true,
+        "completed_batches": 1,
+        "pending_ids": 0,
+        "slow_ids": [],
+        "reason": null,
+        "cached_source_retained": false
+      },
+      {
+        "class": "steel",
+        "listed_ids": 0,
+        "list_complete": true,
+        "completed_batches": 0,
+        "pending_ids": 0,
+        "slow_ids": [],
+        "reason": null,
+        "cached_source_retained": false
+      },
+      {
+        "class": "chemical",
+        "listed_ids": 0,
+        "list_complete": true,
+        "completed_batches": 0,
+        "pending_ids": 0,
+        "slow_ids": [],
+        "reason": null,
+        "cached_source_retained": false
+      },
+      {
+        "class": "cement",
+        "listed_ids": 0,
+        "list_complete": true,
+        "completed_batches": 0,
+        "pending_ids": 0,
+        "slow_ids": [],
+        "reason": null,
+        "cached_source_retained": false
+      },
+      {
+        "class": "smelter",
+        "listed_ids": 0,
+        "list_complete": true,
+        "completed_batches": 0,
+        "pending_ids": 0,
+        "slow_ids": [],
+        "reason": null,
+        "cached_source_retained": false
+      },
+      {
+        "class": "shipyard",
+        "listed_ids": 1,
+        "list_complete": true,
+        "completed_batches": 1,
+        "pending_ids": 0,
+        "slow_ids": [],
+        "reason": null,
+        "cached_source_retained": false
+      },
+      {
+        "class": "refinery",
+        "listed_ids": 0,
+        "list_complete": false,
+        "completed_batches": 0,
+        "pending_ids": 0,
+        "slow_ids": [],
+        "reason": "HTTP 429; source requests a 1000 second cooldown",
+        "cached_source_retained": false
+      }
+    ],
+    "unvisited_classes": [
+      "wind",
+      "solar",
+      "hydro",
+      "nuclear",
+      "gas",
+      "coal",
+      "geothermal",
+      "ports",
+      "airports",
+      "dam",
+      "water",
+      "skyscraper",
+      "datacentre",
+      "semiconductor",
+      "lng",
+      "container",
+      "dryport",
+      "desal"
+    ],
+    "queued": {
+      "batteries_hydrogen": "No reviewed physical-project class yet; GEM owner files pending",
+      "rail_metro": "A line coordinate may be a representative route point, not a verified physical development site; await reviewed site/route geometry."
+    },
+    "budget_seconds": 600,
+    "max_items_per_class": 500,
+    "no_publication": true,
+    "gemini_calls": 0
+  },
+  {
+    "schema": "investedia.projects.scale-fetch.v1",
+    "requests": 0,
+    "cache_hits": 16,
+    "bytes": 0,
+    "sources": [
+      {
+        "class": "mine",
+        "listed_ids": 11,
+        "list_complete": true,
+        "completed_batches": 1,
+        "pending_ids": 0,
+        "slow_ids": [],
+        "reason": null,
+        "cached_source_retained": false
+      },
+      {
+        "class": "coalmine",
+        "listed_ids": 0,
+        "list_complete": true,
+        "completed_batches": 0,
+        "pending_ids": 0,
+        "slow_ids": [],
+        "reason": null,
+        "cached_source_retained": false
+      },
+      {
+        "class": "ugmine",
+        "listed_ids": 0,
+        "list_complete": true,
+        "completed_batches": 0,
+        "pending_ids": 0,
+        "slow_ids": [],
+        "reason": null,
+        "cached_source_retained": false
+      },
+      {
+        "class": "coppermine",
+        "listed_ids": 1,
+        "list_complete": true,
+        "completed_batches": 1,
+        "pending_ids": 0,
+        "slow_ids": [],
+        "reason": null,
+        "cached_source_retained": false
+      },
+      {
+        "class": "factory",
+        "listed_ids": 1,
+        "list_complete": true,
+        "completed_batches": 1,
+        "pending_ids": 0,
+        "slow_ids": [],
+        "reason": null,
+        "cached_source_retained": false
+      },
+      {
+        "class": "carfactory",
+        "listed_ids": 1,
+        "list_complete": true,
+        "completed_batches": 1,
+        "pending_ids": 0,
+        "slow_ids": [],
+        "reason": null,
+        "cached_source_retained": false
+      },
+      {
+        "class": "steel",
+        "listed_ids": 0,
+        "list_complete": true,
+        "completed_batches": 0,
+        "pending_ids": 0,
+        "slow_ids": [],
+        "reason": null,
+        "cached_source_retained": false
+      },
+      {
+        "class": "chemical",
+        "listed_ids": 0,
+        "list_complete": true,
+        "completed_batches": 0,
+        "pending_ids": 0,
+        "slow_ids": [],
+        "reason": null,
+        "cached_source_retained": false
+      },
+      {
+        "class": "cement",
+        "listed_ids": 0,
+        "list_complete": true,
+        "completed_batches": 0,
+        "pending_ids": 0,
+        "slow_ids": [],
+        "reason": null,
+        "cached_source_retained": false
+      },
+      {
+        "class": "smelter",
+        "listed_ids": 0,
+        "list_complete": true,
+        "completed_batches": 0,
+        "pending_ids": 0,
+        "slow_ids": [],
+        "reason": null,
+        "cached_source_retained": false
+      },
+      {
+        "class": "shipyard",
+        "listed_ids": 1,
+        "list_complete": true,
+        "completed_batches": 1,
+        "pending_ids": 0,
+        "slow_ids": [],
+        "reason": null,
+        "cached_source_retained": false
+      },
+      {
+        "class": "refinery",
+        "listed_ids": 0,
+        "list_complete": false,
+        "completed_batches": 0,
+        "pending_ids": 0,
+        "slow_ids": [],
+        "reason": "Source cooldown until 2026-12-03T14:24:47.824937+00:00",
+        "cached_source_retained": false
+      }
+    ],
+    "unvisited_classes": [
+      "wind",
+      "solar",
+      "hydro",
+      "nuclear",
+      "gas",
+      "coal",
+      "geothermal",
+      "ports",
+      "airports",
+      "dam",
+      "water",
+      "skyscraper",
+      "datacentre",
+      "semiconductor",
+      "lng",
+      "container",
+      "dryport",
+      "desal"
+    ],
+    "queued": {
+      "batteries_hydrogen": "No reviewed physical-project class yet; GEM owner files pending",
+      "rail_metro": "A line coordinate may be a representative route point, not a verified physical development site; await reviewed site/route geometry."
+    },
+    "budget_seconds": 600,
+    "max_items_per_class": 500,
+    "no_publication": true,
+    "gemini_calls": 0
+  },
+  {
+    "schema": "investedia.projects.scale-fetch.v1",
+    "requests": 0,
+    "cache_hits": 16,
+    "bytes": 0,
+    "sources": [
+      {
+        "class": "mine",
+        "listed_ids": 11,
+        "list_complete": true,
+        "completed_batches": 1,
+        "pending_ids": 0,
+        "slow_ids": [],
+        "reason": null,
+        "cached_source_retained": false
+      },
+      {
+        "class": "coalmine",
+        "listed_ids": 0,
+        "list_complete": true,
+        "completed_batches": 0,
+        "pending_ids": 0,
+        "slow_ids": [],
+        "reason": null,
+        "cached_source_retained": false
+      },
+      {
+        "class": "ugmine",
+        "listed_ids": 0,
+        "list_complete": true,
+        "completed_batches": 0,
+        "pending_ids": 0,
+        "slow_ids": [],
+        "reason": null,
+        "cached_source_retained": false
+      },
+      {
+        "class": "coppermine",
+        "listed_ids": 1,
+        "list_complete": true,
+        "completed_batches": 1,
+        "pending_ids": 0,
+        "slow_ids": [],
+        "reason": null,
+        "cached_source_retained": false
+      },
+      {
+        "class": "factory",
+        "listed_ids": 1,
+        "list_complete": true,
+        "completed_batches": 1,
+        "pending_ids": 0,
+        "slow_ids": [],
+        "reason": null,
+        "cached_source_retained": false
+      },
+      {
+        "class": "carfactory",
+        "listed_ids": 1,
+        "list_complete": true,
+        "completed_batches": 1,
+        "pending_ids": 0,
+        "slow_ids": [],
+        "reason": null,
+        "cached_source_retained": false
+      },
+      {
+        "class": "steel",
+        "listed_ids": 0,
+        "list_complete": true,
+        "completed_batches": 0,
+        "pending_ids": 0,
+        "slow_ids": [],
+        "reason": null,
+        "cached_source_retained": false
+      },
+      {
+        "class": "chemical",
+        "listed_ids": 0,
+        "list_complete": true,
+        "completed_batches": 0,
+        "pending_ids": 0,
+        "slow_ids": [],
+        "reason": null,
+        "cached_source_retained": false
+      },
+      {
+        "class": "cement",
+        "listed_ids": 0,
+        "list_complete": true,
+        "completed_batches": 0,
+        "pending_ids": 0,
+        "slow_ids": [],
+        "reason": null,
+        "cached_source_retained": false
+      },
+      {
+        "class": "smelter",
+        "listed_ids": 0,
+        "list_complete": true,
+        "completed_batches": 0,
+        "pending_ids": 0,
+        "slow_ids": [],
+        "reason": null,
+        "cached_source_retained": false
+      },
+      {
+        "class": "shipyard",
+        "listed_ids": 1,
+        "list_complete": true,
+        "completed_batches": 1,
+        "pending_ids": 0,
+        "slow_ids": [],
+        "reason": null,
+        "cached_source_retained": false
+      },
+      {
+        "class": "refinery",
+        "listed_ids": 0,
+        "list_complete": false,
+        "completed_batches": 0,
+        "pending_ids": 0,
+        "slow_ids": [],
+        "reason": "Source cooldown until 2026-12-03T14:24:47.824937+00:00",
+        "cached_source_retained": false
+      }
+    ],
+    "unvisited_classes": [
+      "wind",
+      "solar",
+      "hydro",
+      "nuclear",
+      "gas",
+      "coal",
+      "geothermal",
+      "ports",
+      "airports",
+      "dam",
+      "water",
+      "skyscraper",
+      "datacentre",
+      "semiconductor",
+      "lng",
+      "container",
+      "dryport",
+      "desal"
+    ],
+    "queued": {
+      "batteries_hydrogen": "No reviewed physical-project class yet; GEM owner files pending",
+      "rail_metro": "A line coordinate may be a representative route point, not a verified physical development site; await reviewed site/route geometry."
+    },
+    "budget_seconds": 600,
+    "max_items_per_class": 500,
+    "no_publication": true,
+    "gemini_calls": 0
+  },
+  {
+    "schema": "investedia.projects.scale-fetch.v1",
+    "requests": 0,
+    "cache_hits": 16,
+    "bytes": 0,
+    "sources": [
+      {
+        "class": "mine",
+        "listed_ids": 11,
+        "list_complete": true,
+        "completed_batches": 1,
+        "pending_ids": 0,
+        "slow_ids": [],
+        "reason": null,
+        "cached_source_retained": false
+      },
+      {
+        "class": "coalmine",
+        "listed_ids": 0,
+        "list_complete": true,
+        "completed_batches": 0,
+        "pending_ids": 0,
+        "slow_ids": [],
+        "reason": null,
+        "cached_source_retained": false
+      },
+      {
+        "class": "ugmine",
+        "listed_ids": 0,
+        "list_complete": true,
+        "completed_batches": 0,
+        "pending_ids": 0,
+        "slow_ids": [],
+        "reason": null,
+        "cached_source_retained": false
+      },
+      {
+        "class": "coppermine",
+        "listed_ids": 1,
+        "list_complete": true,
+        "completed_batches": 1,
+        "pending_ids": 0,
+        "slow_ids": [],
+        "reason": null,
+        "cached_source_retained": false
+      },
+      {
+        "class": "factory",
+        "listed_ids": 1,
+        "list_complete": true,
+        "completed_batches": 1,
+        "pending_ids": 0,
+        "slow_ids": [],
+        "reason": null,
+        "cached_source_retained": false
+      },
+      {
+        "class": "carfactory",
+        "listed_ids": 1,
+        "list_complete": true,
+        "completed_batches": 1,
+        "pending_ids": 0,
+        "slow_ids": [],
+        "reason": null,
+        "cached_source_retained": false
+      },
+      {
+        "class": "steel",
+        "listed_ids": 0,
+        "list_complete": true,
+        "completed_batches": 0,
+        "pending_ids": 0,
+        "slow_ids": [],
+        "reason": null,
+        "cached_source_retained": false
+      },
+      {
+        "class": "chemical",
+        "listed_ids": 0,
+        "list_complete": true,
+        "completed_batches": 0,
+        "pending_ids": 0,
+        "slow_ids": [],
+        "reason": null,
+        "cached_source_retained": false
+      },
+      {
+        "class": "cement",
+        "listed_ids": 0,
+        "list_complete": true,
+        "completed_batches": 0,
+        "pending_ids": 0,
+        "slow_ids": [],
+        "reason": null,
+        "cached_source_retained": false
+      },
+      {
+        "class": "smelter",
+        "listed_ids": 0,
+        "list_complete": true,
+        "completed_batches": 0,
+        "pending_ids": 0,
+        "slow_ids": [],
+        "reason": null,
+        "cached_source_retained": false
+      },
+      {
+        "class": "shipyard",
+        "listed_ids": 1,
+        "list_complete": true,
+        "completed_batches": 1,
+        "pending_ids": 0,
+        "slow_ids": [],
+        "reason": null,
+        "cached_source_retained": false
+      },
+      {
+        "class": "refinery",
+        "listed_ids": 0,
+        "list_complete": false,
+        "completed_batches": 0,
+        "pending_ids": 0,
+        "slow_ids": [],
+        "reason": "Source cooldown until 2026-12-03T14:24:47.824937+00:00",
+        "cached_source_retained": false
+      }
+    ],
+    "unvisited_classes": [
+      "wind",
+      "solar",
+      "hydro",
+      "nuclear",
+      "gas",
+      "coal",
+      "geothermal",
+      "ports",
+      "airports",
+      "dam",
+      "water",
+      "skyscraper",
+      "datacentre",
+      "semiconductor",
+      "lng",
+      "container",
+      "dryport",
+      "desal"
+    ],
+    "queued": {
+      "batteries_hydrogen": "No reviewed physical-project class yet; GEM owner files pending",
+      "rail_metro": "A line coordinate may be a representative route point, not a verified physical development site; await reviewed site/route geometry."
+    },
+    "budget_seconds": 600,
+    "max_items_per_class": 500,
+    "no_publication": true,
+    "gemini_calls": 0
+  },
+  {
+    "schema": "investedia.projects.scale-fetch.v1",
+    "requests": 2,
+    "cache_hits": 16,
+    "bytes": 682,
+    "sources": [
+      {
+        "class": "mine",
+        "listed_ids": 11,
+        "list_complete": true,
+        "completed_batches": 1,
+        "pending_ids": 0,
+        "slow_ids": [],
+        "reason": null,
+        "cached_source_retained": false
+      },
+      {
+        "class": "coalmine",
+        "listed_ids": 0,
+        "list_complete": true,
+        "completed_batches": 0,
+        "pending_ids": 0,
+        "slow_ids": [],
+        "reason": null,
+        "cached_source_retained": false
+      },
+      {
+        "class": "ugmine",
+        "listed_ids": 0,
+        "list_complete": true,
+        "completed_batches": 0,
+        "pending_ids": 0,
+        "slow_ids": [],
+        "reason": null,
+        "cached_source_retained": false
+      },
+      {
+        "class": "coppermine",
+        "listed_ids": 1,
+        "list_complete": true,
+        "completed_batches": 1,
+        "pending_ids": 0,
+        "slow_ids": [],
+        "reason": null,
+        "cached_source_retained": false
+      },
+      {
+        "class": "factory",
+        "listed_ids": 1,
+        "list_complete": true,
+        "completed_batches": 1,
+        "pending_ids": 0,
+        "slow_ids": [],
+        "reason": null,
+        "cached_source_retained": false
+      },
+      {
+        "class": "carfactory",
+        "listed_ids": 1,
+        "list_complete": true,
+        "completed_batches": 1,
+        "pending_ids": 0,
+        "slow_ids": [],
+        "reason": null,
+        "cached_source_retained": false
+      },
+      {
+        "class": "steel",
+        "listed_ids": 0,
+        "list_complete": true,
+        "completed_batches": 0,
+        "pending_ids": 0,
+        "slow_ids": [],
+        "reason": null,
+        "cached_source_retained": false
+      },
+      {
+        "class": "chemical",
+        "listed_ids": 0,
+        "list_complete": true,
+        "completed_batches": 0,
+        "pending_ids": 0,
+        "slow_ids": [],
+        "reason": null,
+        "cached_source_retained": false
+      },
+      {
+        "class": "cement",
+        "listed_ids": 0,
+        "list_complete": true,
+        "completed_batches": 0,
+        "pending_ids": 0,
+        "slow_ids": [],
+        "reason": null,
+        "cached_source_retained": false
+      },
+      {
+        "class": "smelter",
+        "listed_ids": 0,
+        "list_complete": true,
+        "completed_batches": 0,
+        "pending_ids": 0,
+        "slow_ids": [],
+        "reason": null,
+        "cached_source_retained": false
+      },
+      {
+        "class": "shipyard",
+        "listed_ids": 1,
+        "list_complete": true,
+        "completed_batches": 1,
+        "pending_ids": 0,
+        "slow_ids": [],
+        "reason": null,
+        "cached_source_retained": false
+      },
+      {
+        "class": "refinery",
+        "listed_ids": 5,
+        "list_complete": true,
+        "completed_batches": 0,
+        "pending_ids": 5,
+        "slow_ids": [],
+        "reason": "HTTP 429; source requests a 1000 second cooldown",
+        "cached_source_retained": false
+      }
+    ],
+    "unvisited_classes": [
+      "wind",
+      "solar",
+      "hydro",
+      "nuclear",
+      "gas",
+      "coal",
+      "geothermal",
+      "ports",
+      "airports",
+      "dam",
+      "water",
+      "skyscraper",
+      "datacentre",
+      "semiconductor",
+      "lng",
+      "container",
+      "dryport",
+      "desal"
+    ],
+    "queued": {
+      "batteries_hydrogen": "No reviewed physical-project class yet; GEM owner files pending",
+      "rail_metro": "A line coordinate may be a representative route point, not a verified physical development site; await reviewed site/route geometry."
+    },
+    "budget_seconds": 600,
+    "max_items_per_class": 500,
+    "no_publication": true,
+    "gemini_calls": 0
+  },
+  {
+    "schema": "investedia.projects.scale-fetch.v1",
+    "requests": 0,
+    "cache_hits": 17,
+    "bytes": 0,
+    "sources": [
+      {
+        "class": "mine",
+        "listed_ids": 11,
+        "list_complete": true,
+        "completed_batches": 1,
+        "pending_ids": 0,
+        "slow_ids": [],
+        "reason": null,
+        "cached_source_retained": false
+      },
+      {
+        "class": "coalmine",
+        "listed_ids": 0,
+        "list_complete": true,
+        "completed_batches": 0,
+        "pending_ids": 0,
+        "slow_ids": [],
+        "reason": null,
+        "cached_source_retained": false
+      },
+      {
+        "class": "ugmine",
+        "listed_ids": 0,
+        "list_complete": true,
+        "completed_batches": 0,
+        "pending_ids": 0,
+        "slow_ids": [],
+        "reason": null,
+        "cached_source_retained": false
+      },
+      {
+        "class": "coppermine",
+        "listed_ids": 1,
+        "list_complete": true,
+        "completed_batches": 1,
+        "pending_ids": 0,
+        "slow_ids": [],
+        "reason": null,
+        "cached_source_retained": false
+      },
+      {
+        "class": "factory",
+        "listed_ids": 1,
+        "list_complete": true,
+        "completed_batches": 1,
+        "pending_ids": 0,
+        "slow_ids": [],
+        "reason": null,
+        "cached_source_retained": false
+      },
+      {
+        "class": "carfactory",
+        "listed_ids": 1,
+        "list_complete": true,
+        "completed_batches": 1,
+        "pending_ids": 0,
+        "slow_ids": [],
+        "reason": null,
+        "cached_source_retained": false
+      },
+      {
+        "class": "steel",
+        "listed_ids": 0,
+        "list_complete": true,
+        "completed_batches": 0,
+        "pending_ids": 0,
+        "slow_ids": [],
+        "reason": null,
+        "cached_source_retained": false
+      },
+      {
+        "class": "chemical",
+        "listed_ids": 0,
+        "list_complete": true,
+        "completed_batches": 0,
+        "pending_ids": 0,
+        "slow_ids": [],
+        "reason": null,
+        "cached_source_retained": false
+      },
+      {
+        "class": "cement",
+        "listed_ids": 0,
+        "list_complete": true,
+        "completed_batches": 0,
+        "pending_ids": 0,
+        "slow_ids": [],
+        "reason": null,
+        "cached_source_retained": false
+      },
+      {
+        "class": "smelter",
+        "listed_ids": 0,
+        "list_complete": true,
+        "completed_batches": 0,
+        "pending_ids": 0,
+        "slow_ids": [],
+        "reason": null,
+        "cached_source_retained": false
+      },
+      {
+        "class": "shipyard",
+        "listed_ids": 1,
+        "list_complete": true,
+        "completed_batches": 1,
+        "pending_ids": 0,
+        "slow_ids": [],
+        "reason": null,
+        "cached_source_retained": false
+      },
+      {
+        "class": "refinery",
+        "listed_ids": 5,
+        "list_complete": true,
+        "completed_batches": 0,
+        "pending_ids": 5,
+        "slow_ids": [],
+        "reason": "Source cooldown until 2026-12-03T14:45:10.934320+00:00",
+        "cached_source_retained": false
+      }
+    ],
+    "unvisited_classes": [
+      "wind",
+      "solar",
+      "hydro",
+      "nuclear",
+      "gas",
+      "coal",
+      "geothermal",
+      "ports",
+      "airports",
+      "dam",
+      "water",
+      "skyscraper",
+      "datacentre",
+      "semiconductor",
+      "lng",
+      "container",
+      "dryport",
+      "desal"
+    ],
+    "queued": {
+      "batteries_hydrogen": "No reviewed physical-project class yet; GEM owner files pending",
+      "rail_metro": "A line coordinate may be a representative route point, not a verified physical development site; await reviewed site/route geometry."
+    },
+    "budget_seconds": 600,
+    "max_items_per_class": 500,
+    "no_publication": true,
+    "gemini_calls": 0
+  },
+  {
+    "schema": "investedia.projects.scale-fetch.v1",
+    "requests": 0,
+    "cache_hits": 17,
+    "bytes": 0,
+    "sources": [
+      {
+        "class": "mine",
+        "listed_ids": 11,
+        "list_complete": true,
+        "completed_batches": 1,
+        "pending_ids": 0,
+        "slow_ids": [],
+        "reason": null,
+        "cached_source_retained": false
+      },
+      {
+        "class": "coalmine",
+        "listed_ids": 0,
+        "list_complete": true,
+        "completed_batches": 0,
+        "pending_ids": 0,
+        "slow_ids": [],
+        "reason": null,
+        "cached_source_retained": false
+      },
+      {
+        "class": "ugmine",
+        "listed_ids": 0,
+        "list_complete": true,
+        "completed_batches": 0,
+        "pending_ids": 0,
+        "slow_ids": [],
+        "reason": null,
+        "cached_source_retained": false
+      },
+      {
+        "class": "coppermine",
+        "listed_ids": 1,
+        "list_complete": true,
+        "completed_batches": 1,
+        "pending_ids": 0,
+        "slow_ids": [],
+        "reason": null,
+        "cached_source_retained": false
+      },
+      {
+        "class": "factory",
+        "listed_ids": 1,
+        "list_complete": true,
+        "completed_batches": 1,
+        "pending_ids": 0,
+        "slow_ids": [],
+        "reason": null,
+        "cached_source_retained": false
+      },
+      {
+        "class": "carfactory",
+        "listed_ids": 1,
+        "list_complete": true,
+        "completed_batches": 1,
+        "pending_ids": 0,
+        "slow_ids": [],
+        "reason": null,
+        "cached_source_retained": false
+      },
+      {
+        "class": "steel",
+        "listed_ids": 0,
+        "list_complete": true,
+        "completed_batches": 0,
+        "pending_ids": 0,
+        "slow_ids": [],
+        "reason": null,
+        "cached_source_retained": false
+      },
+      {
+        "class": "chemical",
+        "listed_ids": 0,
+        "list_complete": true,
+        "completed_batches": 0,
+        "pending_ids": 0,
+        "slow_ids": [],
+        "reason": null,
+        "cached_source_retained": false
+      },
+      {
+        "class": "cement",
+        "listed_ids": 0,
+        "list_complete": true,
+        "completed_batches": 0,
+        "pending_ids": 0,
+        "slow_ids": [],
+        "reason": null,
+        "cached_source_retained": false
+      },
+      {
+        "class": "smelter",
+        "listed_ids": 0,
+        "list_complete": true,
+        "completed_batches": 0,
+        "pending_ids": 0,
+        "slow_ids": [],
+        "reason": null,
+        "cached_source_retained": false
+      },
+      {
+        "class": "shipyard",
+        "listed_ids": 1,
+        "list_complete": true,
+        "completed_batches": 1,
+        "pending_ids": 0,
+        "slow_ids": [],
+        "reason": null,
+        "cached_source_retained": false
+      },
+      {
+        "class": "refinery",
+        "listed_ids": 5,
+        "list_complete": true,
+        "completed_batches": 0,
+        "pending_ids": 5,
+        "slow_ids": [],
+        "reason": "Source cooldown until 2026-12-03T14:45:10.934320+00:00",
+        "cached_source_retained": false
+      }
+    ],
+    "unvisited_classes": [
+      "wind",
+      "solar",
+      "hydro",
+      "nuclear",
+      "gas",
+      "coal",
+      "geothermal",
+      "ports",
+      "airports",
+      "dam",
+      "water",
+      "skyscraper",
+      "datacentre",
+      "semiconductor",
+      "lng",
+      "container",
+      "dryport",
+      "desal"
+    ],
+    "queued": {
+      "batteries_hydrogen": "No reviewed physical-project class yet; GEM owner files pending",
+      "rail_metro": "A line coordinate may be a representative route point, not a verified physical development site; await reviewed site/route geometry."
+    },
+    "budget_seconds": 600,
+    "max_items_per_class": 500,
+    "no_publication": true,
+    "gemini_calls": 0
+  },
+  {
+    "schema": "investedia.projects.scale-fetch.v1",
+    "requests": 0,
+    "cache_hits": 17,
+    "bytes": 0,
+    "sources": [
+      {
+        "class": "mine",
+        "listed_ids": 11,
+        "list_complete": true,
+        "completed_batches": 1,
+        "pending_ids": 0,
+        "slow_ids": [],
+        "reason": null,
+        "cached_source_retained": false
+      },
+      {
+        "class": "coalmine",
+        "listed_ids": 0,
+        "list_complete": true,
+        "completed_batches": 0,
+        "pending_ids": 0,
+        "slow_ids": [],
+        "reason": null,
+        "cached_source_retained": false
+      },
+      {
+        "class": "ugmine",
+        "listed_ids": 0,
+        "list_complete": true,
+        "completed_batches": 0,
+        "pending_ids": 0,
+        "slow_ids": [],
+        "reason": null,
+        "cached_source_retained": false
+      },
+      {
+        "class": "coppermine",
+        "listed_ids": 1,
+        "list_complete": true,
+        "completed_batches": 1,
+        "pending_ids": 0,
+        "slow_ids": [],
+        "reason": null,
+        "cached_source_retained": false
+      },
+      {
+        "class": "factory",
+        "listed_ids": 1,
+        "list_complete": true,
+        "completed_batches": 1,
+        "pending_ids": 0,
+        "slow_ids": [],
+        "reason": null,
+        "cached_source_retained": false
+      },
+      {
+        "class": "carfactory",
+        "listed_ids": 1,
+        "list_complete": true,
+        "completed_batches": 1,
+        "pending_ids": 0,
+        "slow_ids": [],
+        "reason": null,
+        "cached_source_retained": false
+      },
+      {
+        "class": "steel",
+        "listed_ids": 0,
+        "list_complete": true,
+        "completed_batches": 0,
+        "pending_ids": 0,
+        "slow_ids": [],
+        "reason": null,
+        "cached_source_retained": false
+      },
+      {
+        "class": "chemical",
+        "listed_ids": 0,
+        "list_complete": true,
+        "completed_batches": 0,
+        "pending_ids": 0,
+        "slow_ids": [],
+        "reason": null,
+        "cached_source_retained": false
+      },
+      {
+        "class": "cement",
+        "listed_ids": 0,
+        "list_complete": true,
+        "completed_batches": 0,
+        "pending_ids": 0,
+        "slow_ids": [],
+        "reason": null,
+        "cached_source_retained": false
+      },
+      {
+        "class": "smelter",
+        "listed_ids": 0,
+        "list_complete": true,
+        "completed_batches": 0,
+        "pending_ids": 0,
+        "slow_ids": [],
+        "reason": null,
+        "cached_source_retained": false
+      },
+      {
+        "class": "shipyard",
+        "listed_ids": 1,
+        "list_complete": true,
+        "completed_batches": 1,
+        "pending_ids": 0,
+        "slow_ids": [],
+        "reason": null,
+        "cached_source_retained": false
+      },
+      {
+        "class": "refinery",
+        "listed_ids": 5,
+        "list_complete": true,
+        "completed_batches": 0,
+        "pending_ids": 5,
+        "slow_ids": [],
+        "reason": "Source cooldown until 2026-12-03T14:45:10.934320+00:00",
+        "cached_source_retained": false
+      }
+    ],
+    "unvisited_classes": [
+      "wind",
+      "solar",
+      "hydro",
+      "nuclear",
+      "gas",
+      "coal",
+      "geothermal",
+      "ports",
+      "airports",
+      "dam",
+      "water",
+      "skyscraper",
+      "datacentre",
+      "semiconductor",
+      "lng",
+      "container",
+      "dryport",
+      "desal"
+    ],
+    "queued": {
+      "batteries_hydrogen": "No reviewed physical-project class yet; GEM owner files pending",
+      "rail_metro": "A line coordinate may be a representative route point, not a verified physical development site; await reviewed site/route geometry."
+    },
+    "budget_seconds": 600,
+    "max_items_per_class": 500,
+    "no_publication": true,
+    "gemini_calls": 0
+  },
+  {
+    "schema": "investedia.projects.scale-fetch.v1",
+    "requests": 3,
+    "cache_hits": 17,
+    "bytes": 12734,
+    "sources": [
+      {
+        "class": "mine",
+        "listed_ids": 11,
+        "list_complete": true,
+        "completed_batches": 1,
+        "pending_ids": 0,
+        "slow_ids": [],
+        "reason": null,
+        "cached_source_retained": false
+      },
+      {
+        "class": "coalmine",
+        "listed_ids": 0,
+        "list_complete": true,
+        "completed_batches": 0,
+        "pending_ids": 0,
+        "slow_ids": [],
+        "reason": null,
+        "cached_source_retained": false
+      },
+      {
+        "class": "ugmine",
+        "listed_ids": 0,
+        "list_complete": true,
+        "completed_batches": 0,
+        "pending_ids": 0,
+        "slow_ids": [],
+        "reason": null,
+        "cached_source_retained": false
+      },
+      {
+        "class": "coppermine",
+        "listed_ids": 1,
+        "list_complete": true,
+        "completed_batches": 1,
+        "pending_ids": 0,
+        "slow_ids": [],
+        "reason": null,
+        "cached_source_retained": false
+      },
+      {
+        "class": "factory",
+        "listed_ids": 1,
+        "list_complete": true,
+        "completed_batches": 1,
+        "pending_ids": 0,
+        "slow_ids": [],
+        "reason": null,
+        "cached_source_retained": false
+      },
+      {
+        "class": "carfactory",
+        "listed_ids": 1,
+        "list_complete": true,
+        "completed_batches": 1,
+        "pending_ids": 0,
+        "slow_ids": [],
+        "reason": null,
+        "cached_source_retained": false
+      },
+      {
+        "class": "steel",
+        "listed_ids": 0,
+        "list_complete": true,
+        "completed_batches": 0,
+        "pending_ids": 0,
+        "slow_ids": [],
+        "reason": null,
+        "cached_source_retained": false
+      },
+      {
+        "class": "chemical",
+        "listed_ids": 0,
+        "list_complete": true,
+        "completed_batches": 0,
+        "pending_ids": 0,
+        "slow_ids": [],
+        "reason": null,
+        "cached_source_retained": false
+      },
+      {
+        "class": "cement",
+        "listed_ids": 0,
+        "list_complete": true,
+        "completed_batches": 0,
+        "pending_ids": 0,
+        "slow_ids": [],
+        "reason": null,
+        "cached_source_retained": false
+      },
+      {
+        "class": "smelter",
+        "listed_ids": 0,
+        "list_complete": true,
+        "completed_batches": 0,
+        "pending_ids": 0,
+        "slow_ids": [],
+        "reason": null,
+        "cached_source_retained": false
+      },
+      {
+        "class": "shipyard",
+        "listed_ids": 1,
+        "list_complete": true,
+        "completed_batches": 1,
+        "pending_ids": 0,
+        "slow_ids": [],
+        "reason": null,
+        "cached_source_retained": false
+      },
+      {
+        "class": "refinery",
+        "listed_ids": 5,
+        "list_complete": true,
+        "completed_batches": 1,
+        "pending_ids": 0,
+        "slow_ids": [],
+        "reason": null,
+        "cached_source_retained": false
+      },
+      {
+        "class": "lng",
+        "listed_ids": 1,
+        "list_complete": true,
+        "completed_batches": 0,
+        "pending_ids": 1,
+        "slow_ids": [],
+        "reason": "HTTP 429; source requests a 1000 second cooldown",
+        "cached_source_retained": false
+      }
+    ],
+    "unvisited_classes": [
+      "wind",
+      "solar",
+      "hydro",
+      "nuclear",
+      "gas",
+      "coal",
+      "geothermal",
+      "ports",
+      "airports",
+      "dam",
+      "water",
+      "skyscraper",
+      "datacentre",
+      "semiconductor",
+      "container",
+      "dryport",
+      "desal"
+    ],
+    "queued": {
+      "batteries_hydrogen": "No reviewed physical-project class yet; GEM owner files pending",
+      "rail_metro": "A line coordinate may be a representative route point, not a verified physical development site; await reviewed site/route geometry."
+    },
+    "budget_seconds": 600,
+    "max_items_per_class": 500,
+    "no_publication": true,
+    "gemini_calls": 0
+  },
+  {
+    "schema": "investedia.projects.scale-fetch.v1",
+    "requests": 0,
+    "cache_hits": 19,
+    "bytes": 0,
+    "sources": [
+      {
+        "class": "mine",
+        "listed_ids": 11,
+        "list_complete": true,
+        "completed_batches": 1,
+        "pending_ids": 0,
+        "slow_ids": [],
+        "reason": null,
+        "cached_source_retained": false
+      },
+      {
+        "class": "coalmine",
+        "listed_ids": 0,
+        "list_complete": true,
+        "completed_batches": 0,
+        "pending_ids": 0,
+        "slow_ids": [],
+        "reason": null,
+        "cached_source_retained": false
+      },
+      {
+        "class": "ugmine",
+        "listed_ids": 0,
+        "list_complete": true,
+        "completed_batches": 0,
+        "pending_ids": 0,
+        "slow_ids": [],
+        "reason": null,
+        "cached_source_retained": false
+      },
+      {
+        "class": "coppermine",
+        "listed_ids": 1,
+        "list_complete": true,
+        "completed_batches": 1,
+        "pending_ids": 0,
+        "slow_ids": [],
+        "reason": null,
+        "cached_source_retained": false
+      },
+      {
+        "class": "factory",
+        "listed_ids": 1,
+        "list_complete": true,
+        "completed_batches": 1,
+        "pending_ids": 0,
+        "slow_ids": [],
+        "reason": null,
+        "cached_source_retained": false
+      },
+      {
+        "class": "carfactory",
+        "listed_ids": 1,
+        "list_complete": true,
+        "completed_batches": 1,
+        "pending_ids": 0,
+        "slow_ids": [],
+        "reason": null,
+        "cached_source_retained": false
+      },
+      {
+        "class": "steel",
+        "listed_ids": 0,
+        "list_complete": true,
+        "completed_batches": 0,
+        "pending_ids": 0,
+        "slow_ids": [],
+        "reason": null,
+        "cached_source_retained": false
+      },
+      {
+        "class": "chemical",
+        "listed_ids": 0,
+        "list_complete": true,
+        "completed_batches": 0,
+        "pending_ids": 0,
+        "slow_ids": [],
+        "reason": null,
+        "cached_source_retained": false
+      },
+      {
+        "class": "cement",
+        "listed_ids": 0,
+        "list_complete": true,
+        "completed_batches": 0,
+        "pending_ids": 0,
+        "slow_ids": [],
+        "reason": null,
+        "cached_source_retained": false
+      },
+      {
+        "class": "smelter",
+        "listed_ids": 0,
+        "list_complete": true,
+        "completed_batches": 0,
+        "pending_ids": 0,
+        "slow_ids": [],
+        "reason": null,
+        "cached_source_retained": false
+      },
+      {
+        "class": "shipyard",
+        "listed_ids": 1,
+        "list_complete": true,
+        "completed_batches": 1,
+        "pending_ids": 0,
+        "slow_ids": [],
+        "reason": null,
+        "cached_source_retained": false
+      },
+      {
+        "class": "refinery",
+        "listed_ids": 5,
+        "list_complete": true,
+        "completed_batches": 1,
+        "pending_ids": 0,
+        "slow_ids": [],
+        "reason": null,
+        "cached_source_retained": false
+      },
+      {
+        "class": "lng",
+        "listed_ids": 1,
+        "list_complete": true,
+        "completed_batches": 0,
+        "pending_ids": 1,
+        "slow_ids": [],
+        "reason": "Source cooldown until 2026-12-03T15:05:35.222706+00:00",
+        "cached_source_retained": false
+      }
+    ],
+    "unvisited_classes": [
+      "wind",
+      "solar",
+      "hydro",
+      "nuclear",
+      "gas",
+      "coal",
+      "geothermal",
+      "ports",
+      "airports",
+      "dam",
+      "water",
+      "skyscraper",
+      "datacentre",
+      "semiconductor",
+      "container",
+      "dryport",
+      "desal"
+    ],
+    "queued": {
+      "batteries_hydrogen": "No reviewed physical-project class yet; GEM owner files pending",
+      "rail_metro": "A line coordinate may be a representative route point, not a verified physical development site; await reviewed site/route geometry."
+    },
+    "budget_seconds": 600,
+    "max_items_per_class": 500,
+    "no_publication": true,
+    "gemini_calls": 0
+  },
+  {
+    "schema": "investedia.projects.scale-fetch.v1",
+    "requests": 4,
+    "cache_hits": 19,
+    "bytes": 7560,
+    "sources": [
+      {
+        "class": "mine",
+        "listed_ids": 11,
+        "list_complete": true,
+        "completed_batches": 1,
+        "pending_ids": 0,
+        "slow_ids": [],
+        "reason": null,
+        "cached_source_retained": false
+      },
+      {
+        "class": "coalmine",
+        "listed_ids": 0,
+        "list_complete": true,
+        "completed_batches": 0,
+        "pending_ids": 0,
+        "slow_ids": [],
+        "reason": null,
+        "cached_source_retained": false
+      },
+      {
+        "class": "ugmine",
+        "listed_ids": 0,
+        "list_complete": true,
+        "completed_batches": 0,
+        "pending_ids": 0,
+        "slow_ids": [],
+        "reason": null,
+        "cached_source_retained": false
+      },
+      {
+        "class": "coppermine",
+        "listed_ids": 1,
+        "list_complete": true,
+        "completed_batches": 1,
+        "pending_ids": 0,
+        "slow_ids": [],
+        "reason": null,
+        "cached_source_retained": false
+      },
+      {
+        "class": "factory",
+        "listed_ids": 1,
+        "list_complete": true,
+        "completed_batches": 1,
+        "pending_ids": 0,
+        "slow_ids": [],
+        "reason": null,
+        "cached_source_retained": false
+      },
+      {
+        "class": "carfactory",
+        "listed_ids": 1,
+        "list_complete": true,
+        "completed_batches": 1,
+        "pending_ids": 0,
+        "slow_ids": [],
+        "reason": null,
+        "cached_source_retained": false
+      },
+      {
+        "class": "steel",
+        "listed_ids": 0,
+        "list_complete": true,
+        "completed_batches": 0,
+        "pending_ids": 0,
+        "slow_ids": [],
+        "reason": null,
+        "cached_source_retained": false
+      },
+      {
+        "class": "chemical",
+        "listed_ids": 0,
+        "list_complete": true,
+        "completed_batches": 0,
+        "pending_ids": 0,
+        "slow_ids": [],
+        "reason": null,
+        "cached_source_retained": false
+      },
+      {
+        "class": "cement",
+        "listed_ids": 0,
+        "list_complete": true,
+        "completed_batches": 0,
+        "pending_ids": 0,
+        "slow_ids": [],
+        "reason": null,
+        "cached_source_retained": false
+      },
+      {
+        "class": "smelter",
+        "listed_ids": 0,
+        "list_complete": true,
+        "completed_batches": 0,
+        "pending_ids": 0,
+        "slow_ids": [],
+        "reason": null,
+        "cached_source_retained": false
+      },
+      {
+        "class": "shipyard",
+        "listed_ids": 1,
+        "list_complete": true,
+        "completed_batches": 1,
+        "pending_ids": 0,
+        "slow_ids": [],
+        "reason": null,
+        "cached_source_retained": false
+      },
+      {
+        "class": "refinery",
+        "listed_ids": 5,
+        "list_complete": true,
+        "completed_batches": 1,
+        "pending_ids": 0,
+        "slow_ids": [],
+        "reason": null,
+        "cached_source_retained": false
+      },
+      {
+        "class": "lng",
+        "listed_ids": 1,
+        "list_complete": true,
+        "completed_batches": 1,
+        "pending_ids": 0,
+        "slow_ids": [],
+        "reason": null,
+        "cached_source_retained": false
+      },
+      {
+        "class": "container",
+        "listed_ids": 2,
+        "list_complete": true,
+        "completed_batches": 1,
+        "pending_ids": 0,
+        "slow_ids": [],
+        "reason": null,
+        "cached_source_retained": false
+      },
+      {
+        "class": "dryport",
+        "listed_ids": 0,
+        "list_complete": false,
+        "completed_batches": 0,
+        "pending_ids": 0,
+        "slow_ids": [],
+        "reason": "HTTP 429; source requests a 1000 second cooldown",
+        "cached_source_retained": false
+      }
+    ],
+    "unvisited_classes": [
+      "wind",
+      "solar",
+      "hydro",
+      "nuclear",
+      "gas",
+      "coal",
+      "geothermal",
+      "ports",
+      "airports",
+      "dam",
+      "water",
+      "skyscraper",
+      "datacentre",
+      "semiconductor",
+      "desal"
+    ],
+    "queued": {
+      "batteries_hydrogen": "No reviewed physical-project class yet; GEM owner files pending",
+      "rail_metro": "A line coordinate may be a representative route point, not a verified physical development site; await reviewed site/route geometry."
+    },
+    "budget_seconds": 600,
+    "max_items_per_class": 500,
+    "no_publication": true,
+    "gemini_calls": 0
+  },
+  {
+    "schema": "investedia.projects.scale-fetch.v1",
+    "requests": 0,
+    "cache_hits": 22,
+    "bytes": 0,
+    "sources": [
+      {
+        "class": "mine",
+        "listed_ids": 11,
+        "list_complete": true,
+        "completed_batches": 1,
+        "pending_ids": 0,
+        "slow_ids": [],
+        "reason": null,
+        "cached_source_retained": false
+      },
+      {
+        "class": "coalmine",
+        "listed_ids": 0,
+        "list_complete": true,
+        "completed_batches": 0,
+        "pending_ids": 0,
+        "slow_ids": [],
+        "reason": null,
+        "cached_source_retained": false
+      },
+      {
+        "class": "ugmine",
+        "listed_ids": 0,
+        "list_complete": true,
+        "completed_batches": 0,
+        "pending_ids": 0,
+        "slow_ids": [],
+        "reason": null,
+        "cached_source_retained": false
+      },
+      {
+        "class": "coppermine",
+        "listed_ids": 1,
+        "list_complete": true,
+        "completed_batches": 1,
+        "pending_ids": 0,
+        "slow_ids": [],
+        "reason": null,
+        "cached_source_retained": false
+      },
+      {
+        "class": "factory",
+        "listed_ids": 1,
+        "list_complete": true,
+        "completed_batches": 1,
+        "pending_ids": 0,
+        "slow_ids": [],
+        "reason": null,
+        "cached_source_retained": false
+      },
+      {
+        "class": "carfactory",
+        "listed_ids": 1,
+        "list_complete": true,
+        "completed_batches": 1,
+        "pending_ids": 0,
+        "slow_ids": [],
+        "reason": null,
+        "cached_source_retained": false
+      },
+      {
+        "class": "steel",
+        "listed_ids": 0,
+        "list_complete": true,
+        "completed_batches": 0,
+        "pending_ids": 0,
+        "slow_ids": [],
+        "reason": null,
+        "cached_source_retained": false
+      },
+      {
+        "class": "chemical",
+        "listed_ids": 0,
+        "list_complete": true,
+        "completed_batches": 0,
+        "pending_ids": 0,
+        "slow_ids": [],
+        "reason": null,
+        "cached_source_retained": false
+      },
+      {
+        "class": "cement",
+        "listed_ids": 0,
+        "list_complete": true,
+        "completed_batches": 0,
+        "pending_ids": 0,
+        "slow_ids": [],
+        "reason": null,
+        "cached_source_retained": false
+      },
+      {
+        "class": "smelter",
+        "listed_ids": 0,
+        "list_complete": true,
+        "completed_batches": 0,
+        "pending_ids": 0,
+        "slow_ids": [],
+        "reason": null,
+        "cached_source_retained": false
+      },
+      {
+        "class": "shipyard",
+        "listed_ids": 1,
+        "list_complete": true,
+        "completed_batches": 1,
+        "pending_ids": 0,
+        "slow_ids": [],
+        "reason": null,
+        "cached_source_retained": false
+      },
+      {
+        "class": "refinery",
+        "listed_ids": 5,
+        "list_complete": true,
+        "completed_batches": 1,
+        "pending_ids": 0,
+        "slow_ids": [],
+        "reason": null,
+        "cached_source_retained": false
+      },
+      {
+        "class": "lng",
+        "listed_ids": 1,
+        "list_complete": true,
+        "completed_batches": 1,
+        "pending_ids": 0,
+        "slow_ids": [],
+        "reason": null,
+        "cached_source_retained": false
+      },
+      {
+        "class": "container",
+        "listed_ids": 2,
+        "list_complete": true,
+        "completed_batches": 1,
+        "pending_ids": 0,
+        "slow_ids": [],
+        "reason": null,
+        "cached_source_retained": false
+      },
+      {
+        "class": "dryport",
+        "listed_ids": 0,
+        "list_complete": false,
+        "completed_batches": 0,
+        "pending_ids": 0,
+        "slow_ids": [],
+        "reason": "Source cooldown until 2026-12-03T18:19:35.893899+00:00",
+        "cached_source_retained": false
+      }
+    ],
+    "unvisited_classes": [
+      "wind",
+      "solar",
+      "hydro",
+      "nuclear",
+      "gas",
+      "coal",
+      "geothermal",
+      "ports",
+      "airports",
+      "dam",
+      "water",
+      "skyscraper",
+      "datacentre",
+      "semiconductor",
+      "desal"
+    ],
+    "queued": {
+      "batteries_hydrogen": "No reviewed physical-project class yet; GEM owner files pending",
+      "rail_metro": "A line coordinate may be a representative route point, not a verified physical development site; await reviewed site/route geometry."
+    },
+    "budget_seconds": 600,
+    "max_items_per_class": 500,
+    "no_publication": true,
+    "gemini_calls": 0
+  },
+  {
+    "schema": "investedia.projects.scale-fetch.v1",
+    "requests": 0,
+    "cache_hits": 22,
+    "bytes": 0,
+    "sources": [
+      {
+        "class": "mine",
+        "listed_ids": 11,
+        "list_complete": true,
+        "completed_batches": 1,
+        "pending_ids": 0,
+        "slow_ids": [],
+        "reason": null,
+        "cached_source_retained": false
+      },
+      {
+        "class": "coalmine",
+        "listed_ids": 0,
+        "list_complete": true,
+        "completed_batches": 0,
+        "pending_ids": 0,
+        "slow_ids": [],
+        "reason": null,
+        "cached_source_retained": false
+      },
+      {
+        "class": "ugmine",
+        "listed_ids": 0,
+        "list_complete": true,
+        "completed_batches": 0,
+        "pending_ids": 0,
+        "slow_ids": [],
+        "reason": null,
+        "cached_source_retained": false
+      },
+      {
+        "class": "coppermine",
+        "listed_ids": 1,
+        "list_complete": true,
+        "completed_batches": 1,
+        "pending_ids": 0,
+        "slow_ids": [],
+        "reason": null,
+        "cached_source_retained": false
+      },
+      {
+        "class": "factory",
+        "listed_ids": 1,
+        "list_complete": true,
+        "completed_batches": 1,
+        "pending_ids": 0,
+        "slow_ids": [],
+        "reason": null,
+        "cached_source_retained": false
+      },
+      {
+        "class": "carfactory",
+        "listed_ids": 1,
+        "list_complete": true,
+        "completed_batches": 1,
+        "pending_ids": 0,
+        "slow_ids": [],
+        "reason": null,
+        "cached_source_retained": false
+      },
+      {
+        "class": "steel",
+        "listed_ids": 0,
+        "list_complete": true,
+        "completed_batches": 0,
+        "pending_ids": 0,
+        "slow_ids": [],
+        "reason": null,
+        "cached_source_retained": false
+      },
+      {
+        "class": "chemical",
+        "listed_ids": 0,
+        "list_complete": true,
+        "completed_batches": 0,
+        "pending_ids": 0,
+        "slow_ids": [],
+        "reason": null,
+        "cached_source_retained": false
+      },
+      {
+        "class": "cement",
+        "listed_ids": 0,
+        "list_complete": true,
+        "completed_batches": 0,
+        "pending_ids": 0,
+        "slow_ids": [],
+        "reason": null,
+        "cached_source_retained": false
+      },
+      {
+        "class": "smelter",
+        "listed_ids": 0,
+        "list_complete": true,
+        "completed_batches": 0,
+        "pending_ids": 0,
+        "slow_ids": [],
+        "reason": null,
+        "cached_source_retained": false
+      },
+      {
+        "class": "shipyard",
+        "listed_ids": 1,
+        "list_complete": true,
+        "completed_batches": 1,
+        "pending_ids": 0,
+        "slow_ids": [],
+        "reason": null,
+        "cached_source_retained": false
+      },
+      {
+        "class": "refinery",
+        "listed_ids": 5,
+        "list_complete": true,
+        "completed_batches": 1,
+        "pending_ids": 0,
+        "slow_ids": [],
+        "reason": null,
+        "cached_source_retained": false
+      },
+      {
+        "class": "lng",
+        "listed_ids": 1,
+        "list_complete": true,
+        "completed_batches": 1,
+        "pending_ids": 0,
+        "slow_ids": [],
+        "reason": null,
+        "cached_source_retained": false
+      },
+      {
+        "class": "container",
+        "listed_ids": 2,
+        "list_complete": true,
+        "completed_batches": 1,
+        "pending_ids": 0,
+        "slow_ids": [],
+        "reason": null,
+        "cached_source_retained": false
+      },
+      {
+        "class": "dryport",
+        "listed_ids": 0,
+        "list_complete": false,
+        "completed_batches": 0,
+        "pending_ids": 0,
+        "slow_ids": [],
+        "reason": "Source cooldown until 2026-12-03T18:19:35.893899+00:00",
+        "cached_source_retained": false
+      }
+    ],
+    "unvisited_classes": [
+      "wind",
+      "solar",
+      "hydro",
+      "nuclear",
+      "gas",
+      "coal",
+      "geothermal",
+      "ports",
+      "airports",
+      "dam",
+      "water",
+      "skyscraper",
+      "datacentre",
+      "semiconductor",
+      "desal"
+    ],
+    "queued": {
+      "batteries_hydrogen": "No reviewed physical-project class yet; GEM owner files pending",
+      "rail_metro": "A line coordinate may be a representative route point, not a verified physical development site; await reviewed site/route geometry."
+    },
+    "budget_seconds": 600,
+    "max_items_per_class": 500,
+    "no_publication": true,
+    "gemini_calls": 0
+  },
+  {
+    "schema": "investedia.projects.scale-fetch.v1",
+    "requests": 0,
+    "cache_hits": 22,
+    "bytes": 0,
+    "sources": [
+      {
+        "class": "mine",
+        "listed_ids": 11,
+        "list_complete": true,
+        "completed_batches": 1,
+        "pending_ids": 0,
+        "slow_ids": [],
+        "reason": null,
+        "cached_source_retained": false
+      },
+      {
+        "class": "coalmine",
+        "listed_ids": 0,
+        "list_complete": true,
+        "completed_batches": 0,
+        "pending_ids": 0,
+        "slow_ids": [],
+        "reason": null,
+        "cached_source_retained": false
+      },
+      {
+        "class": "ugmine",
+        "listed_ids": 0,
+        "list_complete": true,
+        "completed_batches": 0,
+        "pending_ids": 0,
+        "slow_ids": [],
+        "reason": null,
+        "cached_source_retained": false
+      },
+      {
+        "class": "coppermine",
+        "listed_ids": 1,
+        "list_complete": true,
+        "completed_batches": 1,
+        "pending_ids": 0,
+        "slow_ids": [],
+        "reason": null,
+        "cached_source_retained": false
+      },
+      {
+        "class": "factory",
+        "listed_ids": 1,
+        "list_complete": true,
+        "completed_batches": 1,
+        "pending_ids": 0,
+        "slow_ids": [],
+        "reason": null,
+        "cached_source_retained": false
+      },
+      {
+        "class": "carfactory",
+        "listed_ids": 1,
+        "list_complete": true,
+        "completed_batches": 1,
+        "pending_ids": 0,
+        "slow_ids": [],
+        "reason": null,
+        "cached_source_retained": false
+      },
+      {
+        "class": "steel",
+        "listed_ids": 0,
+        "list_complete": true,
+        "completed_batches": 0,
+        "pending_ids": 0,
+        "slow_ids": [],
+        "reason": null,
+        "cached_source_retained": false
+      },
+      {
+        "class": "chemical",
+        "listed_ids": 0,
+        "list_complete": true,
+        "completed_batches": 0,
+        "pending_ids": 0,
+        "slow_ids": [],
+        "reason": null,
+        "cached_source_retained": false
+      },
+      {
+        "class": "cement",
+        "listed_ids": 0,
+        "list_complete": true,
+        "completed_batches": 0,
+        "pending_ids": 0,
+        "slow_ids": [],
+        "reason": null,
+        "cached_source_retained": false
+      },
+      {
+        "class": "smelter",
+        "listed_ids": 0,
+        "list_complete": true,
+        "completed_batches": 0,
+        "pending_ids": 0,
+        "slow_ids": [],
+        "reason": null,
+        "cached_source_retained": false
+      },
+      {
+        "class": "shipyard",
+        "listed_ids": 1,
+        "list_complete": true,
+        "completed_batches": 1,
+        "pending_ids": 0,
+        "slow_ids": [],
+        "reason": null,
+        "cached_source_retained": false
+      },
+      {
+        "class": "refinery",
+        "listed_ids": 5,
+        "list_complete": true,
+        "completed_batches": 1,
+        "pending_ids": 0,
+        "slow_ids": [],
+        "reason": null,
+        "cached_source_retained": false
+      },
+      {
+        "class": "lng",
+        "listed_ids": 1,
+        "list_complete": true,
+        "completed_batches": 1,
+        "pending_ids": 0,
+        "slow_ids": [],
+        "reason": null,
+        "cached_source_retained": false
+      },
+      {
+        "class": "container",
+        "listed_ids": 2,
+        "list_complete": true,
+        "completed_batches": 1,
+        "pending_ids": 0,
+        "slow_ids": [],
+        "reason": null,
+        "cached_source_retained": false
+      },
+      {
+        "class": "dryport",
+        "listed_ids": 0,
+        "list_complete": false,
+        "completed_batches": 0,
+        "pending_ids": 0,
+        "slow_ids": [],
+        "reason": "Source cooldown until 2026-12-03T18:19:35.893899+00:00",
+        "cached_source_retained": false
+      }
+    ],
+    "unvisited_classes": [
+      "wind",
+      "solar",
+      "hydro",
+      "nuclear",
+      "gas",
+      "coal",
+      "geothermal",
+      "ports",
+      "airports",
+      "dam",
+      "water",
+      "skyscraper",
+      "datacentre",
+      "semiconductor",
+      "desal"
+    ],
+    "queued": {
+      "batteries_hydrogen": "No reviewed physical-project class yet; GEM owner files pending",
+      "rail_metro": "A line coordinate may be a representative route point, not a verified physical development site; await reviewed site/route geometry."
+    },
+    "budget_seconds": 600,
+    "max_items_per_class": 500,
+    "no_publication": true,
+    "gemini_calls": 0
+  },
+  {
+    "schema": "investedia.projects.scale-fetch.v1",
+    "requests": 1,
+    "cache_hits": 22,
+    "bytes": 0,
+    "sources": [
+      {
+        "class": "mine",
+        "listed_ids": 11,
+        "list_complete": true,
+        "completed_batches": 1,
+        "pending_ids": 0,
+        "slow_ids": [],
+        "reason": null,
+        "cached_source_retained": false
+      },
+      {
+        "class": "coalmine",
+        "listed_ids": 0,
+        "list_complete": true,
+        "completed_batches": 0,
+        "pending_ids": 0,
+        "slow_ids": [],
+        "reason": null,
+        "cached_source_retained": false
+      },
+      {
+        "class": "ugmine",
+        "listed_ids": 0,
+        "list_complete": true,
+        "completed_batches": 0,
+        "pending_ids": 0,
+        "slow_ids": [],
+        "reason": null,
+        "cached_source_retained": false
+      },
+      {
+        "class": "coppermine",
+        "listed_ids": 1,
+        "list_complete": true,
+        "completed_batches": 1,
+        "pending_ids": 0,
+        "slow_ids": [],
+        "reason": null,
+        "cached_source_retained": false
+      },
+      {
+        "class": "factory",
+        "listed_ids": 1,
+        "list_complete": true,
+        "completed_batches": 1,
+        "pending_ids": 0,
+        "slow_ids": [],
+        "reason": null,
+        "cached_source_retained": false
+      },
+      {
+        "class": "carfactory",
+        "listed_ids": 1,
+        "list_complete": true,
+        "completed_batches": 1,
+        "pending_ids": 0,
+        "slow_ids": [],
+        "reason": null,
+        "cached_source_retained": false
+      },
+      {
+        "class": "steel",
+        "listed_ids": 0,
+        "list_complete": true,
+        "completed_batches": 0,
+        "pending_ids": 0,
+        "slow_ids": [],
+        "reason": null,
+        "cached_source_retained": false
+      },
+      {
+        "class": "chemical",
+        "listed_ids": 0,
+        "list_complete": true,
+        "completed_batches": 0,
+        "pending_ids": 0,
+        "slow_ids": [],
+        "reason": null,
+        "cached_source_retained": false
+      },
+      {
+        "class": "cement",
+        "listed_ids": 0,
+        "list_complete": true,
+        "completed_batches": 0,
+        "pending_ids": 0,
+        "slow_ids": [],
+        "reason": null,
+        "cached_source_retained": false
+      },
+      {
+        "class": "smelter",
+        "listed_ids": 0,
+        "list_complete": true,
+        "completed_batches": 0,
+        "pending_ids": 0,
+        "slow_ids": [],
+        "reason": null,
+        "cached_source_retained": false
+      },
+      {
+        "class": "shipyard",
+        "listed_ids": 1,
+        "list_complete": true,
+        "completed_batches": 1,
+        "pending_ids": 0,
+        "slow_ids": [],
+        "reason": null,
+        "cached_source_retained": false
+      },
+      {
+        "class": "refinery",
+        "listed_ids": 5,
+        "list_complete": true,
+        "completed_batches": 1,
+        "pending_ids": 0,
+        "slow_ids": [],
+        "reason": null,
+        "cached_source_retained": false
+      },
+      {
+        "class": "lng",
+        "listed_ids": 1,
+        "list_complete": true,
+        "completed_batches": 1,
+        "pending_ids": 0,
+        "slow_ids": [],
+        "reason": null,
+        "cached_source_retained": false
+      },
+      {
+        "class": "container",
+        "listed_ids": 2,
+        "list_complete": true,
+        "completed_batches": 1,
+        "pending_ids": 0,
+        "slow_ids": [],
+        "reason": null,
+        "cached_source_retained": false
+      },
+      {
+        "class": "dryport",
+        "listed_ids": 0,
+        "list_complete": false,
+        "completed_batches": 0,
+        "pending_ids": 0,
+        "slow_ids": [],
+        "reason": "HTTP 429; source requests a 1000 second cooldown",
+        "cached_source_retained": false
+      }
+    ],
+    "unvisited_classes": [
+      "wind",
+      "solar",
+      "hydro",
+      "nuclear",
+      "gas",
+      "coal",
+      "geothermal",
+      "ports",
+      "airports",
+      "dam",
+      "water",
+      "skyscraper",
+      "datacentre",
+      "semiconductor",
+      "desal"
+    ],
+    "queued": {
+      "batteries_hydrogen": "No reviewed physical-project class yet; GEM owner files pending",
+      "rail_metro": "A line coordinate may be a representative route point, not a verified physical development site; await reviewed site/route geometry."
+    },
+    "budget_seconds": 600,
+    "max_items_per_class": 500,
+    "no_publication": true,
+    "gemini_calls": 0
   }
 ]

@@ -79,9 +79,10 @@ def run(subs, ci, xw_p, fe, out):
     C = Countries(ci / "raw/wb-countries.json")
     geo = Geo(ci / "dl/cities1000.zip")
     xw = json.load(open(xw_p))
-    have_lei = {e["lei"] for e in xw["entities"].values() if e.get("lei")}
-    name_cc = {(norm_name(e.get("name")), e.get("iso2")) for e in xw["entities"].values() if e.get("kind") == "company"}
+    have_lei = {e["lei"] for e in xw["entities"].values() if e.get("lei") and not e.get("cik")}  # own SEC batch is not a duplicate of itself
+    name_cc = {(norm_name(e.get("name")), e.get("iso2")) for e in xw["entities"].values() if e.get("kind") == "company" and not e.get("cik")}
     L1 = json.load(open(ci / "work/gleif-l1.json"))["entities"]
+    fe_cik = {c.get("cik") for c in json.load(open(Path(fe) / "data/registry.json"))["companies"].values() if c.get("cik")}
     by_name = collections.defaultdict(list)
     for lei, e in L1.items():
         by_name[norm_name(e["name"])].append(e)
@@ -100,8 +101,8 @@ def run(subs, ci, xw_p, fe, out):
         if not a.get("stateOrCountryDescription"):
             a = (s.get("addresses") or {}).get("mailing") or {}
         cc = iso(C, a.get("stateOrCountryDescription"))
-        if not cc or cc == "US":
-            stats["us_or_unknown_address"] += 1
+        if not cc:
+            stats["unknown_address"] += 1
             continue
         city = (a.get("city") or "").title() or None
         g = geo.city(cc, city)
@@ -129,7 +130,9 @@ def run(subs, ci, xw_p, fe, out):
                 lei, how = api[0]["lei"], "GLEIF same legal name and country (head office or incorporation)"
                 gl_state = (api[0]["status"], api[0]["reg"])
         dup = None
-        if lei and lei in have_lei:
+        if str(s["cik"]).zfill(10) in fe_cik:
+            dup = "already on Investedia (frontend registry, same SEC CIK)"
+        elif lei and lei in have_lei:
             dup = f"lei:{lei} already in Investedia"
         elif (nn, cc) in name_cc:
             dup = "possible duplicate: same name and country as an existing company"
