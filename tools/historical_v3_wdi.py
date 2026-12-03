@@ -42,6 +42,14 @@ class WDI:
                       "A", "CC BY 4.0", ATTRIBUTION, sha, retrieved,
                       api=_url(indicator))
 
+    def growth_fact(self, fid, sid, iso2, country_name, year):
+        """Context fact with real GDP growth only (national accounts; no IMF-originated inflation series)."""
+        gdp = self.get("NY.GDP.MKTP.KD.ZG", iso2, year)
+        if gdp is None:
+            return None
+        return {"id": fid, "kind": "context", "source": sid,
+                "text": f"World Bank data put {possessive(country_name)} real GDP growth at {gdp:.1f}% in {year}."}
+
     def macro_fact(self, fid, sid, iso2, country_name, year):
         """One context fact with that year's inflation and growth, if both exist."""
         cpi = self.get("FP.CPI.TOTL.ZG", iso2, year)

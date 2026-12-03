@@ -299,7 +299,7 @@ def _record(wdi, info, family, c, high_income):
             continue
         seen.add(text)
         facts.append(fact(f"F{len(facts) + 1}", text, cite(cind), "context"))
-    macro = wdi.macro_fact(f"F{len(facts) + 1}", "SX", iso2, name, year)
+    macro = wdi.growth_fact(f"F{len(facts) + 1}", "SX", iso2, name, year)
     if macro and not re.search(r"(?<![\d.])-?0\.0%", macro["text"]) and macro["text"] not in seen:
         macro["source"] = cite("NY.GDP.MKTP.KD.ZG")
         facts.append(macro)

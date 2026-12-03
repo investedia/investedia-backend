@@ -289,7 +289,7 @@ def _record(key, info, series, world, ev, data, src_meta, prefix, ucode, wdi, hi
                       "US government public domain", ATTRIBUTION, src_meta[0], src_meta[1],
                       series_id=f"INTL.{prefix}-{geo}-{ucode}.A")]
     if wdi is not None and len(facts) < 5:
-        macro = wdi.macro_fact(f"F{len(facts) + 1}", "S2", iso2, name, year)
+        macro = wdi.growth_fact(f"F{len(facts) + 1}", "S2", iso2, name, year)
         if macro and not re.search(r"(?<![\d.])-?0\.0%", macro["text"]):
             facts.append(macro)
             sources.append(wdi.source("S2", "NY.GDP.MKTP.KD.ZG", iso2))

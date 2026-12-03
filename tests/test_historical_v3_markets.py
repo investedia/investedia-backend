@@ -31,7 +31,7 @@ def _wdi(values):
             return {"id": sid, "name": ind, "url": "u", "rights_tier": "A", "licence": "CC BY 4.0",
                     "attribution": "WB", "sha256": "x", "retrieved_at": "d"}
 
-        def macro_fact(self, fid, sid, iso2, name, year):
+        def growth_fact(self, fid, sid, iso2, name, year):
             return {"id": fid, "kind": "context", "source": sid, "text": "growth was 0.0%."}
     return W()
 

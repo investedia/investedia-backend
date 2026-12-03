@@ -52,8 +52,31 @@ def _bounds(a_txt, a_sc, b_txt, b_sc):
 
 
 MONEY = r"(?:US\$|€)?"
-# WDI series republished under CC BY 4.0 whose original publisher sets its own terms (owner decision pending)
-LICENCE_HOLD = ("ST.INT.RCPT.CD", "ST.INT.ARVL")
+# Licensing clearance is separate from factual verification (owner, 4 Dec). Series below are republished by the
+# World Bank (WDI/GFDD metadata) but originate with a publisher whose commercial reuse terms are not confirmed.
+# Articles citing them stay factually verified and are kept, but are held from publication until cleared.
+LICENCE_HOLD = {
+    # UN Tourism
+    "ST.INT.RCPT.CD": "UN Tourism", "ST.INT.ARVL": "UN Tourism",
+    # IMF International Financial Statistics / Balance of Payments / Government Finance / Financial Soundness
+    "FP.CPI.TOTL.ZG": "IMF IFS", "PA.NUS.FCRF": "IMF IFS", "FI.RES.TOTL.CD": "IMF IFS", "FR.INR.LEND": "IMF IFS",
+    "FS.AST.PRVT.GD.ZS": "IMF IFS", "BN.CAB.XOKA.GD.ZS": "IMF BoP", "BX.KLT.DINV.CD.WD": "IMF BoP",
+    "BX.KLT.DINV.WD.GD.ZS": "IMF IFS/BoP", "BX.TRF.PWKR.CD.DT": "IMF BoP", "BX.TRF.PWKR.DT.GD.ZS": "IMF BoP",
+    "GC.REV.XGRT.GD.ZS": "IMF GFS", "GC.XPN.TOTL.GD.ZS": "IMF GFS", "GC.DOD.TOTL.GD.ZS": "IMF GFS",
+    "FB.AST.NPER.ZS": "IMF FSI", "GFDD.SI.02": "IMF FSI", "GFDD.OI.19": "IMF working paper (Laeven-Valencia)",
+    # commercial market-data vendors inside Global Financial Development
+    "GFDD.OM.02": "Bloomberg", "GFDD.DM.01": "World Federation of Exchanges / S&P",
+}
+
+
+def licence_holds(article):
+    """Publishers whose reuse terms are unconfirmed, for every held series the article cites."""
+    held = set()
+    for src in article.get("sources", []):
+        m = re.search(r"\(([A-Z0-9_.]+)\)", src.get("name", ""))
+        if m and m.group(1) in LICENCE_HOLD:
+            held.add(f"{m.group(1)} ({LICENCE_HOLD[m.group(1)]})")
+    return sorted(held)
 DOWN = r"fell|declin|decreas|down|fall|drop|lower"
 
 
@@ -114,9 +137,6 @@ def audit_record(packet_rec, article):
             reasons.append(f"percent:imprecise or series break ({stated}%, {lo:.1f}..{hi:.1f})")
         elif not lo - 0.051 <= stated <= hi + 0.051 and not (stated == round(stated) and lo - 0.51 <= stated <= hi + 0.51):
             reasons.append(f"percent:{stated} vs {lo:.2f}..{hi:.2f}")
-    # owner, 3 Dec: sources whose original publisher's commercial reuse terms are unconfirmed are on hold
-    if any(code in s.get("name", "") for s in article.get("sources", []) for code in LICENCE_HOLD):
-        reasons.append("licence:on hold (original publisher's reuse terms unconfirmed)")
     rights = article.get("rights", {})
     if rights.get("tier") not in ("A", "B") or not rights.get("basis"):
         reasons.append("licence:tier/basis")
@@ -129,7 +149,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--write", action="store_true")
     args = ap.parse_args()
-    counts, fails, final = Counter(), {}, 0
+    counts, fails, final, cleared, holds = Counter(), {}, 0, 0, {}
     for path in sorted(glob.glob(str(V3 / "articles/*.jsonl.gz"))):
         packet = Path(path).name.replace(".jsonl.gz", "")
         recs = {}
@@ -153,10 +173,19 @@ def main():
                         fails[rec["event_id"]] = reasons
                 else:
                     final += 1
-    out = {"final_articles": final, "counts": dict(counts), "failures": fails}
+                    held = licence_holds(art)
+                    if held:
+                        holds[art["draft_id"]] = held
+                        for h in held:
+                            counts["licence_hold:" + h.split(" ")[0]] += 1
+                    else:
+                        cleared += 1
+    out = {"final_articles": final, "factually_verified": final, "licence_cleared": cleared,
+           "licence_held": len(holds), "counts": dict(counts), "failures": fails, "licence_holds": holds}
     if args.write:
         (V3 / "audit.json").write_text(json.dumps(out, indent=1, sort_keys=True) + "\n")
-    print(json.dumps({"final_articles": final, "counts": dict(counts), "failing_events": len(fails)}, indent=1))
+    print(json.dumps({"final_articles": final, "licence_cleared": cleared, "licence_held": len(holds),
+                      "failing_events": len(fails)}, indent=1))
 
 
 if __name__ == "__main__":
