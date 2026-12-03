@@ -2,7 +2,7 @@
  "packet": "v3-compare-001.jsonl.gz",
  "packet_sha256": "fa8801b517657d01e9d2050d693ec0ab5f90117b1b8758d69770445b07e3a8cd",
  "records": 100,
- "prompt_version": "historical-v3.2",
+ "prompt_version": "historical-v3.3",
  "event_ids": [
   "pink-tea-2000-02",
   "pink-tea-2009-10",
@@ -163,5 +163,6 @@
    "expected_usd": 0.087944,
    "ceiling_microusd": 227035
   }
- }
+ },
+ "prompt_note": "v3.3 adds about 84 input tokens per record (expected input 60233 tokens). The authorized ceilings above are kept: Nano used 11,054 of 56,759 micro-USD on v3.2, and generation stops at the ceiling."
 }

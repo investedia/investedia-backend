@@ -1,6 +1,8 @@
 const EUR_RESERVE = 5_000_000;
 const CUMULATIVE_CAP = 5_500_000;
 const AUTOMATIC_BATCH_CAP = 250_000;
+// One model call per article; a reviewed packet holds at most 100 articles.
+const MAX_KNOWN_CALLS = 100;
 const digestPattern = /^[a-f0-9]{64}$/;
 const NANO = 'gpt-4.1-nano-2025-04-14';
 const TARIFF_MULTIPLIER = new Map([[NANO, 1], ['gpt-4.1-mini-2025-04-14', 4]]);
@@ -270,7 +272,7 @@ export class AzureBudgetLedger {
         const expected = row.automatic_model ?? (row.allocation === 'historical-evidence-v1' ? NANO : this.first(
           'SELECT model FROM allocation_authorization WHERE name = ?', row.allocation
         )?.model);
-        if (model !== expected || !TARIFF_MULTIPLIER.has(model) || !integer(known_calls, 1, 2) ||
+        if (model !== expected || !TARIFF_MULTIPLIER.has(model) || !integer(known_calls, 1, MAX_KNOWN_CALLS) ||
             !integer(input_tokens, 1, 1_000_000) || !integer(output_tokens, 0, 1_000_000)) {
           return denied('verified_usage_required');
         }
