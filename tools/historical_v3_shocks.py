@@ -175,8 +175,9 @@ def build_country(wdi, info, start, end, stress=None):
             ctx = []
             for y in (year - 2, year - 1):
                 if g(EXP, y) is not None:
-                    ctx.append((EXP, f"Real exports had {'grown' if g(EXP, y) >= 0 else 'fallen'} "
-                                     f"{abs(g(EXP, y)):.1f}% in {y}."))
+                    v = g(EXP, y)
+                    ctx.append((EXP, f"Real exports were unchanged, at 0.0% growth, in {y}." if round(v, 1) == 0 else
+                                f"Real exports had {'grown' if v > 0 else 'fallen'} {abs(v):.1f}% in {y}."))
             verb = "fell" if kind == "fall" else "grew"
             head = (f"{pos} real exports {'fall' if kind == 'fall' else 'grow'} {abs(growth):.1f}% in {year}")
             candidates.append(("export-shock", f"export-{kind}", "economic-crisis" if kind == "fall" else "markets",
