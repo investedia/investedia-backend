@@ -2443,17 +2443,18 @@
   "v3-batch-0117": {
    "articles": 100,
    "counts": {
-    "deterministic": 100
+    "claude_accepted": 100
    },
-   "editorial_review": null,
-   "fallback_reasons": {
-    "no_draft": 100
+   "editorial_review": {
+    "rejected": 0,
+    "reviewed": 100
    },
-   "ingested_at": "2026-12-03T22:54:13Z",
+   "fallback_reasons": {},
+   "ingested_at": "2026-12-03T23:01:09Z",
    "screen": {
-    "at": "2026-12-03T22:54:13Z",
+    "at": "2026-12-03T23:01:09Z",
     "duplicates": [],
-    "epoch": 1796338453.2938793,
+    "epoch": 1796338869.0764854,
     "records": 100,
     "registry_rows": 27468,
     "related_links": 0
@@ -2462,17 +2463,22 @@
   "v3-batch-0118": {
    "articles": 100,
    "counts": {
-    "deterministic": 100
+    "claude_accepted": 99,
+    "deterministic": 1,
+    "review_rejected": 1
    },
-   "editorial_review": null,
+   "editorial_review": {
+    "rejected": 1,
+    "reviewed": 100
+   },
    "fallback_reasons": {
-    "no_draft": 100
+    "editorial_review": 1
    },
-   "ingested_at": "2026-12-03T22:54:15Z",
+   "ingested_at": "2026-12-03T23:01:11Z",
    "screen": {
-    "at": "2026-12-03T22:54:15Z",
+    "at": "2026-12-03T23:01:11Z",
     "duplicates": [],
-    "epoch": 1796338455.5255823,
+    "epoch": 1796338871.0242488,
     "records": 100,
     "registry_rows": 27468,
     "related_links": 0
@@ -2481,17 +2487,22 @@
   "v3-batch-0119": {
    "articles": 100,
    "counts": {
-    "deterministic": 100
+    "claude_accepted": 97,
+    "deterministic": 3,
+    "review_rejected": 3
    },
-   "editorial_review": null,
+   "editorial_review": {
+    "rejected": 3,
+    "reviewed": 100
+   },
    "fallback_reasons": {
-    "no_draft": 100
+    "editorial_review": 3
    },
-   "ingested_at": "2026-12-03T22:54:17Z",
+   "ingested_at": "2026-12-03T23:01:13Z",
    "screen": {
-    "at": "2026-12-03T22:54:17Z",
+    "at": "2026-12-03T23:01:13Z",
     "duplicates": [],
-    "epoch": 1796338457.6061184,
+    "epoch": 1796338873.057338,
     "records": 100,
     "registry_rows": 27468,
     "related_links": 0
