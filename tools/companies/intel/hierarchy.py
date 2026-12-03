@@ -223,6 +223,18 @@ def build(ci: Path, batches: list[Path], out: Path) -> dict:
                       "c": [[cc, n] for cc, n in sorted(coll.items())]})
     json.dump({"schema": "investedia.globe-groups/v1", "groups": globe}, open(out / "globe-groups.json", "w"), ensure_ascii=False,
               separators=(",", ":"))
+    # lazy per-country profile shards (what a profile view loads on click)
+    shard_dir = out / "profiles"
+    shard_dir.mkdir(exist_ok=True)
+    for old in shard_dir.glob("*.json"):
+        old.unlink()
+    by_cc = collections.defaultdict(list)
+    for e in entities:
+        by_cc[e["iso2"]].append({k: e[k] for k in ("id", "name", "legal_name", "role", "hq", "group_id", "relationship", "sector",
+                                                    "sector_source", "description", "projects", "ids")})
+    for cc, rows_cc in by_cc.items():
+        json.dump({"schema": "investedia.company-profiles/v1", "iso2": cc, "count": len(rows_cc), "profiles": rows_cc},
+                  open(shard_dir / f"{cc}.json", "w"), ensure_ascii=False, separators=(",", ":"))
     summary = {"entities": len(entities), "roles": dict(collections.Counter(e["role"] for e in entities)), "groups": len(gl),
                "groups_with_investedia_parent": sum(1 for g in gl if (g["parent"] or {}).get("investedia_id")),
                "multi_country_groups": sum(1 for g in gl if g["presence"]["countries"] > 1),

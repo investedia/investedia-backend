@@ -51,7 +51,7 @@ class Lanes(unittest.TestCase):
         self.assertEqual(release.lane(r, gleif(), {})[0], "hold-parent")
 
     def test_vehicle_names_held(self):
-        for n in ("BSREP III Knight Holdings (DIFC) Limited", "Citicorp Capital Markets S A", "Asambe Taxi Finance 1 (Pty) Ltd"):
+        for n in ("BSREP III Knight Holdings (DIFC) Limited", "Citicorp Capital Markets S A", "Asambe Taxi Finance 1 (Pty) Ltd", "Msrei JSF GP I-a PTE. Limited"):
             r = rec(name=n, tier="D: x", parent={"lei": "P1", "name": "P"}, rel={"gleif_ultimate_parent": "P1"})
             self.assertEqual(release.lane(r, gleif(), {"P1": {}})[0], "hold-vehicle", n)
 

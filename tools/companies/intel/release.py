@@ -25,7 +25,7 @@ from pathlib import Path
 VEHICLE = re.compile(
     r"\b(holdings?|holdco|topco|midco|bidco|finance|financing|funding|capital markets?|securities|leasing|nominees?|"
     r"investments?|investment management|asset management|treasury|credit|acquisitions?|properties|property|"
-    r"real estate holdings?|spv|trustees?|custod\w*)\b|\(difc\)|\b[ivx]{1,4}\b(?= \w)", re.I)
+    r"real estate holdings?|spv|trustees?|custod\w*|gp|general partner|fund|funds|feeder|carry|co-?invest\w*|lp)\b|\(difc\)|\b[ivx]{1,4}\b(?= \w)", re.I)
 # Tier B (registry + securities issuance, no Wikidata item): bond-issuing vehicles carry these words; banks/insurers do not count
 ISSUER_VEHICLE = re.compile(r"\b(finance|financing|funding|treasury|capital markets?|securiti[sz]ation|issuer|receivables)\b(?!.*\b(bank|insurance|assurance)\b)", re.I)
 NONLATIN_VEHICLE = re.compile(r"(هولدنج|القابضة|холдинг|финанс|ホールディングス|控股|투자)", re.I)

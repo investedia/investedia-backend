@@ -3,9 +3,9 @@
  "gleif_publish": "investedia.gleif-l1/v1",
  "records": 3599,
  "lanes": {
-  "ready": 2756,
+  "ready": 2752,
   "hold-issuer-only": 573,
-  "hold-vehicle": 267,
+  "hold-vehicle": 271,
   "hold-review": 2,
   "hold-registry": 1
  },
@@ -19,16 +19,16 @@
   "hold-review|single-source-hq": 2,
   "hold-vehicle|needs-latin-name": 5,
   "hold-vehicle|not-reproduced-3dec": 1,
-  "hold-vehicle|sector-inherited": 186,
+  "hold-vehicle|sector-inherited": 190,
   "hold-vehicle|sector-missing": 29,
-  "hold-vehicle|single-source-hq": 267,
+  "hold-vehicle|single-source-hq": 271,
   "ready|latin-name-available": 9,
   "ready|logo-licence-pending": 140,
   "ready|needs-latin-name": 191,
   "ready|not-reproduced-3dec": 62,
-  "ready|sector-inherited": 1256,
+  "ready|sector-inherited": 1252,
   "ready|sector-missing": 599,
-  "ready|single-source-hq": 2060
+  "ready|single-source-hq": 2056
  },
  "countries_ready": 85,
  "by_country": {
@@ -52,8 +52,8 @@
    "hold-vehicle": 4
   },
   "AU": {
-   "ready": 167,
-   "hold-vehicle": 41,
+   "ready": 165,
+   "hold-vehicle": 43,
    "hold-issuer-only": 43
   },
   "AZ": {
@@ -306,9 +306,9 @@
    "hold-vehicle": 2
   },
   "SG": {
-   "ready": 197,
+   "ready": 195,
    "hold-issuer-only": 8,
-   "hold-vehicle": 59
+   "hold-vehicle": 61
   },
   "SI": {
    "ready": 59,
