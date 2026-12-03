@@ -44,3 +44,23 @@ class Status(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class Denue(unittest.TestCase):
+    def test_bands_and_kinds(self):
+        import csv as _csv
+        import denue_mx
+        with tempfile.TemporaryDirectory() as t:
+            t = Path(t)
+            cols = ["CLEE", "NOM_ESTAB", "RAZ_SOCIAL", "CODIGO_ACT", "NOMBRE_ACT", "PER_OCU", "ENTIDAD", "MUNICIPIO", "LATITUD", "LONGITUD",
+                    "FECHA_ALTA", "TELEFONO", "CORREOELEC"]
+            rows = [["1", "PLANTA A", "ACME SA", "336110", "autos", "251 y más personas", "Puebla", "Puebla", "19.0", "-98.2", "2010-07", "555", "a@b"],
+                    ["2", "TALLER", "X", "336110", "autos", "51 a 100 personas", "Puebla", "Puebla", "19.0", "-98.2", "", "", ""],
+                    ["3", "AEROPUERTO", "ASA", "488112", "aeropuertos", "31 a 50 personas", "Oaxaca", "Oaxaca", "17.0", "-96.7", "", "", ""]]
+            with open(t / "d.csv", "w", encoding="latin-1", newline="") as f:
+                w = _csv.writer(f); w.writerow(cols); w.writerows(rows)
+            denue_mx.run([t / "d.csv"], t / "o.json")
+            o = json.load(open(t / "o.json"))
+            self.assertEqual(sorted(x["kind"] for x in o["facilities"]), ["airport", "factory"])
+            self.assertNotIn("TELEFONO", json.dumps(o))
+            self.assertTrue(all(x["status"] == "active" and x["last_verified"] for x in o["facilities"]))

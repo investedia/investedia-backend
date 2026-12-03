@@ -225,6 +225,23 @@ def cvm_registry(path: Path):
 
 # ---------------------------------------------------------------- main build
 # ---------------------------------------------------------------- record building (v2)
+SSIC = [("01", "03", "Agriculture & food"), ("05", "09", "Mining & metals"), ("10", "12", "Agriculture & food"),
+        ("13", "18", "Consumer goods & retail"), ("19", "19", "Oil & gas"), ("20", "20", "Industrials & chemicals"),
+        ("21", "21", "Healthcare & pharma"), ("22", "25", "Industrials & chemicals"), ("26", "26", "Semiconductors"),
+        ("27", "28", "Industrials & chemicals"), ("29", "29", "Automotive & EVs"), ("30", "33", "Industrials & chemicals"),
+        ("35", "39", "Renewables & utilities"), ("41", "43", "Construction & cement"), ("45", "45", "Automotive & EVs"),
+        ("46", "47", "Consumer goods & retail"), ("49", "50", "Transport & logistics"), ("51", "51", "Airlines"),
+        ("52", "53", "Transport & logistics"), ("55", "56", "Hotels & tourism"), ("58", "60", "Media & entertainment"),
+        ("61", "61", "Telecoms"), ("62", "63", "AI & software"), ("64", "64", "Banking & fintech"), ("65", "65", "Insurance"),
+        ("66", "66", "Banking & fintech"), ("68", "68", "Real estate"), ("86", "88", "Healthcare & pharma")]
+
+
+def ssic_sector(code: str | None) -> str | None:
+    """Singapore SSIC 2020 division (first two digits) -> Investedia sector; ISIC-aligned divisions."""
+    d = (code or "")[:2]
+    return next((s for a, b, s in SSIC if a <= d <= b), None) if d.isdigit() else None
+
+
 def relevance(listings, wd, isin_n, kids, emp) -> int:
     score = 3 if listings else 0
     score += 2 if wd and wd.get("enwiki") else 0
@@ -400,6 +417,9 @@ def build(ci: Path, out: Path):
                 name = display_name(alt)
         industries = (wd or {}).get("industry") or []
         sector, sector_src = sector_of(industries, e["name"])
+        if not sector and reg and reg.get("ssic"):
+            sector = ssic_sector(reg["ssic"][0][0])
+            sector_src = f"official industry code SSIC {reg['ssic'][0][0]} ({reg['_source']})" if sector else sector_src
         if not sector:
             pl0 = rel.get("ultimate") or rel.get("direct")
             if pl0 and ex_sector_by_lei.get(pl0):
@@ -421,7 +441,8 @@ def build(ci: Path, out: Path):
                             ({"text": reuse[qids[0]]["description"], "source": "existing Investedia record (Codex enrichment)"} if wd and (reuse.get(qids[0]) or {}).get("description") else None)),
             "logo": ({"file": ex["logo"], "source": "Wikimedia Commons", "licence": "PENDING per-file check (not publishable until checked)"} if ex and ex.get("logo") else None),
             "registry": ({"source": reg["_source"], "id": reg["id"], "kind": reg.get("kind"), "address": reg.get("address"),
-                          "address_role": reg.get("address_role"), "attribution": reg["_attribution"]} if reg else None),
+                          "address_role": reg.get("address_role"), "attribution": reg["_attribution"],
+                          "ssic": reg.get("ssic"), "status": reg.get("status")} if reg else None),
             "ids": {"lei": lei, "wikidata": qids[0] if len(qids) == 1 else None, "wikidata_match": how if wd else None,
                     "registry": e["registry"], "isin_count": len(ISIN.get(lei, []))},
             "hq": {"city": e["headquarters"]["city"], "address_country": hq_cc, **(hq or {}), "verification": hq_check},

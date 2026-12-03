@@ -83,6 +83,11 @@ def lane(r: dict, e: dict | None, known_parents: dict | None = None) -> tuple[st
         return "hold-vehicle", "securities issuer named as a financing vehicle, no Wikidata item"
     if tier == "B" and (r.get("relevance") or 0) <= 4:
         return "hold-issuer-only", "only registry + securities issuance: needs a second relevance signal (Wikidata, website, size, subsidiaries)"
+    if tier == "C":
+        ssic = [c for c, _ in ((r.get("registry") or {}).get("ssic") or [])]
+        names = [r["name"], r.get("legal_name") or ""] + list((e or {}).get("other_names") or [])
+        if any(c.startswith(("642", "643", "6499", "6630")) for c in ssic) or any(VEHICLE.search(n) or NONLATIN_VEHICLE.search(n) for n in names):
+            return "hold-vehicle", "registered as a holding company, fund or financing vehicle"
     if tier in "ABC":
         return "ready", f"Tier {tier}"
     return "hold-registry", "no tier"

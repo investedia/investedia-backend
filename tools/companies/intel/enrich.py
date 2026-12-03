@@ -15,6 +15,8 @@ SOURCE_POLICY = {
     "GeoNames": {"publication_evidence": True, "licence": "CC BY 4.0", "note": "city coordinates; attribution required"},
     "NTA Japan": {"publication_evidence": True, "licence": "Public Data License v1.0 (Japan, CC BY 4.0 compatible)",
                   "note": "national corporate-number register; cite the NTA site and say the data was processed"},
+    "ACRA Singapore": {"publication_evidence": True, "licence": "Singapore Open Data Licence v1.0",
+                       "note": "ACRA corporate entities via data.gov.sg; commercial use allowed with the ODL attribution"},
     "CVM": {"publication_evidence": False, "licence": "ODbL 1.0 + CVM portal terms",
             "note": "a published directory built from CVM records is a Derivative Database: ODbL 4.4 share-alike + 4.6 offer. Held until the owner decides"},
     "ASX": {"publication_evidence": False, "licence": "site terms", "note": "commercial use needs ASX written consent"},

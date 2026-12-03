@@ -74,6 +74,12 @@ def build(reg: Path, facilities: Path, wb: Path, out: Path) -> dict:
         if p.get("iso2"):
             fac[p["iso2"]]["wb_programmes"].append([p["id"], p["name"], p["type"], p["status"], p["approved"], p["commitment_usd"],
                                                     (p.get("source") or {}).get("url")])
+    for extra in sorted(Path(facilities).parent.glob("denue-*.json")):
+        xd = json.load(open(extra))
+        for f in xd["facilities"]:
+            fac[f["iso2"]].setdefault("sites", []).append([f["id"], f["name"], f["kind"], f["employees_band"], f["la"], f["lo"], f["status"],
+                                                            f["last_verified"], f.get("operator_name")])
+            fac[f["iso2"]].setdefault("sites_attribution", xd["attribution"])
     for cc, v in fac.items():
         dump({"schema": "investedia.country-facilities/v1", "iso2": cc,
               "power_plants_fields": ["id", "name", "fuel", "mw", "commissioned", "lat", "lon", "status", "last_verified_year",
@@ -81,6 +87,7 @@ def build(reg: Path, facilities: Path, wb: Path, out: Path) -> dict:
               "status_codes": {"r": "Reported operating (GPPD <year>); current status not verified",
                                "o": "Operating (Wikidata)", "h": "Decommissioned (Wikidata)"},
               "note": "unverified owner-name candidates are not shipped to the frontend",
+              "sites_fields": ["id", "name", "kind", "employees_band", "lat", "lon", "status", "last_verified", "operator_name (not a verified link)"],
               "wb_programmes_fields": ["id", "name", "type", "status", "approved", "commitment_usd", "url"],
               "attribution": [fd.get("attribution"), wd.get("attribution")], **v}, out / "facilities" / f"{cc}.json")
     per_cc = collections.Counter(e["iso2"] for e in ents)

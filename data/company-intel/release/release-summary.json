@@ -3,9 +3,9 @@
  "gleif_publish": "investedia.gleif-l1/v1",
  "records": 3599,
  "lanes": {
-  "ready": 2752,
+  "ready": 2743,
   "hold-issuer-only": 573,
-  "hold-vehicle": 271,
+  "hold-vehicle": 280,
   "hold-review": 2,
   "hold-registry": 1
  },
@@ -17,18 +17,19 @@
   "hold-registry|single-source-hq": 1,
   "hold-review|sector-missing": 1,
   "hold-review|single-source-hq": 2,
-  "hold-vehicle|needs-latin-name": 5,
+  "hold-vehicle|latin-name-available": 2,
+  "hold-vehicle|needs-latin-name": 8,
   "hold-vehicle|not-reproduced-3dec": 1,
-  "hold-vehicle|sector-inherited": 190,
-  "hold-vehicle|sector-missing": 29,
-  "hold-vehicle|single-source-hq": 271,
-  "ready|latin-name-available": 9,
+  "hold-vehicle|sector-inherited": 192,
+  "hold-vehicle|sector-missing": 36,
+  "hold-vehicle|single-source-hq": 280,
+  "ready|latin-name-available": 7,
   "ready|logo-licence-pending": 140,
-  "ready|needs-latin-name": 191,
+  "ready|needs-latin-name": 188,
   "ready|not-reproduced-3dec": 63,
-  "ready|sector-inherited": 1252,
-  "ready|sector-missing": 599,
-  "ready|single-source-hq": 2056
+  "ready|sector-inherited": 1250,
+  "ready|sector-missing": 592,
+  "ready|single-source-hq": 2047
  },
  "countries_ready": 85,
  "by_country": {
@@ -176,7 +177,8 @@
    "hold-vehicle": 1
   },
   "JP": {
-   "ready": 205
+   "ready": 196,
+   "hold-vehicle": 9
   },
   "KE": {
    "ready": 1
