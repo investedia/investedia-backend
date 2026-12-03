@@ -2,6 +2,22 @@ import assert from 'node:assert/strict';
 import { createHmac } from 'node:crypto';
 import { test } from 'node:test';
 import { createBillingSandbox } from '../tools/january-billing-sandbox.mjs';
+import { createConfirmationRehearsal } from '../tools/january-confirmation-rehearsal.mjs';
+
+test('waitlist confirmation counts one address only after explicit, fresh consent', () => {
+  let now = 0;
+  const flow = createConfirmationRehearsal(() => now);
+  const token = flow.issue('Alice@example.test');
+  assert.equal(flow.confirm(token, 'GET'), false);
+  assert.equal(flow.count, 0);
+  assert.equal(flow.confirm(token, 'POST'), true);
+  assert.equal(flow.confirm(token, 'POST'), false);
+  assert.equal(flow.confirm(flow.issue('alice@EXAMPLE.test'), 'POST'), false);
+  const expired = flow.issue('bob@example.test');
+  now += 30 * 60 * 1000;
+  assert.equal(flow.confirm(expired, 'POST'), false);
+  assert.equal(flow.count, 1);
+});
 
 test('signed sandbox lifecycle keeps the other account and checkout disabled', () => {
   let now = Date.parse('2026-12-03T12:00:00Z');
