@@ -1,13 +1,12 @@
 {
  "packet": "v3-batch-0002.jsonl.gz",
- "packet_sha256": "3b699217decbae8f9603d5a8b1f350f923c3a1d1b19fb886ab39d24000d1f597",
- "records": 100,
+ "packet_sha256": "7493ad52843ccc649a47c8c68fabd29fadc2942d50bd6ffd138ae99a8c13ea90",
+ "records": 96,
  "prompt_version": "historical-v3.2",
  "event_ids": [
   "wdi-stress-BN-2007",
   "wdi-stress-RU-2001",
   "wdi-stress-PY-2002",
-  "wdi-stress-MT-2008",
   "wdi-stress-NR-2004",
   "pink-cocoa-2002-11",
   "pink-robusta-2001-04",
@@ -67,7 +66,6 @@
   "wdi-stress-KH-2008",
   "wdi-stress-RS-2001",
   "wdi-stress-VE-2003",
-  "wdi-stress-SY-2011",
   "wdi-stress-GU-2006",
   "pink-cocoa-2004-09",
   "pink-robusta-2002-03",
@@ -99,8 +97,6 @@
   "pink-dubai-crude-2005-02",
   "pink-wti-2000-11",
   "pink-aus-coal-2008-08",
-  "wdi-stress-LY-2002",
-  "wdi-stress-MM-2012",
   "wdi-stress-BY-2002",
   "wdi-stress-SR-2003",
   "wdi-stress-IR-2013"
@@ -137,16 +133,16 @@
  "all_eligible_after_dedupe": true,
  "review": "Production packet: eligible after deduplication; machine checks plus editorial sample.",
  "estimate": {
-  "records": 100,
-  "expected_input_tokens": 51062,
-  "expected_output_tokens": 42000,
+  "records": 96,
+  "expected_input_tokens": 48997,
+  "expected_output_tokens": 40320,
   "gpt-4.1-nano": {
-   "expected_usd": 0.021906,
-   "ceiling_microusd": 56441
+   "expected_usd": 0.021028,
+   "ceiling_microusd": 54175
   },
   "gpt-4.1-mini": {
-   "expected_usd": 0.087625,
-   "ceiling_microusd": 225764
+   "expected_usd": 0.084111,
+   "ceiling_microusd": 216698
   }
  }
 }

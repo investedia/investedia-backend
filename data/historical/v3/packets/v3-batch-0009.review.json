@@ -1,7 +1,7 @@
 {
  "packet": "v3-batch-0009.jsonl.gz",
- "packet_sha256": "9b5605d15f69e5378082391579b1b836cf2b7c9ce94762fb8c2070a99d047ceb",
- "records": 100,
+ "packet_sha256": "8cb1fe8e10ce7ba8b435992cc2f788f92d9b9d014289d72fa5f9de8a6ff9348a",
+ "records": 99,
  "prompt_version": "historical-v3.2",
  "event_ids": [
   "pink-wti-2005-03",
@@ -42,7 +42,6 @@
   "pink-urea-2004-10",
   "pink-henry-hub-2005-08",
   "wdi-stress-SD-2014",
-  "wdi-stress-LV-2014",
   "wdi-stress-BR-2020",
   "pink-rubber-2010-10",
   "pink-copper-2004-10",
@@ -135,16 +134,16 @@
  "all_eligible_after_dedupe": true,
  "review": "Production packet: eligible after deduplication; machine checks plus editorial sample.",
  "estimate": {
-  "records": 100,
-  "expected_input_tokens": 51180,
-  "expected_output_tokens": 42000,
+  "records": 99,
+  "expected_input_tokens": 50793,
+  "expected_output_tokens": 41580,
   "gpt-4.1-nano": {
-   "expected_usd": 0.021918,
-   "ceiling_microusd": 56487
+   "expected_usd": 0.021711,
+   "ceiling_microusd": 55972
   },
   "gpt-4.1-mini": {
-   "expected_usd": 0.087672,
-   "ceiling_microusd": 225946
+   "expected_usd": 0.086845,
+   "ceiling_microusd": 223887
   }
  }
 }

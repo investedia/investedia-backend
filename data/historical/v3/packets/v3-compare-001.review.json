@@ -1,6 +1,6 @@
 {
  "packet": "v3-compare-001.jsonl.gz",
- "packet_sha256": "cc08695ad8b8ed1e646370f2af920b0fc2150183ee868d85cf893f741939e276",
+ "packet_sha256": "fa8801b517657d01e9d2050d693ec0ab5f90117b1b8758d69770445b07e3a8cd",
  "records": 100,
  "prompt_version": "historical-v3.2",
  "event_ids": [
@@ -153,15 +153,15 @@
  "review": "Three-way comparison packet: deterministic, Nano and Mini on identical evidence.",
  "estimate": {
   "records": 100,
-  "expected_input_tokens": 51819,
+  "expected_input_tokens": 51860,
   "expected_output_tokens": 42000,
   "gpt-4.1-nano": {
-   "expected_usd": 0.021982,
-   "ceiling_microusd": 56742
+   "expected_usd": 0.021986,
+   "ceiling_microusd": 56759
   },
   "gpt-4.1-mini": {
-   "expected_usd": 0.087928,
-   "ceiling_microusd": 226968
+   "expected_usd": 0.087944,
+   "ceiling_microusd": 227035
   }
  }
 }

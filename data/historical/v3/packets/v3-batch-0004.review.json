@@ -1,7 +1,7 @@
 {
  "packet": "v3-batch-0004.jsonl.gz",
- "packet_sha256": "dcf787dea38ddb881f5493a5c1a8c3d47221038b0d61ae135a0757ae107019a6",
- "records": 100,
+ "packet_sha256": "79d6656a890b348169710f0dff00e3f18563c83eaec0bf23b645fa08fbc51204",
+ "records": 98,
  "prompt_version": "historical-v3.2",
  "event_ids": [
   "pink-dubai-crude-2007-11",
@@ -23,7 +23,6 @@
   "wdi-stress-JP-2020",
   "wdi-stress-AZ-2008",
   "wdi-stress-TC-2009",
-  "wdi-stress-YE-2019",
   "wdi-stress-PF-2009",
   "pink-tea-2008-10",
   "pink-jp-lng-2004-12",
@@ -71,7 +70,6 @@
   "wdi-stress-MV-2020",
   "wdi-stress-TR-2009",
   "wdi-stress-BB-2009",
-  "wdi-stress-SY-2020",
   "wdi-stress-FM-2013",
   "pink-tea-2009-07",
   "pink-robusta-2005-03",
@@ -144,16 +142,16 @@
  "all_eligible_after_dedupe": true,
  "review": "Production packet: eligible after deduplication; machine checks plus editorial sample.",
  "estimate": {
-  "records": 100,
-  "expected_input_tokens": 50342,
-  "expected_output_tokens": 42000,
+  "records": 98,
+  "expected_input_tokens": 49398,
+  "expected_output_tokens": 41160,
   "gpt-4.1-nano": {
-   "expected_usd": 0.021834,
-   "ceiling_microusd": 56151
+   "expected_usd": 0.021404,
+   "ceiling_microusd": 55054
   },
   "gpt-4.1-mini": {
-   "expected_usd": 0.087337,
-   "ceiling_microusd": 224603
+   "expected_usd": 0.085615,
+   "ceiling_microusd": 220214
   }
  }
 }

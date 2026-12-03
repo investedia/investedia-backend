@@ -1,7 +1,7 @@
 {
  "packet": "v3-batch-0001.jsonl.gz",
- "packet_sha256": "f127e746178e60fd4debfcaf106afe2a14a51c13140891d850205638f16d3b04",
- "records": 100,
+ "packet_sha256": "d16a31c516473fdfa3a25146c330ec57ce39653b2db020b384d01f8e4d6e5ceb",
+ "records": 99,
  "prompt_version": "historical-v3.2",
  "event_ids": [
   "wdi-stress-ZM-2000",
@@ -34,7 +34,6 @@
   "wdi-stress-MM-2002",
   "wdi-stress-MD-2000",
   "wdi-stress-EC-2001",
-  "wdi-stress-IR-2002",
   "wdi-stress-CA-2020",
   "wdi-stress-KI-2001",
   "pink-cocoa-2001-03",
@@ -136,16 +135,16 @@
  "all_eligible_after_dedupe": true,
  "review": "Production packet: eligible after deduplication; machine checks plus editorial sample.",
  "estimate": {
-  "records": 100,
-  "expected_input_tokens": 50888,
-  "expected_output_tokens": 42000,
+  "records": 99,
+  "expected_input_tokens": 50382,
+  "expected_output_tokens": 41580,
   "gpt-4.1-nano": {
-   "expected_usd": 0.021889,
-   "ceiling_microusd": 56371
+   "expected_usd": 0.02167,
+   "ceiling_microusd": 55809
   },
   "gpt-4.1-mini": {
-   "expected_usd": 0.087555,
-   "ceiling_microusd": 225481
+   "expected_usd": 0.086681,
+   "ceiling_microusd": 223233
   }
  }
 }

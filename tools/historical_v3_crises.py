@@ -19,6 +19,17 @@ from historical_v3_wdi import WDI
 GDP, CPI, FX, UNEMP = "NY.GDP.MKTP.KD.ZG", "FP.CPI.TOTL.ZG", "PA.NUS.FCRF", "SL.UEM.TOTL.ZS"
 # Countries that use another country's currency: an FX "episode" there is not national.
 SHARED_CURRENCY_FX = {"EC", "SV", "PA", "ZW", "ME", "XK", "TL", "FM", "MH", "PW"}
+# Euro changeover years: WDI switches the local-currency unit, so the "rate" jumps without a real move.
+EURO_CHANGEOVER = {"GR": 2001, "SI": 2007, "CY": 2008, "MT": 2008, "SK": 2009, "EE": 2011, "LV": 2014,
+                   "LT": 2015, "HR": 2023}
+
+
+def regime_break(iso2, year, depreciation, cpi):
+    """True when an annual FX change is a unit or regime change rather than a market move:
+    euro changeover years, and moves above 100% with inflation under 25% (e.g. Myanmar 2012)."""
+    if EURO_CHANGEOVER.get(iso2) in (year, year + 1):
+        return True
+    return depreciation is not None and depreciation > 1.0 and (cpi is None or cpi < 25)
 
 
 def a_an(percent):
@@ -33,6 +44,8 @@ def build_country(wdi, info, start, end):
         gdp, cpi = wdi.get(GDP, iso2, year), wdi.get(CPI, iso2, year)
         fx, fx_prev = wdi.get(FX, iso2, year), wdi.get(FX, iso2, year - 1)
         depreciation = (fx / fx_prev - 1) if fx and fx_prev and iso2 not in SHARED_CURRENCY_FX else None
+        if regime_break(iso2, year, depreciation, cpi):
+            depreciation = None
         kinds = []
         if gdp is not None and gdp <= -3:
             kinds.append("recession")
@@ -71,7 +84,8 @@ def build_country(wdi, info, start, end):
                                     f"{fx_prev:,.2f} in {year - 1}, {a_an(depreciation * 100)} {depreciation * 100:.0f}% weakening of the "
                                     f"local currency.", cite(FX)))
         if lead != "recession" and gdp is not None:
-            facts.append(fact("FG", f"Real GDP {'contracted' if gdp < 0 else 'grew'} by {abs(gdp):.1f}% in {year}.",
+            facts.append(fact("FG", (f"Real GDP growth was 0.0% in {year}." if round(gdp, 1) == 0 else
+                               f"Real GDP {'contracted' if gdp < 0 else 'grew'} by {abs(gdp):.1f}% in {year}."),
                               cite(GDP), "context"))
         if lead != "inflation" and cpi is not None:
             facts.append(fact("FC", f"Consumer prices {'rose' if cpi >= 0 else 'fell'} {abs(cpi):.1f}% in {year}.",

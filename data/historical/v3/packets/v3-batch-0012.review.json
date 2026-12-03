@@ -1,7 +1,7 @@
 {
  "packet": "v3-batch-0012.jsonl.gz",
- "packet_sha256": "5c5922d8017da546338e8a6ce972f1e01aaf550fe49fd7d1f8f8366efbeaab2b",
- "records": 100,
+ "packet_sha256": "05a2a89be6965495e1e5f5528cd45d2b8e15b8c7bad13e8f7d06a50b91a4e45a",
+ "records": 99,
  "prompt_version": "historical-v3.2",
  "event_ids": [
   "pink-iron-ore-2019-08",
@@ -70,7 +70,6 @@
   "pink-iron-ore-2020-12",
   "pink-brent-2007-01",
   "pink-corn-2008-10",
-  "wdi-stress-LY-2021",
   "pink-jp-lng-2020-12",
   "pink-zinc-2007-01",
   "pink-wti-2008-11",
@@ -132,16 +131,16 @@
  "all_eligible_after_dedupe": true,
  "review": "Production packet: eligible after deduplication; machine checks plus editorial sample.",
  "estimate": {
-  "records": 100,
-  "expected_input_tokens": 51489,
-  "expected_output_tokens": 42000,
+  "records": 99,
+  "expected_input_tokens": 50966,
+  "expected_output_tokens": 41580,
   "gpt-4.1-nano": {
-   "expected_usd": 0.021949,
-   "ceiling_microusd": 56611
+   "expected_usd": 0.021729,
+   "ceiling_microusd": 56041
   },
   "gpt-4.1-mini": {
-   "expected_usd": 0.087796,
-   "ceiling_microusd": 226442
+   "expected_usd": 0.086914,
+   "ceiling_microusd": 224164
   }
  }
 }

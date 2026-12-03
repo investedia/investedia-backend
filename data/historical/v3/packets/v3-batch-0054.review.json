@@ -1,0 +1,37 @@
+{
+ "packet": "v3-batch-0054.jsonl.gz",
+ "packet_sha256": "80ef3ba38e41295ac38f03a3da51453580d142037df00db9e172658cfe6d58b5",
+ "records": 4,
+ "prompt_version": "historical-v3.2",
+ "event_ids": [
+  "wdi-reserves-shift-GE-2025",
+  "wdi-reserves-shift-NL-2025",
+  "wdi-reserves-shift-AT-2025",
+  "wdi-reserves-shift-GR-2025"
+ ],
+ "themes": {
+  "markets": 4
+ },
+ "regions": {
+  "eu": 4
+ },
+ "years": {
+  "2025": 4
+ },
+ "countries": 4,
+ "all_eligible_after_dedupe": true,
+ "review": "Production packet: eligible after deduplication; machine checks plus editorial sample.",
+ "estimate": {
+  "records": 4,
+  "expected_input_tokens": 2038,
+  "expected_output_tokens": 1680,
+  "gpt-4.1-nano": {
+   "expected_usd": 0.000876,
+   "ceiling_microusd": 2256
+  },
+  "gpt-4.1-mini": {
+   "expected_usd": 0.003503,
+   "ceiling_microusd": 9023
+  }
+ }
+}
