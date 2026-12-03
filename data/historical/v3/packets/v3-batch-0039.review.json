@@ -1,7 +1,7 @@
 {
  "packet": "v3-batch-0039.jsonl.gz",
- "packet_sha256": "a503f892449f1ad86348867326d577b092276a2d1c8b2a83d6c7d41b5aafc0b1",
- "records": 100,
+ "packet_sha256": "f36801959b64465d82829e848a7989d53af33357fa4fcc0655073eb522faa8b1",
+ "records": 97,
  "prompt_version": "historical-v3.2",
  "event_ids": [
   "wdi-fdi-shift-NO-2013",
@@ -38,7 +38,6 @@
   "wdi-fdi-shift-PG-2022",
   "wdi-tourism-shock-EG-2016",
   "wdi-reserves-shift-LK-2021",
-  "wdi-fdi-shift-CH-2013",
   "wdi-export-shock-BZ-2020",
   "eia-gas-production-LY-2021",
   "eia-coal-production-PH-2025",
@@ -54,7 +53,6 @@
   "wdi-export-shock-VU-2022",
   "wdi-export-shock-AO-2016",
   "wdi-export-shock-NP-2021",
-  "wdi-fdi-shift-HU-2013",
   "wdi-tourism-shock-CU-2020",
   "eia-gas-production-AO-2021",
   "eia-coal-production-UA-2014",
@@ -69,7 +67,6 @@
   "wdi-fdi-shift-NZ-2022",
   "wdi-export-shock-EG-2016",
   "wdi-reserves-shift-BD-2022",
-  "wdi-fdi-shift-BE-2013",
   "wdi-tourism-shock-CR-2020",
   "eia-oil-production-LY-2021",
   "eia-gas-production-NL-2014",
@@ -144,16 +141,16 @@
  "all_eligible_after_dedupe": true,
  "review": "Production packet: eligible after deduplication; machine checks plus editorial sample.",
  "estimate": {
-  "records": 100,
-  "expected_input_tokens": 51423,
-  "expected_output_tokens": 42000,
+  "records": 97,
+  "expected_input_tokens": 49935,
+  "expected_output_tokens": 40740,
   "gpt-4.1-nano": {
-   "expected_usd": 0.021942,
-   "ceiling_microusd": 56582
+   "expected_usd": 0.02129,
+   "ceiling_microusd": 54907
   },
   "gpt-4.1-mini": {
-   "expected_usd": 0.087769,
-   "ceiling_microusd": 226328
+   "expected_usd": 0.085158,
+   "ceiling_microusd": 219626
   }
  }
 }

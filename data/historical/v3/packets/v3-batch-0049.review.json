@@ -1,11 +1,10 @@
 {
  "packet": "v3-batch-0049.jsonl.gz",
- "packet_sha256": "1fe22ce38de67b4d563e210df8a18f35f67eda0ae95980b875977cb0a992bc33",
- "records": 100,
+ "packet_sha256": "0ee8dcfce4886767355b8ded45d0d8827eec3df4ba8bb81fa825292df25e7468",
+ "records": 94,
  "prompt_version": "historical-v3.2",
  "event_ids": [
   "wdi-reserves-shift-VN-2012",
-  "wdi-fdi-shift-NL-2006",
   "wdi-fdi-shift-KE-2011",
   "wdi-reserves-shift-MN-2012",
   "wdi-growth-boom-LV-2006",
@@ -52,7 +51,6 @@
   "wdi-remittance-shift-JP-2014",
   "wdi-growth-boom-SK-2007",
   "wdi-growth-boom-NE-2012",
-  "wdi-fdi-shift-HK-2014",
   "wdi-remittance-shift-TJ-2007",
   "wdi-reserves-shift-KE-2012",
   "wdi-remittance-shift-CN-2014",
@@ -68,7 +66,6 @@
   "wdi-reserves-shift-BY-2007",
   "wdi-remittance-shift-EG-2012",
   "wdi-fdi-shift-LA-2015",
-  "wdi-fdi-shift-HU-2007",
   "wdi-fdi-shift-MZ-2012",
   "wdi-tourism-shock-JP-2015",
   "wdi-growth-boom-LV-2007",
@@ -79,8 +76,6 @@
   "wdi-reserves-shift-NP-2015",
   "wdi-fdi-shift-LV-2007",
   "wdi-fdi-shift-ET-2013",
-  "wdi-fdi-shift-HK-2015",
-  "wdi-fdi-shift-CY-2007",
   "wdi-tourism-shock-AO-2013",
   "wdi-fdi-shift-VN-2015",
   "wdi-fdi-shift-HR-2007",
@@ -91,7 +86,6 @@
   "wdi-fdi-shift-PH-2016",
   "wdi-tourism-shock-RS-2007",
   "wdi-growth-boom-SL-2013",
-  "wdi-fdi-shift-SG-2017",
   "wdi-reserves-shift-BA-2007",
   "wdi-remittance-shift-LR-2013",
   "wdi-reserves-shift-KH-2017",
@@ -128,16 +122,16 @@
  "all_eligible_after_dedupe": true,
  "review": "Production packet: eligible after deduplication; machine checks plus editorial sample.",
  "estimate": {
-  "records": 100,
-  "expected_input_tokens": 49718,
-  "expected_output_tokens": 42000,
+  "records": 94,
+  "expected_input_tokens": 46624,
+  "expected_output_tokens": 39480,
   "gpt-4.1-nano": {
-   "expected_usd": 0.021772,
-   "ceiling_microusd": 55902
+   "expected_usd": 0.020454,
+   "ceiling_microusd": 52503
   },
   "gpt-4.1-mini": {
-   "expected_usd": 0.087087,
-   "ceiling_microusd": 223605
+   "expected_usd": 0.081818,
+   "ceiling_microusd": 210010
   }
  }
 }

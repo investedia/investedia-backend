@@ -1,7 +1,7 @@
 {
  "packet": "v3-batch-0052.jsonl.gz",
- "packet_sha256": "e42f4bf515c6f15a1da68d3a638e6caf89c9eadac8d3137a73738d5b193f13b2",
- "records": 100,
+ "packet_sha256": "9507afaaa77c2289dc424c2b912aa953fd84aeadc00c3f51188bcb809398d526",
+ "records": 90,
  "prompt_version": "historical-v3.2",
  "event_ids": [
   "wdi-fdi-shift-UG-2021",
@@ -21,17 +21,14 @@
   "wdi-remittance-shift-GM-2021",
   "wdi-remittance-shift-RO-2013",
   "wdi-export-shock-SL-2021",
-  "wdi-fdi-shift-IE-2013",
   "wdi-growth-boom-LY-2021",
   "wdi-growth-boom-KG-2013",
   "wdi-export-shock-GN-2021",
-  "wdi-fdi-shift-IE-2014",
   "wdi-growth-boom-CV-2022",
   "wdi-remittance-shift-TJ-2014",
   "wdi-fdi-shift-MR-2022",
   "wdi-export-shock-IE-2015",
   "wdi-export-shock-KM-2022",
-  "wdi-fdi-shift-IE-2015",
   "wdi-export-shock-MG-2022",
   "wdi-remittance-shift-AM-2015",
   "wdi-remittance-shift-GM-2022",
@@ -43,9 +40,7 @@
   "wdi-fdi-shift-EG-2022",
   "wdi-fdi-shift-KG-2015",
   "wdi-fdi-shift-NA-2022",
-  "wdi-fdi-shift-CH-2015",
   "wdi-export-shock-ZW-2022",
-  "wdi-fdi-shift-LI-2015",
   "wdi-fdi-shift-UG-2022",
   "wdi-remittance-shift-KG-2015",
   "wdi-export-shock-MU-2022",
@@ -53,7 +48,6 @@
   "wdi-export-shock-CV-2022",
   "wdi-fdi-shift-GB-2016",
   "wdi-export-shock-RW-2022",
-  "wdi-fdi-shift-CH-2016",
   "wdi-export-shock-EG-2022",
   "wdi-remittance-shift-KG-2016",
   "wdi-growth-boom-NE-2022",
@@ -77,7 +71,6 @@
   "wdi-export-shock-LS-2024",
   "wdi-fdi-shift-UZ-2019",
   "wdi-remittance-shift-EG-2024",
-  "wdi-fdi-shift-HU-2019",
   "wdi-export-shock-SO-2024",
   "wdi-remittance-shift-KG-2019",
   "wdi-reserves-shift-EG-2024",
@@ -85,9 +78,7 @@
   "wdi-fdi-shift-ZM-2024",
   "wdi-fdi-shift-EE-2019",
   "wdi-export-shock-UG-2024",
-  "wdi-fdi-shift-CY-2019",
   "wdi-export-shock-CI-2024",
-  "wdi-fdi-shift-LU-2019",
   "wdi-fdi-shift-CD-2024",
   "wdi-fdi-shift-HR-2019",
   "wdi-export-shock-SL-2024",
@@ -102,8 +93,7 @@
   "wdi-reserves-shift-BG-2020",
   "wdi-reserves-shift-MA-2025",
   "wdi-fdi-shift-BG-2020",
-  "wdi-export-shock-CF-2025",
-  "wdi-fdi-shift-HU-2020"
+  "wdi-export-shock-CF-2025"
  ],
  "themes": {
   "markets": 100
@@ -133,16 +123,16 @@
  "all_eligible_after_dedupe": true,
  "review": "Production packet: eligible after deduplication; machine checks plus editorial sample.",
  "estimate": {
-  "records": 100,
-  "expected_input_tokens": 50264,
-  "expected_output_tokens": 42000,
+  "records": 90,
+  "expected_input_tokens": 45108,
+  "expected_output_tokens": 37800,
   "gpt-4.1-nano": {
-   "expected_usd": 0.021826,
-   "ceiling_microusd": 56121
+   "expected_usd": 0.019631,
+   "ceiling_microusd": 50457
   },
   "gpt-4.1-mini": {
-   "expected_usd": 0.087306,
-   "ceiling_microusd": 224483
+   "expected_usd": 0.078523,
+   "ceiling_microusd": 201825
   }
  }
 }

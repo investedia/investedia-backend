@@ -1,7 +1,7 @@
 {
  "packet": "v3-batch-0040.jsonl.gz",
- "packet_sha256": "63f56900112b4b632c0054ff6c82bd24c00b112ee0b7cf0094c4231515ff276c",
- "records": 100,
+ "packet_sha256": "64862fe8aa58386d3e842e18d13d02f4b9445e5190f7a34d3111a88ed77829ac",
+ "records": 99,
  "prompt_version": "historical-v3.2",
  "event_ids": [
   "eia-electricity-generation-KP-2016",
@@ -69,7 +69,6 @@
   "wdi-export-shock-MR-2004",
   "wdi-reserves-shift-CN-2005",
   "wdi-fdi-shift-EE-2003",
-  "wdi-fdi-shift-VG-2008",
   "wdi-fdi-shift-PK-2007",
   "wdi-export-shock-TO-2023",
   "wdi-export-shock-SL-2018",
@@ -143,16 +142,16 @@
  "all_eligible_after_dedupe": true,
  "review": "Production packet: eligible after deduplication; machine checks plus editorial sample.",
  "estimate": {
-  "records": 100,
-  "expected_input_tokens": 51254,
-  "expected_output_tokens": 42000,
+  "records": 99,
+  "expected_input_tokens": 50760,
+  "expected_output_tokens": 41580,
   "gpt-4.1-nano": {
-   "expected_usd": 0.021925,
-   "ceiling_microusd": 56517
+   "expected_usd": 0.021708,
+   "ceiling_microusd": 55959
   },
   "gpt-4.1-mini": {
-   "expected_usd": 0.087702,
-   "ceiling_microusd": 226066
+   "expected_usd": 0.086832,
+   "ceiling_microusd": 223835
   }
  }
 }

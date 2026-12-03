@@ -1,7 +1,7 @@
 {
  "packet": "v3-batch-0044.jsonl.gz",
- "packet_sha256": "e036304cc6c22ad0314a7d19797fd90717faf1ad20230354b4f264751405d3e1",
- "records": 100,
+ "packet_sha256": "ba92d50d4a73089daba129ed3a75148ac897da59097154253a3e426973bf024d",
+ "records": 95,
  "prompt_version": "historical-v3.2",
  "event_ids": [
   "eia-coal-production-BG-2024",
@@ -39,7 +39,6 @@
   "wdi-fdi-shift-UY-2012",
   "wdi-growth-boom-AF-2010",
   "wdi-export-shock-KM-2020",
-  "wdi-fdi-shift-CH-2020",
   "eia-oil-production-TR-2025",
   "eia-electricity-generation-UA-2022",
   "wdi-fdi-shift-LY-2006",
@@ -48,7 +47,6 @@
   "wdi-export-shock-BS-2012",
   "wdi-remittance-shift-LB-2010",
   "wdi-tourism-shock-NG-2020",
-  "wdi-fdi-shift-CY-2020",
   "eia-gas-consumption-UA-2022",
   "wdi-fdi-shift-EG-2006",
   "wdi-growth-boom-MO-2007",
@@ -69,7 +67,6 @@
   "wdi-reserves-shift-NG-2006",
   "wdi-reserves-shift-MO-2007",
   "wdi-fdi-shift-GR-2004",
-  "wdi-fdi-shift-VG-2013",
   "wdi-export-shock-BH-2011",
   "wdi-export-shock-MW-2022",
   "wdi-tourism-shock-CY-2020",
@@ -92,7 +89,6 @@
   "eia-coal-consumption-IT-2022",
   "wdi-growth-boom-MR-2006",
   "wdi-tourism-shock-MY-2007",
-  "wdi-fdi-shift-NL-2004",
   "wdi-reserves-shift-PA-2014",
   "wdi-growth-boom-AF-2012",
   "wdi-export-shock-LY-2022",
@@ -101,7 +97,6 @@
   "wdi-reserves-shift-LY-2006",
   "wdi-remittance-shift-CN-2007",
   "wdi-remittance-shift-AM-2004",
-  "wdi-fdi-shift-KY-2014",
   "wdi-growth-boom-IQ-2012",
   "wdi-export-shock-GQ-2023"
  ],
@@ -138,16 +133,16 @@
  "all_eligible_after_dedupe": true,
  "review": "Production packet: eligible after deduplication; machine checks plus editorial sample.",
  "estimate": {
-  "records": 100,
-  "expected_input_tokens": 50490,
-  "expected_output_tokens": 42000,
+  "records": 95,
+  "expected_input_tokens": 47936,
+  "expected_output_tokens": 39900,
   "gpt-4.1-nano": {
-   "expected_usd": 0.021849,
-   "ceiling_microusd": 56211
+   "expected_usd": 0.020754,
+   "ceiling_microusd": 53389
   },
   "gpt-4.1-mini": {
-   "expected_usd": 0.087396,
-   "ceiling_microusd": 224843
+   "expected_usd": 0.083014,
+   "ceiling_microusd": 213553
   }
  }
 }

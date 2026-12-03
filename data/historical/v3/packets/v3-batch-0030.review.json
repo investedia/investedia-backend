@@ -1,7 +1,7 @@
 {
  "packet": "v3-batch-0030.jsonl.gz",
- "packet_sha256": "2cb19687c72913d0120b79be62390809d8f823e4bac5dba5330573c80f35d552",
- "records": 100,
+ "packet_sha256": "3169e4ab4957f92d9a4ff794e3a2cc1a84e79ac0873b30021c3c54241beb9442",
+ "records": 98,
  "prompt_version": "historical-v3.2",
  "event_ids": [
   "eia-gas-consumption-TM-2001",
@@ -10,7 +10,6 @@
   "eia-coal-consumption-CA-2020",
   "eia-gas-consumption-AU-2022",
   "wdi-reserves-shift-DZ-2000",
-  "wdi-fdi-shift-HK-2000",
   "wdi-fdi-shift-DK-2000",
   "wdi-growth-boom-KN-2000",
   "wdi-reserves-shift-YE-2000",
@@ -92,7 +91,6 @@
   "wdi-tourism-shock-NZ-2003",
   "wdi-export-shock-ZW-2003",
   "wdi-export-shock-TL-2011",
-  "wdi-fdi-shift-IE-2004",
   "wdi-reserves-shift-UY-2002",
   "wdi-export-shock-YE-2009",
   "wdi-fdi-shift-AU-2005",
@@ -143,16 +141,16 @@
  "all_eligible_after_dedupe": true,
  "review": "Production packet: eligible after deduplication; machine checks plus editorial sample.",
  "estimate": {
-  "records": 100,
-  "expected_input_tokens": 51829,
-  "expected_output_tokens": 42000,
+  "records": 98,
+  "expected_input_tokens": 50818,
+  "expected_output_tokens": 41160,
   "gpt-4.1-nano": {
-   "expected_usd": 0.021983,
-   "ceiling_microusd": 56748
+   "expected_usd": 0.021546,
+   "ceiling_microusd": 55624
   },
   "gpt-4.1-mini": {
-   "expected_usd": 0.087932,
-   "ceiling_microusd": 226991
+   "expected_usd": 0.086183,
+   "ceiling_microusd": 222493
   }
  }
 }

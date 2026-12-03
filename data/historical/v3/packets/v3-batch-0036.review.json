@@ -1,7 +1,7 @@
 {
  "packet": "v3-batch-0036.jsonl.gz",
- "packet_sha256": "02e32ee9b456d00986931d668943fb59a319bac862a5fa4702e4817d315f3d00",
- "records": 100,
+ "packet_sha256": "d88e36ab24326876ca0e71a0d080974cf9d30c8e8451ee10fe47ce6531934d51",
+ "records": 96,
  "prompt_version": "historical-v3.2",
  "event_ids": [
   "eia-oil-production-SD-2012",
@@ -15,7 +15,6 @@
   "wdi-export-shock-CD-2002",
   "wdi-tourism-shock-HK-2004",
   "wdi-fdi-shift-TR-2001",
-  "wdi-fdi-shift-KY-2006",
   "wdi-fdi-shift-OM-2005",
   "wdi-export-shock-KI-2015",
   "wdi-export-shock-LY-2014",
@@ -33,9 +32,7 @@
   "eia-coal-consumption-TR-2009",
   "eia-gas-consumption-IQ-2016",
   "wdi-growth-boom-RW-2002",
-  "wdi-fdi-shift-SG-2004",
   "wdi-growth-boom-KZ-2001",
-  "wdi-fdi-shift-PA-2006",
   "wdi-growth-boom-AF-2005",
   "wdi-growth-boom-KI-2015",
   "wdi-reserves-shift-GQ-2014",
@@ -96,7 +93,6 @@
   "wdi-tourism-shock-MY-2004",
   "wdi-reserves-shift-SI-2001",
   "wdi-export-shock-HT-2007",
-  "wdi-fdi-shift-MT-2005",
   "wdi-remittance-shift-TO-2017",
   "wdi-reserves-shift-GQ-2015",
   "wdi-tourism-shock-JP-2020",
@@ -146,16 +142,16 @@
  "all_eligible_after_dedupe": true,
  "review": "Production packet: eligible after deduplication; machine checks plus editorial sample.",
  "estimate": {
-  "records": 100,
-  "expected_input_tokens": 51600,
-  "expected_output_tokens": 42000,
+  "records": 96,
+  "expected_input_tokens": 49568,
+  "expected_output_tokens": 40320,
   "gpt-4.1-nano": {
-   "expected_usd": 0.02196,
-   "ceiling_microusd": 56654
+   "expected_usd": 0.021085,
+   "ceiling_microusd": 54401
   },
   "gpt-4.1-mini": {
-   "expected_usd": 0.08784,
-   "ceiling_microusd": 226614
+   "expected_usd": 0.084339,
+   "ceiling_microusd": 217602
   }
  }
 }

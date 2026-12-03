@@ -1,7 +1,7 @@
 {
  "packet": "v3-batch-0032.jsonl.gz",
- "packet_sha256": "514b574a60e725d3c46e669f347907a0d8cdfa51d4fb93889d51e4f8e843b92e",
- "records": 100,
+ "packet_sha256": "8a00a0dbd85250a369a6488d3bac47f91ef8bc5da88cdbf3ad27754799dd2906",
+ "records": 96,
  "prompt_version": "historical-v3.2",
  "event_ids": [
   "wdi-export-shock-ZW-2008",
@@ -44,8 +44,6 @@
   "eia-gas-consumption-SY-2009",
   "wdi-export-shock-LS-2001",
   "wdi-growth-boom-MM-2002",
-  "wdi-fdi-shift-CH-2000",
-  "wdi-fdi-shift-VG-2004",
   "wdi-fdi-shift-IQ-2003",
   "wdi-fdi-shift-NZ-2007",
   "wdi-export-shock-GM-2008",
@@ -88,13 +86,11 @@
   "eia-gas-consumption-SY-2010",
   "wdi-reserves-shift-DZ-2001",
   "wdi-reserves-shift-CN-2003",
-  "wdi-fdi-shift-NL-2000",
   "wdi-remittance-shift-DM-2005",
   "wdi-reserves-shift-JO-2003",
   "wdi-remittance-shift-TO-2009",
   "wdi-export-shock-ML-2009",
   "wdi-fdi-shift-MN-2016",
-  "wdi-fdi-shift-LU-2007",
   "wdi-export-shock-VI-2011",
   "wdi-fdi-shift-IQ-2013",
   "wdi-export-shock-AS-2009",
@@ -142,16 +138,16 @@
  "all_eligible_after_dedupe": true,
  "review": "Production packet: eligible after deduplication; machine checks plus editorial sample.",
  "estimate": {
-  "records": 100,
-  "expected_input_tokens": 51649,
-  "expected_output_tokens": 42000,
+  "records": 96,
+  "expected_input_tokens": 49622,
+  "expected_output_tokens": 40320,
   "gpt-4.1-nano": {
-   "expected_usd": 0.021965,
-   "ceiling_microusd": 56676
+   "expected_usd": 0.02109,
+   "ceiling_microusd": 54425
   },
   "gpt-4.1-mini": {
-   "expected_usd": 0.08786,
-   "ceiling_microusd": 226703
+   "expected_usd": 0.084361,
+   "ceiling_microusd": 217698
   }
  }
 }

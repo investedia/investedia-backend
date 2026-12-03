@@ -1,7 +1,7 @@
 {
  "packet": "v3-batch-0051.jsonl.gz",
- "packet_sha256": "d1386d4d1fcd837eeb204271d26ff8b3501d870d0ac3c3024a48e31c8c94c29d",
- "records": 100,
+ "packet_sha256": "6a25da73054fdd1636ae183cfe2040ce8a7044234c79ec93c05871baa69aefe0",
+ "records": 97,
  "prompt_version": "historical-v3.2",
  "event_ids": [
   "wdi-growth-boom-SC-2016",
@@ -9,7 +9,6 @@
   "wdi-growth-boom-AZ-2008",
   "wdi-remittance-shift-LR-2016",
   "wdi-export-shock-MN-2023",
-  "wdi-fdi-shift-BE-2008",
   "wdi-export-shock-EG-2017",
   "wdi-reserves-shift-MN-2023",
   "wdi-remittance-shift-UA-2008",
@@ -55,7 +54,6 @@
   "wdi-export-shock-EG-2018",
   "wdi-reserves-shift-CH-2009",
   "wdi-export-shock-GM-2018",
-  "wdi-fdi-shift-CY-2009",
   "wdi-export-shock-LY-2018",
   "wdi-remittance-shift-NL-2009",
   "wdi-tourism-shock-TN-2018",
@@ -67,7 +65,6 @@
   "wdi-export-shock-GW-2018",
   "wdi-reserves-shift-CH-2010",
   "wdi-tourism-shock-ET-2018",
-  "wdi-fdi-shift-LU-2010",
   "wdi-fdi-shift-CM-2019",
   "wdi-fdi-shift-UZ-2010",
   "wdi-fdi-shift-SN-2019",
@@ -131,16 +128,16 @@
  "all_eligible_after_dedupe": true,
  "review": "Production packet: eligible after deduplication; machine checks plus editorial sample.",
  "estimate": {
-  "records": 100,
-  "expected_input_tokens": 50262,
-  "expected_output_tokens": 42000,
+  "records": 97,
+  "expected_input_tokens": 48718,
+  "expected_output_tokens": 40740,
   "gpt-4.1-nano": {
-   "expected_usd": 0.021826,
-   "ceiling_microusd": 56118
+   "expected_usd": 0.021168,
+   "ceiling_microusd": 54420
   },
   "gpt-4.1-mini": {
-   "expected_usd": 0.087305,
-   "ceiling_microusd": 224472
+   "expected_usd": 0.084671,
+   "ceiling_microusd": 217679
   }
  }
 }

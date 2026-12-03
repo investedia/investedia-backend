@@ -1,7 +1,7 @@
 {
  "packet": "v3-batch-0042.jsonl.gz",
- "packet_sha256": "fcbcd026822c82d0527e63acc11be2c1fbcf21c6101955f894a86de5e7722356",
- "records": 100,
+ "packet_sha256": "0ff58384b6cb117ba555ae674507034c5be603ca4d18afb70c437f86a551a935",
+ "records": 96,
  "prompt_version": "historical-v3.2",
  "event_ids": [
   "wdi-remittance-shift-BD-2006",
@@ -31,7 +31,6 @@
   "wdi-fdi-shift-BR-2010",
   "wdi-fdi-shift-IQ-2008",
   "wdi-tourism-shock-MA-2020",
-  "wdi-fdi-shift-NL-2018",
   "wdi-reserves-shift-AR-2023",
   "eia-coal-production-GR-2020",
   "eia-coal-consumption-IN-2022",
@@ -42,13 +41,11 @@
   "wdi-export-shock-HT-2011",
   "wdi-remittance-shift-JO-2008",
   "wdi-export-shock-EG-2020",
-  "wdi-fdi-shift-CH-2018",
   "wdi-reserves-shift-EC-2023",
   "eia-oil-production-IT-2020",
   "eia-coal-consumption-ID-2022",
   "eia-coal-consumption-PL-2019",
   "wdi-remittance-shift-DZ-2005",
-  "wdi-fdi-shift-SG-2006",
   "wdi-remittance-shift-MD-2003",
   "wdi-reserves-shift-UY-2011",
   "wdi-fdi-shift-YE-2008",
@@ -94,7 +91,6 @@
   "wdi-fdi-shift-NG-2005",
   "wdi-growth-boom-MO-2006",
   "wdi-reserves-shift-DK-2003",
-  "wdi-fdi-shift-PA-2011",
   "wdi-fdi-shift-KW-2009",
   "wdi-tourism-shock-MG-2020",
   "wdi-tourism-shock-BY-2020",
@@ -138,16 +134,16 @@
  "all_eligible_after_dedupe": true,
  "review": "Production packet: eligible after deduplication; machine checks plus editorial sample.",
  "estimate": {
-  "records": 100,
-  "expected_input_tokens": 50870,
-  "expected_output_tokens": 42000,
+  "records": 96,
+  "expected_input_tokens": 48843,
+  "expected_output_tokens": 40320,
   "gpt-4.1-nano": {
-   "expected_usd": 0.021887,
-   "ceiling_microusd": 56364
+   "expected_usd": 0.021012,
+   "ceiling_microusd": 54113
   },
   "gpt-4.1-mini": {
-   "expected_usd": 0.087548,
-   "ceiling_microusd": 225455
+   "expected_usd": 0.084049,
+   "ceiling_microusd": 216450
   }
  }
 }

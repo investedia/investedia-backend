@@ -91,6 +91,10 @@ def export_kind(growth):
     return "fall" if growth <= -15 else "surge" if growth >= 25 else None
 
 
+SPE_TRANSIT = {"HU", "LU", "NL", "IE", "CY", "MT", "MU", "BM", "KY", "VG", "BS", "PA", "SG", "HK", "CH", "BE",
+               "GI", "IM", "JE", "GG", "LI", "MC", "AW", "CW", "SX", "TC", "BB"}
+
+
 def fdi_kind(value, prior):
     """prior: values of the previous nine years (None where missing)."""
     if value is None or abs(value) < BN:
@@ -178,10 +182,11 @@ def build_country(wdi, info, start, end, stress=None):
                                     f"{abs(growth):.1f}% in real terms in {year}.", head, ctx,
                                2 if abs(growth) >= 30 else 1))
 
-        # fdi-shift
+        # fdi-shift (skipped for financial-centre economies whose FDI is dominated by
+        # special-purpose-entity transit flows, e.g. Hungary's US$74.7bn in 2008)
         value = g(FDI, year)
         prior = [g(FDI, y) for y in range(year - 9, year)]
-        kind = fdi_kind(value, prior)
+        kind = fdi_kind(value, prior) if iso2 not in SPE_TRANSIT else None
         if kind:
             before = prior[-1]
             if kind == "high":

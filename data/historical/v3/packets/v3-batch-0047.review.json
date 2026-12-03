@@ -1,7 +1,7 @@
 {
  "packet": "v3-batch-0047.jsonl.gz",
- "packet_sha256": "f54b4b85dbcf7def261c42bf99f4d008c5b079d208510b0798fdbaa9c4251efe",
- "records": 100,
+ "packet_sha256": "d8aa807d337513554fafc2d553b46e72a49de7b5411bec5fe6f7526824ff365b",
+ "records": 90,
  "prompt_version": "historical-v3.2",
  "event_ids": [
   "wdi-tourism-shock-NL-2020",
@@ -43,7 +43,6 @@
   "wdi-fdi-shift-AZ-2021",
   "wdi-fdi-shift-TZ-2008",
   "wdi-reserves-shift-PH-2010",
-  "wdi-fdi-shift-IE-2005",
   "wdi-fdi-shift-AR-2022",
   "wdi-growth-boom-MT-2021",
   "wdi-export-shock-BY-2022",
@@ -58,13 +57,10 @@
   "wdi-fdi-shift-FR-2005",
   "wdi-growth-boom-GY-2022",
   "wdi-reserves-shift-IQ-2022",
-  "wdi-fdi-shift-IE-2022",
   "wdi-export-shock-ER-2009",
-  "wdi-fdi-shift-HK-2010",
   "wdi-remittance-shift-RU-2005",
   "wdi-export-shock-VE-2022",
   "wdi-growth-boom-SA-2022",
-  "wdi-fdi-shift-LU-2022",
   "wdi-reserves-shift-GH-2009",
   "wdi-growth-boom-BT-2010",
   "wdi-fdi-shift-LT-2005",
@@ -73,7 +69,6 @@
   "wdi-export-shock-TJ-2022",
   "wdi-growth-boom-CG-2009",
   "wdi-growth-boom-CN-2010",
-  "wdi-fdi-shift-HU-2005",
   "wdi-export-shock-BS-2022",
   "wdi-fdi-shift-BH-2023",
   "wdi-fdi-shift-RU-2022",
@@ -82,25 +77,20 @@
   "wdi-reserves-shift-KZ-2006",
   "wdi-growth-boom-PA-2022",
   "wdi-fdi-shift-AE-2023",
-  "wdi-fdi-shift-HU-2022",
   "wdi-export-shock-ZM-2009",
   "wdi-tourism-shock-SG-2010",
   "wdi-remittance-shift-MD-2006",
   "wdi-growth-boom-KN-2022",
   "wdi-reserves-shift-AE-2023",
-  "wdi-fdi-shift-NL-2023",
   "wdi-export-shock-BF-2009",
   "wdi-remittance-shift-CN-2010",
-  "wdi-fdi-shift-CY-2006",
   "wdi-growth-boom-DM-2022",
   "wdi-fdi-shift-KW-2023",
-  "wdi-fdi-shift-CY-2023",
   "wdi-export-shock-LY-2010",
   "wdi-fdi-shift-CN-2010",
   "wdi-reserves-shift-RO-2006",
   "wdi-growth-boom-BS-2022",
   "wdi-growth-boom-MT-2023",
-  "wdi-fdi-shift-BE-2023",
   "wdi-fdi-shift-CD-2010",
   "wdi-export-shock-MO-2010",
   "wdi-fdi-shift-SK-2006"
@@ -131,16 +121,16 @@
  "all_eligible_after_dedupe": true,
  "review": "Production packet: eligible after deduplication; machine checks plus editorial sample.",
  "estimate": {
-  "records": 100,
-  "expected_input_tokens": 49776,
-  "expected_output_tokens": 42000,
+  "records": 90,
+  "expected_input_tokens": 44742,
+  "expected_output_tokens": 37800,
   "gpt-4.1-nano": {
-   "expected_usd": 0.021778,
-   "ceiling_microusd": 55925
+   "expected_usd": 0.019594,
+   "ceiling_microusd": 50311
   },
   "gpt-4.1-mini": {
-   "expected_usd": 0.08711,
-   "ceiling_microusd": 223700
+   "expected_usd": 0.078377,
+   "ceiling_microusd": 201241
   }
  }
 }
