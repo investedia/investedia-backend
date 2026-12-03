@@ -1,0 +1,290 @@
+{
+  "schema": "investedia.company-project-review/v1",
+  "date": "2026-12-03",
+  "publication": false,
+  "inputs": {
+    "batches": [
+      {
+        "blob_sha": "f50549c950814b5abf67989f75d70883d49b6110",
+        "url": "https://github.com/investedia/investedia-backend/blob/claude/company-intelligence/data/company-intel/milestone-1.json"
+      },
+      {
+        "blob_sha": "93a213c190f7210d2fec57e7f9386272b18b9ca2",
+        "url": "https://github.com/investedia/investedia-backend/blob/claude/company-intelligence/data/company-intel/milestone-2.json"
+      }
+    ],
+    "existing": [
+      {
+        "blob_sha": "052eed0b866fa7f715440d9b2eabc57d0cc1cad3",
+        "url": "https://github.com/investedia/investedia-frontend/blob/main/assets/globe/companies-wd.json"
+      },
+      {
+        "blob_sha": "71d5191afed15b12c228dcd6cc076fa3fa5f8661",
+        "url": "https://github.com/investedia/investedia-frontend/blob/main/data/companies.json"
+      },
+      {
+        "blob_sha": "36e25ff704f249db2e5481a53225a84228b22233",
+        "url": "https://github.com/investedia/investedia-frontend/blob/claude/company-pages-7k/data/companies-more.json"
+      }
+    ],
+    "projects": [
+      {
+        "blob_sha": "ac9ff695a3c1a1f1350f6131ed8b7fadb81ec6a7",
+        "url": "https://github.com/investedia/investedia-frontend/blob/main/assets/globe/projects.json"
+      }
+    ],
+    "energy": [
+      {
+        "blob_sha": "ffc37c87a511c71a7ef9ddd457679926b49d066a",
+        "url": "https://github.com/investedia/investedia-frontend/blob/main/assets/globe/projects-energy.json"
+      }
+    ],
+    "invest": [
+      {
+        "blob_sha": "9de2bca1f51bcb4a18e4d0e3398d3ae939801a36",
+        "url": "https://github.com/investedia/investedia-frontend/blob/main/assets/globe/projects-invest.json"
+      }
+    ],
+    "scale": [
+      {
+        "blob_sha": "225336b32fb949d324694315e40f86175b11ffe7",
+        "url": "https://github.com/investedia/investedia-backend/blob/codex/projects-scale/assets/globe/projects.json"
+      }
+    ],
+    "iati": [
+      {
+        "blob_sha": "307ef78ebe725060952df04eb4ab8248e328b96d",
+        "url": "https://github.com/investedia/investedia-investedia-docs/blob/claude/brave-babbage-ak2qoq/design/historical-evidence/claude-acquisition/iati/packet-iati.json"
+      },
+      {
+        "blob_sha": "1d9a425f63b9381dc81fd31691b1472d4aefb25e",
+        "url": "https://github.com/investedia/investedia-investedia-docs/blob/claude/brave-babbage-ak2qoq/design/historical-evidence/claude-acquisition/iati2/packet-ifc.json"
+      },
+      {
+        "blob_sha": "d54d5434258e42b5477af024c1778b0074da8236",
+        "url": "https://github.com/investedia/investedia-investedia-docs/blob/claude/brave-babbage-ak2qoq/design/historical-evidence/claude-acquisition/iati2/packet-bii.json"
+      }
+    ],
+    "historicalLinks": [
+      {
+        "blob_sha": "7632b0191fe3d025b62b03d610862b7005423bc6",
+        "url": "https://github.com/investedia/investedia-investedia-docs/blob/claude/brave-babbage-ak2qoq/design/historical-evidence/claude-acquisition/phase1/company-links.json"
+      }
+    ]
+  },
+  "companies": {
+    "recovered": 3599,
+    "countries": 86,
+    "review_candidates": 3596,
+    "held": 3,
+    "hold_reasons": {
+      "existing-name-country": 1,
+      "duplicate-identity": 2
+    },
+    "tiers": {
+      "A: registry + Wikidata": 904,
+      "B: registry + securities-issuer mapping": 920,
+      "D: registry + subsidiary of a known group": 1729,
+      "C: GLEIF + national register": 43
+    },
+    "regions": {
+      "Middle East": 525,
+      "Latin America": 317,
+      "Oceania": 307,
+      "Eastern Europe": 936,
+      "East Asia": 535,
+      "Southeast Asia": 504,
+      "South Asia": 299,
+      "Africa": 155,
+      "Caribbean": 21
+    },
+    "review_countries": {
+      "AE": 37,
+      "AR": 19,
+      "AU": 251,
+      "AZ": 1,
+      "BA": 10,
+      "BH": 7,
+      "BR": 96,
+      "BY": 10,
+      "CL": 22,
+      "CO": 17,
+      "CZ": 92,
+      "EE": 92,
+      "HK": 137,
+      "HR": 44,
+      "HU": 54,
+      "ID": 29,
+      "IN": 295,
+      "IQ": 5,
+      "JP": 205,
+      "LT": 82,
+      "LV": 92,
+      "MO": 7,
+      "MU": 31,
+      "MX": 111,
+      "MY": 67,
+      "NA": 2,
+      "NC": 5,
+      "NG": 23,
+      "NP": 1,
+      "NZ": 56,
+      "OM": 3,
+      "PE": 20,
+      "PF": 3,
+      "PH": 44,
+      "PL": 92,
+      "QA": 4,
+      "RO": 92,
+      "RS": 17,
+      "SG": 264,
+      "SI": 92,
+      "SK": 84,
+      "TN": 2,
+      "TR": 400,
+      "TT": 5,
+      "TW": 31,
+      "UA": 8,
+      "UG": 3,
+      "ZA": 81,
+      "AL": 3,
+      "AM": 1,
+      "AO": 1,
+      "BB": 8,
+      "BG": 39,
+      "BN": 1,
+      "BW": 4,
+      "CI": 1,
+      "CM": 1,
+      "CN": 92,
+      "CR": 6,
+      "CW": 2,
+      "DO": 4,
+      "EC": 3,
+      "EG": 1,
+      "GA": 1,
+      "IL": 52,
+      "JM": 2,
+      "KE": 1,
+      "KH": 1,
+      "KR": 55,
+      "LK": 1,
+      "MA": 1,
+      "MD": 1,
+      "ME": 1,
+      "MK": 1,
+      "PA": 2,
+      "PK": 2,
+      "PR": 8,
+      "PY": 2,
+      "RU": 27,
+      "RW": 1,
+      "SA": 16,
+      "TH": 80,
+      "TZ": 1,
+      "UY": 9,
+      "VN": 18,
+      "XK": 1
+    },
+    "subsidiaries": 2320,
+    "descriptions": 419,
+    "description_facts": 3596,
+    "logos_held": 140,
+    "sector_missing": 987,
+    "sector_inherited": 1443,
+    "parent_facts": 2337,
+    "parent_links": 228,
+    "verified_project_ref_companies": 1,
+    "verified_project_refs": 5
+  },
+  "projects": {
+    "existing_records": 9061,
+    "source_records": 308,
+    "candidate_sites": 62,
+    "held": 246,
+    "hold_reasons": {
+      "existing-id": 202,
+      "nearby-existing-site-review": 43,
+      "existing-name-country": 1
+    },
+    "types": {
+      "Water": 31,
+      "Real estate": 13,
+      "Coal energy": 14,
+      "Geothermal energy": 2,
+      "Gas & LNG": 2
+    },
+    "countries": {
+      "PK": 3,
+      "CN": 5,
+      "JP": 5,
+      "BD": 3,
+      "KE": 2,
+      "IN": 12,
+      "IR": 2,
+      "TW": 1,
+      "ID": 1,
+      "RU": 3,
+      "BE": 1,
+      "KR": 1,
+      "IQ": 1,
+      "NP": 1,
+      "AE": 1,
+      "BR": 2,
+      "LK": 1,
+      "TH": 1,
+      "MZ": 1,
+      "CA": 1,
+      "AU": 1,
+      "CD": 1,
+      "TR": 5,
+      "ZW": 2,
+      "SD": 1,
+      "UG": 1,
+      "DK": 1,
+      "BW": 1,
+      "AF": 1
+    }
+  },
+  "historical": {
+    "unique_activity_leads": 2150,
+    "countries": 130,
+    "publishable_map_points": 0,
+    "company_link_candidates": 0,
+    "existing_qid_links": 0,
+    "by_publisher": {
+      "European Investment Bank (IATI record via d-portal)": 428,
+      "Asian Development Bank (IATI record via d-portal)": 654,
+      "African Development Bank (IATI record via d-portal)": 285,
+      "Inter-American Development Bank (IATI record via d-portal)": 92,
+      "Agence Française de Développement (IATI record via d-portal)": 118,
+      "International Finance Corporation (IATI record via d-portal)": 495,
+      "British International Investment (IATI record via d-portal)": 78
+    }
+  },
+  "hold_company_ids": [
+    {
+      "id": "lei:0292002296E7G4H6E736",
+      "flags": [
+        "existing-name-country"
+      ]
+    },
+    {
+      "id": "lei:549300QHVDNXQFCM4S16",
+      "flags": [
+        "duplicate-identity"
+      ]
+    },
+    {
+      "id": "lei:OJH4M4RQMT1WXN2BNC32",
+      "flags": [
+        "duplicate-identity"
+      ]
+    }
+  ],
+  "notes": [
+    "Original batches are unchanged. This overlay is additive and review-only.",
+    "Current listed-company exposure evidence required for projects in the approved investment layer. No candidate is promoted to it.",
+    "The 11,229-row candidate pool is not committed; the manifest is not a dataset."
+  ]
+}
