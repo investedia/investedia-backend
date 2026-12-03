@@ -3,17 +3,22 @@
   "v3-batch-0001": {
    "articles": 100,
    "counts": {
-    "deterministic": 100
+    "claude_accepted": 89,
+    "deterministic": 11,
+    "review_rejected": 11
    },
-   "editorial_review": null,
+   "editorial_review": {
+    "rejected": 11,
+    "reviewed": 100
+   },
    "fallback_reasons": {
-    "no_draft": 100
+    "editorial_review": 11
    },
-   "ingested_at": "2026-12-03T12:24:41Z",
+   "ingested_at": "2026-12-03T12:26:24Z",
    "screen": {
-    "at": "2026-12-03T12:23:53Z",
+    "at": "2026-12-03T12:26:24Z",
     "duplicates": [],
-    "epoch": 1796300633.7235816,
+    "epoch": 1796300784.6474578,
     "records": 100,
     "registry_rows": 15708,
     "related_links": 40
