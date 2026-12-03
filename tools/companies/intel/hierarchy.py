@@ -136,6 +136,24 @@ def _city_eq(a: str | None, b: str | None) -> bool:
     return bool(a and b) and (a == b or a in b or b in a or difflib.SequenceMatcher(None, a, b).ratio() >= 0.8)
 
 
+_WD = None
+
+
+def _website(r):
+    """Official website: SEC/registry value, else Wikidata P856 (CC0) when the item has exactly one."""
+    global _WD
+    if r.get("website"):
+        return {"url": r["website"], "source": "SEC EDGAR" if (r.get("ids") or {}).get("cik") else "registry"}
+    q = (r.get("ids") or {}).get("wikidata")
+    if not q:
+        return None
+    if _WD is None:
+        p = Path(sys.argv[1]) / "work/wd-details.json"
+        _WD = json.load(open(p)) if p.exists() else {}
+    web = (_WD.get(q) or {}).get("web") or []
+    return {"url": web[0], "source": "Wikidata P856 (CC0)"} if len(web) == 1 else None
+
+
 def office_of(role: str, gl: dict | None) -> dict:
     """What the plotted address is. GLEIF records a legal (registered) address and a headquarters address separately;
     a registered office alone is never treated as a headquarters."""
@@ -213,7 +231,9 @@ def build(ci: Path, batches: list[Path], out: Path) -> dict:
                "office": office_of(role, l1.get((r.get("ids") or {}).get("lei"))),
                "significance": dict(zip(("level", "reason"), significance(r, role))), "group_id": group_id, "relationship": relationship,
                "sector": r.get("sector"), "sector_source": r.get("sector_source"),
-               "ids": {"lei": (r.get("ids") or {}).get("lei"), "wikidata": (r.get("ids") or {}).get("wikidata")},
+               "ids": {k: v for k, v in {"lei": (r.get("ids") or {}).get("lei"), "wikidata": (r.get("ids") or {}).get("wikidata"), "cik": (r.get("ids") or {}).get("cik")}.items() if v or k != "cik"},
+               "website": _website(r),
+               "lifecycle": r.get("lifecycle") or {"code": "active_legal_entity", "text": "Legal entity active (GLEIF)"}, "sec_status": r.get("sec_status"),
                "projects": (r.get("links") or {}).get("projects") or [],
                "logo": ({"file": (r.get("logo") or {}).get("file"), "url": logo_ok[(r.get("logo") or {}).get("file")].get("url"),
                          "licence": logo_ok[(r.get("logo") or {}).get("file")]["licence"],

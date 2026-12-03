@@ -36,7 +36,7 @@ def build(frontend: Path, registry: Path, wd_lei: Path, out: Path) -> dict:
 
     for e in json.load(open(registry / "entities.json"))["entities"]:
         put(e["id"], kind="company", name=e["name"], iso2=e["iso2"], wikidata=e["ids"].get("wikidata"), lei=e["ids"].get("lei"),
-            registry_role=e["role"], group_id=e.get("group_id"))
+            registry_role=e["role"], group_id=e.get("group_id"), cik=e["ids"].get("cik"))
         if e["ids"].get("wikidata"):
             aliases[f"q:{e['ids']['wikidata']}"] = e["id"]
     for c in json.load(open(frontend / "assets/globe/companies-wd.json"))["companies"]:

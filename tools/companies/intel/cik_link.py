@@ -44,6 +44,9 @@ def run(xw_p, wd_p, sec_p, fe, ev_p, out):
             else:
                 cik2c.setdefault(cik10(cik), c)
     cik2c = {k: v for k, v in cik2c.items() if v}
+    for k, e in canon.items():  # SEC registrants verified into the registry carry their CIK directly
+        if e.get("cik"):
+            cik2c.setdefault(e["cik"], k)
     sec = json.load(open(sec_p))
     f = sec["fields"]
     t2cik, listings = {}, {}

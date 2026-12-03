@@ -1,7 +1,7 @@
 {
   "schema": "investedia.projects.scale-fetch.v1",
   "requests": 0,
-  "cache_hits": 7,
+  "cache_hits": 14,
   "bytes": 0,
   "sources": [
     {
@@ -48,10 +48,70 @@
       "class": "factory",
       "listed_ids": 1,
       "list_complete": true,
-      "completed_batches": 0,
-      "pending_ids": 1,
+      "completed_batches": 1,
+      "pending_ids": 0,
       "slow_ids": [],
-      "reason": "Source cooldown until 2026-12-03T10:43:17.897908+00:00",
+      "reason": null,
+      "cached_source_retained": false
+    },
+    {
+      "class": "carfactory",
+      "listed_ids": 1,
+      "list_complete": true,
+      "completed_batches": 1,
+      "pending_ids": 0,
+      "slow_ids": [],
+      "reason": null,
+      "cached_source_retained": false
+    },
+    {
+      "class": "steel",
+      "listed_ids": 0,
+      "list_complete": true,
+      "completed_batches": 0,
+      "pending_ids": 0,
+      "slow_ids": [],
+      "reason": null,
+      "cached_source_retained": false
+    },
+    {
+      "class": "chemical",
+      "listed_ids": 0,
+      "list_complete": true,
+      "completed_batches": 0,
+      "pending_ids": 0,
+      "slow_ids": [],
+      "reason": null,
+      "cached_source_retained": false
+    },
+    {
+      "class": "cement",
+      "listed_ids": 0,
+      "list_complete": true,
+      "completed_batches": 0,
+      "pending_ids": 0,
+      "slow_ids": [],
+      "reason": null,
+      "cached_source_retained": false
+    },
+    {
+      "class": "smelter",
+      "listed_ids": 0,
+      "list_complete": true,
+      "completed_batches": 0,
+      "pending_ids": 0,
+      "slow_ids": [],
+      "reason": null,
+      "cached_source_retained": false
+    },
+    {
+      "class": "shipyard",
+      "listed_ids": 0,
+      "list_complete": false,
+      "completed_batches": 0,
+      "pending_ids": 0,
+      "slow_ids": [],
+      "reason": "Source cooldown until 2026-12-03T13:44:08.990704+00:00",
       "cached_source_retained": false
     }
   ],
@@ -70,12 +130,6 @@
     "skyscraper",
     "datacentre",
     "semiconductor",
-    "carfactory",
-    "steel",
-    "chemical",
-    "cement",
-    "smelter",
-    "shipyard",
     "refinery",
     "lng",
     "container",
