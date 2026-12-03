@@ -132,7 +132,8 @@ def remittance_kind(share, share_before, usd, usd_before):
     if share is not None and share_before is not None and share >= 10 and abs(share - share_before) >= 3:
         return "share-up" if share > share_before else "share-down"
     change = pct_change(usd, usd_before)
-    if change is not None and abs(usd - usd_before) >= BN:
+    # a base under US$250m or a more-than-fourfold jump points to a series break, not an event
+    if change is not None and abs(usd - usd_before) >= BN and usd_before >= BN / 4 and change <= 300:
         if change >= 25:
             return "usd-up"
         if change <= -25:

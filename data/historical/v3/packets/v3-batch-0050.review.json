@@ -1,7 +1,7 @@
 {
  "packet": "v3-batch-0050.jsonl.gz",
- "packet_sha256": "3d9a007cf6735b5551a98aa91a839615d3fd820bc9e3ac453acfa6c5c5761747",
- "records": 96,
+ "packet_sha256": "4808a364ef7e804e4fcf1c923ac9976ba96f796032d5ac025950468456ed28f7",
+ "records": 94,
  "prompt_version": "historical-v3.2",
  "event_ids": [
   "wdi-fdi-shift-ZM-2013",
@@ -46,7 +46,6 @@
   "wdi-fdi-shift-AO-2014",
   "wdi-fdi-shift-JP-2020",
   "wdi-fdi-shift-NO-2007",
-  "wdi-remittance-shift-DZ-2014",
   "wdi-fdi-shift-IN-2020",
   "wdi-fdi-shift-GE-2007",
   "wdi-export-shock-SL-2014",
@@ -69,7 +68,6 @@
   "wdi-fdi-shift-CG-2015",
   "wdi-export-shock-MV-2021",
   "wdi-fdi-shift-BY-2007",
-  "wdi-remittance-shift-SS-2015",
   "wdi-export-shock-MO-2021",
   "wdi-remittance-shift-TJ-2008",
   "wdi-fdi-shift-ET-2015",
@@ -128,16 +126,16 @@
  "all_eligible_after_dedupe": true,
  "review": "Production packet: eligible after deduplication; machine checks plus editorial sample.",
  "estimate": {
-  "records": 96,
-  "expected_input_tokens": 47832,
-  "expected_output_tokens": 40320,
+  "records": 94,
+  "expected_input_tokens": 46816,
+  "expected_output_tokens": 39480,
   "gpt-4.1-nano": {
-   "expected_usd": 0.020911,
-   "ceiling_microusd": 53708
+   "expected_usd": 0.020474,
+   "ceiling_microusd": 52581
   },
   "gpt-4.1-mini": {
-   "expected_usd": 0.083645,
-   "ceiling_microusd": 214830
+   "expected_usd": 0.081894,
+   "ceiling_microusd": 210322
   }
  }
 }

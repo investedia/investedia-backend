@@ -1,7 +1,7 @@
 {
  "packet": "v3-batch-0049.jsonl.gz",
- "packet_sha256": "610ee437ed1616f30cb5e32a7f0fbda17fe8c520b347d6becc02b30bb158f282",
- "records": 94,
+ "packet_sha256": "2e85afca98abf10f45fce9b3f5f6c4d6e083ffb88eddd38dbe882343355815ee",
+ "records": 91,
  "prompt_version": "historical-v3.2",
  "event_ids": [
   "wdi-reserves-shift-VN-2012",
@@ -23,7 +23,6 @@
   "wdi-growth-boom-GH-2011",
   "wdi-growth-boom-MN-2013",
   "wdi-growth-boom-AM-2006",
-  "wdi-remittance-shift-CD-2011",
   "wdi-reserves-shift-BD-2013",
   "wdi-fdi-shift-PL-2006",
   "wdi-fdi-shift-GA-2011",
@@ -35,8 +34,6 @@
   "wdi-reserves-shift-AO-2011",
   "wdi-remittance-shift-NP-2013",
   "wdi-reserves-shift-LT-2006",
-  "wdi-remittance-shift-GH-2011",
-  "wdi-remittance-shift-MM-2013",
   "wdi-remittance-shift-KG-2006",
   "wdi-growth-boom-SL-2012",
   "wdi-tourism-shock-MM-2014",
@@ -122,16 +119,16 @@
  "all_eligible_after_dedupe": true,
  "review": "Production packet: eligible after deduplication; machine checks plus editorial sample.",
  "estimate": {
-  "records": 94,
-  "expected_input_tokens": 46624,
-  "expected_output_tokens": 39480,
+  "records": 91,
+  "expected_input_tokens": 45111,
+  "expected_output_tokens": 38220,
   "gpt-4.1-nano": {
-   "expected_usd": 0.020454,
-   "ceiling_microusd": 52503
+   "expected_usd": 0.019799,
+   "ceiling_microusd": 50817
   },
   "gpt-4.1-mini": {
-   "expected_usd": 0.081818,
-   "ceiling_microusd": 210010
+   "expected_usd": 0.079196,
+   "ceiling_microusd": 203268
   }
  }
 }

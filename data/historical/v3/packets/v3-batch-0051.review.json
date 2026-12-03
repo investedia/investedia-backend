@@ -1,7 +1,7 @@
 {
  "packet": "v3-batch-0051.jsonl.gz",
- "packet_sha256": "c81334cff56c2d41fd48545a9d90a73c79671a3de37414721444ff02430719c7",
- "records": 97,
+ "packet_sha256": "534b65ef1e36ae1b999ecb7962cd9b2ba568331a2a75a89062cf7f2be3d6fbf7",
+ "records": 96,
  "prompt_version": "historical-v3.2",
  "event_ids": [
   "wdi-growth-boom-SC-2016",
@@ -19,7 +19,6 @@
   "wdi-remittance-shift-NP-2023",
   "wdi-fdi-shift-RU-2008",
   "wdi-tourism-shock-NG-2017",
-  "wdi-remittance-shift-MY-2023",
   "wdi-export-shock-UZ-2008",
   "wdi-export-shock-MG-2017",
   "wdi-export-shock-MO-2023",
@@ -128,16 +127,16 @@
  "all_eligible_after_dedupe": true,
  "review": "Production packet: eligible after deduplication; machine checks plus editorial sample.",
  "estimate": {
-  "records": 97,
-  "expected_input_tokens": 48690,
-  "expected_output_tokens": 40740,
+  "records": 96,
+  "expected_input_tokens": 48202,
+  "expected_output_tokens": 40320,
   "gpt-4.1-nano": {
-   "expected_usd": 0.021165,
-   "ceiling_microusd": 54409
+   "expected_usd": 0.020948,
+   "ceiling_microusd": 53854
   },
   "gpt-4.1-mini": {
-   "expected_usd": 0.08466,
-   "ceiling_microusd": 217635
+   "expected_usd": 0.083793,
+   "ceiling_microusd": 215414
   }
  }
 }

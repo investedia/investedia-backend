@@ -45,6 +45,8 @@ def _bounds(a_txt, a_sc, b_txt, b_sc):
     hb = 0.5 * 10 ** -decimals(b_txt) * value("1", b_sc)
     if a - ha <= 0:
         return None, None
+    if ha / a > 0.05:  # base printed too coarsely (e.g. "US$2 million") to confirm the stated change
+        return float("nan"), float("nan")
     c = [(b + sb * hb - (a + sa * ha)) / (a + sa * ha) * 100 for sa in (-1, 1) for sb in (-1, 1)]
     return min(c), max(c)
 
@@ -106,6 +108,8 @@ def audit_record(packet_rec, article):
     for stated, lo, hi in percent_checks(facts):
         if lo is None:
             reasons.append("zero:change from zero or near-zero base")
+        elif abs(stated) > 1000 or lo != lo:
+            reasons.append(f"percent:imprecise or series break ({stated}%, {lo:.1f}..{hi:.1f})")
         elif not lo - 0.051 <= stated <= hi + 0.051 and not (stated == round(stated) and lo - 0.51 <= stated <= hi + 0.51):
             reasons.append(f"percent:{stated} vs {lo:.2f}..{hi:.2f}")
     rights = article.get("rights", {})

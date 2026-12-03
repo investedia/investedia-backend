@@ -986,9 +986,9 @@
    }
   },
   "v3-batch-0043": {
-   "articles": 100,
+   "articles": 99,
    "counts": {
-    "claude_accepted": 80,
+    "claude_accepted": 79,
     "deterministic": 20,
     "review_rejected": 2
    },
@@ -1000,12 +1000,12 @@
     "editorial_review": 2,
     "no_draft": 18
    },
-   "ingested_at": "2026-12-03T13:25:34Z",
+   "ingested_at": "2026-12-03T13:34:46Z",
    "screen": {
-    "at": "2026-12-03T13:25:34Z",
+    "at": "2026-12-03T13:34:46Z",
     "duplicates": [],
-    "epoch": 1796304334.820007,
-    "records": 100,
+    "epoch": 1796304886.849175,
+    "records": 99,
     "registry_rows": 22098,
     "related_links": 0
    }
@@ -1109,42 +1109,73 @@
   "v3-batch-0048": {
    "articles": 95,
    "counts": {
-    "deterministic": 95
+    "claude_accepted": 70,
+    "deterministic": 25
    },
-   "editorial_review": null,
+   "editorial_review": {
+    "rejected": 0,
+    "reviewed": 95
+   },
    "fallback_reasons": {
-    "no_draft": 95
+    "no_draft": 25
    },
-   "ingested_at": "2026-12-03T13:25:49Z",
+   "ingested_at": "2026-12-03T13:34:49Z",
    "screen": {
-    "at": "2026-12-03T13:29:13Z",
+    "at": "2026-12-03T13:34:49Z",
     "duplicates": [],
-    "epoch": 1796304553.3246887,
+    "epoch": 1796304889.0819874,
     "records": 95,
     "registry_rows": 22098,
     "related_links": 0
    }
   },
   "v3-batch-0049": {
-   "articles": 94,
+   "articles": 91,
    "counts": {
-    "deterministic": 94
+    "claude_accepted": 69,
+    "deterministic": 22
    },
-   "editorial_review": null,
+   "editorial_review": {
+    "rejected": 0,
+    "reviewed": 94
+   },
    "fallback_reasons": {
-    "no_draft": 94
+    "no_draft": 22
    },
-   "ingested_at": "2026-12-03T13:13:32Z",
+   "ingested_at": "2026-12-03T13:34:51Z",
    "screen": {
-    "at": "2026-12-03T13:29:14Z",
+    "at": "2026-12-03T13:34:51Z",
     "duplicates": [],
-    "epoch": 1796304554.9201505,
-    "records": 94,
+    "epoch": 1796304891.231884,
+    "records": 91,
     "registry_rows": 22098,
     "related_links": 0
    }
   },
   "v3-batch-0050": {
+   "articles": 94,
+   "counts": {
+    "claude_accepted": 74,
+    "deterministic": 20
+   },
+   "editorial_review": {
+    "rejected": 1,
+    "reviewed": 96
+   },
+   "fallback_reasons": {
+    "no_draft": 20
+   },
+   "ingested_at": "2026-12-03T13:34:53Z",
+   "screen": {
+    "at": "2026-12-03T13:34:53Z",
+    "duplicates": [],
+    "epoch": 1796304893.2235506,
+    "records": 94,
+    "registry_rows": 22098,
+    "related_links": 0
+   }
+  },
+  "v3-batch-0051": {
    "articles": 96,
    "counts": {
     "deterministic": 96
@@ -1153,50 +1184,31 @@
    "fallback_reasons": {
     "no_draft": 96
    },
-   "ingested_at": "2026-12-03T13:13:33Z",
+   "ingested_at": "2026-12-03T13:34:55Z",
    "screen": {
-    "at": "2026-12-03T13:29:16Z",
+    "at": "2026-12-03T13:34:55Z",
     "duplicates": [],
-    "epoch": 1796304556.4747643,
+    "epoch": 1796304895.2956507,
     "records": 96,
     "registry_rows": 22098,
     "related_links": 0
    }
   },
-  "v3-batch-0051": {
-   "articles": 97,
-   "counts": {
-    "deterministic": 97
-   },
-   "editorial_review": null,
-   "fallback_reasons": {
-    "no_draft": 97
-   },
-   "ingested_at": "2026-12-03T13:25:51Z",
-   "screen": {
-    "at": "2026-12-03T13:32:27Z",
-    "duplicates": [],
-    "epoch": 1796304747.3728743,
-    "records": 97,
-    "registry_rows": 22098,
-    "related_links": 0
-   }
-  },
   "v3-batch-0052": {
-   "articles": 89,
+   "articles": 87,
    "counts": {
-    "deterministic": 89
+    "deterministic": 87
    },
    "editorial_review": null,
    "fallback_reasons": {
-    "no_draft": 89
+    "no_draft": 87
    },
-   "ingested_at": "2026-12-03T13:13:37Z",
+   "ingested_at": "2026-12-03T13:34:57Z",
    "screen": {
-    "at": "2026-12-03T13:32:29Z",
+    "at": "2026-12-03T13:34:57Z",
     "duplicates": [],
-    "epoch": 1796304749.22785,
-    "records": 89,
+    "epoch": 1796304897.3822763,
+    "records": 87,
     "registry_rows": 22098,
     "related_links": 0
    }
@@ -1639,5 +1651,5 @@
    }
   }
  },
- "total_articles": 7150
+ "total_articles": 7141
 }

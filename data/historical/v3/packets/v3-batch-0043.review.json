@@ -1,7 +1,7 @@
 {
  "packet": "v3-batch-0043.jsonl.gz",
- "packet_sha256": "79b7955e5cf59ef9d12b12ded2126903c951a220d18cc8ee96dfcdd0d4479e64",
- "records": 100,
+ "packet_sha256": "7ed0b37fa93546370fb683f847b0cc8486d6f2f9bf65727d5f628bef4655fcc5",
+ "records": 99,
  "prompt_version": "historical-v3.2",
  "event_ids": [
   "wdi-growth-boom-GE-2003",
@@ -33,7 +33,6 @@
   "eia-coal-production-UA-2022",
   "eia-coal-consumption-KR-2025",
   "eia-coal-consumption-BG-2020",
-  "wdi-remittance-shift-NG-2005",
   "wdi-fdi-shift-IN-2006",
   "wdi-tourism-shock-BG-2003",
   "wdi-tourism-shock-UY-2011",
@@ -139,16 +138,16 @@
  "all_eligible_after_dedupe": true,
  "review": "Production packet: eligible after deduplication; machine checks plus editorial sample.",
  "estimate": {
-  "records": 100,
-  "expected_input_tokens": 50646,
-  "expected_output_tokens": 42000,
+  "records": 99,
+  "expected_input_tokens": 50159,
+  "expected_output_tokens": 41580,
   "gpt-4.1-nano": {
-   "expected_usd": 0.021865,
-   "ceiling_microusd": 56274
+   "expected_usd": 0.021648,
+   "ceiling_microusd": 55719
   },
   "gpt-4.1-mini": {
-   "expected_usd": 0.087458,
-   "ceiling_microusd": 225096
+   "expected_usd": 0.086592,
+   "ceiling_microusd": 222875
   }
  }
 }
