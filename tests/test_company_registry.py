@@ -135,7 +135,7 @@ class Hierarchy(unittest.TestCase):
                       open(ci / "raw/companies-wd.json", "w"))
             sub = {"gleif_direct_parent": "P", "gleif_ultimate_parent": "P", "gleif_children": {"direct": 0}}
             rows = [rec(f"lei:S{i}", name=f"Site {i} Private Limited", iso2="IN", rel=sub) for i in range(hierarchy.DENSE + 2)]
-            rows.append(rec("lei:OP", name="Parent Operations Poland", iso2="PL", rel=dict(sub, gleif_children={"direct": 4})))
+            rows.append(rec("lei:OP", name="Parent Operations Poland,", iso2="PL", sector=None, rel=dict(sub, gleif_children={"direct": 4})))
             rows.append(rec("lei:SOLO", name="Solo Industries", rel={"gleif_children": {"direct": 0}}))
             json.dump({"companies": rows}, open(ci / "b.json", "w"))
             s = hierarchy.build(ci, [ci / "b.json"], ci / "reg")
@@ -143,6 +143,9 @@ class Hierarchy(unittest.TestCase):
             self.assertEqual(len(ents), len(rows))
             self.assertEqual(ents["lei:OP"]["relationship"]["ultimate_parent_id"], "lei:P")
             self.assertEqual(ents["lei:OP"]["role"], "operating_subsidiary")
+            self.assertEqual(ents["lei:OP"]["sector"], "Industrials")
+            self.assertTrue(ents["lei:OP"]["sector_source"].startswith("inherited from parent group"))
+            self.assertTrue(ents["lei:OP"]["description"]["text"].startswith("Parent Operations Poland is"))
             self.assertIsNone(ents["lei:SOLO"]["relationship"])
             self.assertEqual(ents["lei:S0"]["globe"], "collapsed")
             self.assertEqual(ents["lei:OP"]["globe"], "point")
@@ -153,6 +156,10 @@ class Hierarchy(unittest.TestCase):
             gl = json.load(open(ci / "reg/globe-groups.json"))["groups"][0]
             self.assertEqual(gl["c"], [["IN", hierarchy.DENSE + 2]])
             self.assertEqual(s["collapsed_into_country_nodes"], hierarchy.DENSE + 2)
+            # enrichment: sector inherited from the parent group and labelled; description built from registry facts only
+            self.assertEqual(ents["lei:SOLO"]["description"]["source"], "composed from registry facts (GLEIF Level 1/2, CC0)")
+            op = dict(ents["lei:OP"])
+            self.assertIn("operating subsidiary of Parent Group", op["description"]["text"])
 
 
 class IdLinks(unittest.TestCase):

@@ -115,6 +115,24 @@ def build(ci: Path, batches: list[Path], out: Path) -> dict:
             g["countries"][r["iso2"]] += 1
             g["roles"][role] += 1
             g["projects"] += [dict(p, via=r["id"]) for p in ent["projects"]]
+    # enrichment from verified registry facts only: sector inherited from the parent group (labelled), and a one-line
+    # factual description where no sourced description exists. No AI, no invented facts.
+    role_words = {"operating_subsidiary": "an operating subsidiary", "regional_hq": "a regional headquarters", "local_entity": "a local entity",
+                  "branch": "a branch", "parent": "the parent company", "independent": "a company"}
+    desc_by_id = {r["id"]: r.get("description") for r in rows}
+    for ent in entities:
+        rel = ent["relationship"] or {}
+        pnode = parent_nodes.get((rel.get("ultimate_parent_id") or "")[4:]) if (rel.get("ultimate_parent_id") or "").startswith("lei:") else None
+        if not ent["sector"] and pnode and pnode.get("sector"):
+            ent["sector"], ent["sector_source"] = pnode["sector"], f"inherited from parent group ({pnode['name']})"
+        d = desc_by_id.get(ent["id"])
+        if d and d.get("text"):
+            ent["description"] = d
+        else:
+            where = ", ".join(x for x in (ent["hq"].get("city") and ent["hq"]["city"].title(), ent["country"]) if x)
+            of = f" of {pnode['name']}" if pnode and ent["role"] not in ("parent", "independent") else ""
+            ent["description"] = {"text": f"{ent['name'].rstrip(' ,;')} is {role_words[ent['role']]}{of}, based in {where}.",
+                                  "source": "composed from registry facts (GLEIF Level 1/2, CC0)"}
     # dense groups: many single-site local entities of one group in one country (e.g. one company per business centre or land
     # parcel) stay in the registry but are collapsed into one country node on the Globe
     by_gc = collections.defaultdict(list)
@@ -159,6 +177,9 @@ def build(ci: Path, batches: list[Path], out: Path) -> dict:
     summary = {"entities": len(entities), "roles": dict(collections.Counter(e["role"] for e in entities)), "groups": len(gl),
                "groups_with_investedia_parent": sum(1 for g in gl if (g["parent"] or {}).get("investedia_id")),
                "multi_country_groups": sum(1 for g in gl if g["presence"]["countries"] > 1),
+               "sector_missing": sum(1 for e in entities if not e["sector"]),
+               "sector_inherited": sum(1 for e in entities if "inherited" in (e["sector_source"] or "")),
+               "description_sourced": sum(1 for e in entities if "registry facts" not in e["description"]["source"]),
                "entities_with_relationship": sum(1 for e in entities if e["relationship"]),
                "globe_points": sum(1 for e in entities if e["globe"] == "point"),
                "collapsed_into_country_nodes": sum(1 for e in entities if e["globe"] == "collapsed")}
