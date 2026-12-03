@@ -1036,17 +1036,23 @@
   "v3-batch-0045": {
    "articles": 96,
    "counts": {
-    "deterministic": 96
+    "claude_accepted": 74,
+    "deterministic": 22,
+    "review_rejected": 1
    },
-   "editorial_review": null,
+   "editorial_review": {
+    "rejected": 2,
+    "reviewed": 96
+   },
    "fallback_reasons": {
-    "no_draft": 96
+    "editorial_review": 1,
+    "no_draft": 21
    },
-   "ingested_at": "2026-12-03T13:28:39Z",
+   "ingested_at": "2026-12-03T13:30:52Z",
    "screen": {
-    "at": "2026-12-03T13:28:39Z",
+    "at": "2026-12-03T13:30:51Z",
     "duplicates": [],
-    "epoch": 1796304519.4856265,
+    "epoch": 1796304651.9496098,
     "records": 96,
     "registry_rows": 22098,
     "related_links": 0
@@ -1055,17 +1061,23 @@
   "v3-batch-0046": {
    "articles": 98,
    "counts": {
-    "deterministic": 98
+    "claude_accepted": 78,
+    "deterministic": 20,
+    "review_rejected": 1
    },
-   "editorial_review": null,
+   "editorial_review": {
+    "rejected": 2,
+    "reviewed": 98
+   },
    "fallback_reasons": {
-    "no_draft": 98
+    "editorial_review": 1,
+    "no_draft": 19
    },
-   "ingested_at": "2026-12-03T13:13:26Z",
+   "ingested_at": "2026-12-03T13:30:53Z",
    "screen": {
-    "at": "2026-12-03T13:22:37Z",
+    "at": "2026-12-03T13:30:53Z",
     "duplicates": [],
-    "epoch": 1796304157.6916263,
+    "epoch": 1796304653.8320308,
     "records": 98,
     "registry_rows": 22098,
     "related_links": 0
@@ -1074,17 +1086,21 @@
   "v3-batch-0047": {
    "articles": 90,
    "counts": {
-    "deterministic": 90
+    "claude_accepted": 71,
+    "deterministic": 19
    },
-   "editorial_review": null,
+   "editorial_review": {
+    "rejected": 0,
+    "reviewed": 90
+   },
    "fallback_reasons": {
-    "no_draft": 90
+    "no_draft": 19
    },
-   "ingested_at": "2026-12-03T13:13:28Z",
+   "ingested_at": "2026-12-03T13:30:56Z",
    "screen": {
-    "at": "2026-12-03T13:22:39Z",
+    "at": "2026-12-03T13:30:55Z",
     "duplicates": [],
-    "epoch": 1796304159.5113585,
+    "epoch": 1796304655.9917028,
     "records": 90,
     "registry_rows": 22098,
     "related_links": 0
@@ -1101,9 +1117,9 @@
    },
    "ingested_at": "2026-12-03T13:25:49Z",
    "screen": {
-    "at": "2026-12-03T13:25:49Z",
+    "at": "2026-12-03T13:29:13Z",
     "duplicates": [],
-    "epoch": 1796304349.0958788,
+    "epoch": 1796304553.3246887,
     "records": 95,
     "registry_rows": 22098,
     "related_links": 0
@@ -1120,9 +1136,9 @@
    },
    "ingested_at": "2026-12-03T13:13:32Z",
    "screen": {
-    "at": "2026-12-03T13:13:31Z",
+    "at": "2026-12-03T13:29:14Z",
     "duplicates": [],
-    "epoch": 1796303611.9667492,
+    "epoch": 1796304554.9201505,
     "records": 94,
     "registry_rows": 22098,
     "related_links": 0
@@ -1139,9 +1155,9 @@
    },
    "ingested_at": "2026-12-03T13:13:33Z",
    "screen": {
-    "at": "2026-12-03T13:13:33Z",
+    "at": "2026-12-03T13:29:16Z",
     "duplicates": [],
-    "epoch": 1796303613.885316,
+    "epoch": 1796304556.4747643,
     "records": 96,
     "registry_rows": 22098,
     "related_links": 0
