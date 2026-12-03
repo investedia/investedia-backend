@@ -40,7 +40,10 @@ OWN_SECTOR = [
 
 
 def article(text: str) -> str:
-    return "an" if (text or "a")[0].lower() in "aeiou" else "a"
+    t = (text or "a").lower()
+    if t.startswith(("eu", "uni", "use", "usu", "one", "uk")):
+        return "a"
+    return "an" if t[0] in "aeiou" or t.startswith(("hono", "hour")) else "a"
 
 
 def own_sector(name: str, legal: str | None) -> str | None:

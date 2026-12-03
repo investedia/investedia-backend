@@ -1,0 +1,127 @@
+{
+ "checked_at": "2026-12-03",
+ "source": "Wikidata Query Service (CC0)",
+ "query": "SELECT ?c ?l (COUNT(?i) AS ?n) WHERE { VALUES ?l { \"mine\"@en \"open-pit mine\"@en \"underground mine\"@en \"copper mine\"@en \"gold mine\"@en \"iron ore mine\"@en \"lithium mine\"@en \"coal mine\"@en \"oil refinery\"@en \"steel mill\"@en \"steelworks\"@en \"aluminium smelter\"@en \"smelter\"@en \"automobile factory\"@en \"car factory\"@en \"battery factory\"@en \"gigafactory\"@en \"cement plant\"@en \"chemical plant\"@en \"fertilizer plant\"@en \"LNG terminal\"@en \"liquefied natural gas terminal\"@en \"container terminal\"@en \"logistics center\"@en \"dry port\"@en \"oil terminal\"@en \"pipeline\"@en \"natural gas pipeline\"@en \"oil pipeline\"@en \"submarine communications cable\"@en \"semiconductor fabrication plant\"@en \"data center\"@en \"pharmaceutical factory\"@en \"desalination plant\"@en \"shipyard\"@en \"factory\"@en } ?c rdfs:label ?l. ?i wdt:P31 ?c; wdt:P625 ?x. } GROUP BY ?c ?l ORDER BY DESC(?n)",
+ "classes": [
+  {
+   "qid": "Q820477",
+   "label": "mine",
+   "items_with_coords": 50162
+  },
+  {
+   "qid": "Q83405",
+   "label": "factory",
+   "items_with_coords": 4731
+  },
+  {
+   "qid": "Q190928",
+   "label": "shipyard",
+   "items_with_coords": 801
+  },
+  {
+   "qid": "Q12353044",
+   "label": "oil refinery",
+   "items_with_coords": 273
+  },
+  {
+   "qid": "Q2069494",
+   "label": "steel mill",
+   "items_with_coords": 103
+  },
+  {
+   "qid": "Q492425",
+   "label": "container terminal",
+   "items_with_coords": 78
+  },
+  {
+   "qid": "Q4232315",
+   "label": "underground mine",
+   "items_with_coords": 73
+  },
+  {
+   "qid": "Q671224",
+   "label": "data center",
+   "items_with_coords": 69
+  },
+  {
+   "qid": "Q51932686",
+   "label": "desalination plant",
+   "items_with_coords": 64
+  },
+  {
+   "qid": "Q905286",
+   "label": "chemical plant",
+   "items_with_coords": 63
+  },
+  {
+   "qid": "Q959309",
+   "label": "coal mine",
+   "items_with_coords": 58
+  },
+  {
+   "qid": "Q11689547",
+   "label": "cement plant",
+   "items_with_coords": 44
+  },
+  {
+   "qid": "Q4168959",
+   "label": "semiconductor fabrication plant",
+   "items_with_coords": 42
+  },
+  {
+   "qid": "Q41793764",
+   "label": "car factory",
+   "items_with_coords": 32
+  },
+  {
+   "qid": "Q2297310",
+   "label": "dry port",
+   "items_with_coords": 21
+  },
+  {
+   "qid": "Q65515162",
+   "label": "smelter",
+   "items_with_coords": 18
+  },
+  {
+   "qid": "Q1262090",
+   "label": "oil pipeline",
+   "items_with_coords": 12
+  },
+  {
+   "qid": "Q1393765",
+   "label": "factory",
+   "items_with_coords": 12
+  },
+  {
+   "qid": "Q10564300",
+   "label": "copper mine",
+   "items_with_coords": 10
+  },
+  {
+   "qid": "Q15709854",
+   "label": "liquefied natural gas terminal",
+   "items_with_coords": 10
+  },
+  {
+   "qid": "Q16659538",
+   "label": "gold mine",
+   "items_with_coords": 4
+  },
+  {
+   "qid": "Q506572",
+   "label": "submarine communications cable",
+   "items_with_coords": 1
+  },
+  {
+   "qid": "Q25471856",
+   "label": "pipeline",
+   "items_with_coords": 1
+  },
+  {
+   "qid": "Q141106843",
+   "label": "battery factory",
+   "items_with_coords": 1
+  }
+ ]
+}
