@@ -1,7 +1,7 @@
 {
  "packet": "v3-batch-0070.jsonl.gz",
- "packet_sha256": "6bcea5a8cef76ec91d11650ab1942b33e363fd7bd750c3a19a526457c13de0d5",
- "records": 100,
+ "packet_sha256": "328961c0f01dfb3634609848ce50fa824799625240a7afc32563e4526936b782",
+ "records": 90,
  "prompt_version": "historical-v3.2",
  "event_ids": [
   "eia-electricity-capacity-TR-2011",
@@ -19,7 +19,6 @@
   "eia-wind-generation-DE-2011",
   "wdi-credit-boom-MO-2015",
   "wdi-market-cap-shift-TR-2008",
-  "wdi-debt-service-burden-SO-2020",
   "wdi-bank-npl-surge-SM-2015",
   "eia-wind-generation-CN-2016",
   "eia-wind-generation-DK-2011",
@@ -41,13 +40,11 @@
   "wdi-bank-npl-surge-BY-2016",
   "eia-wind-generation-IN-2016",
   "eia-solar-generation-IT-2011",
-  "wdi-market-cap-shift-KR-2017",
   "wdi-equity-market-move-IS-2008",
   "wdi-debt-service-burden-AO-2020",
   "wdi-debt-service-burden-KG-2016",
   "eia-energy-consumption-MM-2017",
   "eia-wind-generation-FR-2011",
-  "wdi-market-cap-shift-HK-2017",
   "wdi-market-cap-shift-CY-2008",
   "wdi-external-debt-jump-CI-2020",
   "wdi-bank-npl-surge-UA-2016",
@@ -59,25 +56,19 @@
   "wdi-debt-service-burden-TR-2016",
   "eia-renewables-generation-IN-2017",
   "eia-solar-generation-DE-2011",
-  "wdi-market-cap-shift-MY-2018",
   "wdi-equity-market-move-LV-2008",
-  "wdi-debt-service-burden-MZ-2021",
   "wdi-bank-npl-surge-TJ-2016",
   "eia-renewables-generation-CN-2017",
   "eia-wind-generation-PT-2011",
   "wdi-market-cap-shift-CN-2018",
-  "wdi-market-cap-shift-CH-2008",
-  "wdi-debt-service-burden-SD-2021",
   "wdi-bank-npl-surge-GR-2017",
   "eia-wind-generation-CN-2017",
   "eia-co2-emissions-GB-2011",
-  "wdi-market-cap-shift-HK-2018",
   "wdi-market-cap-shift-DE-2008",
   "wdi-bank-npl-surge-DZ-2021",
   "wdi-bank-npl-surge-UA-2017",
   "eia-solar-generation-JP-2017",
   "eia-renewables-generation-TR-2011",
-  "wdi-market-cap-shift-SG-2018",
   "wdi-equity-market-move-GR-2008",
   "wdi-debt-service-burden-AO-2022",
   "wdi-bank-npl-surge-SM-2017",
@@ -95,7 +86,6 @@
   "wdi-bank-npl-surge-SM-2019",
   "eia-solar-generation-KR-2017",
   "eia-renewables-generation-IT-2011",
-  "wdi-market-cap-shift-HK-2019",
   "wdi-credit-boom-LU-2008",
   "wdi-bank-npl-surge-TD-2023",
   "wdi-debt-service-burden-AM-2019",
@@ -132,16 +122,16 @@
  "all_eligible_after_dedupe": true,
  "review": "Production packet: eligible after deduplication; machine checks plus editorial sample.",
  "estimate": {
-  "records": 100,
-  "expected_input_tokens": 52671,
-  "expected_output_tokens": 42000,
+  "records": 90,
+  "expected_input_tokens": 47571,
+  "expected_output_tokens": 37800,
   "gpt-4.1-nano": {
-   "expected_usd": 0.022067,
-   "ceiling_microusd": 57084
+   "expected_usd": 0.019877,
+   "ceiling_microusd": 51442
   },
   "gpt-4.1-mini": {
-   "expected_usd": 0.088268,
-   "ceiling_microusd": 228336
+   "expected_usd": 0.079508,
+   "ceiling_microusd": 205768
   }
  }
 }

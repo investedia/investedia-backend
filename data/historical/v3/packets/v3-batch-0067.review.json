@@ -1,14 +1,12 @@
 {
  "packet": "v3-batch-0067.jsonl.gz",
- "packet_sha256": "514d2f9cac512678c8d7a886cc95dfbacdd96ced7a1effb2794066c203cd4cfe",
- "records": 99,
+ "packet_sha256": "6ac49e489030d9ff8ad2af66273735a7b823d8d58bb120bd41bcd440418de6bd",
+ "records": 90,
  "prompt_version": "historical-v3.2",
  "event_ids": [
   "eia-wind-generation-FR-2008",
   "eia-wind-generation-BR-2021",
   "eia-solar-generation-AE-2022",
-  "wdi-market-cap-shift-SG-2009",
-  "wdi-equity-market-move-KZ-2006",
   "wdi-external-debt-jump-SN-2014",
   "wdi-bank-npl-surge-HR-2010",
   "eia-petroleum-consumption-KZ-2013",
@@ -25,7 +23,6 @@
   "eia-solar-generation-DE-2009",
   "eia-wind-generation-CL-2021",
   "eia-wind-generation-PK-2023",
-  "wdi-market-cap-shift-MY-2009",
   "wdi-bank-npl-surge-BI-2015",
   "wdi-bank-npl-surge-SI-2011",
   "eia-crude-imports-RO-2014",
@@ -33,7 +30,6 @@
   "eia-renewables-generation-IT-2009",
   "eia-electricity-capacity-MX-2021",
   "eia-co2-emissions-KW-2023",
-  "wdi-market-cap-shift-HK-2009",
   "wdi-credit-boom-DK-2006",
   "wdi-external-debt-jump-ZM-2015",
   "wdi-bank-npl-surge-HU-2011",
@@ -60,7 +56,6 @@
   "eia-co2-emissions-UA-2009",
   "eia-solar-generation-CL-2021",
   "eia-solar-generation-AE-2023",
-  "wdi-market-cap-shift-TH-2009",
   "wdi-credit-boom-BA-2007",
   "wdi-bank-npl-surge-MR-2015",
   "wdi-external-debt-jump-GE-2011",
@@ -78,8 +73,6 @@
   "eia-solar-generation-ES-2009",
   "eia-co2-emissions-PE-2021",
   "eia-renewables-generation-AE-2023",
-  "wdi-market-cap-shift-CN-2009",
-  "wdi-equity-market-move-KZ-2007",
   "wdi-bank-npl-surge-GQ-2016",
   "wdi-bank-npl-surge-IE-2011",
   "eia-crude-imports-TR-2015",
@@ -88,7 +81,6 @@
   "eia-solar-generation-MX-2021",
   "eia-solar-generation-IL-2023",
   "wdi-credit-boom-HK-2009",
-  "wdi-equity-market-move-CY-2007",
   "wdi-debt-service-burden-ZW-2016",
   "wdi-bank-npl-surge-SM-2011",
   "eia-crude-exports-NO-2015",
@@ -97,7 +89,6 @@
   "eia-solar-generation-BR-2022",
   "eia-renewables-generation-IL-2024",
   "wdi-market-cap-shift-KR-2009",
-  "wdi-market-cap-shift-LU-2007",
   "wdi-debt-service-burden-AO-2016",
   "wdi-bank-npl-surge-BG-2011",
   "eia-crude-imports-PT-2015",
@@ -138,16 +129,16 @@
  "all_eligible_after_dedupe": true,
  "review": "Production packet: eligible after deduplication; machine checks plus editorial sample.",
  "estimate": {
-  "records": 99,
-  "expected_input_tokens": 52753,
-  "expected_output_tokens": 41580,
+  "records": 90,
+  "expected_input_tokens": 48219,
+  "expected_output_tokens": 37800,
   "gpt-4.1-nano": {
-   "expected_usd": 0.021907,
-   "ceiling_microusd": 56758
+   "expected_usd": 0.019942,
+   "ceiling_microusd": 51702
   },
   "gpt-4.1-mini": {
-   "expected_usd": 0.087629,
-   "ceiling_microusd": 227029
+   "expected_usd": 0.079768,
+   "ceiling_microusd": 206807
   }
  }
 }

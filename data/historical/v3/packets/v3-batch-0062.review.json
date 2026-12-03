@@ -1,7 +1,7 @@
 {
  "packet": "v3-batch-0062.jsonl.gz",
- "packet_sha256": "15597071f6a9f8a103cef0d2eebcfcdd4a5f16d8796f5b52e5b82dc9214baf65",
- "records": 100,
+ "packet_sha256": "97b94a8574fbdc67b16614a7ecc70d1bd73caefc5f2d084f7b52d7807755610d",
+ "records": 93,
  "prompt_version": "historical-v3.2",
  "event_ids": [
   "eia-renewables-generation-IN-2006",
@@ -9,7 +9,6 @@
   "eia-renewables-generation-CL-2015",
   "eia-energy-consumption-QA-2012",
   "eia-solar-generation-US-2015",
-  "wdi-market-cap-shift-ZA-2009",
   "wdi-equity-market-move-VN-2006",
   "wdi-equity-market-move-IS-2004",
   "wdi-equity-market-move-AR-2014",
@@ -29,7 +28,6 @@
   "eia-wind-generation-BR-2015",
   "eia-co2-emissions-SY-2012",
   "eia-solar-generation-US-2016",
-  "wdi-market-cap-shift-ZA-2011",
   "wdi-market-cap-shift-SG-2006",
   "wdi-equity-market-move-TR-2004",
   "wdi-credit-boom-PA-2014",
@@ -37,7 +35,6 @@
   "wdi-external-debt-jump-AO-2009",
   "wdi-bank-npl-surge-MN-2020",
   "wdi-banking-crisis-onset-NL-2008",
-  "wdi-external-debt-jump-HN-2010",
   "eia-crude-exports-EG-2013",
   "eia-crude-imports-SG-2009",
   "eia-crude-imports-CZ-2005",
@@ -53,7 +50,6 @@
   "wdi-equity-market-move-MN-2006",
   "wdi-equity-market-move-UA-2004",
   "wdi-equity-market-move-JM-2016",
-  "wdi-equity-market-move-PK-2009",
   "wdi-banking-crisis-onset-NG-2009",
   "wdi-bank-npl-surge-MV-2020",
   "wdi-banking-crisis-onset-LV-2008",
@@ -70,7 +66,6 @@
   "eia-energy-consumption-SY-2012",
   "eia-solar-generation-US-2017",
   "wdi-equity-market-move-KE-2013",
-  "wdi-market-cap-shift-HK-2006",
   "wdi-equity-market-move-NO-2004",
   "wdi-equity-market-move-JM-2017",
   "wdi-equity-market-move-QA-2009",
@@ -90,10 +85,8 @@
   "eia-co2-emissions-QA-2012",
   "eia-solar-generation-US-2018",
   "wdi-market-cap-shift-ZA-2013",
-  "wdi-market-cap-shift-HK-2007",
   "wdi-credit-boom-IS-2004",
   "wdi-equity-market-move-AR-2017",
-  "wdi-equity-market-move-OM-2009",
   "wdi-external-debt-jump-ZA-2010",
   "wdi-debt-service-burden-MN-2022",
   "wdi-banking-crisis-onset-PT-2008",
@@ -143,16 +136,16 @@
  "all_eligible_after_dedupe": true,
  "review": "Production packet: eligible after deduplication; machine checks plus editorial sample.",
  "estimate": {
-  "records": 100,
-  "expected_input_tokens": 53000,
-  "expected_output_tokens": 42000,
+  "records": 93,
+  "expected_input_tokens": 49455,
+  "expected_output_tokens": 39060,
   "gpt-4.1-nano": {
-   "expected_usd": 0.0221,
-   "ceiling_microusd": 57216
+   "expected_usd": 0.02057,
+   "ceiling_microusd": 53277
   },
   "gpt-4.1-mini": {
-   "expected_usd": 0.0884,
-   "ceiling_microusd": 228863
+   "expected_usd": 0.082278,
+   "ceiling_microusd": 213108
   }
  }
 }

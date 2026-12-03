@@ -230,8 +230,8 @@ def headline_for(key, name, year, kinds, cur, prev, rank_now, milestone, unit, d
                    f"In {year}, {possessive(name)} {SHORT[key]} {verb} {pct:.1f}% year on year"]
         return options[pick]
     if "top10-in" in kinds:
-        return f"{who} enters the global top 10 for {label} in {year}"
-    return f"{who} drops out of the global top 10 for {label} in {year}"
+        return f"{who} ranks {ordinal(rank_now)} for {label} in {year}"
+    return f"{who} ranks {ordinal(rank_now)} for {label} in {year}"
 
 
 def new_headline(key, name, year, kinds, cur, prev, milestone, unit, dec):
@@ -308,6 +308,10 @@ def build(data, table, start, end, src_meta):
                     text = f"On the same EIA figures, {with_article(name)} ranked {ordinal(rank)} among countries in {year}"
                     if before.get(geo):
                         text += f", against {ordinal(before[geo])} in {year - 1}"
+                        if rank <= TOP < before[geo]:
+                            text += f", entering the top {TOP}"
+                        elif before[geo] <= TOP < rank:
+                            text += f", leaving the top {TOP}"
                     facts.append(fact("F2", text + ".", sid, "context"))
                 if world.get(year) and round(cur / world[year] * 100, 1) > 0:
                     share = cur / world[year] * 100

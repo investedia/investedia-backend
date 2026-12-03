@@ -1,7 +1,7 @@
 {
  "packet": "v3-batch-0059.jsonl.gz",
- "packet_sha256": "99bec58d1685c9b2e50eeae49f3bf40bde5f15e59d2b7d0cbb67d084e8378c05",
- "records": 99,
+ "packet_sha256": "2f5af601cc4d6c53384855ff2b597b730e01235247b542d0cf797a4dc42db7ee",
+ "records": 91,
  "prompt_version": "historical-v3.2",
  "event_ids": [
   "eia-petroleum-consumption-TH-2004",
@@ -16,11 +16,9 @@
   "eia-wind-generation-US-2010",
   "eia-solar-generation-AU-2019",
   "wdi-market-cap-shift-MU-2006",
-  "wdi-market-cap-shift-HK-2003",
   "wdi-market-cap-shift-CH-2001",
   "wdi-equity-market-move-PE-2007",
   "wdi-equity-market-move-SA-2005",
-  "wdi-market-cap-shift-CA-2016",
   "wdi-credit-boom-FJ-2019",
   "wdi-debt-service-burden-ST-2006",
   "wdi-external-debt-jump-TH-2012",
@@ -47,9 +45,7 @@
   "wdi-equity-market-move-LB-2006",
   "wdi-equity-market-move-BM-2017",
   "wdi-credit-boom-FJ-2020",
-  "wdi-debt-service-burden-LR-2007",
   "wdi-external-debt-jump-KH-2012",
-  "wdi-external-debt-jump-BY-2007",
   "wdi-bank-npl-surge-PE-2003",
   "wdi-bank-npl-surge-YE-2014",
   "eia-crude-exports-DZ-2007",
@@ -69,8 +65,6 @@
   "wdi-equity-market-move-KZ-2002",
   "wdi-credit-boom-CL-2008",
   "wdi-equity-market-move-SA-2007",
-  "wdi-market-cap-shift-CA-2018",
-  "wdi-debt-service-burden-KM-2007",
   "wdi-external-debt-jump-LK-2012",
   "wdi-external-debt-jump-RS-2007",
   "wdi-banking-crisis-onset-DO-2003",
@@ -88,13 +82,11 @@
   "eia-solar-generation-US-2011",
   "eia-renewables-generation-AU-2021",
   "wdi-equity-market-move-BW-2007",
-  "wdi-market-cap-shift-SG-2003",
   "wdi-equity-market-move-BG-2002",
   "wdi-market-cap-shift-PE-2008",
   "wdi-market-cap-shift-IL-2007",
   "wdi-credit-boom-US-2019",
   "wdi-external-debt-jump-ZA-2007",
-  "wdi-external-debt-jump-MN-2012",
   "wdi-banking-crisis-onset-GB-2007",
   "wdi-external-debt-jump-SV-2003",
   "wdi-bank-npl-surge-IQ-2016",
@@ -146,16 +138,16 @@
  "all_eligible_after_dedupe": true,
  "review": "Production packet: eligible after deduplication; machine checks plus editorial sample.",
  "estimate": {
-  "records": 99,
-  "expected_input_tokens": 52454,
-  "expected_output_tokens": 41580,
+  "records": 91,
+  "expected_input_tokens": 48344,
+  "expected_output_tokens": 38220,
   "gpt-4.1-nano": {
-   "expected_usd": 0.021877,
-   "ceiling_microusd": 56637
+   "expected_usd": 0.020122,
+   "ceiling_microusd": 52112
   },
   "gpt-4.1-mini": {
-   "expected_usd": 0.08751,
-   "ceiling_microusd": 226547
+   "expected_usd": 0.08049,
+   "ceiling_microusd": 208447
   }
  }
 }

@@ -1,7 +1,7 @@
 {
  "packet": "v3-batch-0057.jsonl.gz",
- "packet_sha256": "b38753d51a90ca4ecd9e5afe2831a6494489b3a414fe1088216a2ee3b9866549",
- "records": 99,
+ "packet_sha256": "62eaaf34eb76a9c5055fec48a028d2fa25d7fd58db05e7cddeb923ec95cde9d2",
+ "records": 94,
  "prompt_version": "historical-v3.2",
  "event_ids": [
   "eia-crude-exports-IQ-2003",
@@ -50,7 +50,6 @@
   "wdi-banking-crisis-onset-MN-2008",
   "wdi-bank-npl-surge-UA-2003",
   "wdi-banking-crisis-onset-UY-2002",
-  "wdi-external-debt-jump-LB-2008",
   "wdi-bank-npl-surge-TO-2023",
   "eia-crude-exports-DZ-2003",
   "eia-crude-exports-CN-2001",
@@ -68,12 +67,9 @@
   "wdi-equity-market-move-NG-2004",
   "wdi-equity-market-move-MN-2001",
   "wdi-equity-market-move-SE-2001",
-  "wdi-equity-market-move-AR-2004",
-  "wdi-equity-market-move-KW-2004",
   "wdi-equity-market-move-BM-2009",
   "wdi-credit-boom-VU-2008",
   "wdi-debt-service-burden-ST-2004",
-  "wdi-external-debt-jump-MN-2010",
   "wdi-external-debt-jump-KZ-2003",
   "wdi-debt-service-burden-BZ-2002",
   "wdi-debt-service-burden-LB-2009",
@@ -95,7 +91,6 @@
   "wdi-market-cap-shift-NL-2001",
   "wdi-equity-market-move-CO-2004",
   "wdi-equity-market-move-JO-2005",
-  "wdi-market-cap-shift-US-2009",
   "wdi-market-cap-shift-PG-2009",
   "wdi-bank-npl-surge-SL-2004",
   "wdi-external-debt-jump-VN-2010",
@@ -142,16 +137,16 @@
  "all_eligible_after_dedupe": true,
  "review": "Production packet: eligible after deduplication; machine checks plus editorial sample.",
  "estimate": {
-  "records": 99,
-  "expected_input_tokens": 51971,
-  "expected_output_tokens": 41580,
+  "records": 94,
+  "expected_input_tokens": 49460,
+  "expected_output_tokens": 39480,
   "gpt-4.1-nano": {
-   "expected_usd": 0.021829,
-   "ceiling_microusd": 56444
+   "expected_usd": 0.020738,
+   "ceiling_microusd": 53639
   },
   "gpt-4.1-mini": {
-   "expected_usd": 0.087316,
-   "ceiling_microusd": 225776
+   "expected_usd": 0.082952,
+   "ceiling_microusd": 214556
   }
  }
 }

@@ -1,7 +1,7 @@
 {
  "packet": "v3-batch-0071.jsonl.gz",
- "packet_sha256": "da9ed68d084e17db53f0ca89f98833db573b868fc42202e777ee17cb42ff6962",
- "records": 98,
+ "packet_sha256": "39c748276fb47456f9cf2135b4cff31bdd1c0586fdb714a9df7f3bb4119b008c",
+ "records": 87,
  "prompt_version": "historical-v3.2",
  "event_ids": [
   "wdi-external-debt-jump-UZ-2019",
@@ -26,11 +26,9 @@
   "eia-renewables-generation-GR-2012",
   "wdi-credit-boom-TH-2020",
   "wdi-equity-market-move-CY-2008",
-  "wdi-debt-service-burden-ZM-2024",
   "wdi-bank-npl-surge-UA-2022",
   "eia-electricity-capacity-TH-2018",
   "eia-wind-generation-DK-2012",
-  "wdi-market-cap-shift-HK-2020",
   "wdi-equity-market-move-RS-2008",
   "wdi-debt-service-burden-AO-2025",
   "wdi-debt-service-burden-UZ-2023",
@@ -56,11 +54,9 @@
   "eia-renewables-generation-IN-2018",
   "eia-solar-generation-IT-2012",
   "wdi-credit-boom-MV-2020",
-  "wdi-equity-market-move-AT-2009",
   "eia-renewables-generation-ID-2018",
   "eia-wind-generation-IT-2012",
   "wdi-credit-boom-KH-2020",
-  "wdi-equity-market-move-SI-2009",
   "eia-co2-emissions-ID-2018",
   "eia-wind-generation-FR-2012",
   "wdi-equity-market-move-LK-2021",
@@ -72,18 +68,14 @@
   "eia-solar-generation-CN-2018",
   "eia-wind-generation-TR-2012",
   "wdi-equity-market-move-MN-2021",
-  "wdi-equity-market-move-NL-2009",
   "eia-renewables-generation-KR-2018",
   "eia-renewables-generation-GB-2012",
   "wdi-credit-boom-KH-2021",
-  "wdi-equity-market-move-IE-2009",
   "eia-electricity-capacity-BD-2018",
   "eia-solar-generation-ES-2012",
   "wdi-credit-boom-KH-2022",
-  "wdi-market-cap-shift-NO-2009",
   "eia-solar-generation-IN-2018",
   "eia-renewables-generation-PL-2012",
-  "wdi-equity-market-move-BG-2009",
   "eia-co2-emissions-BD-2019",
   "eia-wind-generation-DK-2013",
   "wdi-credit-boom-TL-2023",
@@ -91,13 +83,10 @@
   "eia-renewables-generation-VN-2019",
   "eia-wind-generation-GB-2013",
   "wdi-credit-boom-TL-2024",
-  "wdi-market-cap-shift-GB-2009",
   "eia-renewables-generation-KR-2019",
   "eia-wind-generation-PT-2013",
-  "wdi-market-cap-shift-CH-2009",
   "eia-solar-generation-KR-2019",
   "eia-renewables-generation-GB-2013",
-  "wdi-equity-market-move-CY-2009",
   "eia-solar-generation-CN-2019",
   "eia-wind-generation-SE-2013",
   "wdi-equity-market-move-BA-2009",
@@ -132,16 +121,16 @@
  "all_eligible_after_dedupe": true,
  "review": "Production packet: eligible after deduplication; machine checks plus editorial sample.",
  "estimate": {
-  "records": 98,
-  "expected_input_tokens": 51962,
-  "expected_output_tokens": 41160,
+  "records": 87,
+  "expected_input_tokens": 46382,
+  "expected_output_tokens": 36540,
   "gpt-4.1-nano": {
-   "expected_usd": 0.02166,
-   "ceiling_microusd": 56081
+   "expected_usd": 0.019254,
+   "ceiling_microusd": 49887
   },
   "gpt-4.1-mini": {
-   "expected_usd": 0.086641,
-   "ceiling_microusd": 224322
+   "expected_usd": 0.077017,
+   "ceiling_microusd": 199547
   }
  }
 }

@@ -1,7 +1,7 @@
 {
  "packet": "v3-batch-0069.jsonl.gz",
- "packet_sha256": "53689488cc9d076e52e7de0ad28bb60aa183968ea970317111ac3a1f5c6ea842",
- "records": 99,
+ "packet_sha256": "341fe5f925ef1a2ccc17aaec67ea7e47ceece16d36b0e32e3634229f684042c0",
+ "records": 94,
  "prompt_version": "historical-v3.2",
  "event_ids": [
   "eia-solar-generation-AR-2025",
@@ -12,7 +12,6 @@
   "eia-solar-generation-IN-2014",
   "eia-wind-generation-DK-2010",
   "eia-renewables-generation-MX-2025",
-  "wdi-market-cap-shift-SG-2011",
   "wdi-equity-market-move-BG-2007",
   "wdi-bank-npl-surge-KM-2017",
   "wdi-bank-npl-surge-GR-2013",
@@ -34,7 +33,6 @@
   "eia-crude-imports-GB-2020",
   "eia-solar-generation-CN-2015",
   "eia-wind-generation-GB-2010",
-  "wdi-market-cap-shift-HK-2012",
   "wdi-credit-boom-PL-2008",
   "wdi-bank-npl-surge-MZ-2017",
   "wdi-debt-service-burden-ME-2014",
@@ -50,13 +48,11 @@
   "eia-wind-generation-IT-2010",
   "wdi-credit-boom-HK-2013",
   "wdi-equity-market-move-EE-2008",
-  "wdi-external-debt-jump-SO-2018",
   "wdi-banking-crisis-onset-MD-2014",
   "eia-petroleum-consumption-UA-2022",
   "eia-renewables-generation-KR-2015",
   "eia-co2-emissions-TM-2010",
   "wdi-market-cap-shift-HK-2013",
-  "wdi-market-cap-shift-LU-2008",
   "wdi-bank-npl-surge-GQ-2018",
   "wdi-banking-crisis-onset-UA-2014",
   "eia-petroleum-consumption-TR-2022",
@@ -98,7 +94,6 @@
   "wdi-bank-npl-surge-GR-2015",
   "eia-renewables-generation-TH-2016",
   "eia-wind-generation-GB-2011",
-  "wdi-market-cap-shift-HK-2015",
   "wdi-market-cap-shift-FR-2008",
   "wdi-debt-service-burden-ZW-2019",
   "wdi-debt-service-burden-UA-2015",
@@ -137,16 +132,16 @@
  "all_eligible_after_dedupe": true,
  "review": "Production packet: eligible after deduplication; machine checks plus editorial sample.",
  "estimate": {
-  "records": 99,
-  "expected_input_tokens": 52191,
-  "expected_output_tokens": 41580,
+  "records": 94,
+  "expected_input_tokens": 49657,
+  "expected_output_tokens": 39480,
   "gpt-4.1-nano": {
-   "expected_usd": 0.021851,
-   "ceiling_microusd": 56532
+   "expected_usd": 0.020758,
+   "ceiling_microusd": 53717
   },
   "gpt-4.1-mini": {
-   "expected_usd": 0.087404,
-   "ceiling_microusd": 226125
+   "expected_usd": 0.083031,
+   "ceiling_microusd": 214868
   }
  }
 }

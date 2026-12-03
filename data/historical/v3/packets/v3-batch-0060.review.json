@@ -1,7 +1,7 @@
 {
  "packet": "v3-batch-0060.jsonl.gz",
- "packet_sha256": "4b6321ae56b08fe831d8af3c67e8b187e1170336fd4f3950790927fe9c79a392",
- "records": 99,
+ "packet_sha256": "9b2cce4841c66836565014e2580b9b2d3ee398c11831cbbb9e1b0c83e89c6c24",
+ "records": 89,
  "prompt_version": "historical-v3.2",
  "event_ids": [
   "eia-renewables-generation-ZA-2015",
@@ -15,12 +15,9 @@
   "wdi-equity-market-move-ID-2004",
   "wdi-market-cap-shift-SE-2002",
   "wdi-market-cap-shift-CL-2008",
-  "wdi-market-cap-shift-BH-2008",
   "wdi-market-cap-shift-CA-2019",
-  "wdi-external-debt-jump-MU-2007",
   "wdi-debt-service-burden-MN-2013",
   "wdi-external-debt-jump-KZ-2007",
-  "wdi-external-debt-jump-GT-2004",
   "wdi-external-debt-jump-PK-2017",
   "eia-petroleum-consumption-NG-2008",
   "eia-crude-exports-CN-2005",
@@ -37,7 +34,6 @@
   "wdi-credit-boom-MU-2008",
   "wdi-market-cap-shift-HK-2004",
   "wdi-market-cap-shift-NL-2002",
-  "wdi-market-cap-shift-BR-2008",
   "wdi-market-cap-shift-MT-2008",
   "wdi-market-cap-shift-BM-2020",
   "wdi-debt-service-burden-MZ-2007",
@@ -57,11 +53,8 @@
   "eia-co2-emissions-IQ-2009",
   "eia-solar-generation-US-2012",
   "eia-electricity-capacity-AU-2022",
-  "wdi-market-cap-shift-EG-2008",
   "wdi-credit-boom-VN-2004",
   "wdi-equity-market-move-KZ-2003",
-  "wdi-market-cap-shift-PE-2009",
-  "wdi-market-cap-shift-OM-2008",
   "wdi-credit-boom-US-2020",
   "wdi-external-debt-jump-GH-2007",
   "wdi-external-debt-jump-CN-2013",
@@ -80,10 +73,7 @@
   "eia-energy-consumption-SA-2010",
   "eia-solar-generation-US-2013",
   "eia-solar-generation-AU-2023",
-  "wdi-market-cap-shift-MU-2008",
   "wdi-credit-boom-IE-2003",
-  "wdi-market-cap-shift-BR-2009",
-  "wdi-market-cap-shift-JO-2008",
   "wdi-market-cap-shift-US-2020",
   "wdi-bank-npl-surge-GM-2008",
   "wdi-debt-service-burden-LK-2014",
@@ -148,16 +138,16 @@
  "all_eligible_after_dedupe": true,
  "review": "Production packet: eligible after deduplication; machine checks plus editorial sample.",
  "estimate": {
-  "records": 99,
-  "expected_input_tokens": 52749,
-  "expected_output_tokens": 41580,
+  "records": 89,
+  "expected_input_tokens": 47699,
+  "expected_output_tokens": 37380,
   "gpt-4.1-nano": {
-   "expected_usd": 0.021907,
-   "ceiling_microusd": 56756
+   "expected_usd": 0.019722,
+   "ceiling_microusd": 51133
   },
   "gpt-4.1-mini": {
-   "expected_usd": 0.087628,
-   "ceiling_microusd": 227022
+   "expected_usd": 0.078888,
+   "ceiling_microusd": 204532
   }
  }
 }

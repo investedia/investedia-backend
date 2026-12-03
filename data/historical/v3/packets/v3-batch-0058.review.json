@@ -1,7 +1,7 @@
 {
  "packet": "v3-batch-0058.jsonl.gz",
- "packet_sha256": "94c204bfe2fa03dff8b49f5557c03e60c75e1da7daa11c17ba2aabc2fce805ce",
- "records": 98,
+ "packet_sha256": "7e1c5d3a9c20644ed4b67791de3df4f463561580b87f254423460dbfeb519041",
+ "records": 85,
  "prompt_version": "historical-v3.2",
  "event_ids": [
   "eia-petroleum-consumption-CN-2002",
@@ -21,10 +21,7 @@
   "wdi-market-cap-shift-SE-2001",
   "wdi-equity-market-move-CO-2005",
   "wdi-credit-boom-JO-2005",
-  "wdi-market-cap-shift-CA-2009",
-  "wdi-market-cap-shift-AU-2009",
   "wdi-bank-npl-surge-SL-2005",
-  "wdi-external-debt-jump-CN-2010",
   "wdi-external-debt-jump-KZ-2005",
   "wdi-bank-npl-surge-UY-2002",
   "wdi-bank-npl-surge-PK-2009",
@@ -45,11 +42,9 @@
   "wdi-equity-market-move-PL-2001",
   "wdi-equity-market-move-PE-2006",
   "wdi-equity-market-move-KW-2005",
-  "wdi-equity-market-move-BM-2010",
   "wdi-market-cap-shift-PG-2010",
   "wdi-bank-npl-surge-SN-2006",
   "wdi-external-debt-jump-TH-2010",
-  "wdi-external-debt-jump-UA-2006",
   "wdi-debt-service-burden-PE-2002",
   "wdi-bank-npl-surge-YE-2010",
   "eia-crude-imports-MA-2004",
@@ -66,15 +61,11 @@
   "eia-wind-generation-US-2009",
   "eia-wind-generation-AU-2018",
   "wdi-credit-boom-ZA-2006",
-  "wdi-market-cap-shift-BD-2002",
   "wdi-equity-market-move-GR-2001",
   "wdi-equity-market-move-CO-2006",
   "wdi-equity-market-move-LB-2005",
-  "wdi-market-cap-shift-CA-2011",
   "wdi-market-cap-shift-AU-2011",
   "wdi-debt-service-burden-MU-2006",
-  "wdi-external-debt-jump-MN-2011",
-  "wdi-external-debt-jump-KZ-2006",
   "wdi-bank-npl-surge-AR-2002",
   "wdi-bank-npl-surge-YE-2011",
   "eia-crude-exports-GQ-2004",
@@ -90,16 +81,12 @@
   "eia-wind-generation-CA-2010",
   "eia-renewables-generation-AU-2019",
   "wdi-equity-market-move-MA-2006",
-  "wdi-equity-market-move-IN-2003",
   "wdi-market-cap-shift-LU-2001",
   "wdi-credit-boom-LC-2007",
-  "wdi-equity-market-move-PK-2005",
   "wdi-market-cap-shift-US-2013",
-  "wdi-market-cap-shift-AU-2018",
   "wdi-external-debt-jump-ZA-2006",
   "wdi-external-debt-jump-CN-2011",
   "wdi-external-debt-jump-UA-2007",
-  "wdi-external-debt-jump-PY-2003",
   "wdi-bank-npl-surge-YE-2012",
   "eia-crude-exports-AO-2005"
  ],
@@ -139,16 +126,16 @@
  "all_eligible_after_dedupe": true,
  "review": "Production packet: eligible after deduplication; machine checks plus editorial sample.",
  "estimate": {
-  "records": 98,
-  "expected_input_tokens": 51579,
-  "expected_output_tokens": 41160,
+  "records": 85,
+  "expected_input_tokens": 44963,
+  "expected_output_tokens": 35700,
   "gpt-4.1-nano": {
-   "expected_usd": 0.021622,
-   "ceiling_microusd": 55926
+   "expected_usd": 0.018776,
+   "ceiling_microusd": 48598
   },
   "gpt-4.1-mini": {
-   "expected_usd": 0.086488,
-   "ceiling_microusd": 223701
+   "expected_usd": 0.075105,
+   "ceiling_microusd": 194390
   }
  }
 }

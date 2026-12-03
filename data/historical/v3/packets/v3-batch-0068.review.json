@@ -1,7 +1,7 @@
 {
  "packet": "v3-batch-0068.jsonl.gz",
- "packet_sha256": "50626828059e87d757a68915f4f7be8472707f33368e9644bfc3a7de7c6d6500",
- "records": 96,
+ "packet_sha256": "d920ee56ff4b9fc20ef64e6d744e2aef74e2959fe4fac608487b727358dc3fe2",
+ "records": 91,
  "prompt_version": "historical-v3.2",
  "event_ids": [
   "eia-renewables-generation-CL-2022",
@@ -32,7 +32,6 @@
   "eia-wind-generation-FR-2009",
   "eia-renewables-generation-MX-2023",
   "eia-electricity-capacity-AE-2025",
-  "wdi-market-cap-shift-HK-2010",
   "wdi-equity-market-move-SI-2007",
   "wdi-external-debt-jump-ZM-2016",
   "wdi-bank-npl-surge-GR-2012",
@@ -72,23 +71,19 @@
   "eia-solar-generation-JP-2014",
   "eia-renewables-generation-ES-2009",
   "eia-solar-generation-BR-2024",
-  "wdi-market-cap-shift-MY-2011",
   "wdi-equity-market-move-HR-2007",
   "wdi-external-debt-jump-CM-2017",
   "wdi-bank-npl-surge-RO-2012",
   "eia-renewables-generation-KR-2014",
   "eia-energy-consumption-TM-2010",
   "eia-co2-emissions-BR-2024",
-  "wdi-market-cap-shift-IN-2011",
   "wdi-equity-market-move-UA-2007",
   "wdi-debt-service-burden-GH-2017",
   "wdi-bank-npl-surge-SM-2013",
   "eia-solar-generation-CN-2014",
   "eia-renewables-generation-PL-2010",
   "eia-wind-generation-BR-2024",
-  "wdi-market-cap-shift-HK-2011",
   "wdi-credit-boom-IE-2007",
-  "wdi-external-debt-jump-ZM-2017",
   "wdi-debt-service-burden-AM-2013",
   "eia-renewables-generation-JP-2014",
   "eia-renewables-generation-FI-2010",
@@ -135,16 +130,16 @@
  "all_eligible_after_dedupe": true,
  "review": "Production packet: eligible after deduplication; machine checks plus editorial sample.",
  "estimate": {
-  "records": 96,
-  "expected_input_tokens": 50834,
-  "expected_output_tokens": 40320,
+  "records": 91,
+  "expected_input_tokens": 48297,
+  "expected_output_tokens": 38220,
   "gpt-4.1-nano": {
-   "expected_usd": 0.021211,
-   "ceiling_microusd": 54908
+   "expected_usd": 0.020118,
+   "ceiling_microusd": 52093
   },
   "gpt-4.1-mini": {
-   "expected_usd": 0.084846,
-   "ceiling_microusd": 219630
+   "expected_usd": 0.080471,
+   "ceiling_microusd": 208369
   }
  }
 }

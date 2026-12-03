@@ -1,12 +1,11 @@
 {
  "packet": "v3-batch-0064.jsonl.gz",
- "packet_sha256": "170e9d76755128f9372de782c9abe7d3bcfe487c13d2719a9544f9f3724daced",
- "records": 99,
+ "packet_sha256": "f80deb583eaad0a4ec48cc56a5e59f4c2bef24d9bb7068086feea6e50a0e0bc1",
+ "records": 92,
  "prompt_version": "historical-v3.2",
  "event_ids": [
   "eia-co2-emissions-CA-2021",
   "wdi-equity-market-move-EG-2017",
-  "wdi-market-cap-shift-IN-2007",
   "wdi-credit-boom-BO-2020",
   "wdi-market-cap-shift-JO-2009",
   "wdi-external-debt-jump-NG-2011",
@@ -42,12 +41,9 @@
   "eia-renewables-generation-MX-2019",
   "eia-energy-consumption-SA-2016",
   "eia-solar-generation-US-2022",
-  "wdi-market-cap-shift-ZA-2018",
   "wdi-credit-boom-VN-2007",
-  "wdi-equity-market-move-SK-2005",
   "wdi-credit-boom-PA-2020",
   "wdi-market-cap-shift-IL-2011",
-  "wdi-debt-service-burden-ST-2012",
   "wdi-banking-crisis-onset-IS-2008",
   "wdi-debt-service-burden-AR-2016",
   "eia-crude-exports-LY-2017",
@@ -61,13 +57,11 @@
   "eia-solar-generation-CL-2019",
   "eia-co2-emissions-IQ-2016",
   "eia-solar-generation-CA-2023",
-  "wdi-market-cap-shift-ZA-2019",
   "wdi-credit-boom-MV-2007",
   "wdi-credit-boom-IE-2005",
   "wdi-equity-market-move-AR-2021",
   "wdi-market-cap-shift-IR-2013",
   "wdi-external-debt-jump-NG-2012",
-  "wdi-external-debt-jump-GE-2008",
   "wdi-debt-service-burden-SR-2016",
   "eia-crude-exports-SS-2017",
   "eia-crude-exports-VN-2016",
@@ -80,7 +74,6 @@
   "eia-energy-consumption-VE-2019",
   "eia-energy-consumption-IQ-2016",
   "eia-co2-emissions-CA-2024",
-  "wdi-market-cap-shift-ZA-2020",
   "wdi-equity-market-move-ID-2007",
   "wdi-equity-market-move-HU-2005",
   "wdi-market-cap-shift-IR-2014",
@@ -144,16 +137,16 @@
  "all_eligible_after_dedupe": true,
  "review": "Production packet: eligible after deduplication; machine checks plus editorial sample.",
  "estimate": {
-  "records": 99,
-  "expected_input_tokens": 52527,
-  "expected_output_tokens": 41580,
+  "records": 92,
+  "expected_input_tokens": 48964,
+  "expected_output_tokens": 38640,
   "gpt-4.1-nano": {
-   "expected_usd": 0.021885,
-   "ceiling_microusd": 56665
+   "expected_usd": 0.020352,
+   "ceiling_microusd": 52719
   },
   "gpt-4.1-mini": {
-   "expected_usd": 0.087539,
-   "ceiling_microusd": 226657
+   "expected_usd": 0.08141,
+   "ceiling_microusd": 210874
   }
  }
 }

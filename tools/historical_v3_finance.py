@@ -125,8 +125,12 @@ def equity_kind(ret):
     return "rally" if ret >= 50 else "slump" if ret <= -30 else None
 
 
-def cap_kind(cap, before):
-    if cap is None or before is None or max(cap, before) < 20:
+def cap_kind(cap, before, ret=None):
+    # Market capitalisation / GDP has series breaks: require a base of 10% of GDP, a move of at most
+    # 100 points, and the same direction as that year's stock market return when one is published.
+    if cap is None or before is None or max(cap, before) < 20 or before < 10 or abs(cap - before) > 100:
+        return None
+    if ret is not None and (cap - before) * ret <= 0:
         return None
     return "up" if cap - before >= 25 else "down" if cap - before <= -25 else None
 
@@ -152,11 +156,13 @@ def real_rate_kind(rate):
 
 def debt_jump(debt, before):
     change = pct_change(debt, before)
-    return change is not None and change >= 25 and debt - before >= 2 * BN
+    # more than +50% in one year in debt stocks is usually a reporting change, not new borrowing
+    return change is not None and 25 <= change <= 50 and debt - before >= 2 * BN
 
 
 def service_burden(ratio, before):
-    return ratio is not None and ratio >= 30 and (before is None or before < 30)
+    # a published prior year of at least 5% and no more than a tripling: tiny bases are arrears clearances
+    return ratio is not None and before is not None and ratio >= 30 and 5 <= before < 30 and ratio <= 3 * before
 
 
 def pick(options, iso2, year):
@@ -175,6 +181,9 @@ def build_country(wdi, info, start, end):
 
         ret = g(RET, year)
         kind = equity_kind(ret)
+        cap_now, cap_prev = g(CAP, year), g(CAP, year - 1)
+        if kind and cap_now is not None and cap_prev is not None and (cap_now - cap_prev) * ret < 0:
+            kind = None  # return and market value move in opposite directions: misaligned series
         if kind:
             lead = f"World Bank data show that {pos} stock market return was {ret:+.1f}% in {year}."
             heads = ([f"{pos} stock market returns {ret:.1f}% in {year}", f"Stocks in {the} gain {ret:.0f}% in {year}"]
@@ -190,7 +199,7 @@ def build_country(wdi, info, start, end):
                           2 if abs(ret) >= 60 else 1))
 
         cap, before = g(CAP, year), g(CAP, year - 1)
-        kind = cap_kind(cap, before)
+        kind = cap_kind(cap, before, g(RET, year))
         if kind:
             verb = "rose" if kind == "up" else "fell"
             lead = (f"World Bank data show that {pos} stock market capitalisation {verb} from {before:.1f}% of GDP "

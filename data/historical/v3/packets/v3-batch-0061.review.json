@@ -1,7 +1,7 @@
 {
  "packet": "v3-batch-0061.jsonl.gz",
- "packet_sha256": "6354f8679f6bef4d9a87ee06864753dbb9d14d1b64f2053627b31425e057d2d9",
- "records": 100,
+ "packet_sha256": "7b596ed103acb87802665cab541936d2b1d358a030bc02339a7650d876e39de7",
+ "records": 92,
  "prompt_version": "historical-v3.2",
  "event_ids": [
   "wdi-equity-market-move-VN-2004",
@@ -25,11 +25,9 @@
   "eia-energy-consumption-IR-2010",
   "eia-wind-generation-CA-2013",
   "eia-wind-generation-AU-2025",
-  "wdi-market-cap-shift-MU-2009",
   "wdi-market-cap-shift-SG-2004",
   "wdi-equity-market-move-BG-2003",
   "wdi-equity-market-move-AR-2010",
-  "wdi-market-cap-shift-QA-2008",
   "wdi-bank-npl-surge-ZM-2009",
   "wdi-debt-service-burden-ID-2015",
   "wdi-banking-crisis-onset-HU-2008",
@@ -50,13 +48,10 @@
   "wdi-equity-market-move-NG-2009",
   "wdi-credit-boom-MV-2005",
   "wdi-credit-boom-IS-2003",
-  "wdi-market-cap-shift-CL-2011",
   "wdi-market-cap-shift-IL-2008",
-  "wdi-external-debt-jump-ET-2009",
   "wdi-debt-service-burden-MN-2017",
   "wdi-banking-crisis-onset-ES-2008",
   "wdi-external-debt-jump-JM-2007",
-  "wdi-external-debt-jump-IR-2021",
   "eia-crude-exports-SD-2012",
   "eia-crude-exports-ID-2009",
   "eia-crude-exports-KZ-2004",
@@ -71,12 +66,10 @@
   "wdi-equity-market-move-EG-2009",
   "wdi-market-cap-shift-HK-2005",
   "wdi-equity-market-move-LT-2003",
-  "wdi-market-cap-shift-KY-2011",
   "wdi-credit-boom-BH-2008",
   "wdi-bank-npl-surge-GH-2009",
   "wdi-debt-service-burden-LK-2018",
   "wdi-banking-crisis-onset-DK-2008",
-  "wdi-debt-service-burden-BZ-2007",
   "wdi-debt-service-burden-LB-2023",
   "eia-petroleum-consumption-LY-2012",
   "eia-crude-imports-ID-2009",
@@ -97,7 +90,6 @@
   "wdi-external-debt-jump-GH-2009",
   "wdi-debt-service-burden-ID-2019",
   "wdi-banking-crisis-onset-IE-2008",
-  "wdi-debt-service-burden-EC-2009",
   "eia-crude-exports-LY-2012",
   "eia-petroleum-consumption-HK-2009",
   "eia-crude-imports-GB-2005",
@@ -146,16 +138,16 @@
  "all_eligible_after_dedupe": true,
  "review": "Production packet: eligible after deduplication; machine checks plus editorial sample.",
  "estimate": {
-  "records": 100,
-  "expected_input_tokens": 53085,
-  "expected_output_tokens": 42000,
+  "records": 92,
+  "expected_input_tokens": 49047,
+  "expected_output_tokens": 38640,
   "gpt-4.1-nano": {
-   "expected_usd": 0.022108,
-   "ceiling_microusd": 57250
+   "expected_usd": 0.020361,
+   "ceiling_microusd": 52753
   },
   "gpt-4.1-mini": {
-   "expected_usd": 0.088434,
-   "ceiling_microusd": 228997
+   "expected_usd": 0.081443,
+   "ceiling_microusd": 211012
   }
  }
 }

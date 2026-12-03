@@ -1,7 +1,7 @@
 {
  "packet": "v3-batch-0055.jsonl.gz",
- "packet_sha256": "2444b4e3014a84aa170bd5d672a21d190b053d3f24f1d97d172b9e8b43d91bdc",
- "records": 100,
+ "packet_sha256": "cc64d54b4d042b9fec005ed71ebe28d78ced6bc28a69c93b457ec527bab20994",
+ "records": 89,
  "prompt_version": "historical-v3.2",
  "event_ids": [
   "wdi-debt-service-burden-AO-2001",
@@ -10,7 +10,6 @@
   "wdi-bank-npl-surge-EC-2000",
   "wdi-external-debt-jump-JO-2000",
   "wdi-banking-crisis-onset-US-2007",
-  "wdi-external-debt-jump-PG-2010",
   "eia-crude-exports-EG-2000",
   "eia-crude-exports-CN-2000",
   "eia-crude-exports-DK-2000",
@@ -25,19 +24,14 @@
   "eia-energy-consumption-SA-2000",
   "eia-wind-generation-US-2000",
   "eia-electricity-capacity-AU-2003",
-  "wdi-market-cap-shift-ZA-2000",
-  "wdi-market-cap-shift-MY-2000",
-  "wdi-equity-market-move-TR-2000",
   "wdi-credit-boom-BB-2001",
   "wdi-market-cap-shift-BH-2000",
-  "wdi-market-cap-shift-CA-2000",
   "wdi-credit-boom-FJ-2002",
   "wdi-bank-npl-surge-GH-2001",
   "wdi-debt-service-burden-PH-2001",
   "wdi-debt-service-burden-KG-2000",
   "wdi-bank-npl-surge-BO-2000",
   "wdi-bank-npl-surge-KW-2000",
-  "wdi-external-debt-jump-PG-2011",
   "eia-petroleum-consumption-LY-2000",
   "eia-petroleum-consumption-IN-2000",
   "eia-crude-imports-UA-2000",
@@ -53,15 +47,12 @@
   "eia-wind-generation-US-2001",
   "eia-energy-consumption-AU-2005",
   "wdi-equity-market-move-EG-2001",
-  "wdi-market-cap-shift-JP-2000",
   "wdi-credit-boom-IS-2000",
   "wdi-credit-boom-TT-2001",
   "wdi-equity-market-move-MT-2000",
   "wdi-credit-boom-CA-2001",
-  "wdi-market-cap-shift-AU-2003",
   "wdi-bank-npl-surge-EG-2001",
   "wdi-bank-npl-surge-PH-2001",
-  "wdi-external-debt-jump-KZ-2000",
   "wdi-debt-service-burden-BO-2000",
   "wdi-bank-npl-surge-JO-2000",
   "wdi-external-debt-jump-PG-2013",
@@ -79,12 +70,10 @@
   "eia-energy-consumption-QA-2001",
   "eia-wind-generation-US-2002",
   "eia-wind-generation-AU-2011",
-  "wdi-market-cap-shift-ZA-2001",
   "wdi-market-cap-shift-SG-2000",
   "wdi-credit-boom-RS-2000",
   "wdi-credit-boom-UY-2002",
   "wdi-credit-boom-KW-2001",
-  "wdi-market-cap-shift-CA-2002",
   "wdi-market-cap-shift-PG-2005",
   "wdi-debt-service-burden-MA-2002",
   "wdi-bank-npl-surge-CN-2001",
@@ -138,16 +127,16 @@
  "all_eligible_after_dedupe": true,
  "review": "Production packet: eligible after deduplication; machine checks plus editorial sample.",
  "estimate": {
-  "records": 100,
-  "expected_input_tokens": 53021,
-  "expected_output_tokens": 42000,
+  "records": 89,
+  "expected_input_tokens": 47380,
+  "expected_output_tokens": 37380,
   "gpt-4.1-nano": {
-   "expected_usd": 0.022102,
-   "ceiling_microusd": 57224
+   "expected_usd": 0.01969,
+   "ceiling_microusd": 51007
   },
   "gpt-4.1-mini": {
-   "expected_usd": 0.088408,
-   "ceiling_microusd": 228895
+   "expected_usd": 0.07876,
+   "ceiling_microusd": 204026
   }
  }
 }

@@ -1,9 +1,9 @@
 {
  "counts": {
-  "articles": 7124,
-  "editorial:rejected": 111,
-  "editorial:rule-built (not reviewed)": 2402,
-  "machine": 2402,
+  "articles": 6977,
+  "editorial:rejected": 123,
+  "editorial:rule-built (not reviewed)": 2048,
+  "machine": 2048,
   "percent": 1
  },
  "failures": {
@@ -27,10 +27,6 @@
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
-  "eia-co2-emissions-CN-2004": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
   "eia-co2-emissions-CN-2005": [
    "editorial:rule-built (not reviewed)",
    "machine"
@@ -48,18 +44,11 @@
    "machine"
   ],
   "eia-co2-emissions-DZ-2009": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-co2-emissions-DZ-2010": [
+   "editorial:rejected",
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
   "eia-co2-emissions-GB-2011": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-co2-emissions-GR-2001": [
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
@@ -76,10 +65,6 @@
    "machine"
   ],
   "eia-co2-emissions-ID-2022": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-co2-emissions-IN-2004": [
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
@@ -119,31 +104,11 @@
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
-  "eia-co2-emissions-KW-2008": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
   "eia-co2-emissions-KW-2023": [
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
-  "eia-co2-emissions-LY-2011": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
   "eia-co2-emissions-LY-2017": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-co2-emissions-NG-2011": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-co2-emissions-NG-2013": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-co2-emissions-NG-2014": [
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
@@ -164,10 +129,6 @@
    "machine"
   ],
   "eia-co2-emissions-QA-2012": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-co2-emissions-SA-2008": [
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
@@ -211,10 +172,6 @@
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
-  "eia-co2-emissions-VN-2004": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
   "eia-co2-emissions-VN-2008": [
    "editorial:rule-built (not reviewed)",
    "machine"
@@ -227,7 +184,15 @@
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
+  "eia-coal-consumption-ID-2019": [
+   "editorial:rule-built (not reviewed)",
+   "machine"
+  ],
   "eia-coal-consumption-IT-2024": [
+   "editorial:rule-built (not reviewed)",
+   "machine"
+  ],
+  "eia-coal-consumption-TR-2007": [
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
@@ -241,35 +206,11 @@
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
-  "eia-crude-exports-AO-2005": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-crude-exports-AO-2007": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-crude-exports-AO-2008": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
   "eia-crude-exports-AO-2018": [
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
-  "eia-crude-exports-AR-2004": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-crude-exports-AR-2006": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
   "eia-crude-exports-AU-2019": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-crude-exports-AZ-2001": [
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
@@ -286,10 +227,6 @@
    "machine"
   ],
   "eia-crude-exports-AZ-2009": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-crude-exports-BR-2006": [
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
@@ -327,14 +264,6 @@
    "machine"
   ],
   "eia-crude-exports-CG-2018": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-crude-exports-CN-2001": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-crude-exports-CN-2004": [
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
@@ -382,26 +311,6 @@
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
-  "eia-crude-exports-DZ-2003": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-crude-exports-DZ-2004": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-crude-exports-DZ-2007": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-crude-exports-EC-2004": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-crude-exports-EG-2003": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
   "eia-crude-exports-EG-2009": [
    "editorial:rule-built (not reviewed)",
    "machine"
@@ -426,10 +335,6 @@
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
-  "eia-crude-exports-GQ-2004": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
   "eia-crude-exports-ID-2006": [
    "editorial:rule-built (not reviewed)",
    "machine"
@@ -442,11 +347,8 @@
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
-  "eia-crude-exports-IQ-2003": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
   "eia-crude-exports-IQ-2004": [
+   "editorial:rejected",
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
@@ -471,10 +373,6 @@
    "machine"
   ],
   "eia-crude-exports-IR-2016": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-crude-exports-KW-2003": [
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
@@ -538,10 +436,6 @@
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
-  "eia-crude-exports-MX-2003": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
   "eia-crude-exports-MX-2008": [
    "editorial:rule-built (not reviewed)",
    "machine"
@@ -551,10 +445,6 @@
    "machine"
   ],
   "eia-crude-exports-MY-2015": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-crude-exports-NG-2003": [
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
@@ -578,15 +468,7 @@
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
-  "eia-crude-exports-SA-2003": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
   "eia-crude-exports-SD-2000": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-crude-exports-SD-2007": [
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
@@ -602,18 +484,6 @@
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
-  "eia-crude-exports-SY-2003": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-crude-exports-SY-2004": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-crude-exports-SY-2006": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
   "eia-crude-exports-SY-2011": [
    "editorial:rule-built (not reviewed)",
    "machine"
@@ -622,35 +492,7 @@
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
-  "eia-crude-exports-US-2014": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-crude-exports-US-2015": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-crude-exports-US-2016": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-crude-exports-US-2017": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-crude-exports-US-2018": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
   "eia-crude-exports-US-2019": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-crude-exports-US-2020": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-crude-exports-VE-2005": [
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
@@ -682,14 +524,6 @@
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
-  "eia-crude-imports-AU-2020": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-crude-imports-AW-2005": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
   "eia-crude-imports-AW-2007": [
    "editorial:rule-built (not reviewed)",
    "machine"
@@ -698,11 +532,8 @@
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
-  "eia-crude-imports-BR-2004": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
   "eia-crude-imports-BR-2005": [
+   "editorial:rejected",
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
@@ -723,14 +554,6 @@
    "machine"
   ],
   "eia-crude-imports-BY-2011": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-crude-imports-CN-2003": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-crude-imports-CN-2004": [
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
@@ -802,10 +625,6 @@
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
-  "eia-crude-imports-ID-2001": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
   "eia-crude-imports-ID-2009": [
    "editorial:rule-built (not reviewed)",
    "machine"
@@ -815,10 +634,6 @@
    "machine"
   ],
   "eia-crude-imports-ID-2018": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-crude-imports-IN-2005": [
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
@@ -854,10 +669,6 @@
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
-  "eia-crude-imports-LT-2001": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
   "eia-crude-imports-LT-2004": [
    "editorial:rule-built (not reviewed)",
    "machine"
@@ -870,31 +681,16 @@
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
-  "eia-crude-imports-MA-2003": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-crude-imports-MA-2004": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
   "eia-crude-imports-MA-2015": [
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
   "eia-crude-imports-MY-2001": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-crude-imports-MY-2002": [
+   "editorial:rejected",
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
   "eia-crude-imports-NL-2002": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-crude-imports-NL-2003": [
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
@@ -954,20 +750,8 @@
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
-  "eia-crude-imports-RU-2002": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-crude-imports-RU-2004": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
   "eia-crude-imports-SG-2000": [
    "editorial:rejected",
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-crude-imports-SG-2005": [
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
@@ -999,15 +783,8 @@
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
-  "eia-crude-imports-TW-2004": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
   "eia-crude-imports-UA-2001": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-crude-imports-UA-2002": [
+   "editorial:rejected",
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
@@ -1020,10 +797,6 @@
    "machine"
   ],
   "eia-crude-imports-UA-2012": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-crude-imports-VI-2004": [
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
@@ -1059,10 +832,6 @@
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
-  "eia-electricity-capacity-BR-2006": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
   "eia-electricity-capacity-CN-2005": [
    "editorial:rule-built (not reviewed)",
    "machine"
@@ -1076,10 +845,6 @@
    "machine"
   ],
   "eia-electricity-capacity-EG-2018": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-electricity-capacity-ES-2000": [
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
@@ -1131,19 +896,11 @@
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
-  "eia-electricity-capacity-IQ-2008": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
   "eia-electricity-capacity-IQ-2013": [
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
   "eia-electricity-capacity-IQ-2015": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-electricity-capacity-IR-2008": [
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
@@ -1176,6 +933,7 @@
    "machine"
   ],
   "eia-electricity-capacity-MY-2004": [
+   "editorial:rejected",
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
@@ -1188,10 +946,6 @@
    "machine"
   ],
   "eia-electricity-capacity-PL-2020": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-electricity-capacity-SA-2006": [
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
@@ -1235,15 +989,7 @@
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
-  "eia-electricity-capacity-US-2008": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
   "eia-electricity-capacity-UZ-2025": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-electricity-capacity-VN-2004": [
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
@@ -1275,10 +1021,6 @@
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
-  "eia-energy-consumption-BR-2013": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
   "eia-energy-consumption-BR-2014": [
    "editorial:rule-built (not reviewed)",
    "machine"
@@ -1295,23 +1037,11 @@
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
-  "eia-energy-consumption-CN-2003": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-energy-consumption-CN-2004": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
   "eia-energy-consumption-CN-2009": [
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
   "eia-energy-consumption-CN-2010": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-energy-consumption-CO-2006": [
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
@@ -1328,10 +1058,6 @@
    "machine"
   ],
   "eia-energy-consumption-GB-2009": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-energy-consumption-HK-2004": [
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
@@ -1352,10 +1078,6 @@
    "machine"
   ],
   "eia-energy-consumption-IL-2015": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-energy-consumption-IQ-2009": [
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
@@ -1395,14 +1117,6 @@
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
-  "eia-energy-consumption-LY-2011": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-energy-consumption-LY-2012": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
   "eia-energy-consumption-LY-2015": [
    "editorial:rule-built (not reviewed)",
    "machine"
@@ -1424,26 +1138,7 @@
    "machine"
   ],
   "eia-energy-consumption-NG-2009": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-energy-consumption-NG-2010": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-energy-consumption-NG-2011": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-energy-consumption-NG-2013": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-energy-consumption-OM-2005": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-energy-consumption-OM-2008": [
+   "editorial:rejected",
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
@@ -1451,23 +1146,7 @@
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
-  "eia-energy-consumption-PE-2008": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
   "eia-energy-consumption-PE-2022": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-energy-consumption-PT-2002": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-energy-consumption-QA-2005": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-energy-consumption-QA-2007": [
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
@@ -1496,10 +1175,6 @@
    "machine"
   ],
   "eia-energy-consumption-SA-2019": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-energy-consumption-SY-2007": [
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
@@ -1559,7 +1234,23 @@
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
-  "eia-energy-consumption-VN-2004": [
+  "eia-gas-consumption-AE-2015": [
+   "editorial:rule-built (not reviewed)",
+   "machine"
+  ],
+  "eia-gas-consumption-AE-2025": [
+   "editorial:rule-built (not reviewed)",
+   "machine"
+  ],
+  "eia-gas-consumption-GB-2015": [
+   "editorial:rule-built (not reviewed)",
+   "machine"
+  ],
+  "eia-gas-consumption-GB-2016": [
+   "editorial:rule-built (not reviewed)",
+   "machine"
+  ],
+  "eia-gas-consumption-MX-2013": [
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
@@ -1568,12 +1259,52 @@
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
+  "eia-gas-production-ID-2002": [
+   "editorial:rule-built (not reviewed)",
+   "machine"
+  ],
   "eia-gas-production-KW-2005": [
    "editorial:rejected",
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
+  "eia-gas-production-SA-2002": [
+   "editorial:rule-built (not reviewed)",
+   "machine"
+  ],
   "eia-gas-production-TL-2007": [
+   "editorial:rule-built (not reviewed)",
+   "machine"
+  ],
+  "eia-gas-production-TM-2005": [
+   "editorial:rule-built (not reviewed)",
+   "machine"
+  ],
+  "eia-gas-production-TM-2006": [
+   "editorial:rule-built (not reviewed)",
+   "machine"
+  ],
+  "eia-gas-production-UZ-2005": [
+   "editorial:rule-built (not reviewed)",
+   "machine"
+  ],
+  "eia-gas-production-UZ-2006": [
+   "editorial:rule-built (not reviewed)",
+   "machine"
+  ],
+  "eia-oil-production-BR-2016": [
+   "editorial:rule-built (not reviewed)",
+   "machine"
+  ],
+  "eia-oil-production-IQ-2009": [
+   "editorial:rule-built (not reviewed)",
+   "machine"
+  ],
+  "eia-oil-production-NG-2011": [
+   "editorial:rule-built (not reviewed)",
+   "machine"
+  ],
+  "eia-oil-production-NO-2006": [
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
@@ -1583,6 +1314,10 @@
   ],
   "eia-oil-production-VE-2014": [
    "editorial:rejected",
+   "editorial:rule-built (not reviewed)",
+   "machine"
+  ],
+  "eia-oil-production-VE-2016": [
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
@@ -1606,10 +1341,6 @@
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
-  "eia-petroleum-consumption-AZ-2001": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
   "eia-petroleum-consumption-BD-2011": [
    "editorial:rule-built (not reviewed)",
    "machine"
@@ -1623,14 +1354,6 @@
    "machine"
   ],
   "eia-petroleum-consumption-BY-2013": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-petroleum-consumption-CL-2007": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-petroleum-consumption-CN-2002": [
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
@@ -1679,6 +1402,7 @@
    "machine"
   ],
   "eia-petroleum-consumption-IQ-2004": [
+   "editorial:rejected",
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
@@ -1767,10 +1491,6 @@
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
-  "eia-petroleum-consumption-NL-2003": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
   "eia-petroleum-consumption-OM-2008": [
    "editorial:rule-built (not reviewed)",
    "machine"
@@ -1803,23 +1523,11 @@
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
-  "eia-petroleum-consumption-QA-2006": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
   "eia-petroleum-consumption-QA-2008": [
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
   "eia-petroleum-consumption-QA-2012": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-petroleum-consumption-SA-2006": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-petroleum-consumption-SA-2007": [
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
@@ -1832,10 +1540,6 @@
    "machine"
   ],
   "eia-petroleum-consumption-SG-2008": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-petroleum-consumption-SY-2005": [
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
@@ -1852,10 +1556,6 @@
    "machine"
   ],
   "eia-petroleum-consumption-SY-2021": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-petroleum-consumption-TH-2004": [
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
@@ -1939,22 +1639,6 @@
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
-  "eia-renewables-generation-AU-2018": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-renewables-generation-AU-2019": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-renewables-generation-AU-2020": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-renewables-generation-AU-2021": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
   "eia-renewables-generation-AU-2022": [
    "editorial:rule-built (not reviewed)",
    "machine"
@@ -1983,10 +1667,6 @@
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
-  "eia-renewables-generation-BR-2007": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
   "eia-renewables-generation-BR-2010": [
    "editorial:rule-built (not reviewed)",
    "machine"
@@ -2004,7 +1684,6 @@
    "machine"
   ],
   "eia-renewables-generation-CA-2004": [
-   "editorial:rejected",
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
@@ -2041,14 +1720,6 @@
    "machine"
   ],
   "eia-renewables-generation-CH-2025": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-renewables-generation-CL-2011": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-renewables-generation-CL-2013": [
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
@@ -2152,10 +1823,6 @@
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
-  "eia-renewables-generation-DE-2002": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
   "eia-renewables-generation-DE-2004": [
    "editorial:rule-built (not reviewed)",
    "machine"
@@ -2193,14 +1860,6 @@
    "machine"
   ],
   "eia-renewables-generation-ES-2000": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-renewables-generation-ES-2001": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-renewables-generation-ES-2002": [
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
@@ -2280,14 +1939,6 @@
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
-  "eia-renewables-generation-GB-2001": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-renewables-generation-GB-2002": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
   "eia-renewables-generation-GB-2005": [
    "editorial:rule-built (not reviewed)",
    "machine"
@@ -2357,18 +2008,6 @@
    "machine"
   ],
   "eia-renewables-generation-IL-2024": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-renewables-generation-IN-2002": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-renewables-generation-IN-2003": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-renewables-generation-IN-2004": [
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
@@ -2522,14 +2161,6 @@
   ],
   "eia-renewables-generation-MX-2005": [
    "editorial:rejected",
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-renewables-generation-MX-2006": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-renewables-generation-MX-2012": [
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
@@ -2882,30 +2513,6 @@
    "machine"
   ],
   "eia-solar-generation-AT-2025": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-solar-generation-AU-2015": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-solar-generation-AU-2016": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-solar-generation-AU-2017": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-solar-generation-AU-2018": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-solar-generation-AU-2019": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-solar-generation-AU-2020": [
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
@@ -3445,10 +3052,6 @@
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
-  "eia-solar-generation-US-2011": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
   "eia-solar-generation-US-2012": [
    "editorial:rule-built (not reviewed)",
    "machine"
@@ -3541,14 +3144,6 @@
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
-  "eia-wind-generation-AU-2014": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-wind-generation-AU-2018": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
   "eia-wind-generation-AU-2025": [
    "editorial:rule-built (not reviewed)",
    "machine"
@@ -3566,14 +3161,6 @@
    "machine"
   ],
   "eia-wind-generation-BE-2023": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-wind-generation-BR-2012": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-wind-generation-BR-2013": [
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
@@ -3606,10 +3193,6 @@
    "machine"
   ],
   "eia-wind-generation-CA-2009": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-wind-generation-CA-2010": [
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
@@ -3685,14 +3268,6 @@
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
-  "eia-wind-generation-DE-2001": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-wind-generation-DE-2002": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
   "eia-wind-generation-DE-2003": [
    "editorial:rule-built (not reviewed)",
    "machine"
@@ -3746,14 +3321,6 @@
    "machine"
   ],
   "eia-wind-generation-EG-2020": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-wind-generation-ES-2001": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-wind-generation-ES-2002": [
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
@@ -4161,23 +3728,7 @@
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
-  "eia-wind-generation-US-2006": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-wind-generation-US-2007": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-wind-generation-US-2008": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
   "eia-wind-generation-US-2009": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-wind-generation-US-2010": [
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
@@ -4585,10 +4136,6 @@
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
-  "wdi-bank-npl-surge-AF-2015": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
   "wdi-bank-npl-surge-AL-2009": [
    "editorial:rule-built (not reviewed)",
    "machine"
@@ -4606,10 +4153,6 @@
    "machine"
   ],
   "wdi-bank-npl-surge-AO-2024": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-bank-npl-surge-AR-2002": [
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
@@ -4634,10 +4177,6 @@
    "machine"
   ],
   "wdi-bank-npl-surge-BI-2016": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-bank-npl-surge-BO-2001": [
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
@@ -4682,10 +4221,6 @@
    "machine"
   ],
   "wdi-bank-npl-surge-DZ-2021": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-bank-npl-surge-EG-2003": [
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
@@ -4769,10 +4304,6 @@
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
-  "wdi-bank-npl-surge-IQ-2016": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
   "wdi-bank-npl-surge-IQ-2020": [
    "editorial:rule-built (not reviewed)",
    "machine"
@@ -4786,10 +4317,6 @@
    "machine"
   ],
   "wdi-bank-npl-surge-KN-2018": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-bank-npl-surge-KW-2009": [
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
@@ -4865,19 +4392,7 @@
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
-  "wdi-bank-npl-surge-PE-2003": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-bank-npl-surge-PK-2009": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
   "wdi-bank-npl-surge-PT-2015": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-bank-npl-surge-PY-2002": [
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
@@ -4906,14 +4421,6 @@
    "machine"
   ],
   "wdi-bank-npl-surge-SI-2012": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-bank-npl-surge-SL-2004": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-bank-npl-surge-SL-2005": [
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
@@ -4946,10 +4453,6 @@
    "machine"
   ],
   "wdi-bank-npl-surge-SM-2019": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-bank-npl-surge-SN-2006": [
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
@@ -4989,14 +4492,6 @@
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
-  "wdi-bank-npl-surge-TO-2023": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-bank-npl-surge-UA-2003": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
   "wdi-bank-npl-surge-UA-2009": [
    "editorial:rule-built (not reviewed)",
    "machine"
@@ -5029,26 +4524,6 @@
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
-  "wdi-bank-npl-surge-UY-2002": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-bank-npl-surge-YE-2010": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-bank-npl-surge-YE-2011": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-bank-npl-surge-YE-2012": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-bank-npl-surge-YE-2014": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
   "wdi-bank-npl-surge-ZM-2009": [
    "editorial:rule-built (not reviewed)",
    "machine"
@@ -5077,19 +4552,11 @@
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
-  "wdi-banking-crisis-onset-DO-2003": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
   "wdi-banking-crisis-onset-ES-2008": [
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
   "wdi-banking-crisis-onset-FR-2008": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-banking-crisis-onset-GB-2007": [
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
@@ -5133,10 +4600,6 @@
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
-  "wdi-banking-crisis-onset-MN-2008": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
   "wdi-banking-crisis-onset-NG-2009": [
    "editorial:rule-built (not reviewed)",
    "machine"
@@ -5166,10 +4629,6 @@
    "machine"
   ],
   "wdi-banking-crisis-onset-UA-2014": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-banking-crisis-onset-UY-2002": [
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
@@ -5206,10 +4665,6 @@
    "machine"
   ],
   "wdi-credit-boom-CH-2020": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-credit-boom-CL-2008": [
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
@@ -5282,14 +4737,6 @@
    "machine"
   ],
   "wdi-credit-boom-ES-2020": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-credit-boom-FJ-2019": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-credit-boom-FJ-2020": [
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
@@ -5381,10 +4828,6 @@
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
-  "wdi-credit-boom-JO-2005": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
   "wdi-credit-boom-JP-2020": [
    "editorial:rule-built (not reviewed)",
    "machine"
@@ -5409,10 +4852,6 @@
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
-  "wdi-credit-boom-KR-2001": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
   "wdi-credit-boom-KR-2006": [
    "editorial:rule-built (not reviewed)",
    "machine"
@@ -5434,10 +4873,6 @@
    "machine"
   ],
   "wdi-credit-boom-LB-2010": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-credit-boom-LC-2007": [
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
@@ -5617,10 +5052,6 @@
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
-  "wdi-credit-boom-US-2019": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
   "wdi-credit-boom-US-2020": [
    "editorial:rule-built (not reviewed)",
    "machine"
@@ -5638,18 +5069,6 @@
    "machine"
   ],
   "wdi-credit-boom-VN-2015": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-credit-boom-VU-2008": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-credit-boom-ZA-2004": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-credit-boom-ZA-2006": [
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
@@ -5681,10 +5100,6 @@
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
-  "wdi-debt-service-burden-AR-2003": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
   "wdi-debt-service-burden-AR-2006": [
    "editorial:rule-built (not reviewed)",
    "machine"
@@ -5709,19 +5124,7 @@
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
-  "wdi-debt-service-burden-BZ-2002": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
   "wdi-debt-service-burden-BZ-2004": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-debt-service-burden-BZ-2007": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-debt-service-burden-BZ-2021": [
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
@@ -5730,10 +5133,6 @@
    "machine"
   ],
   "wdi-debt-service-burden-DO-2020": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-debt-service-burden-EC-2009": [
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
@@ -5765,10 +5164,6 @@
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
-  "wdi-debt-service-burden-HT-2024": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
   "wdi-debt-service-burden-ID-2015": [
    "editorial:rule-built (not reviewed)",
    "machine"
@@ -5789,10 +5184,6 @@
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
-  "wdi-debt-service-burden-JM-2019": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
   "wdi-debt-service-burden-JM-2023": [
    "editorial:rule-built (not reviewed)",
    "machine"
@@ -5805,19 +5196,7 @@
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
-  "wdi-debt-service-burden-KM-2007": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
   "wdi-debt-service-burden-KZ-2013": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-debt-service-burden-LB-2004": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-debt-service-burden-LB-2009": [
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
@@ -5830,10 +5209,6 @@
    "machine"
   ],
   "wdi-debt-service-burden-LK-2018": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-debt-service-burden-LR-2007": [
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
@@ -5869,10 +5244,6 @@
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
-  "wdi-debt-service-burden-MU-2006": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
   "wdi-debt-service-burden-MU-2009": [
    "editorial:rule-built (not reviewed)",
    "machine"
@@ -5889,23 +5260,11 @@
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
-  "wdi-debt-service-burden-MZ-2021": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
   "wdi-debt-service-burden-NI-2012": [
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
-  "wdi-debt-service-burden-PE-2002": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
   "wdi-debt-service-burden-PE-2005": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-debt-service-burden-PG-2023": [
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
@@ -5917,15 +5276,7 @@
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
-  "wdi-debt-service-burden-SD-2021": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
   "wdi-debt-service-burden-SN-2023": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-debt-service-burden-SO-2020": [
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
@@ -5934,18 +5285,6 @@
    "machine"
   ],
   "wdi-debt-service-burden-SR-2025": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-debt-service-burden-ST-2004": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-debt-service-burden-ST-2006": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-debt-service-burden-ST-2012": [
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
@@ -5985,15 +5324,7 @@
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
-  "wdi-debt-service-burden-ZM-2003": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
   "wdi-debt-service-burden-ZM-2019": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-debt-service-burden-ZM-2024": [
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
@@ -6002,10 +5333,6 @@
    "machine"
   ],
   "wdi-debt-service-burden-ZW-2019": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-equity-market-move-AR-2004": [
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
@@ -6037,10 +5364,6 @@
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
-  "wdi-equity-market-move-AT-2009": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
   "wdi-equity-market-move-BA-2007": [
    "editorial:rule-built (not reviewed)",
    "machine"
@@ -6050,14 +5373,6 @@
    "machine"
   ],
   "wdi-equity-market-move-BA-2009": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-equity-market-move-BE-2009": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-equity-market-move-BG-2002": [
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
@@ -6081,27 +5396,7 @@
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
-  "wdi-equity-market-move-BG-2009": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
   "wdi-equity-market-move-BH-2009": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-equity-market-move-BM-2009": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-equity-market-move-BM-2010": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-equity-market-move-BM-2017": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-equity-market-move-BW-2007": [
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
@@ -6113,31 +5408,11 @@
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
-  "wdi-equity-market-move-CO-2004": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-equity-market-move-CO-2005": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-equity-market-move-CO-2006": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
   "wdi-equity-market-move-CY-2006": [
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
-  "wdi-equity-market-move-CY-2007": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
   "wdi-equity-market-move-CY-2008": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-equity-market-move-CY-2009": [
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
@@ -6146,10 +5421,6 @@
    "machine"
   ],
   "wdi-equity-market-move-CY-2012": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-equity-market-move-CY-2013": [
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
@@ -6177,14 +5448,6 @@
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
-  "wdi-equity-market-move-EG-2004": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-equity-market-move-EG-2005": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
   "wdi-equity-market-move-EG-2009": [
    "editorial:rule-built (not reviewed)",
    "machine"
@@ -6198,6 +5461,7 @@
    "machine"
   ],
   "wdi-equity-market-move-FI-2001": [
+   "editorial:rejected",
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
@@ -6209,23 +5473,11 @@
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
-  "wdi-equity-market-move-GR-2001": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
   "wdi-equity-market-move-GR-2008": [
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
-  "wdi-equity-market-move-GR-2009": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
   "wdi-equity-market-move-GR-2011": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-equity-market-move-GR-2012": [
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
@@ -6238,10 +5490,6 @@
    "machine"
   ],
   "wdi-equity-market-move-HR-2007": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-equity-market-move-HR-2009": [
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
@@ -6265,14 +5513,6 @@
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
-  "wdi-equity-market-move-IE-2009": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-equity-market-move-IN-2003": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
   "wdi-equity-market-move-IS-2004": [
    "editorial:rule-built (not reviewed)",
    "machine"
@@ -6289,27 +5529,11 @@
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
-  "wdi-equity-market-move-IT-2009": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-equity-market-move-JM-2004": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
   "wdi-equity-market-move-JM-2016": [
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
   "wdi-equity-market-move-JM-2017": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-equity-market-move-JO-2004": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-equity-market-move-JO-2005": [
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
@@ -6325,19 +5549,7 @@
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
-  "wdi-equity-market-move-KW-2004": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-equity-market-move-KW-2005": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
   "wdi-equity-market-move-KW-2009": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-equity-market-move-KZ-2002": [
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
@@ -6345,27 +5557,7 @@
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
-  "wdi-equity-market-move-KZ-2006": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-equity-market-move-KZ-2007": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
   "wdi-equity-market-move-KZ-2016": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-equity-market-move-LB-2005": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-equity-market-move-LB-2006": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-equity-market-move-LK-2002": [
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
@@ -6397,10 +5589,6 @@
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
-  "wdi-equity-market-move-LU-2009": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
   "wdi-equity-market-move-LV-2005": [
    "editorial:rule-built (not reviewed)",
    "machine"
@@ -6413,23 +5601,7 @@
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
-  "wdi-equity-market-move-MA-2006": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
   "wdi-equity-market-move-MK-2009": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-equity-market-move-MN-2001": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-equity-market-move-MN-2002": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-equity-market-move-MN-2003": [
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
@@ -6461,18 +5633,6 @@
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
-  "wdi-equity-market-move-MU-2007": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-equity-market-move-NG-2004": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-equity-market-move-NG-2007": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
   "wdi-equity-market-move-NG-2009": [
    "editorial:rule-built (not reviewed)",
    "machine"
@@ -6481,43 +5641,7 @@
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
-  "wdi-equity-market-move-NL-2009": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
   "wdi-equity-market-move-NO-2004": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-equity-market-move-OM-2009": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-equity-market-move-PE-2004": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-equity-market-move-PE-2006": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-equity-market-move-PE-2007": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-equity-market-move-PK-2004": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-equity-market-move-PK-2005": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-equity-market-move-PK-2009": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-equity-market-move-PL-2001": [
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
@@ -6533,19 +5657,12 @@
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
-  "wdi-equity-market-move-RS-2009": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
   "wdi-equity-market-move-RU-2003": [
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
-  "wdi-equity-market-move-SA-2005": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
   "wdi-equity-market-move-SA-2007": [
+   "editorial:rejected",
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
@@ -6553,19 +5670,7 @@
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
-  "wdi-equity-market-move-SE-2001": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
   "wdi-equity-market-move-SI-2007": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-equity-market-move-SI-2009": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-equity-market-move-SK-2005": [
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
@@ -6594,10 +5699,6 @@
    "machine"
   ],
   "wdi-equity-market-move-UA-2013": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-equity-market-move-VN-2002": [
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
@@ -6677,23 +5778,11 @@
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
-  "wdi-external-debt-jump-AZ-2010": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
   "wdi-external-debt-jump-AZ-2012": [
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
-  "wdi-external-debt-jump-BA-2007": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
   "wdi-external-debt-jump-BR-2010": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-external-debt-jump-BY-2007": [
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
@@ -6710,14 +5799,6 @@
    "machine"
   ],
   "wdi-external-debt-jump-CM-2017": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-external-debt-jump-CN-2010": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-external-debt-jump-CN-2011": [
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
@@ -6741,15 +5822,7 @@
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
-  "wdi-external-debt-jump-ET-2009": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
   "wdi-external-debt-jump-ET-2014": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-external-debt-jump-GE-2008": [
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
@@ -6769,22 +5842,6 @@
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
-  "wdi-external-debt-jump-GT-2004": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-external-debt-jump-HN-2010": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-external-debt-jump-IN-2007": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-external-debt-jump-IR-2021": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
   "wdi-external-debt-jump-JM-2007": [
    "editorial:rule-built (not reviewed)",
    "machine"
@@ -6793,31 +5850,7 @@
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
-  "wdi-external-debt-jump-JO-2013": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
   "wdi-external-debt-jump-KE-2017": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-external-debt-jump-KH-2012": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-external-debt-jump-KZ-2003": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-external-debt-jump-KZ-2004": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-external-debt-jump-KZ-2005": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-external-debt-jump-KZ-2006": [
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
@@ -6825,39 +5858,11 @@
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
-  "wdi-external-debt-jump-LB-2008": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-external-debt-jump-LK-2012": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-external-debt-jump-ME-2010": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
   "wdi-external-debt-jump-ME-2025": [
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
-  "wdi-external-debt-jump-MN-2010": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-external-debt-jump-MN-2011": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-external-debt-jump-MN-2012": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
   "wdi-external-debt-jump-MN-2013": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-external-debt-jump-MU-2007": [
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
@@ -6870,10 +5875,6 @@
    "machine"
   ],
   "wdi-external-debt-jump-MZ-2013": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-external-debt-jump-NG-2010": [
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
@@ -6897,18 +5898,6 @@
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
-  "wdi-external-debt-jump-PY-2003": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-external-debt-jump-RS-2003": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-external-debt-jump-RS-2007": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
   "wdi-external-debt-jump-SN-2014": [
    "editorial:rule-built (not reviewed)",
    "machine"
@@ -6925,39 +5914,11 @@
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
-  "wdi-external-debt-jump-SO-2018": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
   "wdi-external-debt-jump-SR-2025": [
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
-  "wdi-external-debt-jump-SV-2003": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-external-debt-jump-TH-2010": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-external-debt-jump-TH-2012": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-external-debt-jump-UA-2006": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-external-debt-jump-UA-2007": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
   "wdi-external-debt-jump-UA-2025": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-external-debt-jump-UG-2013": [
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
@@ -6970,18 +5931,6 @@
    "machine"
   ],
   "wdi-external-debt-jump-UZ-2020": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-external-debt-jump-VN-2010": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-external-debt-jump-ZA-2006": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-external-debt-jump-ZA-2007": [
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
@@ -6998,10 +5947,6 @@
    "machine"
   ],
   "wdi-external-debt-jump-ZM-2016": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-external-debt-jump-ZM-2017": [
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
@@ -7028,22 +5973,7 @@
    "machine"
   ],
   "wdi-market-cap-shift-AU-2008": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-market-cap-shift-AU-2009": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-market-cap-shift-AU-2011": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-market-cap-shift-AU-2018": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-market-cap-shift-BD-2002": [
+   "editorial:rejected",
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
@@ -7059,43 +5989,12 @@
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
-  "wdi-market-cap-shift-BH-2008": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
   "wdi-market-cap-shift-BM-2020": [
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
-  "wdi-market-cap-shift-BR-2007": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-market-cap-shift-BR-2008": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-market-cap-shift-BR-2009": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
   "wdi-market-cap-shift-CA-2008": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-market-cap-shift-CA-2009": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-market-cap-shift-CA-2011": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-market-cap-shift-CA-2016": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-market-cap-shift-CA-2018": [
+   "editorial:rejected",
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
@@ -7103,19 +6002,7 @@
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
-  "wdi-market-cap-shift-CH-2001": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
   "wdi-market-cap-shift-CH-2006": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-market-cap-shift-CH-2008": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-market-cap-shift-CH-2009": [
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
@@ -7151,19 +6038,11 @@
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
-  "wdi-market-cap-shift-CL-2011": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
   "wdi-market-cap-shift-CN-2007": [
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
   "wdi-market-cap-shift-CN-2008": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-market-cap-shift-CN-2009": [
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
@@ -7179,15 +6058,7 @@
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
-  "wdi-market-cap-shift-EG-2008": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
   "wdi-market-cap-shift-ES-2008": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-market-cap-shift-ES-2009": [
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
@@ -7195,27 +6066,11 @@
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
-  "wdi-market-cap-shift-GB-2002": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
   "wdi-market-cap-shift-GB-2008": [
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
-  "wdi-market-cap-shift-GB-2009": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-market-cap-shift-GB-2014": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
   "wdi-market-cap-shift-GR-2008": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-market-cap-shift-HK-2003": [
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
@@ -7227,59 +6082,11 @@
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
-  "wdi-market-cap-shift-HK-2006": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-market-cap-shift-HK-2007": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-market-cap-shift-HK-2008": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-market-cap-shift-HK-2009": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-market-cap-shift-HK-2010": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-market-cap-shift-HK-2011": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-market-cap-shift-HK-2012": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
   "wdi-market-cap-shift-HK-2013": [
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
-  "wdi-market-cap-shift-HK-2015": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
   "wdi-market-cap-shift-HK-2016": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-market-cap-shift-HK-2017": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-market-cap-shift-HK-2018": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-market-cap-shift-HK-2019": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-market-cap-shift-HK-2020": [
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
@@ -7303,15 +6110,7 @@
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
-  "wdi-market-cap-shift-IL-2007": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
   "wdi-market-cap-shift-IL-2008": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-market-cap-shift-IL-2009": [
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
@@ -7319,19 +6118,7 @@
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
-  "wdi-market-cap-shift-IN-2007": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-market-cap-shift-IN-2008": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
   "wdi-market-cap-shift-IN-2009": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-market-cap-shift-IN-2011": [
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
@@ -7347,15 +6134,7 @@
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
-  "wdi-market-cap-shift-IR-2020": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
   "wdi-market-cap-shift-IT-2008": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-market-cap-shift-JO-2008": [
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
@@ -7375,20 +6154,7 @@
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
-  "wdi-market-cap-shift-KR-2000": [
-   "editorial:rejected",
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-market-cap-shift-KR-2008": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
   "wdi-market-cap-shift-KR-2009": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-market-cap-shift-KR-2017": [
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
@@ -7400,39 +6166,11 @@
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
-  "wdi-market-cap-shift-KY-2011": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-market-cap-shift-KZ-2006": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-market-cap-shift-LU-2001": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
   "wdi-market-cap-shift-LU-2006": [
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
-  "wdi-market-cap-shift-LU-2007": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-market-cap-shift-LU-2008": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-market-cap-shift-LU-2009": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
   "wdi-market-cap-shift-LU-2011": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-market-cap-shift-LU-2014": [
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
@@ -7444,39 +6182,11 @@
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
-  "wdi-market-cap-shift-MU-2006": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
   "wdi-market-cap-shift-MU-2007": [
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
-  "wdi-market-cap-shift-MU-2008": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-market-cap-shift-MU-2009": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
   "wdi-market-cap-shift-MY-2008": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-market-cap-shift-MY-2009": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-market-cap-shift-MY-2011": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-market-cap-shift-MY-2018": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-market-cap-shift-NL-2001": [
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
@@ -7496,31 +6206,13 @@
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
-  "wdi-market-cap-shift-NO-2009": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-market-cap-shift-OM-2008": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-market-cap-shift-PE-2008": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-market-cap-shift-PE-2009": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-market-cap-shift-PG-2008": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
   "wdi-market-cap-shift-PG-2009": [
+   "editorial:rejected",
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
   "wdi-market-cap-shift-PG-2010": [
+   "editorial:rejected",
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
@@ -7544,35 +6236,11 @@
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
-  "wdi-market-cap-shift-QA-2008": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
   "wdi-market-cap-shift-RS-2008": [
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
-  "wdi-market-cap-shift-SA-2019": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-market-cap-shift-SA-2020": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-market-cap-shift-SE-2001": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
   "wdi-market-cap-shift-SE-2002": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-market-cap-shift-SG-2001": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-market-cap-shift-SG-2003": [
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
@@ -7588,18 +6256,6 @@
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
-  "wdi-market-cap-shift-SG-2008": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-market-cap-shift-SG-2009": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-market-cap-shift-SG-2011": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
   "wdi-market-cap-shift-SG-2012": [
    "editorial:rule-built (not reviewed)",
    "machine"
@@ -7612,23 +6268,11 @@
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
-  "wdi-market-cap-shift-SG-2018": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
   "wdi-market-cap-shift-SI-2008": [
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
-  "wdi-market-cap-shift-TH-2003": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
   "wdi-market-cap-shift-TH-2008": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-market-cap-shift-TH-2009": [
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
@@ -7640,39 +6284,11 @@
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
-  "wdi-market-cap-shift-US-2008": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-market-cap-shift-US-2009": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-market-cap-shift-US-2013": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
   "wdi-market-cap-shift-US-2020": [
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
-  "wdi-market-cap-shift-ZA-2004": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-market-cap-shift-ZA-2006": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
   "wdi-market-cap-shift-ZA-2008": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-market-cap-shift-ZA-2009": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-market-cap-shift-ZA-2011": [
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
@@ -7684,27 +6300,7 @@
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
-  "wdi-market-cap-shift-ZA-2015": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-market-cap-shift-ZA-2016": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
   "wdi-market-cap-shift-ZA-2017": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-market-cap-shift-ZA-2018": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-market-cap-shift-ZA-2019": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-market-cap-shift-ZA-2020": [
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
@@ -9728,5 +8324,5 @@
    "machine"
   ]
  },
- "final_articles": 4722
+ "final_articles": 4929
 }

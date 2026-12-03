@@ -1,7 +1,7 @@
 {
  "packet": "v3-batch-0063.jsonl.gz",
- "packet_sha256": "f7cd37bd721d75fff20717f675ed25f6def7c35859c9be9814ac7421fde4f11c",
- "records": 99,
+ "packet_sha256": "550d0ad3eb733b480e12889cb5f8e40e8f923d0f62ac9d137ccdc2e60a625fc3",
+ "records": 95,
  "prompt_version": "historical-v3.2",
  "event_ids": [
   "eia-wind-generation-CN-2007",
@@ -13,7 +13,6 @@
   "wdi-equity-market-move-MN-2007",
   "wdi-equity-market-move-AT-2004",
   "wdi-credit-boom-KN-2020",
-  "wdi-market-cap-shift-IL-2009",
   "wdi-external-debt-jump-MZ-2010",
   "wdi-bank-npl-surge-BD-2024",
   "wdi-banking-crisis-onset-FR-2008",
@@ -34,7 +33,6 @@
   "wdi-credit-boom-PL-2004",
   "wdi-credit-boom-PE-2020",
   "wdi-credit-boom-OM-2009",
-  "wdi-external-debt-jump-NG-2010",
   "wdi-banking-crisis-onset-RU-2008",
   "wdi-debt-service-burden-NI-2012",
   "eia-crude-exports-LY-2015",
@@ -66,7 +64,6 @@
   "eia-renewables-generation-CL-2017",
   "eia-energy-consumption-SA-2015",
   "eia-renewables-generation-CA-2020",
-  "wdi-market-cap-shift-ZA-2015",
   "wdi-market-cap-shift-SG-2007",
   "wdi-equity-market-move-BG-2004",
   "wdi-credit-boom-AG-2020",
@@ -85,7 +82,6 @@
   "eia-wind-generation-MX-2018",
   "eia-energy-consumption-IL-2015",
   "eia-renewables-generation-US-2020",
-  "wdi-market-cap-shift-ZA-2016",
   "wdi-market-cap-shift-CN-2007",
   "wdi-equity-market-move-LV-2005",
   "wdi-credit-boom-DM-2020",
@@ -144,16 +140,16 @@
  "all_eligible_after_dedupe": true,
  "review": "Production packet: eligible after deduplication; machine checks plus editorial sample.",
  "estimate": {
-  "records": 99,
-  "expected_input_tokens": 52553,
-  "expected_output_tokens": 41580,
+  "records": 95,
+  "expected_input_tokens": 50507,
+  "expected_output_tokens": 39900,
   "gpt-4.1-nano": {
-   "expected_usd": 0.021887,
-   "ceiling_microusd": 56677
+   "expected_usd": 0.021011,
+   "ceiling_microusd": 54417
   },
   "gpt-4.1-mini": {
-   "expected_usd": 0.087549,
-   "ceiling_microusd": 226705
+   "expected_usd": 0.084043,
+   "ceiling_microusd": 217668
   }
  }
 }
