@@ -2001,17 +2001,18 @@
   "v3-batch-0086": {
    "articles": 100,
    "counts": {
-    "deterministic": 100
+    "claude_accepted": 100
    },
-   "editorial_review": null,
-   "fallback_reasons": {
-    "no_draft": 100
+   "editorial_review": {
+    "rejected": 0,
+    "reviewed": 100
    },
-   "ingested_at": "2026-12-03T18:34:59Z",
+   "fallback_reasons": {},
+   "ingested_at": "2026-12-03T18:56:32Z",
    "screen": {
-    "at": "2026-12-03T18:42:14Z",
+    "at": "2026-12-03T18:56:32Z",
     "duplicates": [],
-    "epoch": 1796323334.5987046,
+    "epoch": 1796324192.575496,
     "records": 100,
     "registry_rows": 27468,
     "related_links": 0
@@ -2020,17 +2021,18 @@
   "v3-batch-0087": {
    "articles": 100,
    "counts": {
-    "deterministic": 100
+    "claude_accepted": 100
    },
-   "editorial_review": null,
-   "fallback_reasons": {
-    "no_draft": 100
+   "editorial_review": {
+    "rejected": 0,
+    "reviewed": 100
    },
-   "ingested_at": "2026-12-03T18:35:01Z",
+   "fallback_reasons": {},
+   "ingested_at": "2026-12-03T18:56:35Z",
    "screen": {
-    "at": "2026-12-03T18:42:16Z",
+    "at": "2026-12-03T18:56:34Z",
     "duplicates": [],
-    "epoch": 1796323336.6265523,
+    "epoch": 1796324194.9740465,
     "records": 100,
     "registry_rows": 27468,
     "related_links": 0
@@ -2039,17 +2041,22 @@
   "v3-batch-0088": {
    "articles": 100,
    "counts": {
-    "deterministic": 100
+    "claude_accepted": 98,
+    "deterministic": 2,
+    "review_rejected": 2
    },
-   "editorial_review": null,
+   "editorial_review": {
+    "rejected": 2,
+    "reviewed": 100
+   },
    "fallback_reasons": {
-    "no_draft": 100
+    "editorial_review": 2
    },
-   "ingested_at": "2026-12-03T18:35:03Z",
+   "ingested_at": "2026-12-03T18:56:37Z",
    "screen": {
-    "at": "2026-12-03T18:42:18Z",
+    "at": "2026-12-03T18:56:37Z",
     "duplicates": [],
-    "epoch": 1796323338.756893,
+    "epoch": 1796324197.570208,
     "records": 100,
     "registry_rows": 27468,
     "related_links": 0
@@ -2058,17 +2065,18 @@
   "v3-batch-0089": {
    "articles": 100,
    "counts": {
-    "deterministic": 100
+    "claude_accepted": 100
    },
-   "editorial_review": null,
-   "fallback_reasons": {
-    "no_draft": 100
+   "editorial_review": {
+    "rejected": 0,
+    "reviewed": 100
    },
-   "ingested_at": "2026-12-03T18:35:05Z",
+   "fallback_reasons": {},
+   "ingested_at": "2026-12-03T18:56:40Z",
    "screen": {
-    "at": "2026-12-03T18:42:20Z",
+    "at": "2026-12-03T18:56:40Z",
     "duplicates": [],
-    "epoch": 1796323340.9804645,
+    "epoch": 1796324200.1644526,
     "records": 100,
     "registry_rows": 27468,
     "related_links": 0
