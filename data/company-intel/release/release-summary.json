@@ -1,0 +1,366 @@
+{
+ "schema": "investedia.company-intel-release/v1",
+ "gleif_publish": "investedia.gleif-l1/v1",
+ "records": 3599,
+ "lanes": {
+  "ready": 1852,
+  "hold-vehicle": 237,
+  "owner-subsidiary": 1509,
+  "hold-registry": 1
+ },
+ "flags_by_lane": {
+  "hold-registry|sector-inherited": 1,
+  "hold-registry|single-source-hq": 1,
+  "hold-vehicle|sector-inherited": 164,
+  "hold-vehicle|sector-missing": 26,
+  "hold-vehicle|single-source-hq": 237,
+  "owner-subsidiary|needs-latin-name": 180,
+  "owner-subsidiary|sector-inherited": 1156,
+  "owner-subsidiary|sector-missing": 67,
+  "owner-subsidiary|single-source-hq": 1509,
+  "ready|latin-name-available": 9,
+  "ready|logo-licence-pending": 140,
+  "ready|needs-latin-name": 25,
+  "ready|sector-inherited": 122,
+  "ready|sector-missing": 895,
+  "ready|single-source-hq": 1156
+ },
+ "countries_ready": 56,
+ "by_country": {
+  "AE": {
+   "ready": 5,
+   "hold-vehicle": 7,
+   "owner-subsidiary": 25
+  },
+  "AL": {
+   "ready": 1,
+   "owner-subsidiary": 2
+  },
+  "AM": {
+   "owner-subsidiary": 1
+  },
+  "AO": {
+   "owner-subsidiary": 1
+  },
+  "AR": {
+   "ready": 2,
+   "owner-subsidiary": 13,
+   "hold-vehicle": 4
+  },
+  "AU": {
+   "ready": 100,
+   "hold-vehicle": 33,
+   "owner-subsidiary": 118
+  },
+  "AZ": {
+   "ready": 1
+  },
+  "BA": {
+   "ready": 9,
+   "owner-subsidiary": 1
+  },
+  "BB": {
+   "owner-subsidiary": 8
+  },
+  "BG": {
+   "owner-subsidiary": 33,
+   "hold-vehicle": 2,
+   "ready": 4
+  },
+  "BH": {
+   "ready": 6,
+   "owner-subsidiary": 1
+  },
+  "BN": {
+   "hold-vehicle": 1
+  },
+  "BR": {
+   "ready": 2,
+   "owner-subsidiary": 91,
+   "hold-vehicle": 3
+  },
+  "BW": {
+   "owner-subsidiary": 3,
+   "hold-vehicle": 1
+  },
+  "BY": {
+   "ready": 10
+  },
+  "CI": {
+   "owner-subsidiary": 1
+  },
+  "CL": {
+   "ready": 6,
+   "hold-vehicle": 2,
+   "owner-subsidiary": 14
+  },
+  "CM": {
+   "owner-subsidiary": 1
+  },
+  "CN": {
+   "ready": 7,
+   "owner-subsidiary": 77,
+   "hold-vehicle": 8
+  },
+  "CO": {
+   "ready": 3,
+   "owner-subsidiary": 13,
+   "hold-vehicle": 1
+  },
+  "CR": {
+   "owner-subsidiary": 6
+  },
+  "CW": {
+   "owner-subsidiary": 2
+  },
+  "CZ": {
+   "ready": 92
+  },
+  "DO": {
+   "owner-subsidiary": 4
+  },
+  "EC": {
+   "owner-subsidiary": 3
+  },
+  "EE": {
+   "ready": 91,
+   "hold-vehicle": 1
+  },
+  "EG": {
+   "owner-subsidiary": 1
+  },
+  "GA": {
+   "owner-subsidiary": 1
+  },
+  "HK": {
+   "ready": 8,
+   "hold-vehicle": 26,
+   "owner-subsidiary": 102,
+   "hold-registry": 1
+  },
+  "HR": {
+   "ready": 15,
+   "hold-vehicle": 18,
+   "owner-subsidiary": 11
+  },
+  "HU": {
+   "ready": 41,
+   "owner-subsidiary": 11,
+   "hold-vehicle": 2
+  },
+  "ID": {
+   "ready": 2,
+   "owner-subsidiary": 24,
+   "hold-vehicle": 3
+  },
+  "IL": {
+   "ready": 9,
+   "owner-subsidiary": 40,
+   "hold-vehicle": 3
+  },
+  "IN": {
+   "ready": 105,
+   "owner-subsidiary": 184,
+   "hold-vehicle": 6
+  },
+  "IQ": {
+   "ready": 4,
+   "owner-subsidiary": 1
+  },
+  "JM": {
+   "owner-subsidiary": 1,
+   "hold-vehicle": 1
+  },
+  "JP": {
+   "ready": 205
+  },
+  "KE": {
+   "owner-subsidiary": 1
+  },
+  "KH": {
+   "owner-subsidiary": 1
+  },
+  "KR": {
+   "ready": 15,
+   "owner-subsidiary": 34,
+   "hold-vehicle": 6
+  },
+  "LK": {
+   "owner-subsidiary": 1
+  },
+  "LT": {
+   "ready": 65,
+   "hold-vehicle": 1,
+   "owner-subsidiary": 16
+  },
+  "LV": {
+   "ready": 92
+  },
+  "MA": {
+   "owner-subsidiary": 1
+  },
+  "MD": {
+   "owner-subsidiary": 1
+  },
+  "ME": {
+   "owner-subsidiary": 1
+  },
+  "MK": {
+   "owner-subsidiary": 1
+  },
+  "MO": {
+   "ready": 3,
+   "owner-subsidiary": 4
+  },
+  "MU": {
+   "ready": 3,
+   "owner-subsidiary": 18,
+   "hold-vehicle": 10
+  },
+  "MX": {
+   "ready": 12,
+   "hold-vehicle": 9,
+   "owner-subsidiary": 90
+  },
+  "MY": {
+   "ready": 22,
+   "owner-subsidiary": 38,
+   "hold-vehicle": 7
+  },
+  "NA": {
+   "ready": 2
+  },
+  "NC": {
+   "ready": 4,
+   "owner-subsidiary": 1
+  },
+  "NG": {
+   "ready": 19,
+   "owner-subsidiary": 5
+  },
+  "NP": {
+   "ready": 1
+  },
+  "NZ": {
+   "ready": 6,
+   "hold-vehicle": 4,
+   "owner-subsidiary": 46
+  },
+  "OM": {
+   "ready": 2,
+   "owner-subsidiary": 1
+  },
+  "PA": {
+   "owner-subsidiary": 2
+  },
+  "PE": {
+   "ready": 3,
+   "owner-subsidiary": 17
+  },
+  "PF": {
+   "ready": 3
+  },
+  "PH": {
+   "ready": 30,
+   "owner-subsidiary": 13,
+   "hold-vehicle": 1
+  },
+  "PK": {
+   "owner-subsidiary": 2
+  },
+  "PL": {
+   "ready": 92
+  },
+  "PR": {
+   "ready": 1,
+   "owner-subsidiary": 8,
+   "hold-vehicle": 1
+  },
+  "PY": {
+   "owner-subsidiary": 2
+  },
+  "QA": {
+   "ready": 2,
+   "owner-subsidiary": 2
+  },
+  "RO": {
+   "ready": 92
+  },
+  "RS": {
+   "ready": 6,
+   "owner-subsidiary": 9,
+   "hold-vehicle": 2
+  },
+  "RU": {
+   "ready": 2,
+   "owner-subsidiary": 23,
+   "hold-vehicle": 2
+  },
+  "RW": {
+   "owner-subsidiary": 1
+  },
+  "SA": {
+   "owner-subsidiary": 14,
+   "hold-vehicle": 2
+  },
+  "SG": {
+   "ready": 18,
+   "hold-vehicle": 51,
+   "owner-subsidiary": 195
+  },
+  "SI": {
+   "ready": 90,
+   "hold-vehicle": 2
+  },
+  "SK": {
+   "ready": 84
+  },
+  "TH": {
+   "ready": 7,
+   "owner-subsidiary": 68,
+   "hold-vehicle": 5
+  },
+  "TN": {
+   "ready": 1,
+   "owner-subsidiary": 1
+  },
+  "TR": {
+   "ready": 400
+  },
+  "TT": {
+   "ready": 1,
+   "owner-subsidiary": 4
+  },
+  "TW": {
+   "ready": 7,
+   "owner-subsidiary": 23,
+   "hold-vehicle": 1
+  },
+  "TZ": {
+   "owner-subsidiary": 1
+  },
+  "UA": {
+   "ready": 1,
+   "owner-subsidiary": 6,
+   "hold-vehicle": 1
+  },
+  "UG": {
+   "ready": 2,
+   "owner-subsidiary": 1
+  },
+  "UY": {
+   "owner-subsidiary": 9
+  },
+  "VN": {
+   "owner-subsidiary": 18
+  },
+  "XK": {
+   "owner-subsidiary": 1
+  },
+  "ZA": {
+   "ready": 36,
+   "hold-vehicle": 10,
+   "owner-subsidiary": 35
+  }
+ }
+}
