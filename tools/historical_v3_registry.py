@@ -25,21 +25,37 @@ CMO = {"aluminium": "aluminum", "aus-coal": "coal-australian", "brent": "crude-o
        "wheat": "wheat-us-hrw", "wti": "crude-oil-wti"}
 
 
+def event_keys(rec):
+    """(family, own keys, related keys) for a record, derived from its event_id."""
+    e = rec["event_id"]
+    if e.startswith("pink-"):
+        asset, month = e[5:-8], e[-7:]
+        cmo = CMO.get(asset, asset)
+        return ("commodity-episode", [f"commodity-episode|{asset}|{month}"],
+                [f"commodity-prices|cmo-{cmo}|{month[:4]}"] if cmo else [])
+    parts = e.split("-")
+    iso2, year = parts[-2], parts[-1]
+    if e.startswith("wdi-stress-"):
+        return "economic-stress", [f"economic-stress|{iso2}|{year}"], []
+    if e.startswith("wdi-"):
+        family = "-".join(parts[1:-2])
+        return family, [f"{family}|{iso2}|{year}"], []
+    if e.startswith("eia-"):
+        return "energy-shift", [f"energy-shift|{iso2}|{'-'.join(parts[1:-2])}|{year}"], []
+    keys = rec.get("dedup_keys") or [f"{e}"]
+    return keys[0].split("|")[0], keys, rec.get("related_keys", [])
+
+
 def rows():
     seen = {}
     for path in sorted((ROOT / "data/historical/v3/packets").glob("*.jsonl.gz")):
         for r in read_jsonl(path):
+            if r.get("comparison_only") or r["event_id"].startswith("pr370:"):
+                continue  # PR #370's own articles, used only for the writer comparison
             seen.setdefault(r["event_id"], (r, path.name[:-9]))
     for r, batch in seen.values():
+        family, keys, related = event_keys(r)
         e = r["event_id"]
-        if e.startswith("pink-"):
-            asset, month = e[5:-8], e[-7:]
-            keys, family = [f"commodity-episode|{asset}|{month}"], "commodity-episode"
-            cmo = CMO.get(asset, asset)
-            related = [f"commodity-prices|cmo-{cmo}|{month[:4]}"] if cmo else []
-        else:
-            iso2, year = e.split("-")[2], e[-4:]
-            keys, family, related = [f"economic-stress|{iso2}|{year}"], "economic-stress", []
         yield {"workstream": "historical-azure", "batch": batch, "id": r["id"], "draft_id": e, "family": family,
                "date": r["date"], "precision": r["date_precision"], "identities": [], "keys": keys,
                "related": related, "published": False}

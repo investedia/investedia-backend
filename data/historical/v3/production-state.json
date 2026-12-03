@@ -72,15 +72,21 @@
    }
   },
   "v3-batch-0004": {
-   "articles": 100,
+   "articles": 98,
    "counts": {
-    "deterministic": 100
+    "claude_accepted": 89,
+    "deterministic": 9,
+    "review_rejected": 1
    },
-   "editorial_review": null,
+   "editorial_review": {
+    "rejected": 1,
+    "reviewed": 90
+   },
    "fallback_reasons": {
-    "no_draft": 100
+    "editorial_review": 1,
+    "no_draft": 8
    },
-   "ingested_at": "2026-12-03T12:24:41Z",
+   "ingested_at": "2026-12-03T12:34:47Z",
    "screen": {
     "at": "2026-12-03T12:32:33Z",
     "duplicates": [],
@@ -93,13 +99,19 @@
   "v3-batch-0005": {
    "articles": 100,
    "counts": {
-    "deterministic": 100
+    "claude_accepted": 89,
+    "deterministic": 11,
+    "review_rejected": 1
    },
-   "editorial_review": null,
+   "editorial_review": {
+    "rejected": 1,
+    "reviewed": 90
+   },
    "fallback_reasons": {
-    "no_draft": 100
+    "editorial_review": 1,
+    "no_draft": 10
    },
-   "ingested_at": "2026-12-03T12:24:41Z",
+   "ingested_at": "2026-12-03T12:34:47Z",
    "screen": {
     "at": "2026-12-03T12:32:35Z",
     "duplicates": [],
@@ -557,9 +569,9 @@
    },
    "ingested_at": "2026-12-03T12:31:52Z",
    "screen": {
-    "at": "2026-12-03T12:31:52Z",
+    "at": "2026-12-03T12:34:00Z",
     "duplicates": [],
-    "epoch": 1796301112.5620832,
+    "epoch": 1796301240.8208377,
     "records": 100,
     "registry_rows": 15708,
     "related_links": 0
@@ -576,9 +588,9 @@
    },
    "ingested_at": "2026-12-03T12:31:54Z",
    "screen": {
-    "at": "2026-12-03T12:31:54Z",
+    "at": "2026-12-03T12:34:02Z",
     "duplicates": [],
-    "epoch": 1796301114.0965009,
+    "epoch": 1796301242.426294,
     "records": 100,
     "registry_rows": 15708,
     "related_links": 0
@@ -595,9 +607,9 @@
    },
    "ingested_at": "2026-12-03T12:31:55Z",
    "screen": {
-    "at": "2026-12-03T12:31:55Z",
+    "at": "2026-12-03T12:34:03Z",
     "duplicates": [],
-    "epoch": 1796301115.6682036,
+    "epoch": 1796301243.8466837,
     "records": 100,
     "registry_rows": 15708,
     "related_links": 0
@@ -614,9 +626,9 @@
    },
    "ingested_at": "2026-12-03T12:31:57Z",
    "screen": {
-    "at": "2026-12-03T12:31:57Z",
+    "at": "2026-12-03T12:34:05Z",
     "duplicates": [],
-    "epoch": 1796301117.0594096,
+    "epoch": 1796301245.2489457,
     "records": 100,
     "registry_rows": 15708,
     "related_links": 0
@@ -633,9 +645,9 @@
    },
    "ingested_at": "2026-12-03T12:31:58Z",
    "screen": {
-    "at": "2026-12-03T12:31:58Z",
+    "at": "2026-12-03T12:34:06Z",
     "duplicates": [],
-    "epoch": 1796301118.6170518,
+    "epoch": 1796301246.7275307,
     "records": 100,
     "registry_rows": 15708,
     "related_links": 0
@@ -652,9 +664,9 @@
    },
    "ingested_at": "2026-12-03T12:32:00Z",
    "screen": {
-    "at": "2026-12-03T12:32:00Z",
+    "at": "2026-12-03T12:34:08Z",
     "duplicates": [],
-    "epoch": 1796301120.185851,
+    "epoch": 1796301248.2876127,
     "records": 100,
     "registry_rows": 15708,
     "related_links": 0
@@ -671,9 +683,9 @@
    },
    "ingested_at": "2026-12-03T12:32:01Z",
    "screen": {
-    "at": "2026-12-03T12:32:01Z",
+    "at": "2026-12-03T12:34:09Z",
     "duplicates": [],
-    "epoch": 1796301121.8234034,
+    "epoch": 1796301249.857397,
     "records": 100,
     "registry_rows": 15708,
     "related_links": 0
@@ -690,9 +702,9 @@
    },
    "ingested_at": "2026-12-03T12:32:03Z",
    "screen": {
-    "at": "2026-12-03T12:32:03Z",
+    "at": "2026-12-03T12:34:11Z",
     "duplicates": [],
-    "epoch": 1796301123.4841394,
+    "epoch": 1796301251.3864324,
     "records": 100,
     "registry_rows": 15708,
     "related_links": 0
@@ -709,9 +721,9 @@
    },
    "ingested_at": "2026-12-03T12:32:05Z",
    "screen": {
-    "at": "2026-12-03T12:32:05Z",
+    "at": "2026-12-03T12:34:12Z",
     "duplicates": [],
-    "epoch": 1796301125.0525744,
+    "epoch": 1796301252.8815289,
     "records": 100,
     "registry_rows": 15708,
     "related_links": 0
@@ -728,9 +740,9 @@
    },
    "ingested_at": "2026-12-03T12:32:06Z",
    "screen": {
-    "at": "2026-12-03T12:32:06Z",
+    "at": "2026-12-03T12:34:14Z",
     "duplicates": [],
-    "epoch": 1796301126.6180599,
+    "epoch": 1796301254.291573,
     "records": 100,
     "registry_rows": 15708,
     "related_links": 0
@@ -747,9 +759,9 @@
    },
    "ingested_at": "2026-12-03T12:32:08Z",
    "screen": {
-    "at": "2026-12-03T12:32:08Z",
+    "at": "2026-12-03T12:34:15Z",
     "duplicates": [],
-    "epoch": 1796301128.3016922,
+    "epoch": 1796301255.7669654,
     "records": 100,
     "registry_rows": 15708,
     "related_links": 0
@@ -766,9 +778,9 @@
    },
    "ingested_at": "2026-12-03T12:32:10Z",
    "screen": {
-    "at": "2026-12-03T12:32:09Z",
+    "at": "2026-12-03T12:34:17Z",
     "duplicates": [],
-    "epoch": 1796301129.945626,
+    "epoch": 1796301257.1672964,
     "records": 100,
     "registry_rows": 15708,
     "related_links": 0
@@ -785,9 +797,9 @@
    },
    "ingested_at": "2026-12-03T12:32:11Z",
    "screen": {
-    "at": "2026-12-03T12:32:11Z",
+    "at": "2026-12-03T12:34:18Z",
     "duplicates": [],
-    "epoch": 1796301131.4723706,
+    "epoch": 1796301258.630802,
     "records": 100,
     "registry_rows": 15708,
     "related_links": 0
@@ -804,9 +816,9 @@
    },
    "ingested_at": "2026-12-03T12:32:13Z",
    "screen": {
-    "at": "2026-12-03T12:32:13Z",
+    "at": "2026-12-03T12:34:19Z",
     "duplicates": [],
-    "epoch": 1796301133.1384845,
+    "epoch": 1796301259.9756384,
     "records": 100,
     "registry_rows": 15708,
     "related_links": 0
@@ -823,9 +835,9 @@
    },
    "ingested_at": "2026-12-03T12:32:14Z",
    "screen": {
-    "at": "2026-12-03T12:32:14Z",
+    "at": "2026-12-03T12:34:21Z",
     "duplicates": [],
-    "epoch": 1796301134.7399673,
+    "epoch": 1796301261.5581415,
     "records": 100,
     "registry_rows": 15708,
     "related_links": 0
@@ -842,9 +854,9 @@
    },
    "ingested_at": "2026-12-03T12:32:16Z",
    "screen": {
-    "at": "2026-12-03T12:32:16Z",
+    "at": "2026-12-03T12:34:22Z",
     "duplicates": [],
-    "epoch": 1796301136.334245,
+    "epoch": 1796301262.9511964,
     "records": 100,
     "registry_rows": 15708,
     "related_links": 0
@@ -861,9 +873,9 @@
    },
    "ingested_at": "2026-12-03T12:32:18Z",
    "screen": {
-    "at": "2026-12-03T12:32:17Z",
+    "at": "2026-12-03T12:34:24Z",
     "duplicates": [],
-    "epoch": 1796301137.946594,
+    "epoch": 1796301264.5092046,
     "records": 100,
     "registry_rows": 15708,
     "related_links": 0
@@ -880,9 +892,9 @@
    },
    "ingested_at": "2026-12-03T12:32:19Z",
    "screen": {
-    "at": "2026-12-03T12:32:19Z",
+    "at": "2026-12-03T12:34:25Z",
     "duplicates": [],
-    "epoch": 1796301139.5974298,
+    "epoch": 1796301265.9646246,
     "records": 100,
     "registry_rows": 15708,
     "related_links": 0
@@ -899,9 +911,9 @@
    },
    "ingested_at": "2026-12-03T12:32:21Z",
    "screen": {
-    "at": "2026-12-03T12:32:21Z",
+    "at": "2026-12-03T12:34:27Z",
     "duplicates": [],
-    "epoch": 1796301141.2071965,
+    "epoch": 1796301267.9080837,
     "records": 100,
     "registry_rows": 15708,
     "related_links": 0
@@ -918,9 +930,9 @@
    },
    "ingested_at": "2026-12-03T12:32:22Z",
    "screen": {
-    "at": "2026-12-03T12:32:22Z",
+    "at": "2026-12-03T12:34:29Z",
     "duplicates": [],
-    "epoch": 1796301142.7174556,
+    "epoch": 1796301269.399613,
     "records": 100,
     "registry_rows": 15708,
     "related_links": 0
@@ -937,9 +949,9 @@
    },
    "ingested_at": "2026-12-03T12:32:24Z",
    "screen": {
-    "at": "2026-12-03T12:32:24Z",
+    "at": "2026-12-03T12:34:30Z",
     "duplicates": [],
-    "epoch": 1796301144.2084825,
+    "epoch": 1796301270.9755616,
     "records": 100,
     "registry_rows": 15708,
     "related_links": 0
@@ -956,9 +968,9 @@
    },
    "ingested_at": "2026-12-03T12:32:25Z",
    "screen": {
-    "at": "2026-12-03T12:32:25Z",
+    "at": "2026-12-03T12:34:32Z",
     "duplicates": [],
-    "epoch": 1796301145.7377446,
+    "epoch": 1796301272.509551,
     "records": 100,
     "registry_rows": 15708,
     "related_links": 0
@@ -975,9 +987,9 @@
    },
    "ingested_at": "2026-12-03T12:32:27Z",
    "screen": {
-    "at": "2026-12-03T12:32:27Z",
+    "at": "2026-12-03T12:34:33Z",
     "duplicates": [],
-    "epoch": 1796301147.235251,
+    "epoch": 1796301273.868228,
     "records": 100,
     "registry_rows": 15708,
     "related_links": 0
@@ -994,9 +1006,9 @@
    },
    "ingested_at": "2026-12-03T12:32:28Z",
    "screen": {
-    "at": "2026-12-03T12:32:28Z",
+    "at": "2026-12-03T12:34:35Z",
     "duplicates": [],
-    "epoch": 1796301148.69597,
+    "epoch": 1796301275.2446287,
     "records": 100,
     "registry_rows": 15708,
     "related_links": 0
@@ -1013,9 +1025,9 @@
    },
    "ingested_at": "2026-12-03T12:32:30Z",
    "screen": {
-    "at": "2026-12-03T12:32:30Z",
+    "at": "2026-12-03T12:34:36Z",
     "duplicates": [],
-    "epoch": 1796301150.137868,
+    "epoch": 1796301276.6148481,
     "records": 100,
     "registry_rows": 15708,
     "related_links": 0
@@ -1032,14 +1044,14 @@
    },
    "ingested_at": "2026-12-03T12:32:31Z",
    "screen": {
-    "at": "2026-12-03T12:32:31Z",
+    "at": "2026-12-03T12:34:38Z",
     "duplicates": [],
-    "epoch": 1796301151.642413,
+    "epoch": 1796301278.043101,
     "records": 4,
     "registry_rows": 15708,
     "related_links": 0
    }
   }
  },
- "total_articles": 5240
+ "total_articles": 5238
 }

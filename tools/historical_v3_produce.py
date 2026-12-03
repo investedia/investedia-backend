@@ -27,7 +27,7 @@ from pathlib import Path
 
 from historical_v3_common import ROOT, read_jsonl, render_deterministic, to_article, validate, write_jsonl
 from historical_v3_generate import check_draft, paragraph_bounds, word_bounds
-from historical_v3_registry import CMO
+from historical_v3_registry import event_keys
 
 V3 = ROOT / "data/historical/v3"
 STATE = V3 / "production-state.json"
@@ -52,14 +52,8 @@ def save(st):
 
 
 def keys_for(rec):
-    e = rec["event_id"]
-    if e.startswith("pink-"):
-        asset, month = e[5:-8], e[-7:]
-        cmo = CMO.get(asset, asset)
-        return {f"commodity-episode|{asset}|{month}"}, ({f"commodity-prices|cmo-{cmo}|{month[:4]}"} if cmo else set())
-    if e.startswith("wdi-stress-"):
-        return {f"economic-stress|{e.split('-')[2]}|{e[-4:]}"}, set()
-    return set(rec.get("dedup_keys", [])), set(rec.get("related_keys", []))
+    _, own, related = event_keys(rec)
+    return set(own), set(related)
 
 
 def fetch_registries():
