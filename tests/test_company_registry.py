@@ -1,0 +1,185 @@
+"""Tests for release verification, release batches, the hierarchical registry and ID-based links (tools/companies/intel).
+Offline and deterministic."""
+import json
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools" / "companies" / "intel"))
+
+import hierarchy  # noqa: E402
+import links_ids  # noqa: E402
+import release  # noqa: E402
+import release_batches  # noqa: E402
+
+
+def gleif(lei="L1", cc="CZ", status="ISSUED", validation="FULLY_CORROBORATED", other=None):
+    return {"lei": lei, "name": "X", "other_names": other or [], "lei_status": status, "validation": validation,
+            "headquarters": {"country": cc}, "registered_office": {"country": cc}, "lei_updated": "2026-11-01"}
+
+
+def rec(id_="lei:L1", name="Acme Works", tier="A: registry + Wikidata", iso2="CZ", parent=None, rel=None, **kw):
+    r = {"id": id_, "name": name, "legal_name": name, "iso2": iso2, "country": iso2, "group": "Eastern Europe", "tier": tier,
+         "ids": {"lei": id_.split(":", 1)[1], "wikidata": kw.pop("qid", None)}, "status": "publication_ready", "relevance": 5,
+         "parent": parent, "relationships": rel or {"gleif_children": {"direct": 0, "ultimate": 0}},
+         "hq": {"city": "Prague", "lat": 50.08, "lon": 14.43, "verification": {"state": "two-sources-agree"}},
+         "sector": "Industrials", "sector_source": "industry", "links": {"projects": []}, "class": "commercial"}
+    r.update(kw)
+    return r
+
+
+class Lanes(unittest.TestCase):
+    def test_ready_tiers(self):
+        for t in ("A: x", "B: x", "C: x"):
+            self.assertEqual(release.lane(rec(tier=t), gleif())[0], "ready")
+
+    def test_registry_holds(self):
+        self.assertEqual(release.lane(rec(), None)[0], "hold-registry")
+        self.assertEqual(release.lane(rec(), gleif(status="LAPSED"))[0], "hold-registry")
+        self.assertEqual(release.lane(rec(), gleif(validation="PARTIALLY_CORROBORATED"))[0], "hold-registry")
+        self.assertEqual(release.lane(rec(), gleif(cc="SK"))[0], "hold-registry")
+
+    def test_subsidiary_with_resolved_parent_is_ready(self):
+        r = rec(tier="D: registry + subsidiary", parent={"lei": "P1", "name": "Parent AG"},
+                rel={"gleif_ultimate_parent": "P1", "gleif_children": {"direct": 0}})
+        self.assertEqual(release.lane(r, gleif(), {"P1": {"name": "Parent AG"}})[0], "ready")
+
+    def test_subsidiary_without_parent_is_held(self):
+        r = rec(tier="D: registry + subsidiary", parent=None, rel={"gleif_children": {"direct": 0}})
+        self.assertEqual(release.lane(r, gleif(), {})[0], "hold-parent")
+
+    def test_vehicle_names_held(self):
+        for n in ("BSREP III Knight Holdings (DIFC) Limited", "Citicorp Capital Markets S A", "Asambe Taxi Finance 1 (Pty) Ltd"):
+            r = rec(name=n, tier="D: x", parent={"lei": "P1", "name": "P"}, rel={"gleif_ultimate_parent": "P1"})
+            self.assertEqual(release.lane(r, gleif(), {"P1": {}})[0], "hold-vehicle", n)
+
+    def test_non_latin_vehicle_caught_via_script_or_other_names(self):
+        r = rec(name="رويال هولدنجز (دي اي اف سي) ليميتد", tier="D: x", parent={"lei": "P1", "name": "P"}, rel={"gleif_ultimate_parent": "P1"})
+        self.assertEqual(release.lane(r, gleif(), {"P1": {}})[0], "hold-vehicle")
+        r2 = rec(name="Компания", tier="D: x", parent={"lei": "P1", "name": "P"}, rel={"gleif_ultimate_parent": "P1"})
+        self.assertEqual(release.lane(r2, gleif(other=["Royal Holdings Limited"]), {"P1": {}})[0], "hold-vehicle")
+
+    def test_tier_b_bond_issuer_held_but_banks_kept(self):
+        self.assertEqual(release.lane(rec(name="Fortescue Treasury Pty Ltd", tier="B: x"), gleif())[0], "hold-vehicle")
+        self.assertEqual(release.lane(rec(name="Economy Bank for Investment and Finance", tier="B: x"), gleif())[0], "ready")
+
+    def test_flags(self):
+        f = release.flags(rec(name="بنك", sector=None, logo={"file": "x.png"}), gleif())
+        self.assertIn("needs-latin-name", f)
+        self.assertIn("sector-missing", f)
+        self.assertIn("logo-licence-pending", f)
+
+    def test_rights_hold_and_not_reproduced(self):
+        with tempfile.TemporaryDirectory() as d:
+            d = Path(d)
+            l1 = d / "l1.json"; json.dump({"entities": {"A": gleif("A"), "B": gleif("B")}}, open(l1, "w"))
+            m = d / "m.json"
+            json.dump({"companies": [rec("lei:A", internal_evidence=[{"source": "Borsa Istanbul (KAP disclosure)"}]),
+                                     rec("lei:B")]}, open(m, "w"))
+            fresh = d / "fresh.json"; json.dump({"companies": []}, open(fresh, "w"))
+            release.main(l1, d / "out", [m], fresh)
+            rows = {r["id"]: r for r in json.load(open(d / "out/release-lanes.json"))}
+            self.assertEqual(rows["lei:A"]["lane"], "hold-rights")
+            self.assertEqual(rows["lei:B"]["lane"], "ready")
+            self.assertIn("not-reproduced-3dec", rows["lei:B"]["flags"])
+
+
+class Batches(unittest.TestCase):
+    def _run(self, cap):
+        with tempfile.TemporaryDirectory() as d:
+            d = Path(d)
+            ents = {f"N{i}": gleif(f"N{i}") for i in range(5)}
+            ents["AF"] = gleif("AF", cc="KE")
+            json.dump({"entities": ents}, open(d / "l1.json", "w"))
+            json.dump({"companies": []}, open(d / "m.json", "w"))
+            new = [rec(f"lei:N{i}", name=f"Company {i}") for i in range(5)] + [rec("lei:AF", name="Kenya Co", iso2="KE", group="Africa", relevance=4)]
+            json.dump({"companies": new}, open(d / "fresh.json", "w"))
+            (d / "out").mkdir()
+            json.dump([], open(d / "out/release-lanes.json", "w"))
+            release_batches.main(d / "l1.json", d / "fresh.json", d / "out", cap, [d / "m.json"])
+            return json.load(open(d / "out/release-batch-2.json")), json.load(open(d / "out/release-batches-report.json"))
+
+    def test_no_cap_keeps_every_verified_company(self):
+        b2, rep = self._run(None)
+        self.assertEqual(b2["count"], 6)
+        self.assertEqual(rep["over_cap"], {})
+
+    def test_priority_region_first(self):
+        b2, _ = self._run(None)
+        self.assertEqual(b2["companies"][0]["iso2"], "KE")
+
+    def test_cap_only_for_previews(self):
+        b2, rep = self._run(2)
+        self.assertEqual(rep["over_cap"], {"CZ": 3})
+
+
+class Hierarchy(unittest.TestCase):
+    def test_roles(self):
+        sub = {"gleif_direct_parent": "P", "gleif_ultimate_parent": "P", "gleif_children": {"direct": 0}}
+        self.assertEqual(hierarchy.role_of(rec(rel={"gleif_children": {"direct": 0}}), 0)[0], "independent")
+        self.assertEqual(hierarchy.role_of(rec(rel={"gleif_children": {"direct": 3}}), 0)[0], "parent")
+        self.assertEqual(hierarchy.role_of(rec(rel=sub), 0)[0], "local_entity")
+        self.assertEqual(hierarchy.role_of(rec(rel=dict(sub, gleif_children={"direct": 2})), 0)[0], "operating_subsidiary")
+        self.assertEqual(hierarchy.role_of(rec(name="John Deere Asia (Singapore) Pte Ltd", rel=dict(sub, gleif_children={"direct": 1})), 0)[0],
+                         "regional_hq")
+        self.assertEqual(hierarchy.role_of(rec(name="AMS Middle East FZE", rel=sub), 0)[0], "regional_hq")
+        self.assertEqual(hierarchy.role_of(rec(rel=sub, **{"class": "branch"}), 0)[0], "branch")
+
+    def test_build_groups_ids_relationships_and_dense_collapse(self):
+        with tempfile.TemporaryDirectory() as d:
+            ci = Path(d); (ci / "work").mkdir(); (ci / "raw").mkdir()
+            json.dump({"P": {"name": "PARENT GROUP PLC", "country": "GB"}}, open(ci / "work/gleif-parents.json", "w"))
+            (ci / "work/wd-lei.tsv").write_text("?item\t?lei\n<http://www.wikidata.org/entity/Q9>\t\"P\"\n")
+            json.dump({"companies": [{"q": "Q9", "n": "Parent Group", "la": 51.5, "lo": -0.1, "city": "London", "s": "Industrials"}]},
+                      open(ci / "raw/companies-wd.json", "w"))
+            sub = {"gleif_direct_parent": "P", "gleif_ultimate_parent": "P", "gleif_children": {"direct": 0}}
+            rows = [rec(f"lei:S{i}", name=f"Site {i} Private Limited", iso2="IN", rel=sub) for i in range(hierarchy.DENSE + 2)]
+            rows.append(rec("lei:OP", name="Parent Operations Poland", iso2="PL", rel=dict(sub, gleif_children={"direct": 4})))
+            rows.append(rec("lei:SOLO", name="Solo Industries", rel={"gleif_children": {"direct": 0}}))
+            json.dump({"companies": rows}, open(ci / "b.json", "w"))
+            s = hierarchy.build(ci, [ci / "b.json"], ci / "reg")
+            ents = {e["id"]: e for e in json.load(open(ci / "reg/entities.json"))["entities"]}
+            self.assertEqual(len(ents), len(rows))
+            self.assertEqual(ents["lei:OP"]["relationship"]["ultimate_parent_id"], "lei:P")
+            self.assertEqual(ents["lei:OP"]["role"], "operating_subsidiary")
+            self.assertIsNone(ents["lei:SOLO"]["relationship"])
+            self.assertEqual(ents["lei:S0"]["globe"], "collapsed")
+            self.assertEqual(ents["lei:OP"]["globe"], "point")
+            g = json.load(open(ci / "reg/groups.json"))["groups"][0]
+            self.assertEqual(g["parent"]["name"], "Parent Group")
+            self.assertEqual(g["parent"]["investedia_id"], "q:Q9")
+            self.assertEqual(g["presence"], {"countries": 2, "entities": hierarchy.DENSE + 3})
+            gl = json.load(open(ci / "reg/globe-groups.json"))["groups"][0]
+            self.assertEqual(gl["c"], [["IN", hierarchy.DENSE + 2]])
+            self.assertEqual(s["collapsed_into_country_nodes"], hierarchy.DENSE + 2)
+
+
+class IdLinks(unittest.TestCase):
+    def test_listing_normalisation(self):
+        self.assertEqual(links_ids.news_listing({"asset": {"id": "EQ:XHKG:9992"}}), ("HK", "9992"))
+        self.assertEqual(links_ids.news_listing({"ticker": "0005.HK"}), ("HK", "5"))
+        self.assertIsNone(links_ids.news_listing({"ticker": None, "unresolved": "no-ticker"}))
+        self.assertEqual(links_ids.exchange_cc("Tokyo Stock Exchange"), "JP")
+
+    def test_links_only_on_exact_listing(self):
+        with tempfile.TemporaryDirectory() as d:
+            d = Path(d); reg = d / "reg"; reg.mkdir(); fe = d / "fe"; (fe / "assets/globe").mkdir(parents=True)
+            json.dump({"entities": [{"id": "lei:A", "ids": {"wikidata": "Q1"}}, {"id": "lei:B", "ids": {"wikidata": "Q2"}}]},
+                      open(reg / "entities.json", "w"))
+            json.dump({"groups": []}, open(reg / "groups.json", "w"))
+            json.dump({"Q1": {"listings": [["Tokyo Stock Exchange", "9984"]]}, "Q2": {"listings": [["Hong Kong Stock Exchange", "9984"]]}},
+                      open(d / "wd.json", "w"))
+            json.dump({"articles": [{"id": "n1", "published_at": "2026-12-01", "entities": [
+                {"kind": "company", "name": "SoftBank", "ticker": "9984.T"},
+                {"kind": "company", "name": "Unknown", "ticker": None, "unresolved": "no-ticker"}]}]},
+                      open(fe / "assets/globe/news-archive.json", "w"))
+            json.dump([{"event_id": "e1", "companies": ["lei:B", "free text"]}], open(d / "ev.json", "w"))
+            r = links_ids.link(reg, d / "wd.json", fe, d / "ev.json")
+            news = json.load(open(reg / "links-news.json"))["by_entity"]
+            self.assertEqual(list(news), ["lei:A"])
+            self.assertEqual(r["event_links"], 1)
+
+
+if __name__ == "__main__":
+    unittest.main()

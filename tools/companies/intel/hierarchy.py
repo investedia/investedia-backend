@@ -1,0 +1,174 @@
+"""Hierarchical company registry: parent company -> operating subsidiary / regional headquarters -> branch or local entity -> projects.
+
+  python3 tools/companies/intel/hierarchy.py CI_DIR RELEASE_BATCH_JSON... --out data/company-intel/registry
+
+Every entity keeps its own ID (lei:<LEI>), its own HQ location, and a sourced relationship to its direct and ultimate parent
+(GLEIF Level 2 accounting consolidation, CC0; Wikidata P749 parent organisation, CC0, when GLEIF has none).
+Parents already on Investedia are linked by Wikidata ID (q:<QID>) so the Globe can open the existing profile instead of a duplicate.
+
+Outputs
+  entities.json     one row per release entity: role, parent_id, ultimate_parent_id, group_id, relationship evidence
+  groups.json       one row per corporate group: parent node + international presence (countries, entities, roles, projects)
+  globe-groups.json light index for the Globe: group id, parent name, member points grouped by country (no profiles)
+Deterministic, no network.
+"""
+from __future__ import annotations
+
+import collections
+import json
+import re
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).parent))
+from enrich import display_name  # noqa: E402
+
+DENSE = 8  # more local entities than this per group and country -> one Globe node
+ROLES = ("parent", "operating_subsidiary", "regional_hq", "local_entity", "branch", "independent")
+REGIONAL = re.compile(
+    r"\b(middle east|m\.?e\.?a|emea|apac|asia[- ]pacific|asia|africa|latin america|latam|europe|gulf|regional|oceania|"
+    r"australasia|anz|nordics?|cee|south[- ]?east asia|sea|gcc|mena|americas|international holdings?)\b", re.I)
+
+
+def wd_lei_map(tsv: Path) -> dict[str, str]:
+    out = {}
+    if not tsv.exists():
+        return out
+    for line in tsv.read_text().splitlines()[1:]:
+        a, b = (line.split("\t") + [""])[:2]
+        out.setdefault(b.strip('"'), a.strip("<>").rsplit("/", 1)[-1])
+    return out
+
+
+def role_of(r: dict, children_in_dir: int) -> tuple[str, str]:
+    rel = r.get("relationships") or {}
+    has_parent = bool(r.get("parent") or rel.get("gleif_direct_parent") or rel.get("gleif_ultimate_parent") or rel.get("wikidata_parent"))
+    kids = (rel.get("gleif_children") or {}).get("direct", 0)
+    if r.get("class") == "branch":
+        return "branch", "GLEIF entity category BRANCH"
+    if not has_parent:
+        if children_in_dir or kids >= 1:
+            return "parent", f"no parent on record; {max(kids, children_in_dir)} consolidated subsidiaries"
+        return "independent", "no parent on record"
+    if REGIONAL.search(r["name"]) and (kids >= 1 or children_in_dir):
+        return "regional_hq", "regional name and own subsidiaries"
+    if REGIONAL.search(r["name"]) and re.search(r"\b(dmcc|fze|fzco|difc|adgm|regional|headquarters|hq)\b", r["name"], re.I):
+        return "regional_hq", "regional name registered in a regional-headquarters zone"
+    if kids >= 2 or children_in_dir or (r.get("ids") or {}).get("wikidata") or (r.get("employees") or 0) and int(float(r["employees"])) >= 250:
+        return "operating_subsidiary", "own subsidiaries, Wikidata item or 250+ employees"
+    return "local_entity", "country unit without own subsidiaries"
+
+
+def build(ci: Path, batches: list[Path], out: Path) -> dict:
+    W = ci / "work"
+    parents_meta = json.load(open(W / "gleif-parents.json")) if (W / "gleif-parents.json").exists() else {}
+    l1 = json.load(open(W / "gleif-l1.json"))["entities"] if (W / "gleif-l1.json").exists() else {}
+    lei2q = wd_lei_map(W / "wd-lei.tsv")
+    inv = {x["q"]: x for x in json.load(open(ci / "raw/companies-wd.json"))["companies"]}
+    rows = [r for b in batches for r in json.load(open(b))["companies"]]
+    ids = {r["id"] for r in rows}
+    child_count = collections.Counter()
+    for r in rows:
+        p = (r.get("relationships") or {}).get("gleif_direct_parent")
+        if p and f"lei:{p}" in ids:
+            child_count[f"lei:{p}"] += 1
+
+    def node_for_parent(lei: str) -> dict:
+        q = lei2q.get(lei)
+        meta = parents_meta.get(lei) or {}
+        e = l1.get(lei) or {}
+        name = (inv[q]["n"] if q in inv else None) or display_name(meta.get("name") or e.get("name") or lei)
+        return {"id": f"lei:{lei}", "lei": lei, "name": name, "country": meta.get("country") or (e.get("headquarters") or {}).get("country"),
+                "investedia_id": f"q:{q}" if q in inv else None, "wikidata": q,
+                "hq": ({"lat": inv[q]["la"], "lon": inv[q]["lo"], "city": inv[q].get("city")} if q in inv and inv[q].get("la") is not None else None),
+                "sector": inv[q].get("s") if q in inv else None, "source": "GLEIF Level 1/2 (CC0)" + (" + Investedia profile" if q in inv else "")}
+
+    entities, groups, parent_nodes = [], {}, {}
+    for r in sorted(rows, key=lambda x: x["id"]):
+        rel = r.get("relationships") or {}
+        dp, up = rel.get("gleif_direct_parent"), rel.get("gleif_ultimate_parent") or rel.get("gleif_direct_parent")
+        role, why = role_of(r, child_count[r["id"]])
+        if dp or up:
+            relationship = {"type": "accounting consolidation", "source": "GLEIF Level 2 relationship records (CC0)",
+                            "direct_parent_id": f"lei:{dp}" if dp else None, "ultimate_parent_id": f"lei:{up}" if up else None}
+            for p in {dp, up} - {None}:
+                parent_nodes.setdefault(p, node_for_parent(p))
+        elif rel.get("wikidata_parent"):
+            relationship = {"type": "parent organisation", "source": "Wikidata P749 (CC0)",
+                            "direct_parent_id": f"q:{rel['wikidata_parent']}", "ultimate_parent_id": f"q:{rel['wikidata_parent']}"}
+        else:
+            relationship = None
+        group_id = (relationship or {}).get("ultimate_parent_id") or (r["id"] if role == "parent" else None)
+        hq = r.get("hq") or {}
+        ent = {"id": r["id"], "name": r["name"], "legal_name": r.get("legal_name"), "role": role, "role_reason": why,
+               "iso2": r["iso2"], "country": r.get("country"), "region": r.get("group"),
+               "hq": {k: hq.get(k) for k in ("city", "lat", "lon", "precision", "source")},
+               "registered_office": r.get("registered_office"), "group_id": group_id, "relationship": relationship,
+               "sector": r.get("sector"), "sector_source": r.get("sector_source"),
+               "ids": {"lei": (r.get("ids") or {}).get("lei"), "wikidata": (r.get("ids") or {}).get("wikidata")},
+               "projects": (r.get("links") or {}).get("projects") or [], "tier": r.get("tier"), "batch": r.get("_batch")}
+        entities.append(ent)
+        if group_id:
+            g = groups.setdefault(group_id, {"group_id": group_id, "members": [], "countries": collections.Counter(),
+                                             "roles": collections.Counter(), "projects": []})
+            g["members"].append(r["id"])
+            g["countries"][r["iso2"]] += 1
+            g["roles"][role] += 1
+            g["projects"] += [dict(p, via=r["id"]) for p in ent["projects"]]
+    # dense groups: many single-site local entities of one group in one country (e.g. one company per business centre or land
+    # parcel) stay in the registry but are collapsed into one country node on the Globe
+    by_gc = collections.defaultdict(list)
+    for ent in entities:
+        if ent["group_id"] and ent["role"] == "local_entity":
+            by_gc[(ent["group_id"], ent["iso2"])].append(ent)
+    for (gid, cc), ents in by_gc.items():
+        if len(ents) > DENSE:
+            for ent in ents:
+                ent["globe"] = "collapsed"
+    for ent in entities:
+        ent.setdefault("globe", "point")
+    for gid, g in groups.items():
+        lei = gid.split(":", 1)[1] if gid.startswith("lei:") else None
+        g["parent"] = parent_nodes.get(lei) if lei else {"id": gid, "wikidata": gid.split(":", 1)[1],
+                                                           "investedia_id": gid if gid.split(":", 1)[1] in inv else None,
+                                                           "name": inv.get(gid.split(":", 1)[1], {}).get("n"), "source": "Wikidata P749 (CC0)"}
+        if lei and f"lei:{lei}" in ids:
+            g["parent"] = dict(g["parent"] or {}, in_release=True)
+        g["countries"] = dict(g["countries"].most_common())
+        g["roles"] = dict(g["roles"])
+        g["presence"] = {"countries": len(g["countries"]), "entities": len(g["members"])}
+    out.mkdir(parents=True, exist_ok=True)
+    json.dump({"schema": "investedia.company-registry/v1", "roles": ROLES, "count": len(entities), "entities": entities},
+              open(out / "entities.json", "w"), ensure_ascii=False)
+    gl = sorted(groups.values(), key=lambda g: (-g["presence"]["entities"], g["group_id"]))
+    json.dump({"schema": "investedia.company-groups/v1", "count": len(gl), "groups": gl}, open(out / "groups.json", "w"), ensure_ascii=False)
+    # light Globe index: members as [id, name, role, lat, lon, iso2]; parent shown once per group
+    members = collections.defaultdict(list)
+    for e in entities:
+        if e["group_id"]:
+            members[e["group_id"]].append(e)
+    globe = []
+    for g in gl:
+        ms = members[g["group_id"]]
+        coll = collections.Counter(e["iso2"] for e in ms if e["globe"] == "collapsed")
+        globe.append({"g": g["group_id"], "p": (g["parent"] or {}).get("name"), "pi": (g["parent"] or {}).get("investedia_id"),
+                      "m": [[e["id"], e["name"], e["role"], e["hq"]["lat"], e["hq"]["lon"], e["iso2"]] for e in ms if e["globe"] == "point"],
+                      "c": [[cc, n] for cc, n in sorted(coll.items())]})
+    json.dump({"schema": "investedia.globe-groups/v1", "groups": globe}, open(out / "globe-groups.json", "w"), ensure_ascii=False,
+              separators=(",", ":"))
+    summary = {"entities": len(entities), "roles": dict(collections.Counter(e["role"] for e in entities)), "groups": len(gl),
+               "groups_with_investedia_parent": sum(1 for g in gl if (g["parent"] or {}).get("investedia_id")),
+               "multi_country_groups": sum(1 for g in gl if g["presence"]["countries"] > 1),
+               "entities_with_relationship": sum(1 for e in entities if e["relationship"]),
+               "globe_points": sum(1 for e in entities if e["globe"] == "point"),
+               "collapsed_into_country_nodes": sum(1 for e in entities if e["globe"] == "collapsed")}
+    json.dump(summary, open(out / "summary.json", "w"), indent=1)
+    print(json.dumps(summary))
+    return summary
+
+
+if __name__ == "__main__":
+    a = sys.argv[1:]
+    i = a.index("--out")
+    out = Path(a[i + 1]); del a[i:i + 2]
+    build(Path(a[0]), [Path(x) for x in a[1:]], out)

@@ -6,8 +6,9 @@ Lanes (one per record, first match wins):
   hold-registry      LEI no longer ISSUED, no longer FULLY_CORROBORATED, missing from the fresh Golden Copy, or HQ country changed
   hold-vehicle       a subsidiary (Tier D) whose name marks a holding, financing, leasing or securities vehicle rather than an
                      operating business (e.g. "BSREP III Knight Holdings (DIFC) Limited")
-  owner-subsidiary   other Tier D country units of a foreign group: waits for owner decision 1 (separate / grouped / left out)
-  ready              Tier A/B/C: registry + an independent publishable source; passes every check above
+  hold-parent        a subsidiary whose parent cannot be resolved to a named GLEIF record (no verifiable relationship)
+  ready              Tier A/B/C: registry + an independent publishable source; or Tier D subsidiary with a resolved GLEIF parent
+                     (owner approved group units on 3 Dec 2026; they are published inside their group, not as independents)
 
 Flags (do not change the lane): needs-latin-name, sector-missing, sector-inherited, logo-licence-pending, single-source-hq.
 No network, no AI. Deterministic.
@@ -26,6 +27,7 @@ VEHICLE = re.compile(
     r"real estate holdings?|spv|trustees?|custod\w*)\b|\(difc\)|\b[ivx]{1,4}\b(?= \w)", re.I)
 # Tier B (registry + securities issuance, no Wikidata item): bond-issuing vehicles carry these words; banks/insurers do not count
 ISSUER_VEHICLE = re.compile(r"\b(finance|financing|funding|treasury|capital markets?|securiti[sz]ation|issuer|receivables)\b(?!.*\b(bank|insurance|assurance)\b)", re.I)
+NONLATIN_VEHICLE = re.compile(r"(هولدنج|القابضة|холдинг|финанс|ホールディングス|控股|투자)", re.I)
 LATIN = re.compile(r"^[\u0000-ɏḀ-ỿ -⁯\s]*$")
 
 
@@ -36,7 +38,7 @@ def latin_alternative(entity: dict | None) -> str | None:
     return None
 
 
-def lane(r: dict, e: dict | None) -> tuple[str, str]:
+def lane(r: dict, e: dict | None, known_parents: dict | None = None) -> tuple[str, str]:
     if e is None:
         return "hold-registry", "LEI not in the fresh GLEIF Golden Copy for target countries"
     if e.get("lei_status") != "ISSUED":
@@ -48,9 +50,14 @@ def lane(r: dict, e: dict | None) -> tuple[str, str]:
         return "hold-registry", f"HQ country now {hq_cc}"
     tier = (r.get("tier") or "?")[:1]
     if tier == "D":
-        if VEHICLE.search(r["name"]) or VEHICLE.search(r.get("legal_name") or ""):
+        names = [r["name"], r.get("legal_name") or ""] + list((e or {}).get("other_names") or [])
+        if any(VEHICLE.search(n) or NONLATIN_VEHICLE.search(n) for n in names):
             return "hold-vehicle", "subsidiary named as a holding/financing/securities vehicle"
-        return "owner-subsidiary", "country unit of a foreign or domestic group (owner decision 1)"
+        rel = r.get("relationships") or {}
+        pl = rel.get("gleif_ultimate_parent") or rel.get("gleif_direct_parent") or (r.get("parent") or {}).get("lei")
+        if not pl or (known_parents is not None and pl not in known_parents and not (r.get("parent") or {}).get("name")):
+            return "hold-parent", "parent not resolvable to a named GLEIF record"
+        return "ready", "Tier D: subsidiary with a resolved GLEIF parent"
     if tier == "B" and ISSUER_VEHICLE.search(r["name"]) and not re.search(r"\b(bank|insurance|assurance)\b", r["name"], re.I):
         return "hold-vehicle", "securities issuer named as a financing vehicle, no Wikidata item"
     if tier in "ABC":
@@ -76,8 +83,9 @@ def flags(r: dict, e: dict | None) -> list[str]:
 RESTRICTED = ("Borsa Istanbul", "ASX directory", "Nigerian Exchange", "BRVM", "NSE Kenya", "GSE Ghana")
 
 
-def main(l1_path: Path, out: Path, batches: list[Path], fresh: Path | None = None):
+def main(l1_path: Path, out: Path, batches: list[Path], fresh: Path | None = None, parents: Path | None = None):
     L1 = json.load(open(l1_path))["entities"]
+    KP = json.load(open(parents)) if parents and parents.exists() else None
     FRESH = {r["id"] for r in json.load(open(fresh))["companies"] if r["status"] == "publication_ready"} if fresh else None
     out.mkdir(parents=True, exist_ok=True)
     rows, lanes, fl = [], collections.Counter(), collections.Counter()
@@ -86,7 +94,7 @@ def main(l1_path: Path, out: Path, batches: list[Path], fresh: Path | None = Non
         for r in json.load(open(b))["companies"]:
             lei = r["ids"]["lei"]
             e = L1.get(lei)
-            ln, why = lane(r, e)
+            ln, why = lane(r, e, KP)
             fg = flags(r, e)
             if FRESH is not None and r["id"] not in FRESH and ln != "hold-registry":
                 if any((x.get("source") or "").startswith(RESTRICTED) for x in r.get("internal_evidence") or []):
@@ -120,4 +128,7 @@ if __name__ == "__main__":
     fresh = None
     if "--fresh" in args:
         i = args.index("--fresh"); fresh = Path(args[i + 1]); del args[i:i + 2]
-    main(Path(args[0]), Path(args[1]), [Path(x) for x in args[2:]], fresh)
+    parents = None
+    if "--parents" in args:
+        i = args.index("--parents"); parents = Path(args[i + 1]); del args[i:i + 2]
+    main(Path(args[0]), Path(args[1]), [Path(x) for x in args[2:]], fresh, parents)

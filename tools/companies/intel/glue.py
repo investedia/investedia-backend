@@ -135,7 +135,7 @@ def extra(work: Path, batch: int = 50):
     json.dump(out, open(path, "w"), ensure_ascii=False)
 
 
-def extra_sparql(work: Path, batch: int = 200):
+def extra_sparql(work: Path, batch: int = 400, pause: float = 65.0):
     path = work / "wd-release-extra.json"
     out = json.load(open(path)) if path.exists() else {}
     qids = sorted({q for v in json.load(open(work / "wd-lei-match.json")).values() for q in v} - set(out))
@@ -153,7 +153,7 @@ def extra_sparql(work: Path, batch: int = 200):
                 d["owned_by"].append(qid(b["owner"]["value"]))
         json.dump(out, open(path, "w"), ensure_ascii=False)
         print(f"  extra {min(i + batch, len(qids))}/{len(qids)}", flush=True)
-        time.sleep(PAUSE)
+        time.sleep(pause)
 
 
 def types(work: Path, batch: int = 50):
@@ -198,4 +198,4 @@ if __name__ == "__main__":
     if cmd == "parents":
         parents(Path(sys.argv[2]), Path(sys.argv[3]))
     else:
-        {"match": match, "extra": extra, "types": types, "noisin": noisin}[cmd](Path(sys.argv[2]))
+        {"match": match, "extra": extra, "extra_sparql": extra_sparql, "types": types, "noisin": noisin}[cmd](Path(sys.argv[2]))
