@@ -32,7 +32,7 @@ from pathlib import Path
 from historical_v3_common import MONTHS, numbers_in, read_jsonl, render_deterministic, to_article, write_jsonl
 
 ROOT = Path(__file__).resolve().parents[1]
-PROMPT_VERSION = "historical-v3.2"
+PROMPT_VERSION = "historical-v3.3"
 MIN_WORDS, MAX_WORDS = 110, 380
 MIN_FACT_SHARE = 0.7
 BANNED = re.compile(
@@ -46,7 +46,8 @@ SENTENCE_WORDS = {"the", "this", "that", "it", "in", "at", "by", "on", "for", "o
                   "during", "across", "a", "an", "with", "from", "while", "since", "its", "their", "both",
                   "by", "these", "those", "there", "as", "between", "within", "of", "to", "compared", "under",
                   "when", "then", "such", "each", "according", "data", "figures", "meanwhile", "however",
-                  "also", "one", "two", "first", "second", "elsewhere", "overall", "taken", "together"}
+                  "also", "one", "two", "first", "second", "elsewhere", "overall", "taken", "together",
+                  "throughout", "later", "earlier", "comparing", "prior"}
 NUMBER_WORDS = re.compile(r"\b(?:three|four|five|six|seven|eight|nine|ten|eleven|twelve|dozen|"
                           r"twenty|thirty|forty|fifty|hundred|thousand|million|billion|trillion|half|"
                           r"double[ds]?|tripl\w*|quarter)\b", re.IGNORECASE)
@@ -54,10 +55,14 @@ NUMBER_WORDS = re.compile(r"\b(?:three|four|five|six|seven|eight|nine|ten|eleven
 INSTRUCTIONS = """You write for Investedia, a financial newsroom (Reuters/Bloomberg register).
 Write one historical article using ONLY the numbered facts below. Rules:
 - Return JSON only, matching the schema. 3 to 5 paragraphs, 130 to 330 words in total.
+- Write AT LEAST {first} separate paragraphs (never fewer): give each group of related facts its own
+  paragraph instead of joining them into one long paragraph.
 - Each paragraph lists in "facts" the IDs of every fact it uses. Paragraph 1 must use F1.
+  Never write fact IDs (F1, F2...) or the word "Facts" in the article text.
 - Use at least 70% of the facts. Lead with what happened, then the context.
 - Copy every number, date, month and name exactly as written in the facts. Do not round,
   convert, add, subtract or compute anything new. Do not add facts, names, places or dates.
+  Name an organisation or source (for example the World Bank) only if that exact name is in the facts.
 - Do not explain causes or motives, speculate, predict, or give investment views.
   Avoid words such as because, due to, amid, likely, expected, analysts, soared, plunged.
 - Keep source attributions (for example "World Bank data show") where the facts have them.
@@ -84,7 +89,7 @@ def prompt_for(rec):
     low, high = word_bounds(rec)
     first, last = paragraph_bounds(rec)
     return INSTRUCTIONS.replace("3 to 5 paragraphs, 130 to 330 words in total.",
-                                f"{first} to {last} paragraphs, {low} to {high} words in total; do not pad.").format(date=rec["date"], precision=rec["date_precision"], country=rec["location"]["country"],
+                                f"{first} to {last} paragraphs, {low} to {high} words in total; do not pad.").replace("{first}", str(first)).format(date=rec["date"], precision=rec["date_precision"], country=rec["location"]["country"],
                                theme=rec["theme"], facts=facts)
 
 
