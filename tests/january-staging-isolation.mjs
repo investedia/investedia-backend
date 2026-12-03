@@ -42,6 +42,10 @@ const anonymous = await request('/rest/v1/saved_articles?select=article_id', nul
 assert.ok([401, 403].includes(anonymous.status));
 const article = 'staging-fixture-' + crypto.randomUUID();
 const query = '/rest/v1/saved_articles?article_id=eq.' + article;
+const deniedQuery = '/rest/v1/saved_articles?article_id=eq.' + article + '-denied';
+const watchQuery = '/rest/v1/watchlists?user_id=eq.' + a.id;
+assert.deepEqual((await request(watchQuery, a.token)).data, [], 'Use a fresh synthetic account A');
+let watchCreated = false;
 try {
   const own = await request('/rest/v1/saved_articles', a.token, {
     method: 'POST', body: JSON.stringify({ user_id: a.id, article_id: article })
@@ -53,12 +57,19 @@ try {
     method: 'POST', body: JSON.stringify({ user_id: a.id, article_id: article + '-denied' })
   });
   assert.equal(cross.status, 403);
-  const visible = await request('/rest/v1/watchlists?user_id=eq.' + a.id, b.token);
+  const watch = await request('/rest/v1/watchlists', a.token, {
+    method: 'POST', body: JSON.stringify({ user_id: a.id, items: { a: [], c: [] } })
+  });
+  watchCreated = watch.status === 201;
+  assert.ok(watchCreated);
+  assert.equal((await request(watchQuery, a.token)).data.length, 1);
+  const visible = await request(watchQuery, b.token);
   assert.equal(visible.status, 200);
   assert.deepEqual(visible.data, []);
   assert.deepEqual((await request('/rest/v1/member_plans?user_id=eq.' + a.id, b.token)).data, []);
   console.log('Anonymous denial, own save/read and cross-account isolation passed.');
 } finally {
-  const cleanup = await request(query, a.token, { method: 'DELETE' });
-  assert.equal(cleanup.status, 204, 'Clean up the unique staged fixture with account A');
+  const paths = [query, deniedQuery, ...(watchCreated ? [watchQuery] : [])];
+  const cleanup = await Promise.all(paths.map(path => request(path, a.token, { method: 'DELETE' })));
+  assert.ok(cleanup.every(result => result.status === 204), 'Clean up synthetic fixtures with account A');
 }
