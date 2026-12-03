@@ -126,11 +126,7 @@ def equity_kind(ret):
 
 
 def cap_kind(cap, before, ret=None):
-    # Market capitalisation / GDP has series breaks: require a base of 10% of GDP, a move of at most
-    # 100 points, and the same direction as that year's stock market return when one is published.
-    if cap is None or before is None or max(cap, before) < 20 or before < 10 or abs(cap - before) > 100:
-        return None
-    if ret is not None and (cap - before) * ret <= 0:
+    if cap is None or before is None or max(cap, before) < 20:
         return None
     return "up" if cap - before >= 25 else "down" if cap - before <= -25 else None
 
@@ -144,8 +140,14 @@ def crisis_onset(now, before):
 
 
 def credit_boom(credit, before):
-    # a jump of more than 50 points or a doubling in one year is a series break (e.g. Denmark 2000), not a boom
-    return credit is not None and before is not None and 10 <= credit - before <= 50 and credit <= 2 * before
+    return credit is not None and before is not None and credit - before >= 10
+
+
+FLAGS = {}  # event_id -> reasons: unusual moves sent to editorial review instead of being dropped
+
+
+def flag(event_id, reason):
+    FLAGS.setdefault(event_id, []).append(reason)
 
 
 def real_rate_kind(rate):
@@ -156,13 +158,11 @@ def real_rate_kind(rate):
 
 def debt_jump(debt, before):
     change = pct_change(debt, before)
-    # more than +50% in one year in debt stocks is usually a reporting change, not new borrowing
-    return change is not None and 25 <= change <= 50 and debt - before >= 2 * BN
+    return change is not None and change >= 25 and debt - before >= 2 * BN
 
 
 def service_burden(ratio, before):
-    # a published prior year of at least 5% and no more than a tripling: tiny bases are arrears clearances
-    return ratio is not None and before is not None and ratio >= 30 and 5 <= before < 30 and ratio <= 3 * before
+    return ratio is not None and ratio >= 30 and (before is None or before < 30)
 
 
 def pick(options, iso2, year):
@@ -183,7 +183,7 @@ def build_country(wdi, info, start, end):
         kind = equity_kind(ret)
         cap_now, cap_prev = g(CAP, year), g(CAP, year - 1)
         if kind and cap_now is not None and cap_prev is not None and (cap_now - cap_prev) * ret < 0:
-            kind = None  # return and market value move in opposite directions: misaligned series
+            flag(f"wdi-equity-market-move-{iso2}-{year}", "return and market capitalisation move in opposite directions")
         if kind:
             lead = f"World Bank data show that {pos} stock market return was {ret:+.1f}% in {year}."
             heads = ([f"{pos} stock market returns {ret:.1f}% in {year}", f"Stocks in {the} gain {ret:.0f}% in {year}"]
@@ -200,6 +200,12 @@ def build_country(wdi, info, start, end):
 
         cap, before = g(CAP, year), g(CAP, year - 1)
         kind = cap_kind(cap, before, g(RET, year))
+        if kind:
+            eid = f"wdi-market-cap-shift-{iso2}-{year}"
+            if before < 10 or abs(cap - before) > 100:
+                flag(eid, "move of more than 100 points of GDP or from a base under 10%")
+            if g(RET, year) is not None and (cap - before) * g(RET, year) <= 0:
+                flag(eid, "direction differs from that year's stock market return")
         if kind:
             verb = "rose" if kind == "up" else "fell"
             lead = (f"World Bank data show that {pos} stock market capitalisation {verb} from {before:.1f}% of GDP "
@@ -245,6 +251,8 @@ def build_country(wdi, info, start, end):
 
         credit, before = g(CREDIT, year), g(CREDIT, year - 1)
         if credit_boom(credit, before):
+            if credit - before > 50 or credit > 2 * before:
+                flag(f"wdi-credit-boom-{iso2}-{year}", "rise of more than 50 points of GDP or a doubling in one year")
             lead = (f"World Bank data show that domestic credit to the private sector in {the} rose from "
                     f"{before:.1f}% of GDP in {year - 1} to {credit:.1f}% in {year}, a rise of "
                     f"{credit - before:.1f} percentage points.")
@@ -277,6 +285,8 @@ def build_country(wdi, info, start, end):
         debt, before = g(EXT, year), g(EXT, year - 1)
         if debt_jump(debt, before):
             change = pct_change(debt, before)
+            if change > 50:
+                flag(f"wdi-external-debt-jump-{iso2}-{year}", "external debt stocks up more than 50% in one year")
             lead = (f"World Bank International Debt Statistics show that {pos} external debt stocks rose "
                     f"{change:.0f}% in {year}, from {money(before)} at the end of {year - 1} to {money(debt)}.")
             heads = [f"{pos} external debt rises {change:.0f}% to {money(debt)} in {year}",
@@ -291,6 +301,8 @@ def build_country(wdi, info, start, end):
 
         ratio, before = g(DSX, year), g(DSX, year - 1)
         if service_burden(ratio, before):
+            if before is None or before < 5 or ratio > 3 * before:
+                flag(f"wdi-debt-service-burden-{iso2}-{year}", "no prior year, prior year under 5%, or more than a tripling")
             lead = (f"World Bank International Debt Statistics show that {pos} total external debt service was "
                     f"equal to {ratio:.1f}% of exports of goods, services and primary income in {year}.")
             heads = [f"{pos} debt service takes {ratio:.0f}% of export earnings in {year}",
@@ -328,6 +340,8 @@ def build_country(wdi, info, start, end):
                          dedupe_terms=[name, family.split("-")[0]], confidence="high", importance=imp)
             rec["dedup_keys"] = [f"{family}|{iso2}|{year}"]
             rec["related_keys"] = []
+            if rec["event_id"] in FLAGS:
+                rec["review_flags"] = FLAGS[rec["event_id"]]
             out.append(rec)
     return out
 

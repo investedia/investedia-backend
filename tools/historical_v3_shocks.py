@@ -23,6 +23,7 @@ record (``wdi-stress-<ISO2>-YYYY`` in the pool) are skipped; otherwise the stres
 from __future__ import annotations
 
 import argparse
+import re
 import json
 from pathlib import Path
 
@@ -132,8 +133,8 @@ def remittance_kind(share, share_before, usd, usd_before):
     if share is not None and share_before is not None and share >= 10 and abs(share - share_before) >= 3:
         return "share-up" if share > share_before else "share-down"
     change = pct_change(usd, usd_before)
-    # a base under US$250m or a more-than-fourfold jump points to a series break, not an event
-    if change is not None and abs(usd - usd_before) >= BN and usd_before >= BN / 4 and change <= 300:
+    # a base under US$250m is too small to support a percentage headline (series break or coverage change)
+    if change is not None and abs(usd - usd_before) >= BN and usd_before >= BN / 4:
         if change >= 25:
             return "usd-up"
         if change <= -25:
@@ -349,6 +350,10 @@ def build_country(wdi, info, start, end, stress=None):
                          dedupe_terms=[name, family.split("-")[0]], confidence="high", importance=imp)
             rec["dedup_keys"] = [f"{family}|{iso2}|{year}"]
             rec["related_keys"] = []
+            if family == "remittance-shift" and "% in" in rec["facts"][0]["text"]:
+                m = re.search(r"(\d[\d,]*)%", rec["facts"][0]["text"])
+                if m and int(m.group(1).replace(",", "")) > 300:
+                    rec["review_flags"] = ["remittances more than quadrupled in one year"]
             out.append(rec)
     return out
 

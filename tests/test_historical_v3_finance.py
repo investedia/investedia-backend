@@ -22,7 +22,7 @@ def test_bank_and_rate_thresholds():
 
 def test_debt_rules_money_and_ids_parse():
     assert debt_jump(10e9, 8e9) and not debt_jump(2.5e9, 1.9e9) and not debt_jump(10e9, 9e9)
-    assert service_burden(31, 25) and not service_burden(35, 32) and not service_burden(30, None) and not service_burden(114, 0.4)
+    assert service_burden(31, 25) and not service_burden(35, 32) and service_burden(30, None)
     assert money(2.345e9) == "US$2.3 billion" and money(-6.4e8) == "US$640 million"
     payload = {"source": {"data": [
         {"variable": [{"concept": "Country", "id": "PAK"}, {"concept": "Time", "id": "YR2017"}], "value": 5.0},

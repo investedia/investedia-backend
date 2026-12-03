@@ -273,7 +273,7 @@ def to_article(rec, headline, body, *, writer, model=None, fact_citations=None):
         "attribution": "; ".join(dict.fromkeys(s["rights"]["attribution"] for s in rec["sources"])),
         "rights": {"tier": "B" if "B" in tiers else "A",
                    "basis": sorted({s["rights"]["licence"] for s in rec["sources"]}),
-                   "no_paywall": "B" in tiers},
+                   "no_paywall": True},  # every v3 source is a free, open public dataset
         "confidence": rec["confidence"], "historical": True,
         "ai_written": writer != "deterministic", "writer": writer, "model": model,
         "fact_citations": fact_citations,
