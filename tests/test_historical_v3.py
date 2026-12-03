@@ -7,6 +7,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 from historical_v3_common import fact, numbers_in, record, render_deterministic, source  # noqa: E402
 from historical_v3_generate import check_draft, prompt_for, response_format, run_batch  # noqa: E402
 from historical_v3_bis import changes, parse_switch_dates, policy_from  # noqa: E402
+from historical_v3_shocks import (debt_jump, export_kind, fdi_kind, growth_kind, money,  # noqa: E402
+                                  remittance_kind, reserves_kind, tourism_kind)
 from decimal import Decimal  # noqa: E402
 from datetime import date  # noqa: E402
 
@@ -138,6 +140,40 @@ class HistoricalV3Tests(unittest.TestCase):
         self.assertIn(date(2013, 9, 13), parse_switch_dates("From 13 Sept 2013 onwards: official key rate"))
         self.assertEqual(policy_from("This rate can be considered the official policy rate as from 20 May 2010."),
                          date(2010, 5, 20))
+
+    def test_shock_money_format(self):
+        self.assertEqual(money(12_345_000_000), "US$12.3 billion")
+        self.assertEqual(money(-2_060_000_000), "US$2.1 billion")
+        self.assertEqual(money(640_000_000), "US$640 million")
+
+    def test_shock_thresholds(self):
+        self.assertEqual(export_kind(-15.0), "fall")
+        self.assertEqual(export_kind(25.0), "surge")
+        self.assertIsNone(export_kind(-14.9))
+        self.assertIsNone(export_kind(None))
+        self.assertTrue(debt_jump(65.0, 50.0))
+        self.assertFalse(debt_jump(64.9, 50.0))
+        self.assertEqual(tourism_kind(2.6e9, 2e9), "rise")
+        self.assertIsNone(tourism_kind(1.3e8, 1e8))  # below US$500m change
+
+    def test_shock_fdi_and_reserves(self):
+        prior = [1e9, 2e9, 1.5e9, 3e9, 2e9, 2.5e9, 2e9, 1e9, 2e9, 2.8e9]
+        self.assertEqual(fdi_kind(3.7e9, prior), "high")
+        self.assertIsNone(fdi_kind(3.5e9, prior))  # under 20% above prior high
+        self.assertEqual(fdi_kind(-1.2e9, prior), "negative")
+        self.assertIsNone(fdi_kind(-0.5e9, prior))
+        self.assertEqual(reserves_kind(7e9, 10e9, [10e9]), "fall")
+        self.assertEqual(reserves_kind(13e9, 10e9, [10e9, 9e9]), "record")
+        self.assertIsNone(reserves_kind(13e9, 10e9, [14e9]))
+
+    def test_shock_growth_and_remittances(self):
+        self.assertEqual(growth_kind(12.0, 3.0), "boom")
+        self.assertEqual(growth_kind(12.0, -6.0), "rebound")
+        self.assertIsNone(growth_kind(9.9, 3.0))
+        self.assertEqual(remittance_kind(14.0, 10.5, None, None), "share-up")
+        self.assertIsNone(remittance_kind(9.0, 5.0, None, None))
+        self.assertEqual(remittance_kind(None, None, 3.5e9, 2.5e9), "usd-up")
+        self.assertIsNone(remittance_kind(None, None, 1.3e9, 1e9))  # change below US$1bn
 
 
 if __name__ == "__main__":
