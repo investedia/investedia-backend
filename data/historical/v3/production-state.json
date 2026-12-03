@@ -387,17 +387,18 @@
   "v3-batch-0017": {
    "articles": 100,
    "counts": {
-    "deterministic": 100
+    "claude_accepted": 100
    },
-   "editorial_review": null,
-   "fallback_reasons": {
-    "no_draft": 100
+   "editorial_review": {
+    "rejected": 0,
+    "reviewed": 100
    },
-   "ingested_at": "2026-12-03T12:38:21Z",
+   "fallback_reasons": {},
+   "ingested_at": "2026-12-03T12:50:28Z",
    "screen": {
-    "at": "2026-12-03T12:38:21Z",
+    "at": "2026-12-03T12:50:28Z",
     "duplicates": [],
-    "epoch": 1796301501.7771256,
+    "epoch": 1796302228.873841,
     "records": 100,
     "registry_rows": 15708,
     "related_links": 57
@@ -406,17 +407,22 @@
   "v3-batch-0018": {
    "articles": 100,
    "counts": {
-    "deterministic": 100
+    "claude_accepted": 99,
+    "deterministic": 1,
+    "review_rejected": 1
    },
-   "editorial_review": null,
+   "editorial_review": {
+    "rejected": 1,
+    "reviewed": 100
+   },
    "fallback_reasons": {
-    "no_draft": 100
+    "editorial_review": 1
    },
-   "ingested_at": "2026-12-03T12:38:23Z",
+   "ingested_at": "2026-12-03T12:50:30Z",
    "screen": {
-    "at": "2026-12-03T12:38:23Z",
+    "at": "2026-12-03T12:50:30Z",
     "duplicates": [],
-    "epoch": 1796301503.8464417,
+    "epoch": 1796302230.5876133,
     "records": 100,
     "registry_rows": 15708,
     "related_links": 46
@@ -425,17 +431,22 @@
   "v3-batch-0019": {
    "articles": 55,
    "counts": {
-    "deterministic": 55
+    "claude_accepted": 51,
+    "deterministic": 4,
+    "review_rejected": 4
    },
-   "editorial_review": null,
+   "editorial_review": {
+    "rejected": 4,
+    "reviewed": 55
+   },
    "fallback_reasons": {
-    "no_draft": 55
+    "editorial_review": 4
    },
-   "ingested_at": "2026-12-03T12:38:25Z",
+   "ingested_at": "2026-12-03T12:50:32Z",
    "screen": {
-    "at": "2026-12-03T12:38:25Z",
+    "at": "2026-12-03T12:50:32Z",
     "duplicates": [],
-    "epoch": 1796301505.577714,
+    "epoch": 1796302232.1781476,
     "records": 55,
     "registry_rows": 15708,
     "related_links": 46
