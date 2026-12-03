@@ -283,9 +283,14 @@ def to_article(rec, headline, body, *, writer, model=None, fact_citations=None):
 
 
 # ---------------------------------------------------------------- io
-def write_jsonl(path, rows):
+def write_jsonl(path, rows, *, deterministic=False):
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
+    if deterministic and path.suffix == ".gz":
+        with path.open("wb") as raw, gzip.GzipFile(filename="", fileobj=raw, mode="wb", mtime=0) as compressed:
+            for row in rows:
+                compressed.write((json.dumps(row, ensure_ascii=False, sort_keys=True) + "\n").encode("utf-8"))
+        return
     opener = gzip.open if path.suffix == ".gz" else open
     with opener(path, "wt", encoding="utf-8") as handle:
         for row in rows:

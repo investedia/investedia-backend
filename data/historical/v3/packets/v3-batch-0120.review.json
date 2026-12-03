@@ -1,6 +1,6 @@
 {
  "packet": "v3-batch-0120.jsonl.gz",
- "packet_sha256": "6cd4f445e48f1e69d9963bb42aadd1d7614d19862018a2ad998c83bad0904a4e",
+ "packet_sha256": "c98d6b527b2a6c239442112e700024aabfa7cead9cd3cdf31cf5beb08175638a",
  "records": 99,
  "prompt_version": "historical-v3.3",
  "event_ids": [
@@ -105,12 +105,12 @@
   "wdi-fiscal-size-shift-NR-2018"
  ],
  "themes": {
-  "markets": 51,
+  "markets": 50,
   "economic-crisis": 41,
   "commodities": 8
  },
  "regions": {
-  "latam": 17,
+  "latam": 16,
   "me": 14,
   "oc": 13,
   "af": 24,
@@ -122,7 +122,7 @@
   "2002": 12,
   "2003": 2,
   "2004": 4,
-  "2005": 7,
+  "2005": 6,
   "2006": 7,
   "2007": 7,
   "2008": 1,
@@ -138,20 +138,20 @@
   "2021": 2,
   "2022": 1
  },
- "countries": 68,
+ "countries": 67,
  "all_eligible_after_dedupe": true,
  "review": "Production packet: eligible after deduplication; machine checks plus editorial sample.",
  "estimate": {
   "records": 99,
-  "expected_input_tokens": 57934,
+  "expected_input_tokens": 57904,
   "expected_output_tokens": 41580,
   "gpt-4.1-nano": {
-   "expected_usd": 0.022425,
-   "ceiling_microusd": 58830
+   "expected_usd": 0.022422,
+   "ceiling_microusd": 58818
   },
   "gpt-4.1-mini": {
-   "expected_usd": 0.089702,
-   "ceiling_microusd": 235317
+   "expected_usd": 0.08969,
+   "ceiling_microusd": 235271
   }
  }
 }

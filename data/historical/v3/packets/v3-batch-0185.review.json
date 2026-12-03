@@ -1,0 +1,71 @@
+{
+ "packet": "v3-batch-0185.jsonl.gz",
+ "packet_sha256": "73df534a493db1b83e2a52d06ad2e959c341f2e983ae2e3f8b9f3750114caaec",
+ "records": 37,
+ "prompt_version": "historical-v3.3",
+ "event_ids": [
+  "wdi-agriculture-growth-ZW-2024",
+  "bis-bilateral-fx-TZ-2024-12",
+  "wdi-savings-share-SL-2024",
+  "wdi-investment-share-ZM-2024",
+  "wdi-nominal-gdp-DZ-2024",
+  "wdi-nominal-income-CV-2024",
+  "wdi-nominal-gdp-UG-2024",
+  "bis-bilateral-fx-SS-2025-01",
+  "bis-bilateral-fx-LY-2025-04",
+  "bis-bilateral-fx-ST-2025-04",
+  "bis-bilateral-fx-GH-2025-04",
+  "bis-effective-fx-ZA-2025-04",
+  "bis-bilateral-fx-ZM-2025-06",
+  "bis-bilateral-fx-GH-2025-08",
+  "bis-bilateral-fx-CD-2025-09",
+  "bis-bilateral-fx-ZM-2025-10",
+  "wdi-investment-share-GQ-2025",
+  "wdi-investment-share-NA-2025",
+  "wdi-agriculture-growth-ZM-2025",
+  "wdi-nominal-gdp-SZ-2025",
+  "wdi-agriculture-growth-ZW-2025",
+  "wdi-nominal-gdp-GH-2025",
+  "wdi-investment-share-GA-2025",
+  "wdi-investment-share-GM-2025",
+  "wdi-services-growth-TG-2025",
+  "wdi-nominal-income-GH-2025",
+  "wdi-nominal-gdp-LR-2025",
+  "wdi-investment-share-CF-2025",
+  "wdi-nominal-gdp-BF-2025",
+  "wdi-nominal-income-BF-2025",
+  "wdi-nominal-income-GW-2025",
+  "wdi-investment-share-SN-2025",
+  "wdi-agriculture-growth-ZA-2025",
+  "wdi-investment-share-TN-2025",
+  "wdi-export-share-GA-2025",
+  "wdi-investment-share-BW-2025",
+  "bis-bilateral-fx-GH-2025-12"
+ ],
+ "themes": {
+  "markets": 37
+ },
+ "regions": {
+  "af": 37
+ },
+ "years": {
+  "2024": 7,
+  "2025": 30
+ },
+ "countries": 26,
+ "all_eligible_after_dedupe": true,
+ "review": "Expansion evidence passed deterministic deduplication. Staged for review.",
+ "estimate": {
+  "records": 37,
+  "expected_input_tokens": 20619,
+  "expected_output_tokens": 15540,
+  "gpt-4.1-nano": {
+   "expected_usd": 0.008278,
+   "ceiling_microusd": 21574
+  },
+  "gpt-4.1-mini": {
+   "expected_usd": 0.033112,
+   "ceiling_microusd": 86295
+  }
+ }
+}

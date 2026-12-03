@@ -16,7 +16,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
-from collections import Counter, defaultdict
+from collections import Counter, defaultdict, deque
 from decimal import ROUND_UP, Decimal
 from pathlib import Path
 
@@ -44,7 +44,7 @@ def eligible():
 
 def interleave(rows):
     """Round-robin over (theme priority, region) buckets, oldest first inside a bucket."""
-    buckets = defaultdict(list)
+    buckets = defaultdict(deque)
     for r in sorted(rows, key=lambda r: (r["date"], r["id"])):
         buckets[(PRIORITY.index(r["theme"]), r["location"]["region"])].append(r)
     order = sorted(buckets)
@@ -52,13 +52,13 @@ def interleave(rows):
     while any(buckets.values()):
         for key in order:
             if buckets[key]:
-                out.append(buckets[key].pop(0))
+                out.append(buckets[key].popleft())
     return out
 
 
 def stratified(rows, size):
     """Spread a small sample over theme x region x period, deterministic."""
-    buckets = defaultdict(list)
+    buckets = defaultdict(deque)
     for r in sorted(rows, key=lambda r: hashlib.sha1(r["event_id"].encode()).hexdigest()):
         period = "2000-04" if r["date"] < "2005" else "2005-09" if r["date"] < "2010" else "2010-15" \
             if r["date"] < "2016" else "2016-25"
@@ -67,13 +67,13 @@ def stratified(rows, size):
     while len(out) < size and any(buckets.values()):
         for key in keys:
             if buckets[key] and len(out) < size:
-                out.append(buckets[key].pop(0))
+                out.append(buckets[key].popleft())
     return out
 
 
-def write_packet(name, rows, note):
-    path = V3 / "packets" / f"{name}.jsonl.gz"
-    write_jsonl(path, rows)
+def write_packet(name, rows, note, *, directory=V3 / "packets"):
+    path = directory / f"{name}.jsonl.gz"
+    write_jsonl(path, rows, deterministic=True)
     manifest = {"packet": path.name, "packet_sha256": sha256(path), "records": len(rows),
                 "prompt_version": PROMPT_VERSION, "event_ids": [r["event_id"] for r in rows],
                 "themes": dict(Counter(r["theme"] for r in rows)),
@@ -82,8 +82,8 @@ def write_packet(name, rows, note):
                 "countries": len({c for r in rows for c in r["countries"]}),
                 "all_eligible_after_dedupe": all(r["status"] == "eligible" for r in rows),
                 "review": note, "estimate": estimate(rows)}
-    review = V3 / "packets" / f"{name}.review.json"
-    review.write_text(json.dumps(manifest, indent=1) + "\n")
+    review = directory / f"{name}.review.json"
+    review.write_text(json.dumps(manifest, indent=1) + "\n", encoding="utf-8", newline="\n")
     return path, review
 
 
@@ -91,9 +91,13 @@ def micro(value):
     return int((value * 1_000_000).to_integral_value(rounding=ROUND_UP))
 
 
+def packet_prompt_bytes(row):
+    return len(prompt_for(row).encode()) + len(json.dumps(response_format(row)).encode()) + 64
+
+
 def estimate(rows):
     """Expected (chars/4) and ledger-style worst case (bytes as tokens) per model."""
-    prompt_bytes = [len(prompt_for(r).encode()) + len(json.dumps(response_format(r)).encode()) + 64 for r in rows]
+    prompt_bytes = [packet_prompt_bytes(row) for row in rows]
     expected_in = sum(b // 4 for b in prompt_bytes)
     worst_in = sum(prompt_bytes)
     result = {"records": len(rows), "expected_input_tokens": expected_in,

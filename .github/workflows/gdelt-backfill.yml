@@ -345,8 +345,19 @@ jobs:
           # Gates: confirmed usage, no early stop, at least 60% of drafts pass the machine checks.
           jq -e '.usage_confirmed == true and (.stop | length) == 0 and .acceptance_rate >= 0.6' "$report" >/dev/null \
             || { echo "Gates not met: chain stops here for review."; exit 0; }
-          number="${PACKET#v3-batch-}"; next="$(printf 'v3-batch-%04d' $((10#$number + 1)))"
-          [[ -f "data/historical/v3/packets/$next.review.json" ]] || { echo "No further packet."; exit 0; }
+          number="${PACKET#v3-batch-}"
+          while true; do
+            number="$(printf '%04d' $((10#$number + 1)))"
+            [[ "$number" =~ ^[0-9]{4}$ ]] || { echo "No further packet."; exit 0; }
+            next="v3-batch-$number"
+            review="data/historical/v3/packets/$next.review.json"
+            [[ -f "$review" ]] || { echo "No further packet."; exit 0; }
+            jq -e '.records == 0 and .event_ids == []' "$review" >/dev/null || break
+            packet="data/historical/v3/packets/$next.jsonl.gz"
+            [[ "$(sha256sum "$packet" | cut -d ' ' -f1)" == "$(jq -er .packet_sha256 "$review")" ]]
+            [[ "$(gzip -cd "$packet" | wc -c)" -eq 0 ]]
+            echo "Skipping verified empty packet $next."
+          done
           gh workflow run gdelt-backfill.yml -R "$GITHUB_REPOSITORY" --ref "$GITHUB_REF_NAME" -f confirm=V3_AUTO -F dry_run=true \
             -f writer=azure-openai -f azure_model="$MODEL" -f azure_deployment="$MODEL" -f max_usd="$MAX_USD" -f packet="$next" -F chain=true
           echo "Started $next" | tee -a "$GITHUB_STEP_SUMMARY"

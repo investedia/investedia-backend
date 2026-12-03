@@ -1,6 +1,6 @@
 {
  "packet": "v3-batch-0121.jsonl.gz",
- "packet_sha256": "01d0fc1d6b355845bb16a8be7fc1e7279526d5b8f5da5b3d7aeb25ab59c45b3f",
+ "packet_sha256": "daa81f04991a0c976e238b9ad562892ffa4787f5add8eed9174d4df6ed25dd9d",
  "records": 99,
  "prompt_version": "historical-v3.3",
  "event_ids": [
@@ -107,19 +107,19 @@
  "themes": {
   "economic-crisis": 38,
   "commodities": 9,
-  "markets": 53
+  "markets": 52
  },
  "regions": {
   "af": 28,
   "asia": 18,
-  "eu": 19,
+  "eu": 18,
   "latam": 18,
   "me": 9,
   "oc": 8
  },
  "years": {
   "2002": 4,
-  "2003": 7,
+  "2003": 6,
   "2004": 5,
   "2005": 2,
   "2006": 6,
@@ -139,20 +139,20 @@
   "2023": 3,
   "2024": 2
  },
- "countries": 71,
+ "countries": 70,
  "all_eligible_after_dedupe": true,
  "review": "Production packet: eligible after deduplication; machine checks plus editorial sample.",
  "estimate": {
   "records": 99,
-  "expected_input_tokens": 57901,
+  "expected_input_tokens": 57894,
   "expected_output_tokens": 41580,
   "gpt-4.1-nano": {
-   "expected_usd": 0.022422,
-   "ceiling_microusd": 58816
+   "expected_usd": 0.022421,
+   "ceiling_microusd": 58814
   },
   "gpt-4.1-mini": {
-   "expected_usd": 0.089688,
-   "ceiling_microusd": 235264
+   "expected_usd": 0.089686,
+   "ceiling_microusd": 235255
   }
  }
 }
