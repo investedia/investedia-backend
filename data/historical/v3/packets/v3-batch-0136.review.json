@@ -1,0 +1,71 @@
+{
+ "packet": "v3-batch-0136.jsonl.gz",
+ "packet_sha256": "3a9cf5886bbe0226e08d491a7994fa2141348a0449a274101d396c57ea66fe4f",
+ "records": 34,
+ "prompt_version": "historical-v3.3",
+ "event_ids": [
+  "wdi-exports-value-CD-2021",
+  "wdi-exports-value-ZA-2021",
+  "wdi-investment-swing-GN-2021",
+  "wdi-exports-value-GA-2021",
+  "wdi-exports-value-CG-2021",
+  "wdi-savings-swing-LY-2021",
+  "wdi-investment-swing-CD-2021",
+  "wdi-gdp-milestone-ET-2021",
+  "wdi-exports-value-DZ-2021",
+  "wdi-exports-value-ZM-2021",
+  "wdi-savings-swing-CD-2021",
+  "wdi-savings-swing-BF-2022",
+  "wdi-investment-swing-SN-2022",
+  "wdi-savings-swing-ST-2022",
+  "wdi-exports-value-DZ-2022",
+  "wdi-investment-swing-NA-2023",
+  "wdi-savings-swing-DJ-2023",
+  "wdi-investment-swing-TN-2023",
+  "wdi-investment-swing-MZ-2023",
+  "wdi-savings-swing-ZM-2023",
+  "wdi-investment-swing-NE-2024",
+  "wdi-savings-swing-BI-2024",
+  "wdi-investment-swing-ZM-2024",
+  "wdi-investment-swing-SZ-2024",
+  "wdi-investment-swing-SN-2024",
+  "wdi-gdp-milestone-GH-2025",
+  "wdi-exports-value-BF-2025",
+  "wdi-exports-value-CI-2025",
+  "wdi-investment-swing-CF-2025",
+  "wdi-investment-swing-SN-2025",
+  "wdi-investment-swing-NA-2025",
+  "wdi-investment-swing-TN-2025",
+  "wdi-exports-value-UG-2025",
+  "wdi-investment-swing-GM-2025"
+ ],
+ "themes": {
+  "markets": 34
+ },
+ "regions": {
+  "af": 34
+ },
+ "years": {
+  "2021": 11,
+  "2022": 4,
+  "2023": 5,
+  "2024": 5,
+  "2025": 9
+ },
+ "countries": 24,
+ "all_eligible_after_dedupe": true,
+ "review": "Production packet: eligible after deduplication; machine checks plus editorial sample.",
+ "estimate": {
+  "records": 34,
+  "expected_input_tokens": 20213,
+  "expected_output_tokens": 14280,
+  "gpt-4.1-nano": {
+   "expected_usd": 0.007733,
+   "ceiling_microusd": 20331
+  },
+  "gpt-4.1-mini": {
+   "expected_usd": 0.030933,
+   "ceiling_microusd": 81321
+  }
+ }
+}
