@@ -42,6 +42,13 @@ async function account(label) {
     refreshToken: login.data.refresh_token, expiresIn: login.data.expires_in };
 }
 
+const settings = await request('/auth/v1/settings', null);
+assert.equal(settings.status, 200);
+assert.equal(settings.data?.disable_signup, true, 'Keep self-service registration disabled in hosted staging');
+if (process.argv.includes('--require-google')) {
+  assert.equal(settings.data?.external?.google,true, 'Configure the isolated Google test client first');
+}
+
 if (process.argv.includes('--verify-expiry')) {
   const session = await account('B');
   assert.ok(session.expiresIn >= 300 && session.expiresIn <= 360,
@@ -96,8 +103,31 @@ try {
   const visible = await request(watchQuery, b.token);
   assert.equal(visible.status, 200);
   assert.deepEqual(visible.data, []);
+  const savedWatch = { a: [{ src:'site', s:'Synthetic' }], c: [] };
+  const update = await request(watchQuery, a.token, {
+    method:'PATCH', body:JSON.stringify({items:savedWatch})
+  });
+  assert.equal(update.status, 204);
+  const otherSessionForA = await account('A');
+  assert.deepEqual((await request(watchQuery,otherSessionForA.token)).data[0]?.items,savedWatch);
   assert.deepEqual((await request('/rest/v1/member_plans?user_id=eq.' + a.id, b.token)).data, []);
-  console.log('Anonymous denial, own save/read and cross-account isolation passed.');
+  const contactPath = '/rest/v1/alert_contacts?user_id=eq.' + a.id;
+  const existing = await request(contactPath,a.token);
+  assert.equal(existing.status,200);
+  assert.deepEqual(existing.data,[],'Use a fixture with no pre-existing alert contact');
+  const contact = await request('/rest/v1/alert_contacts',a.token,{
+    method:'POST', body:JSON.stringify({user_id:a.id,email:env.INV_STAGE_A_EMAIL,alerts_on:false})
+  });
+  assert.equal(contact.status,201);
+  try {
+    const ownContact = await request(contactPath + '&select=alerts_on',a.token);
+    const otherContact = await request(contactPath + '&select=alerts_on',b.token);
+    assert.deepEqual(ownContact.data,[{alerts_on:false}]);
+    assert.deepEqual(otherContact.data,[]);
+  } finally {
+    assert.equal((await request(contactPath,a.token,{method:'DELETE'})).status,204);
+  }
+  console.log('Anonymous denial, own save/read, two-session watchlist and alert isolation passed.');
 } finally {
   const paths = [query, deniedQuery, ...(watchCreated ? [watchQuery] : [])];
   const cleanup = await Promise.all(paths.map(path => request(path, a.token, { method: 'DELETE' })));

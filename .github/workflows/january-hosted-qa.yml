@@ -5,6 +5,7 @@ on:
       - 'supabase/migrations/**'
       - 'tests/january-*.mjs'
       - 'tools/january-*.mjs'
+      - 'tools/january-*.sql'
       - '.github/workflows/january-hosted-qa.yml'
   workflow_dispatch:
     inputs:
