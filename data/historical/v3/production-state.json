@@ -2506,17 +2506,14 @@
   "v3-batch-0110": {
    "articles": 99,
    "counts": {
-    "claude_accepted": 98,
-    "deterministic": 1
+    "claude_accepted": 99
    },
    "editorial_review": {
     "rejected": 0,
     "reviewed": 99
    },
-   "fallback_reasons": {
-    "no_draft": 1
-   },
-   "ingested_at": "2026-12-03T19:24:40Z",
+   "fallback_reasons": {},
+   "ingested_at": "2026-12-03T19:24:53Z",
    "screen": {
     "at": "2026-12-03T19:24:40Z",
     "duplicates": [],
