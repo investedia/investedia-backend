@@ -275,7 +275,7 @@ def build(ci: Path, out: Path):
                     ex_sector_by_lei[b.strip('"')] = ex_sector_by_qid[q]
     reuse = {x["q"]: {"description": x.get("d"), "logo": x.get("lg")} for x in load_json(ci / "raw/companies-wd.json")["companies"] if x.get("d") or x.get("lg")}
     exch = exchange_lists(ci / "raw", C)
-    cvm = cvm_registry(ci / "dl/cvm_cad.csv")
+    cvm = cvm_registry(ci / "dl/cvm_cad.csv") if (ci / "dl/cvm_cad.csv").exists() else {}  # internal evidence only (ODbL, held)
     # official national registries with commercial-reuse licences (work/registry-<CC>.json, built by registry adapters)
     REG = {}
     for f in sorted(W.glob("registry-*.json")):

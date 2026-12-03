@@ -3,14 +3,18 @@
  "gleif_publish": "investedia.gleif-l1/v1",
  "records": 3599,
  "lanes": {
-  "ready": 1852,
+  "ready": 1594,
   "hold-vehicle": 237,
+  "hold-rights": 258,
   "owner-subsidiary": 1509,
   "hold-registry": 1
  },
  "flags_by_lane": {
   "hold-registry|sector-inherited": 1,
   "hold-registry|single-source-hq": 1,
+  "hold-rights|sector-missing": 150,
+  "hold-rights|single-source-hq": 258,
+  "hold-vehicle|not-reproduced-3dec": 8,
   "hold-vehicle|sector-inherited": 164,
   "hold-vehicle|sector-missing": 26,
   "hold-vehicle|single-source-hq": 237,
@@ -21,9 +25,10 @@
   "ready|latin-name-available": 9,
   "ready|logo-licence-pending": 140,
   "ready|needs-latin-name": 25,
+  "ready|not-reproduced-3dec": 298,
   "ready|sector-inherited": 122,
-  "ready|sector-missing": 895,
-  "ready|single-source-hq": 1156
+  "ready|sector-missing": 745,
+  "ready|single-source-hq": 898
  },
  "countries_ready": 56,
  "by_country": {
@@ -48,8 +53,9 @@
    "hold-vehicle": 4
   },
   "AU": {
-   "ready": 100,
+   "ready": 71,
    "hold-vehicle": 33,
+   "hold-rights": 29,
    "owner-subsidiary": 118
   },
   "AZ": {
@@ -235,7 +241,8 @@
    "owner-subsidiary": 1
   },
   "NG": {
-   "ready": 19,
+   "ready": 18,
+   "hold-rights": 1,
    "owner-subsidiary": 5
   },
   "NP": {
@@ -325,7 +332,8 @@
    "owner-subsidiary": 1
   },
   "TR": {
-   "ready": 400
+   "ready": 172,
+   "hold-rights": 228
   },
   "TT": {
    "ready": 1,

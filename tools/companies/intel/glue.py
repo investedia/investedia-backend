@@ -131,7 +131,7 @@ def extra(work: Path, batch: int = 50):
         if i % 1000 == 0:
             json.dump(out, open(path, "w"), ensure_ascii=False)
             print(f"  extra {min(i + batch, len(qids))}/{len(qids)}", flush=True)
-        time.sleep(1)
+        time.sleep(3)
     json.dump(out, open(path, "w"), ensure_ascii=False)
 
 
@@ -167,7 +167,7 @@ def types(work: Path, batch: int = 50):
             lab = ent.get("labels", {}).get("en", {}).get("value")
             if lab:
                 out[q] = lab
-        time.sleep(1)
+        time.sleep(3)
     json.dump(out, open(work / "wd-type-labels.json", "w"), ensure_ascii=False)
     print(f"type labels: {len(out)}")
 

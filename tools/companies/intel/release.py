@@ -73,8 +73,12 @@ def flags(r: dict, e: dict | None) -> list[str]:
     return f
 
 
-def main(l1_path: Path, out: Path, batches: list[Path]):
+RESTRICTED = ("Borsa Istanbul", "ASX directory", "Nigerian Exchange", "BRVM", "NSE Kenya", "GSE Ghana")
+
+
+def main(l1_path: Path, out: Path, batches: list[Path], fresh: Path | None = None):
     L1 = json.load(open(l1_path))["entities"]
+    FRESH = {r["id"] for r in json.load(open(fresh))["companies"] if r["status"] == "publication_ready"} if fresh else None
     out.mkdir(parents=True, exist_ok=True)
     rows, lanes, fl = [], collections.Counter(), collections.Counter()
     by_country = collections.defaultdict(collections.Counter)
@@ -84,6 +88,11 @@ def main(l1_path: Path, out: Path, batches: list[Path]):
             e = L1.get(lei)
             ln, why = lane(r, e)
             fg = flags(r, e)
+            if FRESH is not None and r["id"] not in FRESH and ln != "hold-registry":
+                if any((x.get("source") or "").startswith(RESTRICTED) for x in r.get("internal_evidence") or []):
+                    ln, why = "hold-rights", "relevance relied on a restricted exchange directory (not permitted as evidence)"
+                else:
+                    fg.append("not-reproduced-3dec")
             alt = latin_alternative(e) if "needs-latin-name" in fg else None
             if alt:
                 fg.append("latin-name-available")
@@ -107,4 +116,8 @@ def main(l1_path: Path, out: Path, batches: list[Path]):
 
 
 if __name__ == "__main__":
-    main(Path(sys.argv[1]), Path(sys.argv[2]), [Path(x) for x in sys.argv[3:]])
+    args = sys.argv[1:]
+    fresh = None
+    if "--fresh" in args:
+        i = args.index("--fresh"); fresh = Path(args[i + 1]); del args[i:i + 2]
+    main(Path(args[0]), Path(args[1]), [Path(x) for x in args[2:]], fresh)
