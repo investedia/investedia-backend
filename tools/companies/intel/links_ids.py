@@ -124,9 +124,16 @@ def link(registry: Path, wd_details: Path, frontend: Path, events: Path | None =
         n_events = len(rows)
         for ev in rows:
             for cid in ev.get("companies") or []:
-                if cid in ids:
-                    ev_index[cid].append({"event_id": ev.get("event_id"), "date": ev.get("date"), "title": ev.get("title")})
-    json.dump({"schema": "investedia.company-event-links/v1", "events_read": n_events, "accepted_id_prefixes": ["lei:", "q:"],
+                cid = cid if isinstance(cid, str) else (cid or {}).get("id") or ""
+                targets = [cid] if cid in ids else []
+                m = re.match(r"^EQ:([A-Z0-9]{4}):(.+)$", cid)
+                if m and m.group(1) in MIC_CC:  # exchange-qualified listing -> entities with that exact Wikidata listing
+                    targets = sorted(by_listing.get((MIC_CC[m.group(1)], norm_sym(m.group(2))), ()))
+                for t in targets:
+                    ev_index[t].append({"event_id": ev.get("event_id") or ev.get("id"), "date": ev.get("date"),
+                                        "title": ev.get("title"), "via": cid})
+    json.dump({"schema": "investedia.company-event-links/v1", "events_read": n_events, "accepted_id_prefixes": ["lei:", "q:", "EQ:<MIC>:<symbol>"],
+               "not_accepted": "bare tickers (ambiguous across exchanges)",
                "by_entity": dict(sorted(ev_index.items()))}, open(registry / "links-events.json", "w"), ensure_ascii=False)
     res = {"news_entities_linked": out_news["entities_linked"], "news_links": out_news["links"], "events_read": n_events,
            "event_links": sum(len(v) for v in ev_index.values()), "listings_indexed": len(by_listing)}

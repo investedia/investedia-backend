@@ -242,3 +242,17 @@ class SectorAudit(unittest.TestCase):
             {"q": "Q2", "n": "HIVE", "s": "AI & software", "i": "cryptocurrency mining", "d": "cryptocurrency mining company"},
             {"q": "Q3", "n": "Some Bank", "s": "Banking & fintech", "i": "bank", "d": "bank offering insurance"}])
         self.assertEqual([(r["q"], r["proposed"], r["strength"]) for r in rows], [("Q1", "Insurance", "strong")])
+
+
+class EventIds(unittest.TestCase):
+    def test_bare_ticker_ignored_qualified_linked(self):
+        with tempfile.TemporaryDirectory() as t:
+            t = Path(t)
+            json.dump({"entities": [{"id": "lei:X", "ids": {"wikidata": "Q1"}}]}, open(t / "entities.json", "w"))
+            json.dump({"groups": []}, open(t / "groups.json", "w"))
+            json.dump({"Q1": {"listings": [["Johannesburg Stock Exchange", "NPN"]]}}, open(t / "wd.json", "w"))
+            json.dump({"events": [{"id": "e1", "date": "2024-01-01", "companies": ["NPN"]},
+                                  {"id": "e2", "date": "2024-02-01", "companies": ["EQ:XJSE:NPN"]}]}, open(t / "ev.json", "w"))
+            links_ids.link(t, t / "wd.json", t, t / "ev.json")
+            ix = json.load(open(t / "links-events.json"))["by_entity"]
+            self.assertEqual([x["event_id"] for x in ix["lei:X"]], ["e2"])

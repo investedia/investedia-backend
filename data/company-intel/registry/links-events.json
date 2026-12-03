@@ -1,1 +1,1 @@
-{"schema": "investedia.company-event-links/v1", "events_read": 5, "accepted_id_prefixes": ["lei:", "q:"], "by_entity": {}}
+{"schema": "investedia.company-event-links/v1", "events_read": 12, "accepted_id_prefixes": ["lei:", "q:", "EQ:<MIC>:<symbol>"], "not_accepted": "bare tickers (ambiguous across exchanges)", "by_entity": {}}
