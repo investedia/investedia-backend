@@ -1,0 +1,101 @@
+{
+  "schema": "investedia.project-primary-fact-review/v1",
+  "checked_at": "2026-12-03",
+  "publication": false,
+  "records": [
+    {
+      "id": "Q6373628",
+      "name": "Karuma Hydropower Station",
+      "country": "UG",
+      "status_correction": "commercial operation began 2024-06-12; official commissioning 2024-09-26",
+      "capacity_mw": 600,
+      "sources": [
+        {
+          "url": "https://uegcl.com/karuma-hydropower-station/",
+          "publisher": "Uganda Electricity Generation Company Limited",
+          "facts": [
+            "commercial operation date",
+            "installed capacity"
+          ]
+        },
+        {
+          "url": "https://uegcl.com/president-museveni-commissions-karuma-hydro-power-plant/",
+          "publisher": "Uganda Electricity Generation Company Limited",
+          "facts": [
+            "commissioning date",
+            "construction and handover to UEGCL"
+          ]
+        }
+      ],
+      "hold": "No listed-company exposure proof; exact site identity/rights review still needed."
+    },
+    {
+      "id": "Q114045206",
+      "name": "Godda thermal power station",
+      "country": "IN",
+      "status_correction": "two units commissioned in 2023; 2025 company report identifies operating project",
+      "capacity_mw": 1600,
+      "relationship": {
+        "name": "Adani Power",
+        "role": "company-reported operating asset; subsidiary formerly APJL",
+        "source": "https://www.adani.com/newsroom/media-releases/adani-power-announces-q4-and-fy25-results"
+      },
+      "sources": [
+        {
+          "url": "https://connect.adani.com/media/2024/may24/power/",
+          "publisher": "Adani Power",
+          "facts": [
+            "commissioning",
+            "capacity",
+            "subsidiary"
+          ]
+        },
+        {
+          "url": "https://www.adani.com/newsroom/media-releases/adani-power-announces-q4-and-fy25-results",
+          "publisher": "Adani Power",
+          "facts": [
+            "operating asset",
+            "capacity",
+            "offtake"
+          ]
+        }
+      ],
+      "hold": "Match listed issuer identity and verification category; confirm site identity; only factual summary, no copied corporate prose/images."
+    },
+    {
+      "id": "Q18377811",
+      "name": "Mphanda Nkuwa hydropower",
+      "country": "MZ",
+      "status_correction": "planned development in Mozambique's energy compact; do not claim construction or completion",
+      "capacity_mw": 1500,
+      "sources": [
+        {
+          "url": "https://www.worldbank.org/content/dam/theworldbankgroupasset/document/2026/m300-energy-compacts/Mozambique-National-Energy-Compact-Mission-300.pdf#page=18",
+          "publisher": "World Bank-hosted national energy compact",
+          "facts": [
+            "planned capacity",
+            "development target"
+          ]
+        }
+      ],
+      "hold": "Confirm current implementation status, site and ownership/exposure."
+    },
+    {
+      "id": "Q111944867",
+      "name": "Olkaria VI",
+      "country": "KE",
+      "status_correction": null,
+      "sources": [
+        {
+          "url": "https://www.kengen.co.ke/kengen-drilling-programme-records-unique-success/",
+          "publisher": "KenGen",
+          "facts": [
+            "historical planned capacity of 140 MW, not current project status"
+          ]
+        }
+      ],
+      "hold": "Historical source insufficient to refresh project status; avoid conflating with other Olkaria stations."
+    }
+  ],
+  "rights": "Facts only, citations to primary publications; no copied prose, images or data series. Review publisher-specific rights before bulk reuse."
+}
