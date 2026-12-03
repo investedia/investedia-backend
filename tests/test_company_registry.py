@@ -64,6 +64,14 @@ class Lanes(unittest.TestCase):
         self.assertEqual(release.lane(rec(name="Fortescue Treasury Pty Ltd", tier="B: x"), gleif())[0], "hold-vehicle")
         self.assertEqual(release.lane(rec(name="Economy Bank for Investment and Finance", tier="B: x"), gleif())[0], "ready")
 
+    def test_issuer_only_tier_b_held(self):
+        self.assertEqual(release.lane(rec(name="Jet 3 Sigma, a.s.", tier="B: x", relevance=4), gleif())[0], "hold-issuer-only")
+        self.assertEqual(release.lane(rec(name="Agel CZ A.s.", tier="B: x", relevance=7), gleif())[0], "ready")
+
+    def test_manual_holds(self):
+        release.MANUAL_HOLDS[("example bank inc.", None)] = "shared registry id"
+        self.assertEqual(release.lane(rec(name="Example Bank Inc."), gleif())[0], "hold-review")
+
     def test_flags(self):
         f = release.flags(rec(name="بنك", sector=None, logo={"file": "x.png"}), gleif())
         self.assertIn("needs-latin-name", f)

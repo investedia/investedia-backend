@@ -188,6 +188,35 @@ def types_sparql(work: Path, batch: int = 300):
     print(f"type labels: {len(out)}")
 
 
+PARENTS_Q = """SELECT ?item ?desc ?indLabel WHERE {
+  VALUES ?item { %s }
+  OPTIONAL { ?item schema:description ?desc FILTER(LANG(?desc) = "en") }
+  OPTIONAL { ?item wdt:P452 ?ind . ?ind rdfs:label ?indLabel FILTER(LANG(?indLabel) = "en") }
+}"""
+
+
+def parents_wd(work: Path, batch: int = 400, pause: float = 65.0):
+    """English description + industry (P452) of every GLEIF parent that has a Wikidata item -> wd-parent-desc/industry.json."""
+    lei2q = {}
+    for line in (work / "wd-lei.tsv").read_text().splitlines()[1:]:
+        a, b = (line.split("\t") + [""])[:2]
+        lei2q.setdefault(b.strip('"'), qid(a.strip("<>")))
+    qs = sorted({lei2q[l] for l in json.load(open(work / "gleif-parents.json")) if l in lei2q})
+    desc, ind = {}, {}
+    for i in range(0, len(qs), batch):
+        for b in sparql(PARENTS_Q % " ".join("wd:" + q for q in qs[i:i + batch])):
+            q = qid(b["item"]["value"])
+            if "desc" in b:
+                desc.setdefault(q, b["desc"]["value"])
+            if "indLabel" in b and b["indLabel"]["value"] not in ind.setdefault(q, []):
+                ind[q].append(b["indLabel"]["value"])
+        print(f"  parents {min(i + batch, len(qs))}/{len(qs)}", flush=True)
+        if i + batch < len(qs):
+            time.sleep(pause)
+    json.dump(desc, open(work / "wd-parent-desc.json", "w"), ensure_ascii=False)
+    json.dump(ind, open(work / "wd-parent-industry.json", "w"), ensure_ascii=False)
+
+
 def noisin(work: Path):
     json.dump({"schema": "investedia.gleif-isin/v1", "issuers": {}, "note": "ISIN-LEI file not available in this run"},
               open(work / "gleif-isin.json", "w"))
@@ -198,4 +227,4 @@ if __name__ == "__main__":
     if cmd == "parents":
         parents(Path(sys.argv[2]), Path(sys.argv[3]))
     else:
-        {"match": match, "extra": extra, "extra_sparql": extra_sparql, "types": types, "noisin": noisin}[cmd](Path(sys.argv[2]))
+        {"match": match, "extra": extra, "extra_sparql": extra_sparql, "parents_wd": parents_wd, "types": types, "noisin": noisin}[cmd](Path(sys.argv[2]))

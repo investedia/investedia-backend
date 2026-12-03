@@ -23,6 +23,33 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
 from enrich import display_name  # noqa: E402
 
+# Own-activity keywords (multilingual, registry legal names) take precedence over a sector inherited from the group.
+OWN_SECTOR = [
+    ("Insurance", re.compile(r"\b(insurance|assurance|reinsurance|re(?:insurance)? ?(?:company|co)\b|assicurazioni|seguros?|segurador\w*|versicherung\w*|"
+                             r"pojiš\w*|poisťov\w*|ubezpiecze\w*|towarzystwo ubezpiecze\w*|sigorta|biztosít\w*|asigur\w*|zavarovalnic\w*|"
+                             r"osiguranj\w*|apdrošināš\w*|draudim\w*|kindlustus\w*|takaful|life insurance|general insurance)", re.I)),
+    ("Real estate", re.compile(r"\b(real estate|realty|properties|property management|nemovitost\w*|nieruchomo\w*|imobiliar\w*|inmobiliari\w*|gayrimenkul)\b", re.I)),
+    ("AI & software", re.compile(r"\b(software|it services|information technology|technology services|digital services|data services|global business services|"
+                                 r"technology centre|tech center|informatika|informatyka)\b", re.I)),
+    ("Banking & fintech", re.compile(r"\b(bank|banka|banco|banque|banca|bankası|leasing|factoring|payments?|asset management|securities|brokerage|"
+                                     r"capital markets|credit|finance company|financial services)\b", re.I)),
+    ("Transport & logistics", re.compile(r"\b(logistics|logistik|freight|shipping|transport)\b", re.I)),
+    ("Healthcare & pharma", re.compile(r"\b(pharma\w*|healthcare|medical|hospital)\b", re.I)),
+    ("Renewables & utilities", re.compile(r"\b(energy|energie|energia|power|solar|wind|electric\w*)\b", re.I)),
+]
+
+
+def article(text: str) -> str:
+    return "an" if (text or "a")[0].lower() in "aeiou" else "a"
+
+
+def own_sector(name: str, legal: str | None) -> str | None:
+    for sec, rx in OWN_SECTOR:
+        if rx.search(name or "") or rx.search(legal or ""):
+            return sec
+    return None
+
+
 DENSE = 8  # more local entities than this per group and country -> one Globe node
 ROLES = ("parent", "operating_subsidiary", "regional_hq", "local_entity", "branch", "independent")
 REGIONAL = re.compile(
@@ -65,6 +92,15 @@ def build(ci: Path, batches: list[Path], out: Path) -> dict:
     l1 = json.load(open(W / "gleif-l1.json"))["entities"] if (W / "gleif-l1.json").exists() else {}
     lei2q = wd_lei_map(W / "wd-lei.tsv")
     inv = {x["q"]: x for x in json.load(open(ci / "raw/companies-wd.json"))["companies"]}
+    # parent industries (Wikidata P452, CC0): work/wd-parent-industry.json {qid: [industry labels]}, mapped with the pipeline rules
+    parent_industry = {}
+    if (W / "wd-parent-industry.json").exists():
+        from enrich import sector_of
+        for q, labs in json.load(open(W / "wd-parent-industry.json")).items():
+            sec, src = sector_of(labs)
+            if sec:
+                parent_industry[q] = (sec, src.replace("industry: ", ""))
+    parent_desc = json.load(open(W / "wd-parent-desc.json")) if (W / "wd-parent-desc.json").exists() else {}
     rows = [r for b in batches for r in json.load(open(b))["companies"]]
     ids = {r["id"] for r in rows}
     child_count = collections.Counter()
@@ -123,16 +159,29 @@ def build(ci: Path, batches: list[Path], out: Path) -> dict:
     for ent in entities:
         rel = ent["relationship"] or {}
         pnode = parent_nodes.get((rel.get("ultimate_parent_id") or "")[4:]) if (rel.get("ultimate_parent_id") or "").startswith("lei:") else None
-        if not ent["sector"] and pnode and pnode.get("sector"):
-            ent["sector"], ent["sector_source"] = pnode["sector"], f"inherited from parent group ({pnode['name']})"
+        inherited = not ent["sector"] or "inherited" in (ent["sector_source"] or "")
+        if inherited:
+            own = own_sector(ent["name"], ent.get("legal_name"))
+            psec = (parent_industry.get(pnode.get("wikidata")) if pnode else None)
+            if own:
+                ent["sector"], ent["sector_source"] = own, "entity's own registered name (activity keyword)"
+            elif psec:
+                ent["sector"], ent["sector_source"] = psec[0], f"inherited from parent group ({pnode['name']}); parent industry Wikidata: {psec[1]}"
+            elif pnode and pnode.get("sector"):
+                ent["sector"], ent["sector_source"] = pnode["sector"], f"inherited from parent group ({pnode['name']}) as listed on Investedia"
         d = desc_by_id.get(ent["id"])
         if d and d.get("text"):
             ent["description"] = d
         else:
             where = ", ".join(x for x in (ent["hq"].get("city") and ent["hq"]["city"].title(), ent["country"]) if x)
-            of = f" of {pnode['name']}" if pnode and ent["role"] not in ("parent", "independent") else ""
-            ent["description"] = {"text": f"{ent['name'].rstrip(' ,;')} is {role_words[ent['role']]}{of}, based in {where}.",
-                                  "source": "composed from registry facts (GLEIF Level 1/2, CC0)"}
+            pd = parent_desc.get(pnode.get("wikidata")) if pnode else None
+            of = ""
+            if pnode and ent["role"] not in ("parent", "independent"):
+                of = f" of {pnode['name']}" + (f", {article(pd)} {pd}" if pd else "")
+            sect = f" in {ent['sector'].lower()}" if ent["sector"] and "own registered name" in (ent["sector_source"] or "") else ""
+            ent["description"] = {"text": f"{ent['name'].rstrip(' ,;')} is {role_words[ent['role']]}{sect}{of}, based in {where}.",
+                                  "source": "composed from registry facts (GLEIF Level 1/2, CC0)" +
+                                            ("; parent activity: Wikidata description (CC0)" if pd and of else "")}
     # dense groups: many single-site local entities of one group in one country (e.g. one company per business centre or land
     # parcel) stay in the registry but are collapsed into one country node on the Globe
     by_gc = collections.defaultdict(list)

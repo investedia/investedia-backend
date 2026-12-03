@@ -3,33 +3,38 @@
  "gleif_publish": "investedia.gleif-l1/v1",
  "records": 3599,
  "lanes": {
-  "ready": 3073,
+  "ready": 2756,
+  "hold-issuer-only": 573,
   "hold-vehicle": 267,
-  "hold-rights": 258,
+  "hold-review": 2,
   "hold-registry": 1
  },
  "flags_by_lane": {
+  "hold-issuer-only|needs-latin-name": 9,
+  "hold-issuer-only|sector-missing": 359,
+  "hold-issuer-only|single-source-hq": 573,
   "hold-registry|sector-inherited": 1,
   "hold-registry|single-source-hq": 1,
-  "hold-rights|sector-missing": 150,
-  "hold-rights|single-source-hq": 258,
+  "hold-review|sector-missing": 1,
+  "hold-review|single-source-hq": 2,
   "hold-vehicle|needs-latin-name": 5,
-  "hold-vehicle|not-reproduced-3dec": 8,
+  "hold-vehicle|not-reproduced-3dec": 1,
   "hold-vehicle|sector-inherited": 186,
   "hold-vehicle|sector-missing": 29,
   "hold-vehicle|single-source-hq": 267,
   "ready|latin-name-available": 9,
   "ready|logo-licence-pending": 140,
-  "ready|needs-latin-name": 200,
-  "ready|not-reproduced-3dec": 298,
+  "ready|needs-latin-name": 191,
+  "ready|not-reproduced-3dec": 62,
   "ready|sector-inherited": 1256,
-  "ready|sector-missing": 809,
-  "ready|single-source-hq": 2377
+  "ready|sector-missing": 599,
+  "ready|single-source-hq": 2060
  },
  "countries_ready": 85,
  "by_country": {
   "AE": {
-   "ready": 30,
+   "ready": 27,
+   "hold-issuer-only": 3,
    "hold-vehicle": 7
   },
   "AL": {
@@ -42,19 +47,21 @@
    "ready": 1
   },
   "AR": {
-   "ready": 15,
+   "hold-issuer-only": 1,
+   "ready": 14,
    "hold-vehicle": 4
   },
   "AU": {
-   "ready": 181,
+   "ready": 167,
    "hold-vehicle": 41,
-   "hold-rights": 29
+   "hold-issuer-only": 43
   },
   "AZ": {
    "ready": 1
   },
   "BA": {
-   "ready": 10
+   "ready": 4,
+   "hold-issuer-only": 6
   },
   "BB": {
    "ready": 8
@@ -64,13 +71,15 @@
    "hold-vehicle": 2
   },
   "BH": {
-   "ready": 7
+   "ready": 4,
+   "hold-issuer-only": 3
   },
   "BN": {
    "hold-vehicle": 1
   },
   "BR": {
-   "ready": 92,
+   "hold-issuer-only": 1,
+   "ready": 91,
    "hold-vehicle": 4
   },
   "BW": {
@@ -78,24 +87,28 @@
    "hold-vehicle": 1
   },
   "BY": {
-   "ready": 10
+   "ready": 9,
+   "hold-issuer-only": 1
   },
   "CI": {
    "ready": 1
   },
   "CL": {
-   "ready": 20,
+   "ready": 17,
+   "hold-issuer-only": 3,
    "hold-vehicle": 2
   },
   "CM": {
    "ready": 1
   },
   "CN": {
-   "ready": 84,
+   "ready": 80,
+   "hold-issuer-only": 4,
    "hold-vehicle": 8
   },
   "CO": {
-   "ready": 16,
+   "ready": 14,
+   "hold-issuer-only": 2,
    "hold-vehicle": 1
   },
   "CR": {
@@ -114,8 +127,9 @@
    "ready": 3
   },
   "EE": {
-   "ready": 91,
-   "hold-vehicle": 1
+   "ready": 84,
+   "hold-vehicle": 1,
+   "hold-issuer-only": 7
   },
   "EG": {
    "ready": 1
@@ -124,7 +138,8 @@
    "ready": 1
   },
   "HK": {
-   "ready": 105,
+   "ready": 101,
+   "hold-issuer-only": 4,
    "hold-vehicle": 31,
    "hold-registry": 1
   },
@@ -133,23 +148,28 @@
    "hold-vehicle": 19
   },
   "HU": {
-   "ready": 52,
+   "ready": 51,
+   "hold-issuer-only": 1,
    "hold-vehicle": 2
   },
   "ID": {
-   "ready": 26,
+   "hold-issuer-only": 1,
+   "ready": 25,
    "hold-vehicle": 3
   },
   "IL": {
-   "ready": 49,
-   "hold-vehicle": 3
+   "ready": 48,
+   "hold-vehicle": 3,
+   "hold-issuer-only": 1
   },
   "IN": {
-   "ready": 289,
+   "ready": 232,
+   "hold-issuer-only": 57,
    "hold-vehicle": 6
   },
   "IQ": {
-   "ready": 5
+   "hold-issuer-only": 4,
+   "ready": 1
   },
   "JM": {
    "ready": 1,
@@ -165,18 +185,21 @@
    "ready": 1
   },
   "KR": {
-   "ready": 49,
-   "hold-vehicle": 6
+   "ready": 45,
+   "hold-vehicle": 6,
+   "hold-issuer-only": 4
   },
   "LK": {
    "ready": 1
   },
   "LT": {
-   "ready": 81,
-   "hold-vehicle": 1
+   "ready": 63,
+   "hold-vehicle": 1,
+   "hold-issuer-only": 18
   },
   "LV": {
-   "ready": 92
+   "ready": 85,
+   "hold-issuer-only": 7
   },
   "MA": {
    "ready": 1
@@ -191,15 +214,18 @@
    "ready": 1
   },
   "MO": {
-   "ready": 7
+   "ready": 6,
+   "hold-issuer-only": 1
   },
   "MU": {
-   "ready": 21,
+   "hold-issuer-only": 3,
+   "ready": 18,
    "hold-vehicle": 10
   },
   "MX": {
-   "ready": 102,
-   "hold-vehicle": 9
+   "hold-issuer-only": 10,
+   "hold-vehicle": 9,
+   "ready": 92
   },
   "MY": {
    "ready": 60,
@@ -212,30 +238,35 @@
    "ready": 5
   },
   "NG": {
-   "ready": 23,
-   "hold-rights": 1
+   "ready": 7,
+   "hold-issuer-only": 16,
+   "hold-review": 1
   },
   "NP": {
    "ready": 1
   },
   "NZ": {
-   "ready": 50,
+   "ready": 47,
+   "hold-issuer-only": 3,
    "hold-vehicle": 6
   },
   "OM": {
-   "ready": 3
+   "hold-issuer-only": 1,
+   "ready": 2
   },
   "PA": {
    "ready": 2
   },
   "PE": {
-   "ready": 20
+   "ready": 18,
+   "hold-issuer-only": 2
   },
   "PF": {
    "ready": 3
   },
   "PH": {
-   "ready": 43,
+   "ready": 30,
+   "hold-issuer-only": 13,
    "hold-vehicle": 1
   },
   "PK": {
@@ -245,8 +276,9 @@
    "ready": 92
   },
   "PR": {
-   "ready": 9,
-   "hold-vehicle": 1
+   "ready": 8,
+   "hold-vehicle": 1,
+   "hold-review": 1
   },
   "PY": {
    "ready": 2
@@ -255,7 +287,8 @@
    "ready": 4
   },
   "RO": {
-   "ready": 92
+   "ready": 90,
+   "hold-issuer-only": 2
   },
   "RS": {
    "ready": 14,
@@ -273,32 +306,37 @@
    "hold-vehicle": 2
   },
   "SG": {
-   "ready": 205,
+   "ready": 197,
+   "hold-issuer-only": 8,
    "hold-vehicle": 59
   },
   "SI": {
-   "ready": 90,
-   "hold-vehicle": 2
+   "ready": 59,
+   "hold-vehicle": 2,
+   "hold-issuer-only": 31
   },
   "SK": {
    "ready": 84
   },
   "TH": {
-   "ready": 75,
+   "ready": 72,
+   "hold-issuer-only": 3,
    "hold-vehicle": 5
   },
   "TN": {
-   "ready": 2
+   "hold-issuer-only": 1,
+   "ready": 1
   },
   "TR": {
-   "ready": 172,
-   "hold-rights": 228
+   "ready": 114,
+   "hold-issuer-only": 286
   },
   "TT": {
    "ready": 5
   },
   "TW": {
-   "ready": 29,
+   "ready": 25,
+   "hold-issuer-only": 4,
    "hold-vehicle": 2
   },
   "TZ": {
@@ -309,7 +347,8 @@
    "hold-vehicle": 1
   },
   "UG": {
-   "ready": 3
+   "hold-issuer-only": 2,
+   "ready": 1
   },
   "UY": {
    "ready": 9
@@ -321,8 +360,9 @@
    "ready": 1
   },
   "ZA": {
-   "ready": 71,
-   "hold-vehicle": 10
+   "ready": 55,
+   "hold-vehicle": 10,
+   "hold-issuer-only": 16
   }
  }
 }

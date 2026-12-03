@@ -6,6 +6,7 @@ Lanes (one per record, first match wins):
   hold-registry      LEI no longer ISSUED, no longer FULLY_CORROBORATED, missing from the fresh Golden Copy, or HQ country changed
   hold-vehicle       a subsidiary (Tier D) whose name marks a holding, financing, leasing or securities vehicle rather than an
                      operating business (e.g. "BSREP III Knight Holdings (DIFC) Limited")
+  hold-issuer-only   Tier B with no signal beyond issuing securities (an ISIN issuer is not proof of a listing or of significance)
   hold-parent        a subsidiary whose parent cannot be resolved to a named GLEIF record (no verifiable relationship)
   ready              Tier A/B/C: registry + an independent publishable source; or Tier D subsidiary with a resolved GLEIF parent
                      (owner approved group units on 3 Dec 2026; they are published inside their group, not as independents)
@@ -38,7 +39,23 @@ def latin_alternative(entity: dict | None) -> str | None:
     return None
 
 
+MANUAL_HOLDS_FILE = Path(__file__).resolve().parents[3] / "data/company-intel/release/manual-holds.json"
+MANUAL_HOLDS = ({(h["name"].casefold(), h.get("iso2")): h["reason"] for h in json.load(open(MANUAL_HOLDS_FILE))["holds"]}
+                if MANUAL_HOLDS_FILE.exists() else {})
+
+
+def manual_hold(r: dict) -> str | None:
+    for n in (r.get("name"), r.get("legal_name")):
+        k = (n or "").casefold()
+        if (k, r.get("iso2")) in MANUAL_HOLDS or (k, None) in MANUAL_HOLDS:
+            return MANUAL_HOLDS.get((k, r.get("iso2"))) or MANUAL_HOLDS.get((k, None))
+    return None
+
+
 def lane(r: dict, e: dict | None, known_parents: dict | None = None) -> tuple[str, str]:
+    mh = manual_hold(r)
+    if mh:
+        return "hold-review", mh
     if e is None:
         return "hold-registry", "LEI not in the fresh GLEIF Golden Copy for target countries"
     if e.get("lei_status") != "ISSUED":
@@ -60,6 +77,8 @@ def lane(r: dict, e: dict | None, known_parents: dict | None = None) -> tuple[st
         return "ready", "Tier D: subsidiary with a resolved GLEIF parent"
     if tier == "B" and ISSUER_VEHICLE.search(r["name"]) and not re.search(r"\b(bank|insurance|assurance)\b", r["name"], re.I):
         return "hold-vehicle", "securities issuer named as a financing vehicle, no Wikidata item"
+    if tier == "B" and (r.get("relevance") or 0) <= 4:
+        return "hold-issuer-only", "only registry + securities issuance: needs a second relevance signal (Wikidata, website, size, subsidiaries)"
     if tier in "ABC":
         return "ready", f"Tier {tier}"
     return "hold-registry", "no tier"
