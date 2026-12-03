@@ -1,0 +1,60 @@
+{
+ "packet": "v3-batch-0112.jsonl.gz",
+ "packet_sha256": "8d73a78855923b00d85b7d501a5ea10cae17889c32b1bc1abf2bf8124145ff3b",
+ "records": 25,
+ "prompt_version": "historical-v3.2",
+ "event_ids": [
+  "wdi-trade-openness-shift-DJ-2023",
+  "wdi-trade-openness-shift-LY-2024",
+  "wdi-import-shock-SL-2024",
+  "wdi-import-shock-GQ-2024",
+  "wdi-current-account-swing-LR-2024",
+  "wdi-current-account-swing-GN-2024",
+  "wdi-current-account-swing-BW-2024",
+  "wdi-trade-openness-shift-DJ-2024",
+  "wdi-trade-openness-shift-SO-2024",
+  "wdi-current-account-swing-CV-2024",
+  "wdi-current-account-swing-SL-2024",
+  "wdi-trade-openness-shift-ZM-2024",
+  "wdi-current-account-swing-NE-2024",
+  "wdi-current-account-swing-NG-2024",
+  "wdi-current-account-swing-LS-2024",
+  "wdi-current-account-swing-AO-2025",
+  "wdi-import-shock-SD-2025",
+  "wdi-trade-openness-shift-GM-2025",
+  "wdi-trade-openness-shift-ET-2025",
+  "wdi-trade-openness-shift-RW-2025",
+  "wdi-trade-openness-shift-DJ-2025",
+  "wdi-trade-openness-shift-AO-2025",
+  "wdi-current-account-swing-BW-2025",
+  "wdi-current-account-swing-GH-2025",
+  "wdi-current-account-swing-DZ-2025"
+ ],
+ "themes": {
+  "markets": 25
+ },
+ "regions": {
+  "af": 25
+ },
+ "years": {
+  "2023": 1,
+  "2024": 14,
+  "2025": 10
+ },
+ "countries": 20,
+ "all_eligible_after_dedupe": true,
+ "review": "Production packet: eligible after deduplication; machine checks plus editorial sample.",
+ "estimate": {
+  "records": 25,
+  "expected_input_tokens": 12549,
+  "expected_output_tokens": 10500,
+  "gpt-4.1-nano": {
+   "expected_usd": 0.005455,
+   "ceiling_microusd": 14024
+  },
+  "gpt-4.1-mini": {
+   "expected_usd": 0.02182,
+   "ceiling_microusd": 56094
+  }
+ }
+}
