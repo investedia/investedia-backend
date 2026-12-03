@@ -89,6 +89,38 @@ def role_of(r: dict, children_in_dir: int) -> tuple[str, str]:
     return "local_entity", "country unit without own subsidiaries"
 
 
+OFFICE = {"parent": "global_headquarters", "independent": "global_headquarters", "regional_hq": "regional_headquarters",
+          "operating_subsidiary": "subsidiary_headquarters", "local_entity": "subsidiary_headquarters", "branch": "branch"}
+
+
+def _city_eq(a: str | None, b: str | None) -> bool:
+    import difflib
+    import unicodedata
+    def n(x):
+        x = unicodedata.normalize("NFKD", x or "").encode("ascii", "ignore").decode().upper()
+        return re.sub(r"[^A-Z]", "", x)
+    if (a or "").strip() and (a or "").strip() == (b or "").strip():
+        return True
+    a, b = n(a), n(b)
+    return bool(a and b) and (a == b or a in b or b in a or difflib.SequenceMatcher(None, a, b).ratio() >= 0.8)
+
+
+def office_of(role: str, gl: dict | None) -> dict:
+    """What the plotted address is. GLEIF records a legal (registered) address and a headquarters address separately;
+    a registered office alone is never treated as a headquarters."""
+    gl = gl or {}
+    ro, hq = gl.get("registered_office") or {}, gl.get("headquarters") or {}
+    same = bool(ro and hq) and ro.get("country") == hq.get("country") and (
+        _city_eq(ro.get("city"), hq.get("city")) or (ro.get("lines") and ro.get("lines") == hq.get("lines"))
+        or (ro.get("postal") and ro.get("postal") == hq.get("postal")))
+    out = {"type": OFFICE.get(role, "subsidiary_headquarters"),
+           "registered_office_same_as_hq": same if ro and hq else None}
+    if ro and hq and not same:
+        out["registered_office_only"] = {"city": ro.get("city") or None, "country": ro.get("country"),
+                                         "note": "legal seat only; not shown as a headquarters"}
+    return out
+
+
 def build(ci: Path, batches: list[Path], out: Path) -> dict:
     W = ci / "work"
     parents_meta = json.load(open(W / "gleif-parents.json")) if (W / "gleif-parents.json").exists() else {}
@@ -146,7 +178,8 @@ def build(ci: Path, batches: list[Path], out: Path) -> dict:
         ent = {"id": r["id"], "name": r["name"], "legal_name": r.get("legal_name"), "role": role, "role_reason": why,
                "iso2": r["iso2"], "country": r.get("country"), "region": r.get("group"),
                "hq": {k: hq.get(k) for k in ("city", "lat", "lon", "precision", "source")},
-               "registered_office": r.get("registered_office"), "group_id": group_id, "relationship": relationship,
+               "registered_office": r.get("registered_office"),
+               "office": office_of(role, l1.get((r.get("ids") or {}).get("lei"))), "group_id": group_id, "relationship": relationship,
                "sector": r.get("sector"), "sector_source": r.get("sector_source"),
                "ids": {"lei": (r.get("ids") or {}).get("lei"), "wikidata": (r.get("ids") or {}).get("wikidata")},
                "projects": (r.get("links") or {}).get("projects") or [],
@@ -217,6 +250,22 @@ def build(ci: Path, batches: list[Path], out: Path) -> dict:
         g["countries"] = dict(g["countries"].most_common())
         g["roles"] = dict(g["roles"])
         g["presence"] = {"countries": len(g["countries"]), "entities": len(g["members"])}
+    # group logo: a subsidiary without its own licensed logo may show its ultimate parent's licensed logo, labelled as the
+    # group's mark (never as the subsidiary's own)
+    own_logo = {e["id"]: e["logo"] for e in entities if e.get("logo")}
+    import urllib.parse as _up
+    for g in groups.values():
+        par = g.get("parent") or parent_nodes.get(g["group_id"][4:]) or {}
+        q = par.get("wikidata")
+        f = _up.unquote(inv[q]["lg"]) if q in inv and inv[q].get("lg") else None
+        if g["group_id"] not in own_logo and f in logo_ok:
+            v = logo_ok[f]
+            own_logo[g["group_id"]] = {"file": f, "url": v.get("url"), "licence": v["licence"], "artist": v.get("artist"),
+                                       "page": v.get("page"), "note": "logos may be trademarks; shown to identify the company only"}
+    for e in entities:
+        gid = e.get("group_id")
+        if not e.get("logo") and gid and gid != e["id"] and gid in own_logo:
+            e["group_logo"] = dict(own_logo[gid], label="group logo", group_id=gid)
     out.mkdir(parents=True, exist_ok=True)
     json.dump({"schema": "investedia.company-registry/v1", "roles": ROLES, "count": len(entities), "entities": entities},
               open(out / "entities.json", "w"), ensure_ascii=False)
@@ -244,7 +293,8 @@ def build(ci: Path, batches: list[Path], out: Path) -> dict:
     by_cc = collections.defaultdict(list)
     for e in entities:
         by_cc[e["iso2"]].append({k: e[k] for k in ("id", "name", "legal_name", "role", "hq", "group_id", "relationship", "sector",
-                                                    "sector_source", "description", "projects", "ids", "logo")})
+                                                    "sector_source", "description", "projects", "ids", "logo", "office")} | (
+                                                    {"group_logo": e["group_logo"]} if e.get("group_logo") else {}))
     for cc, rows_cc in by_cc.items():
         json.dump({"schema": "investedia.company-profiles/v1", "iso2": cc, "count": len(rows_cc), "profiles": rows_cc},
                   open(shard_dir / f"{cc}.json", "w"), ensure_ascii=False, separators=(",", ":"))
@@ -254,6 +304,9 @@ def build(ci: Path, batches: list[Path], out: Path) -> dict:
                "sector_missing": sum(1 for e in entities if not e["sector"]),
                "sector_inherited": sum(1 for e in entities if "inherited" in (e["sector_source"] or "")),
                "logos_licensed": sum(1 for e in entities if e.get("logo")),
+               "group_logos": sum(1 for e in entities if e.get("group_logo")),
+               "offices": dict(collections.Counter(e["office"]["type"] for e in entities)),
+               "registered_office_elsewhere": sum(1 for e in entities if e["office"].get("registered_office_only")),
                "description_sourced": sum(1 for e in entities if "registry facts" not in e["description"]["source"]),
                "entities_with_relationship": sum(1 for e in entities if e["relationship"]),
                "globe_points": sum(1 for e in entities if e["globe"] == "point"),

@@ -210,3 +210,35 @@ class IdLinks(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class Offices(unittest.TestCase):
+    def test_registered_office_kept_apart(self):
+        gl = {"registered_office": {"city": "NEW DELHI", "country": "IN", "postal": "110001"},
+              "headquarters": {"city": "Gurgaon", "country": "IN", "postal": "122002"}}
+        o = hierarchy.office_of("operating_subsidiary", gl)
+        self.assertEqual(o["type"], "subsidiary_headquarters")
+        self.assertFalse(o["registered_office_same_as_hq"])
+        self.assertEqual(o["registered_office_only"]["city"], "NEW DELHI")
+
+    def test_spelling_variants_are_same_city(self):
+        gl = {"registered_office": {"city": "TALLINN", "country": "EE"}, "headquarters": {"city": "Tallin", "country": "EE"}}
+        self.assertTrue(hierarchy.office_of("parent", gl)["registered_office_same_as_hq"])
+        gl = {"registered_office": {"city": "東京都", "country": "JP"}, "headquarters": {"city": "東京都", "country": "JP"}}
+        self.assertTrue(hierarchy.office_of("parent", gl)["registered_office_same_as_hq"])
+
+    def test_types(self):
+        self.assertEqual(hierarchy.office_of("parent", None)["type"], "global_headquarters")
+        self.assertEqual(hierarchy.office_of("regional_hq", None)["type"], "regional_headquarters")
+        self.assertEqual(hierarchy.office_of("branch", None)["type"], "branch")
+
+
+class SectorAudit(unittest.TestCase):
+    def test_strong_and_excluded(self):
+        sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools" / "companies" / "intel"))
+        import sector_audit
+        rows = sector_audit.audit([
+            {"q": "Q1", "n": "Allianz SE", "s": "Banking & fintech", "i": "insurance", "d": "multinational insurance company"},
+            {"q": "Q2", "n": "HIVE", "s": "AI & software", "i": "cryptocurrency mining", "d": "cryptocurrency mining company"},
+            {"q": "Q3", "n": "Some Bank", "s": "Banking & fintech", "i": "bank", "d": "bank offering insurance"}])
+        self.assertEqual([(r["q"], r["proposed"], r["strength"]) for r in rows], [("Q1", "Insurance", "strong")])
