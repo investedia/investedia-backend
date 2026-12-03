@@ -1,7 +1,7 @@
 {
  "packet": "v3-batch-0063.jsonl.gz",
- "packet_sha256": "dfc955e8c57c2bf01434029f915f89e7da131be7797cb111a815ea4ee644d94f",
- "records": 100,
+ "packet_sha256": "40f56b842b16d8a1d1511dca7261fd0905617489369bcc434ce8dc36f2a5c39e",
+ "records": 99,
  "prompt_version": "historical-v3.2",
  "event_ids": [
   "eia-wind-generation-CN-2007",
@@ -41,7 +41,6 @@
   "eia-crude-imports-CN-2011",
   "eia-crude-exports-AZ-2007",
   "eia-crude-exports-BR-2014",
-  "eia-crude-exports-SY-2012",
   "eia-solar-generation-ZA-2020",
   "eia-wind-generation-IN-2007",
   "eia-renewables-generation-ES-2005",
@@ -145,16 +144,16 @@
  "all_eligible_after_dedupe": true,
  "review": "Production packet: eligible after deduplication; machine checks plus editorial sample.",
  "estimate": {
-  "records": 100,
-  "expected_input_tokens": 53158,
-  "expected_output_tokens": 42000,
+  "records": 99,
+  "expected_input_tokens": 52630,
+  "expected_output_tokens": 41580,
   "gpt-4.1-nano": {
-   "expected_usd": 0.022116,
-   "ceiling_microusd": 57279
+   "expected_usd": 0.021895,
+   "ceiling_microusd": 56708
   },
   "gpt-4.1-mini": {
-   "expected_usd": 0.088463,
-   "ceiling_microusd": 229116
+   "expected_usd": 0.08758,
+   "ceiling_microusd": 226830
   }
  }
 }

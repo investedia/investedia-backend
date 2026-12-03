@@ -1,7 +1,7 @@
 {
  "packet": "v3-batch-0075.jsonl.gz",
- "packet_sha256": "eaa0bf956cb999adf71f508861e889c5addc604cca69e7daaccfb8cb70da3cb9",
- "records": 7,
+ "packet_sha256": "8e5d9d6cda58d652d464b250e42aa03845665cf326c7d066967036733aff3571",
+ "records": 6,
  "prompt_version": "historical-v3.2",
  "event_ids": [
   "eia-solar-generation-PT-2025",
@@ -9,8 +9,7 @@
   "eia-solar-generation-NL-2025",
   "eia-solar-generation-IT-2025",
   "eia-solar-generation-FR-2025",
-  "eia-solar-generation-PL-2025",
-  "eia-renewables-generation-KZ-2025"
+  "eia-solar-generation-PL-2025"
  ],
  "themes": {
   "infrastructure": 7
@@ -25,16 +24,16 @@
  "all_eligible_after_dedupe": true,
  "review": "Production packet: eligible after deduplication; machine checks plus editorial sample.",
  "estimate": {
-  "records": 7,
-  "expected_input_tokens": 3897,
-  "expected_output_tokens": 2940,
+  "records": 6,
+  "expected_input_tokens": 3330,
+  "expected_output_tokens": 2520,
   "gpt-4.1-nano": {
-   "expected_usd": 0.001566,
-   "ceiling_microusd": 4080
+   "expected_usd": 0.001341,
+   "ceiling_microusd": 3493
   },
   "gpt-4.1-mini": {
-   "expected_usd": 0.006263,
-   "ceiling_microusd": 16318
+   "expected_usd": 0.005364,
+   "ceiling_microusd": 13971
   }
  }
 }

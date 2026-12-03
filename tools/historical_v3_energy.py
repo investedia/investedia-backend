@@ -283,6 +283,10 @@ def build(data, table, start, end, src_meta):
                 info = by_iso3[geo]
                 iso2, name = info["iso2"], info["name"]
                 cur, prev = series[year], series.get(year - 1)
+                # EIA bulk data stores gaps and unreported years as 0, so a zero cannot be told apart from
+                # missing data: never build an event on a zero level or a near-total (95%+) fall.
+                if round(cur, dec) == 0 or (prev is not None and prev > 0 and cur / prev < 0.05):
+                    continue
                 milestone = first_crossing(series, year, MILESTONES[key])
                 sid = "S1"
                 series_id = f"INTL.{prefix}-{geo}-{ucode}.A"
@@ -301,7 +305,7 @@ def build(data, table, start, end, src_meta):
                     if before.get(geo):
                         text += f", against {ordinal(before[geo])} in {year - 1}"
                     facts.append(fact("F2", text + ".", sid, "context"))
-                if world.get(year):
+                if world.get(year) and round(cur / world[year] * 100, 1) > 0:
                     share = cur / world[year] * 100
                     facts.append(fact("F3", f"EIA data put world {LABEL[key]} at {fmt(world[year], dec)} {unit} in "
                                             f"{year}, so {with_article(name)} accounted for {share:.1f}% of the total.",
@@ -317,12 +321,13 @@ def build(data, table, start, end, src_meta):
                             parts.append(f"{ctx} plants generated {fmt(val, 1)} billion kilowatthours ({val / cur * 100:.1f}% of the total)")
                     if parts:
                         facts.append(fact("F4", f"In {year}, EIA data show " + " and ".join(parts) + ".", sid, "context"))
-                elif key in POWER_SHARE and data["electricity-generation"].get(geo, {}).get(year) and len(facts) < 4:
+                elif key in POWER_SHARE and data["electricity-generation"].get(geo, {}).get(year) and len(facts) < 4 \
+                        and round(cur / data["electricity-generation"][geo][year] * 100, 1) > 0:
                     total = data["electricity-generation"][geo][year]
                     facts.append(fact("F4", f"EIA data show total electricity net generation in {with_article(name)} "
                                             f"of {fmt(total, 1)} billion kilowatthours in {year}, so "
                                             f"{LABEL[key]} made up {cur / total * 100:.1f}% of it.", sid, "context"))
-                elif prev is not None and series.get(year - 2) is not None and len(facts) < 4:
+                elif prev is not None and series.get(year - 2) and round(series[year - 2], dec) > 0 and len(facts) < 4:
                     facts.append(fact("F4", f"EIA data show {possessive(name)} {LABEL[key]} at "
                                             f"{fmt(series[year - 2], dec)} {unit} in {year - 2}.", sid, "context"))
                 facts = facts[:4]

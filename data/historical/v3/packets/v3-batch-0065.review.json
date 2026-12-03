@@ -1,7 +1,7 @@
 {
  "packet": "v3-batch-0065.jsonl.gz",
- "packet_sha256": "5768452efb6e2723bedc502ddcf8f124bfe384c32bfa1f51e1a5a3d81b874979",
- "records": 100,
+ "packet_sha256": "f359bbd7fe02d9e23920d786b38d596d4fcb0aeff8b2126a5c6efd14dbef8208",
+ "records": 99,
  "prompt_version": "historical-v3.2",
  "event_ids": [
   "wdi-external-debt-jump-BY-2009",
@@ -45,7 +45,6 @@
   "eia-crude-imports-ID-2018",
   "eia-crude-imports-NL-2011",
   "eia-crude-exports-VE-2018",
-  "eia-crude-exports-BH-2016",
   "eia-electricity-capacity-ET-2025",
   "eia-electricity-capacity-VN-2009",
   "eia-wind-generation-DE-2007",
@@ -143,16 +142,16 @@
  "all_eligible_after_dedupe": true,
  "review": "Production packet: eligible after deduplication; machine checks plus editorial sample.",
  "estimate": {
-  "records": 100,
-  "expected_input_tokens": 53334,
-  "expected_output_tokens": 42000,
+  "records": 99,
+  "expected_input_tokens": 52828,
+  "expected_output_tokens": 41580,
   "gpt-4.1-nano": {
-   "expected_usd": 0.022133,
-   "ceiling_microusd": 57348
+   "expected_usd": 0.021915,
+   "ceiling_microusd": 56786
   },
   "gpt-4.1-mini": {
-   "expected_usd": 0.088534,
-   "ceiling_microusd": 229392
+   "expected_usd": 0.087659,
+   "ceiling_microusd": 227143
   }
  }
 }
