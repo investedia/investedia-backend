@@ -584,16 +584,58 @@ class AzureEditorTests(unittest.TestCase):
         self.assertEqual(headers.get('Api-key'), 'k'); self.assertEqual(body['messages'][0]['content'], 'hello')
 
     def test_cut_off_and_bad_settings(self):
-        payload = {'choices': [{'finish_reason': 'length', 'message': {'content': '[{"i"'}}], 'usage': {}}
+        payload = {'choices': [{'finish_reason': 'length', 'message': {'content': '[{"i"'}}], 'usage': {'prompt_tokens': 10, 'completion_tokens': 5}}
         e = m.AzureEditor('https://x.openai.azure.com', 'k', 'gpt-4o-mini', self.B(), 1, opener=self.opener(payload, []))
         self.assertEqual(e('hi'), []); self.assertEqual(e.unusable['stop_length'], 1)
         for args in (('http://x', 'k', 'd'), ('https://x', '', 'd'), ('https://x', 'k', 'bad name/')):
             with self.assertRaises(ValueError): m.AzureEditor(*args, self.B(), 1)
 
+    def test_unknown_usage_stops_without_another_request(self):
+        for payload in ({'usage': {}}, {'usage': {'prompt_tokens': True, 'completion_tokens': 1}}):
+            with self.subTest(payload=payload):
+                sink = []
+                budget = self.B()
+                editor = m.AzureEditor('https://x.openai.azure.com', 'k', 'nano', budget, 1,
+                                       opener=self.opener(payload, sink))
+                for _ in range(2):
+                    with self.assertRaisesRegex(m.BudgetExceeded, 'azure_usage_unconfirmed'):
+                        editor('hello')
+                self.assertEqual(len(sink), 1)
+                self.assertEqual(budget.usage_known_calls, 0)
+                self.assertGreater(budget.call_log[0]['unreconciled_usd'], 0)
+
+    def test_timeout_is_not_retried(self):
+        def timeout(req, timeout):
+            attempts.append(req)
+            raise TimeoutError
+
+        attempts = []
+        budget = self.B()
+        editor = m.AzureEditor('https://x.openai.azure.com', 'k', 'nano', budget, 1, opener=timeout)
+        with self.assertRaisesRegex(m.BudgetExceeded, 'azure_usage_unconfirmed'):
+            editor('hello')
+        self.assertEqual(len(attempts), 1)
+        self.assertEqual(budget.failed, {'gpt-4o-mini': 'TimeoutError'})
+
     def test_dollar_cap(self):
         sink = []; e = m.AzureEditor('https://x.openai.azure.com', 'k', 'gpt-4o-mini', self.B(), 0.0001, opener=self.opener({}, sink))
         with self.assertRaises(m.BudgetExceeded): e('x' * 2000)
         self.assertEqual(sink, [])
+
+
+    def test_pilot_stops_if_provider_reports_other_model(self):
+        sink = []
+        payload = {"model": "gpt-4.1-mini-2025-04-14",
+                   "usage": {"prompt_tokens": 10, "completion_tokens": 1}}
+        with patch.dict("os.environ", {"AZURE_PILOT_EXPECTED_RESPONSE_MODEL": "gpt-4.1-nano-2025-04-14"}):
+            editor = m.AzureEditor("https://x.openai.azure.com", "k", "gpt-4.1-nano", self.B(), 0.1,
+                                   model="gpt-4.1-nano", opener=self.opener(payload, sink))
+        with self.assertRaisesRegex(m.BudgetExceeded, "azure_usage_unconfirmed"):
+            editor("hello")
+        with self.assertRaises(m.BudgetExceeded):
+            editor("hello")
+        self.assertEqual(len(sink), 1)
+        self.assertTrue(editor.budget.call_log[0]["usage_unconfirmed"])
 
 
 class AzureProviderAccepted(unittest.TestCase):

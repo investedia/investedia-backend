@@ -1,0 +1,136 @@
+{
+  "source_commit": "c771236ddfd810c3d9cecb9b32baab7020cfee4d",
+  "verified_by": "Claude from official WDI APIs, 2026-12-01",
+  "archive_screen": {
+    "ids": 104063,
+    "kenya_headline_hits": 0,
+    "mexico_related_ids": [
+      "ne3e0d834d0",
+      "n8fbbe547e5",
+      "nfff01defe8",
+      "n77cf39bd58",
+      "n2ee6b2790c"
+    ],
+    "decision": "Separate annual series explainers. Exclude event dates, motives, and daily market moves."
+  },
+  "articles": [
+    {
+      "event_id": "ke-wdi-lending-and-credit-2016-2019",
+      "category": "economic-event",
+      "countries": [
+        "KE"
+      ],
+      "archive_reviewed": true,
+      "series": [
+        {
+          "status": "verified-data",
+          "series_id": "FR.INR.LEND",
+          "url": "https://api.worldbank.org/v2/country/KE/indicator/FR.INR.LEND?format=json&date=2015:2020",
+          "values": {
+            "2015": 16.09,
+            "2016": 16.56,
+            "2017": 13.67,
+            "2018": 13.06,
+            "2019": 12.44
+          },
+          "retrieved_at": "2026-12-01",
+          "rights": {
+            "name": "World Bank, World Development Indicators",
+            "licence": "CC BY 4.0",
+            "licence_url": "https://www.worldbank.org/ext/en/legal/terms-conditions/datasets",
+            "attribution": "The World Bank: World Development Indicators: <indicator> (source as stated per series)",
+            "reuse": "allowed-with-credit"
+          },
+          "source": "The World Bank: World Development Indicators: Lending interest rate (%)",
+          "measure": "the annual lending interest rate",
+          "unit": "percent",
+          "precision": "year"
+        },
+        {
+          "status": "verified-data",
+          "series_id": "FS.AST.PRVT.GD.ZS",
+          "url": "https://api.worldbank.org/v2/country/KE/indicator/FS.AST.PRVT.GD.ZS?format=json&date=2015:2020",
+          "values": {
+            "2016": 35.57,
+            "2017": 33.15,
+            "2018": 31.2,
+            "2019": 30.83
+          },
+          "retrieved_at": "2026-12-01",
+          "rights": {
+            "name": "World Bank, World Development Indicators",
+            "licence": "CC BY 4.0",
+            "licence_url": "https://www.worldbank.org/ext/en/legal/terms-conditions/datasets",
+            "attribution": "The World Bank: World Development Indicators: <indicator> (source as stated per series)",
+            "reuse": "allowed-with-credit"
+          },
+          "source": "The World Bank: World Development Indicators: Domestic credit to private sector (% of GDP)",
+          "measure": "private-sector credit as a share of GDP",
+          "unit": "percent",
+          "precision": "year"
+        }
+      ],
+      "editorial_headline": "Kenya’s lending rates and private credit",
+      "editorial_context": [
+        "The two indicators answer different questions. The lending rate describes the cost of borrowing. The credit-to-GDP ratio compares the volume of credit with the size of the economy. That ratio can move when credit changes, when GDP changes, or when both change. The annual figures put the two measures side by side without identifying a cause."
+      ]
+    },
+    {
+      "event_id": "mx-wdi-output-and-exchange-rate-2019-2020",
+      "category": "gdp",
+      "countries": [
+        "MX"
+      ],
+      "archive_reviewed": true,
+      "series": [
+        {
+          "status": "verified-data",
+          "series_id": "NY.GDP.MKTP.KD.ZG",
+          "url": "https://api.worldbank.org/v2/country/MX/indicator/NY.GDP.MKTP.KD.ZG?format=json&date=2015:2020",
+          "values": {
+            "2019": -0.39,
+            "2020": -8.35
+          },
+          "retrieved_at": "2026-12-01",
+          "rights": {
+            "name": "World Bank, World Development Indicators",
+            "licence": "CC BY 4.0",
+            "licence_url": "https://www.worldbank.org/ext/en/legal/terms-conditions/datasets",
+            "attribution": "The World Bank: World Development Indicators: <indicator> (source as stated per series)",
+            "reuse": "allowed-with-credit"
+          },
+          "source": "The World Bank: World Development Indicators: GDP growth (annual %)",
+          "measure": "annual real GDP growth",
+          "unit": "percent",
+          "precision": "year"
+        },
+        {
+          "status": "verified-data",
+          "series_id": "PA.NUS.FCRF",
+          "url": "https://api.worldbank.org/v2/country/MX/indicator/PA.NUS.FCRF?format=json&date=2015:2020",
+          "values": {
+            "2019": 19.26,
+            "2020": 21.49
+          },
+          "retrieved_at": "2026-12-01",
+          "rights": {
+            "name": "World Bank, World Development Indicators",
+            "licence": "CC BY 4.0",
+            "licence_url": "https://www.worldbank.org/ext/en/legal/terms-conditions/datasets",
+            "attribution": "The World Bank: World Development Indicators: <indicator> (source as stated per series)",
+            "reuse": "allowed-with-credit"
+          },
+          "source": "The World Bank: World Development Indicators: Official exchange rate (LCU per US$, period average)",
+          "measure": "the official annual-average exchange-rate quote",
+          "unit": "currency-per-currency",
+          "precision": "year",
+          "quote": "MXN per USD"
+        }
+      ],
+      "editorial_headline": "Mexico’s economy and the peso on the eve of and during the pandemic",
+      "editorial_context": [
+        "The exchange rate is quoted in pesos per dollar. A higher number means a dollar cost more pesos on average. GDP growth measures the annual change in output. Read together, the figures describe two dimensions of the economy over the period. A daily exchange-rate series would be needed to isolate a move around a specific release."
+      ]
+    }
+  ]
+}
