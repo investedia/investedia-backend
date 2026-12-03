@@ -1,7 +1,7 @@
 {
  "packet": "v3-batch-0041.jsonl.gz",
- "packet_sha256": "14757f750f00189024cdf92a683e3868f85d5f51e5f1c2ed0b8afb9ce5eb6180",
- "records": 94,
+ "packet_sha256": "6aa9ac4dd7a045dc8f6b499822b343e074f441397284b7ba5472b2eef4675ea5",
+ "records": 93,
  "prompt_version": "historical-v3.2",
  "event_ids": [
   "wdi-tourism-shock-BE-2015",
@@ -41,7 +41,6 @@
   "wdi-growth-boom-AF-2007",
   "wdi-growth-boom-PW-2024",
   "wdi-export-shock-LS-2019",
-  "wdi-reserves-shift-LT-2015",
   "wdi-tourism-shock-BR-2020",
   "eia-gas-production-AZ-2019",
   "eia-gas-consumption-MY-2018",
@@ -136,16 +135,16 @@
  "all_eligible_after_dedupe": true,
  "review": "Production packet: eligible after deduplication; machine checks plus editorial sample.",
  "estimate": {
-  "records": 94,
-  "expected_input_tokens": 47866,
-  "expected_output_tokens": 39480,
+  "records": 93,
+  "expected_input_tokens": 47364,
+  "expected_output_tokens": 39060,
   "gpt-4.1-nano": {
-   "expected_usd": 0.020579,
-   "ceiling_microusd": 53001
+   "expected_usd": 0.02036,
+   "ceiling_microusd": 52441
   },
   "gpt-4.1-mini": {
-   "expected_usd": 0.082314,
-   "ceiling_microusd": 212004
+   "expected_usd": 0.081442,
+   "ceiling_microusd": 209761
   }
  }
 }

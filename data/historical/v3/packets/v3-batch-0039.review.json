@@ -1,7 +1,7 @@
 {
  "packet": "v3-batch-0039.jsonl.gz",
- "packet_sha256": "dcb51d6f777ae1339b941e9171c433e1cccaa715f3661a29cbf858effd4b7fee",
- "records": 97,
+ "packet_sha256": "6a8ba707310bb3f8af92861efb19082d3e86aa14af133b5dac07a925100376a5",
+ "records": 96,
  "prompt_version": "historical-v3.2",
  "event_ids": [
   "wdi-fdi-shift-NO-2013",
@@ -81,7 +81,6 @@
   "wdi-export-shock-GU-2022",
   "wdi-reserves-shift-GQ-2016",
   "wdi-export-shock-TL-2022",
-  "wdi-reserves-shift-LV-2014",
   "wdi-export-shock-BO-2020",
   "eia-gas-production-DZ-2021",
   "eia-coal-production-RS-2015",
@@ -141,16 +140,16 @@
  "all_eligible_after_dedupe": true,
  "review": "Production packet: eligible after deduplication; machine checks plus editorial sample.",
  "estimate": {
-  "records": 97,
-  "expected_input_tokens": 49903,
-  "expected_output_tokens": 40740,
+  "records": 96,
+  "expected_input_tokens": 49408,
+  "expected_output_tokens": 40320,
   "gpt-4.1-nano": {
-   "expected_usd": 0.021286,
-   "ceiling_microusd": 54894
+   "expected_usd": 0.021069,
+   "ceiling_microusd": 54336
   },
   "gpt-4.1-mini": {
-   "expected_usd": 0.085145,
-   "ceiling_microusd": 219576
+   "expected_usd": 0.084275,
+   "ceiling_microusd": 217342
   }
  }
 }

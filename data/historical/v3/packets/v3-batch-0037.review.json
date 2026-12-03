@@ -1,7 +1,7 @@
 {
  "packet": "v3-batch-0037.jsonl.gz",
- "packet_sha256": "1faa774e23374aec1ff7031f07212e81d812dfa3d0c67e5814ad58bd3993b3ce",
- "records": 99,
+ "packet_sha256": "b115f8bd29280f1bd25345b45e11f0efed616f942f5e03b6697e754df7c9038e",
+ "records": 98,
  "prompt_version": "historical-v3.2",
  "event_ids": [
   "eia-oil-production-SS-2014",
@@ -95,7 +95,6 @@
   "wdi-remittance-shift-TO-2021",
   "wdi-export-shock-GM-2015",
   "wdi-reserves-shift-LK-2020",
-  "wdi-reserves-shift-EE-2011",
   "wdi-export-shock-DO-2020",
   "wdi-tourism-shock-OM-2020",
   "wdi-export-shock-WS-2021",
@@ -146,16 +145,16 @@
  "all_eligible_after_dedupe": true,
  "review": "Production packet: eligible after deduplication; machine checks plus editorial sample.",
  "estimate": {
-  "records": 99,
-  "expected_input_tokens": 51204,
-  "expected_output_tokens": 41580,
+  "records": 98,
+  "expected_input_tokens": 50704,
+  "expected_output_tokens": 41160,
   "gpt-4.1-nano": {
-   "expected_usd": 0.021752,
-   "ceiling_microusd": 56136
+   "expected_usd": 0.021534,
+   "ceiling_microusd": 55576
   },
   "gpt-4.1-mini": {
-   "expected_usd": 0.08701,
-   "ceiling_microusd": 224542
+   "expected_usd": 0.086138,
+   "ceiling_microusd": 222302
   }
  }
 }

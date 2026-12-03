@@ -28,6 +28,7 @@ from pathlib import Path
 
 from historical_v3_common import (ROOT, countries, fact, fetch, possessive, read_jsonl, record, source,
                                   with_article, write_jsonl)
+from historical_v3_crises import EURO_CHANGEOVER
 from historical_v3_wdi import ATTRIBUTION, WDI
 
 GDP, CPI = "NY.GDP.MKTP.KD.ZG", "FP.CPI.TOTL.ZG"
@@ -218,6 +219,8 @@ def build_country(wdi, info, start, end, stress=None):
         first = history[0][0] if history else year
         history = [v for _, v in history]
         kind = reserves_kind(value, before, history)
+        if kind and EURO_CHANGEOVER.get(iso2) == year:
+            kind = None  # euro adoption moves reserves into the Eurosystem: not a reserves event
         if kind:
             change = pct_change(value, before)
             if kind == "fall":

@@ -1,7 +1,7 @@
 {
  "packet": "v3-batch-0033.jsonl.gz",
- "packet_sha256": "bc6bf87a150c7909f1c8a3341568c33a607d3bb403bab5cb5031dfde5c29d36f",
- "records": 99,
+ "packet_sha256": "77e9a3f1d559579e3b345c5dc0cc1bc5567712791d968c0f4d2770d3a0c3a98f",
+ "records": 98,
  "prompt_version": "historical-v3.2",
  "event_ids": [
   "eia-gas-consumption-TW-2004",
@@ -15,7 +15,6 @@
   "wdi-export-shock-MH-2009",
   "wdi-export-shock-ZA-2009",
   "wdi-export-shock-NP-2016",
-  "wdi-reserves-shift-CY-2008",
   "wdi-fdi-shift-TT-2012",
   "wdi-export-shock-SY-2013",
   "wdi-export-shock-KI-2010",
@@ -143,16 +142,16 @@
  "all_eligible_after_dedupe": true,
  "review": "Production packet: eligible after deduplication; machine checks plus editorial sample.",
  "estimate": {
-  "records": 99,
-  "expected_input_tokens": 50844,
-  "expected_output_tokens": 41580,
+  "records": 98,
+  "expected_input_tokens": 50345,
+  "expected_output_tokens": 41160,
   "gpt-4.1-nano": {
-   "expected_usd": 0.021716,
-   "ceiling_microusd": 55995
+   "expected_usd": 0.021498,
+   "ceiling_microusd": 55435
   },
   "gpt-4.1-mini": {
-   "expected_usd": 0.086866,
-   "ceiling_microusd": 223978
+   "expected_usd": 0.085994,
+   "ceiling_microusd": 221739
   }
  }
 }
