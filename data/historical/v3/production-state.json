@@ -2260,17 +2260,18 @@
   "v3-batch-0098": {
    "articles": 99,
    "counts": {
-    "deterministic": 99
+    "claude_accepted": 99
    },
-   "editorial_review": null,
-   "fallback_reasons": {
-    "no_draft": 99
+   "editorial_review": {
+    "rejected": 0,
+    "reviewed": 99
    },
-   "ingested_at": "2026-12-03T18:58:08Z",
+   "fallback_reasons": {},
+   "ingested_at": "2026-12-03T19:13:58Z",
    "screen": {
-    "at": "2026-12-03T18:58:32Z",
+    "at": "2026-12-03T19:13:58Z",
     "duplicates": [],
-    "epoch": 1796324312.630347,
+    "epoch": 1796325238.7829592,
     "records": 99,
     "registry_rows": 27468,
     "related_links": 0
@@ -2279,17 +2280,18 @@
   "v3-batch-0099": {
    "articles": 100,
    "counts": {
-    "deterministic": 100
+    "claude_accepted": 100
    },
-   "editorial_review": null,
-   "fallback_reasons": {
-    "no_draft": 100
+   "editorial_review": {
+    "rejected": 0,
+    "reviewed": 100
    },
-   "ingested_at": "2026-12-03T18:35:27Z",
+   "fallback_reasons": {},
+   "ingested_at": "2026-12-03T19:14:00Z",
    "screen": {
-    "at": "2026-12-03T18:58:34Z",
+    "at": "2026-12-03T19:14:00Z",
     "duplicates": [],
-    "epoch": 1796324314.6744976,
+    "epoch": 1796325240.7533846,
     "records": 100,
     "registry_rows": 27468,
     "related_links": 0
@@ -2298,17 +2300,18 @@
   "v3-batch-0100": {
    "articles": 99,
    "counts": {
-    "deterministic": 99
+    "claude_accepted": 99
    },
-   "editorial_review": null,
-   "fallback_reasons": {
-    "no_draft": 99
+   "editorial_review": {
+    "rejected": 0,
+    "reviewed": 99
    },
-   "ingested_at": "2026-12-03T18:58:10Z",
+   "fallback_reasons": {},
+   "ingested_at": "2026-12-03T19:14:02Z",
    "screen": {
-    "at": "2026-12-03T18:58:36Z",
+    "at": "2026-12-03T19:14:02Z",
     "duplicates": [],
-    "epoch": 1796324316.5459504,
+    "epoch": 1796325242.7613916,
     "records": 99,
     "registry_rows": 27468,
     "related_links": 0
@@ -2317,17 +2320,18 @@
   "v3-batch-0101": {
    "articles": 99,
    "counts": {
-    "deterministic": 99
+    "claude_accepted": 99
    },
-   "editorial_review": null,
-   "fallback_reasons": {
-    "no_draft": 99
+   "editorial_review": {
+    "rejected": 0,
+    "reviewed": 99
    },
-   "ingested_at": "2026-12-03T18:41:55Z",
+   "fallback_reasons": {},
+   "ingested_at": "2026-12-03T19:14:05Z",
    "screen": {
-    "at": "2026-12-03T18:58:38Z",
+    "at": "2026-12-03T19:14:05Z",
     "duplicates": [],
-    "epoch": 1796324318.3489318,
+    "epoch": 1796325245.0178707,
     "records": 99,
     "registry_rows": 27468,
     "related_links": 0
@@ -2336,17 +2340,23 @@
   "v3-batch-0102": {
    "articles": 100,
    "counts": {
-    "deterministic": 100
+    "claude_accepted": 97,
+    "deterministic": 3,
+    "review_rejected": 2
    },
-   "editorial_review": null,
+   "editorial_review": {
+    "rejected": 2,
+    "reviewed": 100
+   },
    "fallback_reasons": {
-    "no_draft": 100
+    "editorial_review": 2,
+    "no_draft": 1
    },
-   "ingested_at": "2026-12-03T18:58:12Z",
+   "ingested_at": "2026-12-03T19:14:07Z",
    "screen": {
-    "at": "2026-12-03T18:58:40Z",
+    "at": "2026-12-03T19:14:07Z",
     "duplicates": [],
-    "epoch": 1796324320.299501,
+    "epoch": 1796325247.3124142,
     "records": 100,
     "registry_rows": 27468,
     "related_links": 0
@@ -2355,17 +2365,22 @@
   "v3-batch-0103": {
    "articles": 100,
    "counts": {
-    "deterministic": 100
+    "claude_accepted": 99,
+    "deterministic": 1,
+    "review_rejected": 1
    },
-   "editorial_review": null,
+   "editorial_review": {
+    "rejected": 1,
+    "reviewed": 100
+   },
    "fallback_reasons": {
-    "no_draft": 100
+    "editorial_review": 1
    },
-   "ingested_at": "2026-12-03T18:34:10Z",
+   "ingested_at": "2026-12-03T19:14:09Z",
    "screen": {
-    "at": "2026-12-03T18:58:42Z",
+    "at": "2026-12-03T19:14:09Z",
     "duplicates": [],
-    "epoch": 1796324322.274325,
+    "epoch": 1796325249.4255705,
     "records": 100,
     "registry_rows": 27468,
     "related_links": 0
@@ -2374,17 +2389,21 @@
   "v3-batch-0104": {
    "articles": 100,
    "counts": {
-    "deterministic": 100
+    "claude_accepted": 99,
+    "deterministic": 1
    },
-   "editorial_review": null,
+   "editorial_review": {
+    "rejected": 0,
+    "reviewed": 100
+   },
    "fallback_reasons": {
-    "no_draft": 100
+    "no_draft": 1
    },
-   "ingested_at": "2026-12-03T18:58:14Z",
+   "ingested_at": "2026-12-03T19:14:11Z",
    "screen": {
-    "at": "2026-12-03T18:58:44Z",
+    "at": "2026-12-03T19:14:11Z",
     "duplicates": [],
-    "epoch": 1796324324.3971,
+    "epoch": 1796325251.5791688,
     "records": 100,
     "registry_rows": 27468,
     "related_links": 0
@@ -2393,17 +2412,18 @@
   "v3-batch-0105": {
    "articles": 99,
    "counts": {
-    "deterministic": 99
+    "claude_accepted": 99
    },
-   "editorial_review": null,
-   "fallback_reasons": {
-    "no_draft": 99
+   "editorial_review": {
+    "rejected": 0,
+    "reviewed": 99
    },
-   "ingested_at": "2026-12-03T18:58:16Z",
+   "fallback_reasons": {},
+   "ingested_at": "2026-12-03T19:14:13Z",
    "screen": {
-    "at": "2026-12-03T18:58:46Z",
+    "at": "2026-12-03T19:14:13Z",
     "duplicates": [],
-    "epoch": 1796324326.5542338,
+    "epoch": 1796325253.6605039,
     "records": 99,
     "registry_rows": 27468,
     "related_links": 0
