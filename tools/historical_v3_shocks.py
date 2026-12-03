@@ -76,7 +76,9 @@ def money(value):
     value = abs(value)
     if value >= BN:
         return f"US${value / BN:,.1f} billion"
-    return f"US${value / 1e6:,.0f} million"
+    if value >= 0.5e6:
+        return f"US${value / 1e6:,.0f} million"
+    return f"US${value / 1e3:,.0f} thousand"
 
 
 def pct_change(now, before):
@@ -227,7 +229,7 @@ def build_country(wdi, info, start, end, stress=None):
                 lead = (f"World Bank data show that {pos} total reserves, including gold, rose {change:.0f}% from "
                         f"{money(before)} at the end of {year - 1} to {money(value)} at the end of {year}, the "
                         f"highest year-end level in the series since {first}.")
-                head = f"{pos} reserves reach a record {money(value)} in {year}"
+                head = f"{pos} reserves reach {money(value)} in {year}, highest year-end level since {first}"
                 theme = "markets"
             ctx = []
             if g(RES, year - 2) is not None:
@@ -259,7 +261,8 @@ def build_country(wdi, info, start, end, stress=None):
             if kind.startswith("share"):
                 lead = (f"World Bank data show that personal remittances received by {the} were equal to "
                         f"{share:.1f}% of GDP in {year}, against {share_before:.1f}% in {year - 1}.")
-                head = f"Remittances to {the} reach {share:.1f}% of GDP in {year}"
+                head = (f"Remittances to {the} {'rise' if share > share_before else 'fall'} to {share:.1f}% of GDP "
+                        f"in {year}")
                 ind = REM_GDP
                 if usd is not None:
                     ctx.append((REM_USD, f"Remittance receipts totalled {money(usd)} in {year}."))
