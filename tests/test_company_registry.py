@@ -263,3 +263,9 @@ class Package(unittest.TestCase):
         import package
         self.assertEqual(package.bucket("lei:ABC"), package.bucket("lei:ABC"))
         self.assertEqual(len(package.bucket("q:Q1")), 2)
+
+
+class PrivateStaysPrivate(unittest.TestCase):
+    def test_package_never_reads_private(self):
+        src = (Path(__file__).resolve().parents[1] / "tools/companies/intel/package.py").read_text()
+        self.assertNotIn("private", src.replace("private preview", ""))
