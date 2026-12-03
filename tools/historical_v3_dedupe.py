@@ -76,7 +76,7 @@ class Index:
         codes = set(item.get("countries") or [])
         if country in names:
             codes.add(names[country])
-        headline = item.get("h") or item.get("headline") or ""
+        headline = item.get("h") or item.get("headline") or item.get("title") or ""
         self.by_day[day].append({"ref": item.get("id") or item.get("event_id"), "origin": origin,
                                  "headline": headline, "tokens": tokens(headline), "countries": codes})
 

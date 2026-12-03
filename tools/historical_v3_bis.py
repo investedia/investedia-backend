@@ -1,4 +1,6 @@
-"""Central-bank policy-rate changes from the BIS policy-rate dataset (2000-2025).
+"""SUPERSEDED for acquisition by investedia-frontend PR #370 batch-7 (BIS rates); kept for tests and reference.
+
+Central-bank policy-rate changes from the BIS policy-rate dataset (2000-2025).
 
 One evidence record per change in the daily official policy rate. Holds are
 skipped. Dates are the day the new level took effect in the BIS series, and

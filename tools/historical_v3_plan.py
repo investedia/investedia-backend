@@ -110,10 +110,12 @@ def main():
     parser.add_argument("command", choices=["pilot", "packets", "estimate"])
     parser.add_argument("--size", type=int, default=100)
     parser.add_argument("--limit", type=int, default=0, help="max packets to write (0 = all)")
+    parser.add_argument("--extra", default="", help="pilot only: extra comparison records (e.g. PR #370 sample)")
     args = parser.parse_args()
     rows = eligible()
     if args.command == "pilot":
-        chosen = stratified(rows, args.size)
+        extra = read_jsonl(args.extra) if args.extra else []
+        chosen = stratified(rows, args.size - len(extra)) + extra
         path, review = write_packet("v3-compare-001", chosen,
                                     "Three-way comparison packet: deterministic, Nano and Mini on identical evidence.")
         print(json.dumps(json.loads(review.read_text())["estimate"], indent=1), path)
