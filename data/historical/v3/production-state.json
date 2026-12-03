@@ -168,17 +168,21 @@
   "v3-batch-0008": {
    "articles": 100,
    "counts": {
-    "deterministic": 100
+    "claude_accepted": 88,
+    "deterministic": 12
    },
-   "editorial_review": null,
+   "editorial_review": {
+    "rejected": 0,
+    "reviewed": 100
+   },
    "fallback_reasons": {
-    "no_draft": 100
+    "no_draft": 12
    },
-   "ingested_at": "2026-12-03T12:38:06Z",
+   "ingested_at": "2026-12-03T12:41:28Z",
    "screen": {
-    "at": "2026-12-03T12:38:06Z",
+    "at": "2026-12-03T12:41:28Z",
     "duplicates": [],
-    "epoch": 1796301486.498411,
+    "epoch": 1796301688.7076664,
     "records": 100,
     "registry_rows": 15708,
     "related_links": 47
@@ -187,17 +191,23 @@
   "v3-batch-0009": {
    "articles": 99,
    "counts": {
-    "deterministic": 99
+    "claude_accepted": 86,
+    "deterministic": 13,
+    "review_rejected": 4
    },
-   "editorial_review": null,
+   "editorial_review": {
+    "rejected": 4,
+    "reviewed": 99
+   },
    "fallback_reasons": {
-    "no_draft": 99
+    "editorial_review": 4,
+    "no_draft": 9
    },
-   "ingested_at": "2026-12-03T12:38:08Z",
+   "ingested_at": "2026-12-03T12:41:30Z",
    "screen": {
-    "at": "2026-12-03T12:38:08Z",
+    "at": "2026-12-03T12:41:30Z",
     "duplicates": [],
-    "epoch": 1796301488.140802,
+    "epoch": 1796301690.4431455,
     "records": 99,
     "registry_rows": 15708,
     "related_links": 43
@@ -206,17 +216,23 @@
   "v3-batch-0010": {
    "articles": 100,
    "counts": {
-    "deterministic": 100
+    "claude_accepted": 89,
+    "deterministic": 11,
+    "review_rejected": 3
    },
-   "editorial_review": null,
+   "editorial_review": {
+    "rejected": 5,
+    "reviewed": 100
+   },
    "fallback_reasons": {
-    "no_draft": 100
+    "editorial_review": 3,
+    "no_draft": 8
    },
-   "ingested_at": "2026-12-03T12:38:09Z",
+   "ingested_at": "2026-12-03T12:41:32Z",
    "screen": {
-    "at": "2026-12-03T12:38:09Z",
+    "at": "2026-12-03T12:41:32Z",
     "duplicates": [],
-    "epoch": 1796301489.8606246,
+    "epoch": 1796301692.506543,
     "records": 100,
     "registry_rows": 15708,
     "related_links": 35
