@@ -1,7 +1,7 @@
 {
  "packet": "v3-batch-0058.jsonl.gz",
- "packet_sha256": "fbdb336cd61e7e8aba8c64cf94159c5bb8fc9d779962e8b3467629476df658d6",
- "records": 100,
+ "packet_sha256": "94c204bfe2fa03dff8b49f5557c03e60c75e1da7daa11c17ba2aabc2fce805ce",
+ "records": 98,
  "prompt_version": "historical-v3.2",
  "event_ids": [
   "eia-petroleum-consumption-CN-2002",
@@ -33,7 +33,6 @@
   "eia-crude-imports-GB-2002",
   "eia-petroleum-consumption-MX-2004",
   "eia-crude-exports-IQ-2004",
-  "eia-crude-imports-US-2019",
   "eia-co2-emissions-LY-2011",
   "eia-energy-consumption-VN-2004",
   "eia-co2-emissions-GR-2001",
@@ -83,7 +82,6 @@
   "eia-crude-imports-UA-2002",
   "eia-crude-imports-AW-2005",
   "eia-crude-exports-IQ-2005",
-  "eia-crude-exports-CA-2019",
   "eia-energy-consumption-LY-2011",
   "eia-energy-consumption-HK-2004",
   "eia-renewables-generation-ES-2002",
@@ -141,16 +139,16 @@
  "all_eligible_after_dedupe": true,
  "review": "Production packet: eligible after deduplication; machine checks plus editorial sample.",
  "estimate": {
-  "records": 100,
-  "expected_input_tokens": 52687,
-  "expected_output_tokens": 42000,
+  "records": 98,
+  "expected_input_tokens": 51579,
+  "expected_output_tokens": 41160,
   "gpt-4.1-nano": {
-   "expected_usd": 0.022069,
-   "ceiling_microusd": 57090
+   "expected_usd": 0.021622,
+   "ceiling_microusd": 55926
   },
   "gpt-4.1-mini": {
-   "expected_usd": 0.088275,
-   "ceiling_microusd": 228357
+   "expected_usd": 0.086488,
+   "ceiling_microusd": 223701
   }
  }
 }

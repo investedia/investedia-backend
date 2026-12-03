@@ -1,6 +1,6 @@
 {
  "packet": "v3-batch-0061.jsonl.gz",
- "packet_sha256": "8ffb4bc4a9a760bb1eb82f7d62bcc11ac49a636480621ce03ee2000df1988f31",
+ "packet_sha256": "6354f8679f6bef4d9a87ee06864753dbb9d14d1b64f2053627b31425e057d2d9",
  "records": 100,
  "prompt_version": "historical-v3.2",
  "event_ids": [
@@ -147,15 +147,15 @@
  "review": "Production packet: eligible after deduplication; machine checks plus editorial sample.",
  "estimate": {
   "records": 100,
-  "expected_input_tokens": 53110,
+  "expected_input_tokens": 53085,
   "expected_output_tokens": 42000,
   "gpt-4.1-nano": {
-   "expected_usd": 0.022111,
-   "ceiling_microusd": 57260
+   "expected_usd": 0.022108,
+   "ceiling_microusd": 57250
   },
   "gpt-4.1-mini": {
-   "expected_usd": 0.088444,
-   "ceiling_microusd": 229037
+   "expected_usd": 0.088434,
+   "ceiling_microusd": 228997
   }
  }
 }

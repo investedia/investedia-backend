@@ -1,13 +1,12 @@
 {
  "packet": "v3-batch-0064.jsonl.gz",
- "packet_sha256": "19205d2449b5210c995fd8a22edfdc141a05772695bee4f274e6261cfc2e1bd7",
- "records": 100,
+ "packet_sha256": "170e9d76755128f9372de782c9abe7d3bcfe487c13d2719a9544f9f3724daced",
+ "records": 99,
  "prompt_version": "historical-v3.2",
  "event_ids": [
   "eia-co2-emissions-CA-2021",
   "wdi-equity-market-move-EG-2017",
   "wdi-market-cap-shift-IN-2007",
-  "wdi-credit-boom-IS-2005",
   "wdi-credit-boom-BO-2020",
   "wdi-market-cap-shift-JO-2009",
   "wdi-external-debt-jump-NG-2011",
@@ -145,16 +144,16 @@
  "all_eligible_after_dedupe": true,
  "review": "Production packet: eligible after deduplication; machine checks plus editorial sample.",
  "estimate": {
-  "records": 100,
-  "expected_input_tokens": 53122,
-  "expected_output_tokens": 42000,
+  "records": 99,
+  "expected_input_tokens": 52527,
+  "expected_output_tokens": 41580,
   "gpt-4.1-nano": {
-   "expected_usd": 0.022112,
-   "ceiling_microusd": 57263
+   "expected_usd": 0.021885,
+   "ceiling_microusd": 56665
   },
   "gpt-4.1-mini": {
-   "expected_usd": 0.088449,
-   "ceiling_microusd": 229051
+   "expected_usd": 0.087539,
+   "ceiling_microusd": 226657
   }
  }
 }

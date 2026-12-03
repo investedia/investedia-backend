@@ -1,7 +1,7 @@
 {
  "packet": "v3-batch-0066.jsonl.gz",
- "packet_sha256": "709d3ceee8142e6a5cd2f739f3bb60ee8d5eedee6c3eed3585b05607d64b58f0",
- "records": 100,
+ "packet_sha256": "96e4ab7725e9b55cbd42c5848d72a4ddb78c75e72c7f36bd9914c73b635816b4",
+ "records": 99,
  "prompt_version": "historical-v3.2",
  "event_ids": [
   "eia-petroleum-consumption-VE-2020",
@@ -65,7 +65,6 @@
   "eia-solar-generation-MX-2020",
   "eia-renewables-generation-AE-2022",
   "wdi-market-cap-shift-IN-2008",
-  "wdi-credit-boom-ME-2006",
   "wdi-credit-boom-OM-2020",
   "wdi-bank-npl-surge-SL-2014",
   "wdi-external-debt-jump-ME-2010",
@@ -142,16 +141,16 @@
  "all_eligible_after_dedupe": true,
  "review": "Production packet: eligible after deduplication; machine checks plus editorial sample.",
  "estimate": {
-  "records": 100,
-  "expected_input_tokens": 53671,
-  "expected_output_tokens": 42000,
+  "records": 99,
+  "expected_input_tokens": 53148,
+  "expected_output_tokens": 41580,
   "gpt-4.1-nano": {
-   "expected_usd": 0.022167,
-   "ceiling_microusd": 57485
+   "expected_usd": 0.021947,
+   "ceiling_microusd": 56916
   },
   "gpt-4.1-mini": {
-   "expected_usd": 0.088668,
-   "ceiling_microusd": 229940
+   "expected_usd": 0.087787,
+   "ceiling_microusd": 227663
   }
  }
 }

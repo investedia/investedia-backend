@@ -1,7 +1,7 @@
 {
  "packet": "v3-batch-0069.jsonl.gz",
- "packet_sha256": "45ac39ee32ba974443f8a323a773cf0c8bb2fb89f4fc6f5080891bd0d4d56d7e",
- "records": 100,
+ "packet_sha256": "53689488cc9d076e52e7de0ad28bb60aa183968ea970317111ac3a1f5c6ea842",
+ "records": 99,
  "prompt_version": "historical-v3.2",
  "event_ids": [
   "eia-solar-generation-AR-2025",
@@ -9,7 +9,6 @@
   "wdi-equity-market-move-BA-2007",
   "wdi-bank-npl-surge-AO-2017",
   "wdi-bank-npl-surge-CY-2013",
-  "eia-crude-imports-GB-2019",
   "eia-solar-generation-IN-2014",
   "eia-wind-generation-DK-2010",
   "eia-renewables-generation-MX-2025",
@@ -138,16 +137,16 @@
  "all_eligible_after_dedupe": true,
  "review": "Production packet: eligible after deduplication; machine checks plus editorial sample.",
  "estimate": {
-  "records": 100,
-  "expected_input_tokens": 52796,
-  "expected_output_tokens": 42000,
+  "records": 99,
+  "expected_input_tokens": 52191,
+  "expected_output_tokens": 41580,
   "gpt-4.1-nano": {
-   "expected_usd": 0.02208,
-   "ceiling_microusd": 57134
+   "expected_usd": 0.021851,
+   "ceiling_microusd": 56532
   },
   "gpt-4.1-mini": {
-   "expected_usd": 0.088318,
-   "ceiling_microusd": 228536
+   "expected_usd": 0.087404,
+   "ceiling_microusd": 226125
   }
  }
 }

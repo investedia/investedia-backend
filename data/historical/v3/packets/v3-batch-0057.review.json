@@ -1,7 +1,7 @@
 {
  "packet": "v3-batch-0057.jsonl.gz",
- "packet_sha256": "0b72989ebb381846a08e84c0f19d95e353c8f02760d6e68499f3e99f93b0378f",
- "records": 100,
+ "packet_sha256": "b38753d51a90ca4ecd9e5afe2831a6494489b3a414fe1088216a2ee3b9866549",
+ "records": 99,
  "prompt_version": "historical-v3.2",
  "event_ids": [
   "eia-crude-exports-IQ-2003",
@@ -16,7 +16,6 @@
   "eia-wind-generation-AU-2014",
   "wdi-credit-boom-ZA-2004",
   "wdi-market-cap-shift-SG-2001",
-  "wdi-credit-boom-SE-2001",
   "wdi-equity-market-move-JM-2004",
   "wdi-equity-market-move-PK-2004",
   "wdi-market-cap-shift-CA-2008",
@@ -143,16 +142,16 @@
  "all_eligible_after_dedupe": true,
  "review": "Production packet: eligible after deduplication; machine checks plus editorial sample.",
  "estimate": {
-  "records": 100,
-  "expected_input_tokens": 52491,
-  "expected_output_tokens": 42000,
+  "records": 99,
+  "expected_input_tokens": 51971,
+  "expected_output_tokens": 41580,
   "gpt-4.1-nano": {
-   "expected_usd": 0.022049,
-   "ceiling_microusd": 57012
+   "expected_usd": 0.021829,
+   "ceiling_microusd": 56444
   },
   "gpt-4.1-mini": {
-   "expected_usd": 0.088196,
-   "ceiling_microusd": 228048
+   "expected_usd": 0.087316,
+   "ceiling_microusd": 225776
   }
  }
 }

@@ -1,7 +1,7 @@
 {
  "packet": "v3-batch-0060.jsonl.gz",
- "packet_sha256": "471522f5114527bef28199ad5f2aa7df6924d7e52ba354954f3dd6f93f2a4683",
- "records": 100,
+ "packet_sha256": "4b6321ae56b08fe831d8af3c67e8b187e1170336fd4f3950790927fe9c79a392",
+ "records": 99,
  "prompt_version": "historical-v3.2",
  "event_ids": [
   "eia-renewables-generation-ZA-2015",
@@ -81,7 +81,6 @@
   "eia-solar-generation-US-2013",
   "eia-solar-generation-AU-2023",
   "wdi-market-cap-shift-MU-2008",
-  "wdi-credit-boom-TL-2004",
   "wdi-credit-boom-IE-2003",
   "wdi-market-cap-shift-BR-2009",
   "wdi-market-cap-shift-JO-2008",
@@ -149,16 +148,16 @@
  "all_eligible_after_dedupe": true,
  "review": "Production packet: eligible after deduplication; machine checks plus editorial sample.",
  "estimate": {
-  "records": 100,
-  "expected_input_tokens": 53278,
-  "expected_output_tokens": 42000,
+  "records": 99,
+  "expected_input_tokens": 52749,
+  "expected_output_tokens": 41580,
   "gpt-4.1-nano": {
-   "expected_usd": 0.022128,
-   "ceiling_microusd": 57328
+   "expected_usd": 0.021907,
+   "ceiling_microusd": 56756
   },
   "gpt-4.1-mini": {
-   "expected_usd": 0.088511,
-   "ceiling_microusd": 229310
+   "expected_usd": 0.087628,
+   "ceiling_microusd": 227022
   }
  }
 }

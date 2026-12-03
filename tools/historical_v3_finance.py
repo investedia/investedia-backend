@@ -140,7 +140,8 @@ def crisis_onset(now, before):
 
 
 def credit_boom(credit, before):
-    return credit is not None and before is not None and credit - before >= 10
+    # a jump of more than 50 points or a doubling in one year is a series break (e.g. Denmark 2000), not a boom
+    return credit is not None and before is not None and 10 <= credit - before <= 50 and credit <= 2 * before
 
 
 def real_rate_kind(rate):

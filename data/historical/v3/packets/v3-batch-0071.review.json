@@ -1,7 +1,7 @@
 {
  "packet": "v3-batch-0071.jsonl.gz",
- "packet_sha256": "c7a45a12b598d735c97217d60638f0223e3f099fbc3f3cac1d772aefd83a35da",
- "records": 100,
+ "packet_sha256": "da9ed68d084e17db53f0ca89f98833db573b868fc42202e777ee17cb42ff6962",
+ "records": 98,
  "prompt_version": "historical-v3.2",
  "event_ids": [
   "wdi-external-debt-jump-UZ-2019",
@@ -13,7 +13,6 @@
   "wdi-external-debt-jump-UZ-2020",
   "eia-energy-consumption-KP-2017",
   "eia-wind-generation-PT-2012",
-  "wdi-credit-boom-MO-2020",
   "wdi-market-cap-shift-RS-2008",
   "wdi-debt-service-burden-UG-2023",
   "wdi-debt-service-burden-ME-2020",
@@ -84,7 +83,6 @@
   "wdi-market-cap-shift-NO-2009",
   "eia-solar-generation-IN-2018",
   "eia-renewables-generation-PL-2012",
-  "wdi-credit-boom-MO-2022",
   "wdi-equity-market-move-BG-2009",
   "eia-co2-emissions-BD-2019",
   "eia-wind-generation-DK-2013",
@@ -134,16 +132,16 @@
  "all_eligible_after_dedupe": true,
  "review": "Production packet: eligible after deduplication; machine checks plus editorial sample.",
  "estimate": {
-  "records": 100,
-  "expected_input_tokens": 53077,
-  "expected_output_tokens": 42000,
+  "records": 98,
+  "expected_input_tokens": 51962,
+  "expected_output_tokens": 41160,
   "gpt-4.1-nano": {
-   "expected_usd": 0.022108,
-   "ceiling_microusd": 57247
+   "expected_usd": 0.02166,
+   "ceiling_microusd": 56081
   },
   "gpt-4.1-mini": {
-   "expected_usd": 0.088431,
-   "ceiling_microusd": 228987
+   "expected_usd": 0.086641,
+   "ceiling_microusd": 224322
   }
  }
 }

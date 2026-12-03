@@ -274,6 +274,10 @@ def build(data, table, start, end, src_meta):
         world = geos.get("WORL", {})
         for year in range(start, end + 1):
             now, before = ranks(geos, year), ranks(geos, year - 1)
+            # ranks are only comparable when about as many countries report in both years (EIA's latest
+            # years are often incomplete, which would inflate a reporting country's rank)
+            if len(now) < 0.9 * len(before) or len(before) < 0.9 * len(now):
+                now, before = {}, {}
             for geo, series in sorted(geos.items()):
                 if geo not in by_iso3:
                     continue

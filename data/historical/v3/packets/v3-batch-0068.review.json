@@ -1,7 +1,7 @@
 {
  "packet": "v3-batch-0068.jsonl.gz",
- "packet_sha256": "8652cc6e553fa43e2e2853f5d1c0997552647fd400c249a74e2abcd0106aacb9",
- "records": 100,
+ "packet_sha256": "50626828059e87d757a68915f4f7be8472707f33368e9644bfc3a7de7c6d6500",
+ "records": 96,
  "prompt_version": "historical-v3.2",
  "event_ids": [
   "eia-renewables-generation-CL-2022",
@@ -25,7 +25,6 @@
   "eia-energy-consumption-PE-2022",
   "eia-solar-generation-SA-2024",
   "wdi-equity-market-move-LK-2010",
-  "wdi-credit-boom-ME-2007",
   "wdi-bank-npl-surge-BI-2016",
   "wdi-bank-npl-surge-UA-2012",
   "eia-crude-imports-RO-2016",
@@ -77,7 +76,6 @@
   "wdi-equity-market-move-HR-2007",
   "wdi-external-debt-jump-CM-2017",
   "wdi-bank-npl-surge-RO-2012",
-  "eia-crude-exports-GB-2019",
   "eia-renewables-generation-KR-2014",
   "eia-energy-consumption-TM-2010",
   "eia-co2-emissions-BR-2024",
@@ -85,7 +83,6 @@
   "wdi-equity-market-move-UA-2007",
   "wdi-debt-service-burden-GH-2017",
   "wdi-bank-npl-surge-SM-2013",
-  "eia-crude-imports-FR-2019",
   "eia-solar-generation-CN-2014",
   "eia-renewables-generation-PL-2010",
   "eia-wind-generation-BR-2024",
@@ -93,7 +90,6 @@
   "wdi-credit-boom-IE-2007",
   "wdi-external-debt-jump-ZM-2017",
   "wdi-debt-service-burden-AM-2013",
-  "eia-crude-exports-NO-2019",
   "eia-renewables-generation-JP-2014",
   "eia-renewables-generation-FI-2010",
   "eia-renewables-generation-CO-2025",
@@ -139,16 +135,16 @@
  "all_eligible_after_dedupe": true,
  "review": "Production packet: eligible after deduplication; machine checks plus editorial sample.",
  "estimate": {
-  "records": 100,
-  "expected_input_tokens": 53067,
-  "expected_output_tokens": 42000,
+  "records": 96,
+  "expected_input_tokens": 50834,
+  "expected_output_tokens": 40320,
   "gpt-4.1-nano": {
-   "expected_usd": 0.022107,
-   "ceiling_microusd": 57241
+   "expected_usd": 0.021211,
+   "ceiling_microusd": 54908
   },
   "gpt-4.1-mini": {
-   "expected_usd": 0.088427,
-   "ceiling_microusd": 228964
+   "expected_usd": 0.084846,
+   "ceiling_microusd": 219630
   }
  }
 }
