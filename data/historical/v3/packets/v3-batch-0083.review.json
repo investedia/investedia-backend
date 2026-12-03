@@ -1,7 +1,7 @@
 {
  "packet": "v3-batch-0083.jsonl.gz",
- "packet_sha256": "1c8b4fcdbd9e207bfced3ca355afc73b623b5a6834398269cacaa94998811b1d",
- "records": 100,
+ "packet_sha256": "924f9022c3c954861f071b60c68ed345c0d84d35d4fc46b4288ce336c46904ad",
+ "records": 99,
  "prompt_version": "historical-v3.2",
  "event_ids": [
   "wdi-air-traffic-PE-2007",
@@ -62,7 +62,6 @@
   "wdi-current-account-swing-AO-2001",
   "wdi-current-account-swing-MY-2003",
   "wdi-trade-openness-shift-TJ-2001",
-  "wdi-current-account-swing-VE-2002",
   "wdi-current-account-swing-MT-2003",
   "wdi-trade-openness-shift-AS-2005",
   "wdi-import-shock-SD-2011",
@@ -150,16 +149,16 @@
  "all_eligible_after_dedupe": true,
  "review": "Production packet: eligible after deduplication; machine checks plus editorial sample.",
  "estimate": {
-  "records": 100,
-  "expected_input_tokens": 49341,
-  "expected_output_tokens": 42000,
+  "records": 99,
+  "expected_input_tokens": 48850,
+  "expected_output_tokens": 41580,
   "gpt-4.1-nano": {
-   "expected_usd": 0.021734,
-   "ceiling_microusd": 55753
+   "expected_usd": 0.021517,
+   "ceiling_microusd": 55196
   },
   "gpt-4.1-mini": {
-   "expected_usd": 0.086936,
-   "ceiling_microusd": 223009
+   "expected_usd": 0.086068,
+   "ceiling_microusd": 220782
   }
  }
 }

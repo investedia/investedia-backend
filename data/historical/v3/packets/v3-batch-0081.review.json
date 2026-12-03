@@ -1,7 +1,7 @@
 {
  "packet": "v3-batch-0081.jsonl.gz",
- "packet_sha256": "162ba64971c6d62a548bd1a083bb0b8d0ed92c9a61565a9f71cfb03c2ecbad82",
- "records": 100,
+ "packet_sha256": "9b49b0f08744aeb9affb6df63c3d4d167870e8c18cf0ec4a5380f05f32ccd145",
+ "records": 98,
  "prompt_version": "historical-v3.2",
  "event_ids": [
   "wdi-digital-milestone-BW-2010",
@@ -19,7 +19,6 @@
   "wdi-import-shock-ZM-2000",
   "wdi-trade-openness-shift-MY-2001",
   "wdi-current-account-swing-LV-2000",
-  "wdi-current-account-swing-VE-2000",
   "wdi-current-account-swing-BH-2001",
   "wdi-trade-openness-shift-KI-2003",
   "wdi-import-shock-ZW-2003",
@@ -102,8 +101,7 @@
   "wdi-air-traffic-AU-2020",
   "wdi-trade-openness-shift-ER-2000",
   "wdi-current-account-swing-NP-2002",
-  "wdi-import-shock-RU-2000",
-  "wdi-current-account-swing-VE-2001"
+  "wdi-import-shock-RU-2000"
  ],
  "themes": {
   "technology": 24,
@@ -143,16 +141,16 @@
  "all_eligible_after_dedupe": true,
  "review": "Production packet: eligible after deduplication; machine checks plus editorial sample.",
  "estimate": {
-  "records": 100,
-  "expected_input_tokens": 49282,
-  "expected_output_tokens": 42000,
+  "records": 98,
+  "expected_input_tokens": 48300,
+  "expected_output_tokens": 41160,
   "gpt-4.1-nano": {
-   "expected_usd": 0.021728,
-   "ceiling_microusd": 55728
+   "expected_usd": 0.021294,
+   "ceiling_microusd": 54615
   },
   "gpt-4.1-mini": {
-   "expected_usd": 0.086913,
-   "ceiling_microusd": 222912
+   "expected_usd": 0.085176,
+   "ceiling_microusd": 218459
   }
  }
 }

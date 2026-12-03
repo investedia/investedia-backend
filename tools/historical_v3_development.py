@@ -66,7 +66,9 @@ class DevWDI(WDI):
                 continue
             self.meta[indicator] = (sha, retrieved)
             for row in rows:
-                if row["value"] is not None and row["country"]["id"]:
+                # a published 0 (e.g. trade 0.0% of GDP, 0 air passengers) cannot be told apart from a
+                # gap or a reporting change, so zeros are treated as missing data
+                if row["value"] is not None and row["country"]["id"] and float(row["value"]) != 0:
                     self.values[(indicator, row["country"]["id"], int(row["date"]))] = float(row["value"])
 
     def source(self, sid, indicator, iso2):
