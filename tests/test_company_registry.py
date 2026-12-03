@@ -256,3 +256,10 @@ class EventIds(unittest.TestCase):
             links_ids.link(t, t / "wd.json", t, t / "ev.json")
             ix = json.load(open(t / "links-events.json"))["by_entity"]
             self.assertEqual([x["event_id"] for x in ix["lei:X"]], ["e2"])
+
+
+class Package(unittest.TestCase):
+    def test_bucket_stable(self):
+        import package
+        self.assertEqual(package.bucket("lei:ABC"), package.bucket("lei:ABC"))
+        self.assertEqual(len(package.bucket("q:Q1")), 2)

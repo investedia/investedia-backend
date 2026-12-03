@@ -1,0 +1,101 @@
+"""Build the frontend integration package for the company hierarchy (Option B default, Option A optional).
+
+  python3 tools/companies/intel/package.py REGISTRY_DIR FACILITIES_JSON WB_PROGRAMMES_JSON OUT_DIR
+
+Load order (incremental, nothing heavy at start):
+  1. manifest.json                 tiny: versions, counts per country, file list with sizes and sha256
+  2. globe-groups.json             Globe points and country clusters (Option B) - loaded when the company layer is switched on
+  3. profiles/<CC>.json            company cards for one country - loaded when a country cluster is opened
+  4. groups/<bucket>.json          group trees (parent -> subsidiaries -> local units, international presence) - loaded when a
+                                   group is opened; bucket = first 2 hex chars of sha1(group_id), 256 buckets
+  5. facilities/<CC>.json          existing power plants (WRI GPPD) and World Bank programmes (country level) per country
+  6. links-news.json / links-events.json   small ID-only indexes
+Option A (international connections) reuses groups/<bucket>.json: arcs are drawn from the parent HQ to each country in
+`presence`, only for the one open group, so no global arc file is shipped.
+"""
+from __future__ import annotations
+
+import collections
+import hashlib
+import json
+import shutil
+import sys
+from pathlib import Path
+
+
+def bucket(gid: str) -> str:
+    return hashlib.sha1(gid.encode()).hexdigest()[:2]
+
+
+def dump(obj, path: Path):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    json.dump(obj, open(path, "w"), ensure_ascii=False, separators=(",", ":"))
+
+
+def build(reg: Path, facilities: Path, wb: Path, out: Path) -> dict:
+    if out.exists():
+        shutil.rmtree(out)
+    out.mkdir(parents=True)
+    ents = json.load(open(reg / "entities.json"))["entities"]
+    groups = json.load(open(reg / "groups.json"))["groups"]
+    by_id = {e["id"]: e for e in ents}
+    shutil.copy(reg / "globe-groups.json", out / "globe-groups.json")
+    for f in (reg / "profiles").glob("*.json"):
+        dst = out / "profiles" / f.name
+        dst.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy(f, dst)
+    for f in ("links-news.json", "links-events.json"):
+        if (reg / f).exists():
+            shutil.copy(reg / f, out / f)
+    # group trees
+    buckets = collections.defaultdict(dict)
+    for g in groups:
+        members = [by_id[m] for m in g.get("members", []) if m in by_id]
+        tree = collections.defaultdict(list)
+        for m in members:
+            tree[(m.get("relationship") or {}).get("direct_parent_id") or g["group_id"]].append(m["id"])
+        buckets[bucket(g["group_id"])][g["group_id"]] = {
+            "parent": g.get("parent"), "presence": g.get("presence"), "countries": g.get("countries"), "roles": g.get("roles"),
+            "children": dict(tree),
+            "members": {m["id"]: {"n": m["name"], "r": m["role"], "o": m["office"]["type"], "cc": m["iso2"],
+                                  "city": m["hq"].get("city"), "la": m["hq"].get("lat"), "lo": m["hq"].get("lon")} for m in members}}
+    for b, rows in buckets.items():
+        dump({"schema": "investedia.company-group-trees/v1", "bucket": b, "groups": rows}, out / "groups" / f"{b}.json")
+    # facilities + programmes per country
+    fac = collections.defaultdict(lambda: {"power_plants": [], "wb_programmes": []})
+    fd = json.load(open(facilities)) if facilities.exists() else {"facilities": []}
+    for f in fd["facilities"]:
+        if f["iso2"]:
+            fac[f["iso2"]]["power_plants"].append([f["id"], f["name"], f["fuel"], f["capacity_mw"], f["commissioned"], f["la"], f["lo"],
+                                                   [c["id"] for c in f["owner_candidates"]]])
+    wd = json.load(open(wb)) if wb.exists() else {"programmes": []}
+    for p in wd["programmes"]:
+        if p.get("iso2"):
+            fac[p["iso2"]]["wb_programmes"].append([p["id"], p["name"], p["type"], p["status"], p["approved"], p["commitment_usd"],
+                                                    (p.get("source") or {}).get("url")])
+    for cc, v in fac.items():
+        dump({"schema": "investedia.country-facilities/v1", "iso2": cc,
+              "power_plants_fields": ["id", "name", "fuel", "mw", "commissioned", "lat", "lon", "owner_candidates_unverified"],
+              "wb_programmes_fields": ["id", "name", "type", "status", "approved", "commitment_usd", "url"],
+              "attribution": [fd.get("attribution"), wd.get("attribution")], **v}, out / "facilities" / f"{cc}.json")
+    per_cc = collections.Counter(e["iso2"] for e in ents)
+    files = []
+    for f in sorted(out.rglob("*.json")):
+        b = f.read_bytes()
+        files.append({"path": str(f.relative_to(out)), "bytes": len(b), "sha256": hashlib.sha256(b).hexdigest()})
+    big = {k: sum(x["bytes"] for x in files if x["path"].startswith(k)) for k in ("profiles/", "groups/", "facilities/")}
+    manifest = {"schema": "investedia.company-package/v1", "default_view": "B: country clusters + group tree",
+                "optional_view": "A: international connections (arcs for the open group only)",
+                "counts": {"entities": len(ents), "groups": len(groups), "countries": len(per_cc),
+                           "power_plants": len(fd["facilities"]), "wb_programmes": len(wd["programmes"])},
+                "entities_per_country": dict(per_cc.most_common()), "group_bucket": "sha1(group_id)[:2]",
+                "load_order": ["manifest.json", "globe-groups.json", "profiles/<CC>.json", "groups/<bucket>.json",
+                               "facilities/<CC>.json", "links-news.json", "links-events.json"],
+                "bytes_by_folder": big, "files": files}
+    dump(manifest, out / "manifest.json")
+    print(json.dumps({k: manifest[k] for k in ("counts", "bytes_by_folder")}))
+    return manifest
+
+
+if __name__ == "__main__":
+    build(*map(Path, sys.argv[1:5]))
