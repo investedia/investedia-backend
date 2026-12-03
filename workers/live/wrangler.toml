@@ -22,6 +22,8 @@ enabled = true
 # After deploying, add a custom domain in the Cloudflare dashboard: Workers & Pages > investedia-live > Settings > Domains & Routes > Add > Custom domain: live.investedia.com
 
 [vars]
+# Owner 3 Dec 2026: Yahoo prices held (compliant). "legacy" restores them and needs owner approval.
+LICENCE_PROFILE = "compliant"
 # Pilot API code only; no R2 binding or publication is activated here.
 MARKETS_API_ENABLED = "false"
 NEWS_CRON = "off"

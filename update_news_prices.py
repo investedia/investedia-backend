@@ -3,6 +3,11 @@
 Reads assets/globe/news-live.json, finds tickers in story impacts that are missing from assets/globe/markets.json,
 fetches month/week/day moves from Yahoo Finance and writes assets/globe/news-prices.json (same shape as markets.json assets).
 Run after update_globe.py. Failures keep the previous file.
+
+Licence profile (owner 3 Dec 2026): INVESTEDIA_LICENCE_PROFILE=compliant (default) does not call Yahoo Finance and does
+not keep old Yahoo values; only FRED series (Federal Reserve / public data) are priced. Symbols that would need Yahoo are
+written with p=null, an empty sparkline and "held": "licence", so the site shows "Data unavailable" and keeps the asset,
+its news and profile. INVESTEDIA_LICENCE_PROFILE=legacy restores the Yahoo behaviour (owner approval required).
 """
 import json, os, time, urllib.parse, urllib.request, concurrent.futures as cf
 from datetime import datetime, timezone
@@ -37,6 +42,8 @@ SECTORS = {'Technology': 'XLK', 'Semiconductors': 'SMH', 'Energy': 'XLE', 'Banks
 # Majors for the Markets page (crypto board and the three US indices missing from markets.json).
 CRYPTOS = {'BTC-USD': 'Bitcoin', 'ETH-USD': 'Ethereum', 'SOL-USD': 'Solana', 'XRP-USD': 'XRP', 'BNB-USD': 'BNB', 'DOGE-USD': 'Dogecoin', 'ADA-USD': 'Cardano', 'TRX-USD': 'TRON',
            'AVAX-USD': 'Avalanche', 'LINK-USD': 'Chainlink', 'DOT-USD': 'Polkadot', 'LTC-USD': 'Litecoin'}
+COMPLIANT = os.environ.get('INVESTEDIA_LICENCE_PROFILE', 'compliant') != 'legacy'
+
 EXTRA_INDICES = {'^NDX': 'Nasdaq 100', '^RUT': 'Russell 2000', '^VIX': 'VIX'}
 
 
@@ -86,11 +93,13 @@ def main():
     except Exception: pass
     syms = list(want)
     sector_syms = set(SECTORS.values())
-    with cf.ThreadPoolExecutor(8) as ex: res = list(ex.map(lambda t: fred(t[5:]) if t.startswith('FRED:') else fetch(t), syms))
+    with cf.ThreadPoolExecutor(8) as ex: res = list(ex.map(lambda t: fred(t[5:]) if t.startswith('FRED:') else (None if COMPLIANT else fetch(t)), syms))
     out = {}
     for t, c in zip(syms, res):
-        if not c: 
-            if t in old: out[t] = old[t]
+        if not c:
+            if COMPLIANT and not t.startswith('FRED:'):  # held feed: publish the asset without a price, never an old value
+                out[t] = {'s': t, 'n': want[t], 't': 'crypto' if t.endswith(CRYPTO) else 'fx' if t.endswith('=X') else 'stocks', 'p': None, 'd': None, 'w': None, 'sp': [], 'held': 'licence'}
+            elif t in old and not (COMPLIANT and old[t].get('held')): out[t] = old[t]
             continue
         if classes.get(t) == 'rate':  # yields: change in basis points, not percent of the yield
             out[t] = {'s': t, 'n': want[t], 't': 'rate', 'u': 'bp', 'p': round(c[-1], 4), 'd': round((c[-1] - c[-2]) * 100, 1), 'w': round((c[-1] - c[-6]) * 100, 1), 'sp': [round(x, 4) for x in c[-22:]]}
