@@ -52,6 +52,8 @@ def _bounds(a_txt, a_sc, b_txt, b_sc):
 
 
 MONEY = r"(?:US\$|€)?"
+# WDI series republished under CC BY 4.0 whose original publisher sets its own terms (owner decision pending)
+LICENCE_HOLD = ("ST.INT.RCPT.CD", "ST.INT.ARVL")
 DOWN = r"fell|declin|decreas|down|fall|drop|lower"
 
 
@@ -112,6 +114,9 @@ def audit_record(packet_rec, article):
             reasons.append(f"percent:imprecise or series break ({stated}%, {lo:.1f}..{hi:.1f})")
         elif not lo - 0.051 <= stated <= hi + 0.051 and not (stated == round(stated) and lo - 0.51 <= stated <= hi + 0.51):
             reasons.append(f"percent:{stated} vs {lo:.2f}..{hi:.2f}")
+    # owner, 3 Dec: sources whose original publisher's commercial reuse terms are unconfirmed are on hold
+    if any(code in s.get("name", "") for s in article.get("sources", []) for code in LICENCE_HOLD):
+        reasons.append("licence:on hold (original publisher's reuse terms unconfirmed)")
     rights = article.get("rights", {})
     if rights.get("tier") not in ("A", "B") or not rights.get("basis"):
         reasons.append("licence:tier/basis")
