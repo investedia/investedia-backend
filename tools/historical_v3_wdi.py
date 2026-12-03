@@ -9,6 +9,7 @@ INDICATORS = {
     "FP.CPI.TOTL.ZG": "consumer-price inflation",
     "NY.GDP.MKTP.KD.ZG": "real GDP growth",
     "PA.NUS.FCRF": "official exchange rate (local currency per US dollar, period average)",
+    "SL.UEM.TOTL.ZS": "unemployment rate (ILO modelled estimate, % of labour force)",
 }
 ATTRIBUTION = "The World Bank: World Development Indicators (CC BY 4.0)"
 

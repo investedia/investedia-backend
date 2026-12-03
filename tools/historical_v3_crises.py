@@ -16,7 +16,7 @@ import argparse
 from historical_v3_common import countries, fact, possessive, record, with_article, write_jsonl
 from historical_v3_wdi import WDI
 
-GDP, CPI, FX = "NY.GDP.MKTP.KD.ZG", "FP.CPI.TOTL.ZG", "PA.NUS.FCRF"
+GDP, CPI, FX, UNEMP = "NY.GDP.MKTP.KD.ZG", "FP.CPI.TOTL.ZG", "PA.NUS.FCRF", "SL.UEM.TOTL.ZS"
 # Countries that use another country's currency: an FX "episode" there is not national.
 SHARED_CURRENCY_FX = {"EC", "SV", "PA", "ZW", "ME", "XK", "TL", "FM", "MH", "PW"}
 
@@ -40,12 +40,15 @@ def build_country(wdi, info, start, end):
             kinds.append("inflation")
         if depreciation is not None and depreciation >= 0.30:
             kinds.append("currency")
+        unemp, unemp_prev = wdi.get(UNEMP, iso2, year), wdi.get(UNEMP, iso2, year - 1)
+        if unemp is not None and unemp_prev is not None and unemp - unemp_prev >= 3:
+            kinds.append("unemployment")
         if not kinds:
             continue
         facts, sources, used = [], [], set()
 
         def cite(indicator):
-            sid = {GDP: "S1", CPI: "S2", FX: "S3"}[indicator]
+            sid = {GDP: "S1", CPI: "S2", FX: "S3", UNEMP: "S4"}[indicator]
             if sid not in used:
                 used.add(sid)
                 sources.append(wdi.source(sid, indicator, iso2))
@@ -55,6 +58,10 @@ def build_country(wdi, info, start, end):
         if lead == "recession":
             facts.append(fact("F1", f"World Bank annual data show that {possessive(name)} real GDP contracted by "
                                     f"{abs(gdp):.1f}% in {year}.", cite(GDP)))
+        elif lead == "unemployment":
+            facts.append(fact("F1", f"World Bank data, based on ILO modelled estimates, show that {possessive(name)} "
+                                    f"unemployment rate rose from {unemp_prev:.1f}% of the labour force in {year - 1} "
+                                    f"to {unemp:.1f}% in {year}.", cite(UNEMP)))
         elif lead == "inflation":
             facts.append(fact("F1", f"World Bank annual data show that consumer prices in {with_article(name)} "
                                     f"rose {cpi:.1f}% in {year}.", cite(CPI)))
@@ -67,7 +74,8 @@ def build_country(wdi, info, start, end):
             facts.append(fact("FG", f"Real GDP {'contracted' if gdp < 0 else 'grew'} by {abs(gdp):.1f}% in {year}.",
                               cite(GDP), "context"))
         if lead != "inflation" and cpi is not None:
-            facts.append(fact("FC", f"Consumer prices rose {cpi:.1f}% in {year}.", cite(CPI), "context"))
+            facts.append(fact("FC", f"Consumer prices {'rose' if cpi >= 0 else 'fell'} {abs(cpi):.1f}% in {year}.",
+                              cite(CPI), "context"))
         n = 2
         prior = [(y, wdi.get(GDP, iso2, y)) for y in (year - 2, year - 1)]
         if gdp is not None and all(v is not None for _, v in prior):
@@ -78,7 +86,8 @@ def build_country(wdi, info, start, end):
             facts.append(fact(f"F{n}", f"In {year + 1}, real GDP growth was {after:.1f}%.", cite(GDP), "context")); n += 1
         cpi_prior = wdi.get(CPI, iso2, year - 1) if cpi is not None else None
         if cpi is not None and cpi_prior is not None:
-            facts.append(fact(f"F{n}", f"Consumer-price inflation had been {cpi_prior:.1f}% in {year - 1}.",
+            facts.append(fact(f"F{n}", (f"Consumer-price inflation had been {cpi_prior:.1f}% in {year - 1}." if cpi_prior >= 0
+                                        else f"Consumer prices had fallen {abs(cpi_prior):.1f}% in {year - 1}."),
                               cite(CPI), "context")); n += 1
         if depreciation is not None and fx_prev and lead != "currency" and abs(depreciation) >= 0.10:
             facts.append(fact(f"F{n}", f"The official exchange rate averaged {fx:,.2f} units of local currency per "
@@ -91,8 +100,15 @@ def build_country(wdi, info, start, end):
             headline = f"{possessive(name)} economy contracts {abs(gdp):.1f}% in {year}"
         elif "inflation" in kinds:
             headline = f"Consumer prices in {with_article(name)} rise {cpi:.1f}% in {year}"
-        else:
+        elif "currency" in kinds:
             headline = f"{possessive(name)} currency weakens {depreciation * 100:.0f}% against the dollar in {year}"
+        else:
+            headline = f"{possessive(name)} unemployment rate rises to {unemp:.1f}% in {year}"
+        if "unemployment" in kinds and lead != "unemployment":
+            facts.append(fact("FU", f"Unemployment, on ILO modelled estimates, rose from {unemp_prev:.1f}% in "
+                                    f"{year - 1} to {unemp:.1f}% in {year}.", cite(UNEMP), "context"))
+            for number, item in enumerate(facts, 1):
+                item["id"] = f"F{number}"
         headline = headline[0].upper() + headline[1:]
         if len(headline) > 120:
             continue
@@ -100,6 +116,7 @@ def build_country(wdi, info, start, end):
                           theme="economic-crisis", event_type="macro-stress-" + "-".join(kinds), country=iso2,
                           facts=facts, sources=sources, headline=headline,
                           assets=[f"macro:{iso2}:gdp", f"macro:{iso2}:cpi"], dedupe_terms=[name, "economy"],
+                          confidence="medium" if lead == "unemployment" else "high",
                           importance=2 if (gdp is not None and gdp <= -5) or (cpi is not None and cpi >= 40) else 1))
     return out
 

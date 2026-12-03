@@ -28,6 +28,33 @@ SERIES = {
     "Natural gas, Europe": ("European natural gas", "per million British thermal units", "NL", "Amsterdam", "commodity:eu-gas", None),
     "Liquefied natural gas, Japan": ("Japanese liquefied natural gas imports", "per million British thermal units", "JP", "Tokyo", "commodity:jp-lng", None),
     "Coal, Australian": ("Australian thermal coal", "a tonne", "AU", "Newcastle", "commodity:aus-coal", None),
+    "Tea, Colombo": ("tea at the Colombo auction", "a kilogram", "LK", "Colombo", "commodity:tea-colombo", None),
+    "Tea, Kolkata": ("tea at the Kolkata auction", "a kilogram", "IN", "Kolkata", "commodity:tea-kolkata", None),
+    "Coconut oil": ("coconut oil", "a tonne", "PH", "Manila", "commodity:coconut-oil", None),
+    "Soybean oil": ("soybean oil", "a tonne", "NL", "Rotterdam", "commodity:soybean-oil", None),
+    "Soybean meal": ("soybean meal", "a tonne", "NL", "Rotterdam", "commodity:soybean-meal", None),
+    "Rapeseed oil": ("rapeseed oil", "a tonne", "NL", "Rotterdam", "commodity:rapeseed-oil", None),
+    "Sunflower oil": ("sunflower oil", "a tonne", "NL", "Rotterdam", "commodity:sunflower-oil", None),
+    "Fish meal": ("fish meal (German, 64% protein)", "a tonne", "DE", "Hamburg", "commodity:fish-meal", None),
+    "Sorghum": ("US sorghum", "a tonne", "US", "New Orleans", "commodity:sorghum", None),
+    "Rice, Viet Namese 5%": ("Vietnamese 5% broken rice", "a tonne", "VN", "Ho Chi Minh City", "commodity:rice-vn", None),
+    "Wheat, US SRW": ("US soft red winter wheat", "a tonne", "US", "Chicago", "commodity:wheat-srw", None),
+    "Banana, Europe": ("bananas imported into Europe", "a kilogram", "DE", "Hamburg", "commodity:banana-eu", None),
+    "Banana, US": ("bananas imported into the United States", "a kilogram", "US", "Miami", "commodity:banana-us", None),
+    "Orange": ("oranges", "a kilogram", "FR", "Paris", "commodity:orange", None),
+    "Shrimps, Mexican": ("Gulf of Mexico brown shrimp (US wholesale)", "a kilogram", "US", "Houston", "commodity:shrimp", "2004-01"),
+    "Sugar, EU": ("sugar (EU import price)", "a kilogram", "BE", "Brussels", "commodity:sugar-eu", None),
+    "Sugar, US": ("sugar (US import price)", "a kilogram", "US", "New York", "commodity:sugar-us", None),
+    "Tobacco, US import u.v.": ("tobacco (US import unit value)", "a tonne", "US", "Washington", "commodity:tobacco", None),
+    "Logs, Cameroon": ("Cameroon sapele logs", "a cubic metre", "CM", "Douala", "commodity:logs-cm", None),
+    "Logs, Malaysian": ("Malaysian meranti logs", "a cubic metre", "MY", "Kuala Lumpur", "commodity:logs-my", None),
+    "Sawnwood, Cameroon": ("Cameroon sapele sawnwood", "a cubic metre", "CM", "Douala", "commodity:sawnwood-cm", None),
+    "Sawnwood, Malaysian": ("Malaysian dark red meranti sawnwood", "a cubic metre", "MY", "Kuala Lumpur", "commodity:sawnwood-my", None),
+    "Phosphate rock": ("phosphate rock", "a tonne", "MA", "Casablanca", "commodity:phosphate", None),
+    "DAP": ("diammonium phosphate (DAP) fertiliser", "a tonne", "US", "New Orleans", "commodity:dap", None),
+    "TSP": ("triple superphosphate (TSP) fertiliser", "a tonne", "US", "New Orleans", "commodity:tsp", None),
+    "Lead": ("lead", "a tonne", "GB", "London", "commodity:lead", None),
+    "Tin": ("tin", "a tonne", "GB", "London", "commodity:tin", None),
     "Gold": ("gold", "a troy ounce", "GB", "London", "commodity:gold", None),
     "Silver": ("silver", "a troy ounce", "GB", "London", "commodity:silver", None),
     "Platinum": ("platinum", "a troy ounce", "GB", "London", "commodity:platinum", None),
@@ -50,6 +77,12 @@ SERIES = {
     "Tea, Mombasa": ("tea at the Mombasa auction", "a kilogram", "KE", "Mombasa", "commodity:tea", None),
 }
 LOOKBACK_YEARS = 5
+# Months in which the World Bank changed a series' specification: a move there may be a definition change.
+SPEC_BREAKS = {
+    "Coconut oil": {"2021-01", "2024-11"}, "Soybean oil": {"2021-01"}, "Fish meal": {"2021-01"},
+    "Sunflower oil": {"2011-02", "2020-09", "2024-11"}, "Palm oil": {"2001-12", "2021-01", "2024-11"},
+    "Iron ore, cfr spot": {"2008-12"},
+}
 
 
 def load():
@@ -112,6 +145,8 @@ def build(name, points, start, end, *, pink_source):
     out = []
     for series, i, change, reasons in episodes(points, start, end, first_usable):
         stamp, value = series[i]
+        if stamp in SPEC_BREAKS.get(name, ()):
+            continue
         prev_stamp, prev = series[i - 1]
         direction = "rose" if change > 0 else "fell"
         facts = [fact("F1", f"The World Bank's monthly commodity price data put the average price of {label} at "

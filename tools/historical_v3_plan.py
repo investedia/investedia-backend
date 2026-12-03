@@ -121,14 +121,16 @@ def main():
         print(json.dumps(json.loads(review.read_text())["estimate"], indent=1), path)
     elif args.command == "packets":
         ordered = interleave(rows)
-        count = 0
+        existing = [int(p.name[9:13]) for p in (V3 / "packets").glob("v3-batch-*.review.json")]
+        count = max(existing, default=0)
+        first = count
         for start in range(0, len(ordered), args.size):
             count += 1
             write_packet(f"v3-batch-{count:04d}", ordered[start:start + args.size],
                          "Production packet: eligible after deduplication; machine checks plus editorial sample.")
-            if args.limit and count >= args.limit:
+            if args.limit and count - first >= args.limit:
                 break
-        print(f"{count} packets")
+        print(f"{count - first} new packets (v3-batch-{first + 1:04d} to v3-batch-{count:04d})")
     else:
         print(json.dumps(estimate(rows), indent=1))
 
