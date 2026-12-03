@@ -82,6 +82,32 @@ def classify(e: dict, wd: dict | None, type_labels: dict, has_children: bool) ->
 
 
 # ---------------------------------------------------------------- geocoding (GeoNames cities1000, CC BY 4.0)
+# District / suburb / municipality names that GeoNames cities1000 lacks -> the city they belong to (hand-checked, 3 Dec 2026).
+# Plotted at the city with precision "city (district alias)"; never finer than the city.
+DISTRICTS = {
+    "NG": {"victoria island": "Lagos", "ikoyi": "Lagos", "lekki": "Lagos", "ikeja": "Ikeja", "arepo": "Lagos", "edo": "Benin City"},
+    "ZA": {"gauteng": "Johannesburg", "bryanston": "Sandton", "benmore": "Sandton", "sunninghill": "Sandton", "woodmead": "Sandton",
+           "melrose": "Johannesburg", "waterfall": "Midrand", "ekurhuleni": "Germiston", "kempton park": "Kempton Park",
+           "isando": "Kempton Park", "glen erasmia": "Kempton Park", "pinelands": "Cape Town", "bellville": "Bellville",
+           "elsies river": "Cape Town", "parow east": "Cape Town", "umhlanga ridge": "Umhlanga", "new germany": "Pinetown",
+           "hillcrest": "Durban", "waltloo": "Pretoria"},
+    "MU": {"grand bay": "Grand Baie", "trianon": "Quatre Bornes"},
+    "CL": {"las condes": "Santiago", "vitacura": "Santiago", "huechuraba": "Santiago", "santaigo de chile": "Santiago",
+           "comuna de pudahuel": "Santiago", "pudahuel": "Santiago"},
+    "AR": {"ciudad autonoma buenos aires": "Buenos Aires", "caba": "Buenos Aires", "vicente lopez": "Vicente López"},
+    "CO": {"bogota d.c.": "Bogotá", "bogotá d.c.": "Bogotá"}, "PE": {"surquillo": "Lima"},
+    "BB": {"saint michael": "Bridgetown", "atlantic shores": "Oistins", "warrens": "Bridgetown", "christ church": "Oistins",
+           "saint thomas": "Bridgetown"},
+    "KY": {"camana bay": "George Town", "grand cayman": "George Town"}, "CW": {"curaçao": "Willemstad", "curacao": "Willemstad"},
+    "IL": {"petach-tikva": "Petah Tikva"}, "TZ": {"kinondoni": "Dar es Salaam"}, "CD": {"gombe": "Kinshasa"},
+    "KW": {"sharq": "Kuwait City"}, "BH": {"السيف": "Manama"}, "TN": {"ضفاف البحيرة": "Tunis", "المرسى": "La Marsa"},
+    "EG": {"sharkiya": "Zagazig"}, "SC": {"providence": "Victoria"}, "DO": {"bavaro": "Punta Cana"},
+}
+
+
+PARTIAL_OK_REGIONS = {"Africa", "Latin America", "Caribbean", "Middle East"}
+
+
 class Geo:
     def __init__(self, zip_path: Path):
         self.idx: dict[tuple, list] = collections.defaultdict(list)
@@ -100,7 +126,8 @@ class Geo:
         if not cc or not city:
             return None
         city = unicodedata.normalize("NFKC", str(city)).strip()
-        cands = [city, re.sub(r"\s*[-,(].*$", "", city), city.split()[-1] if " " in city else city]
+        cands = [city, re.sub(r"\s*[-,(].*$", "", city), city.split()[-1] if " " in city else city] + \
+            [x.strip() for x in re.split(r"[,/]", city) if x.strip()]
         if re.search(r"[\u3040-\u30ff\u4e00-\u9fff]", city):  # Japanese/Chinese: also try without the ward/city suffix
             cands += [re.sub(r"[区市町村]$", "", c) for c in list(cands)] + [re.sub(r"^.+?市", "", c) for c in list(cands) if "市" in c[:-1]]
         for c in cands:
@@ -112,12 +139,20 @@ class Geo:
         k = ascii_lower(re.sub(r"\s*[-,(].*$", "", city))
         k = re.sub(r"^(city of|cidade de|ciudad de)\s+", "", k)
         hits = hits or self.idx.get((cc, k)) or self.idx.get((cc, ascii_lower(city)))
+        alias = None
+        if not hits:
+            dm = DISTRICTS.get(cc, {})
+            for c in [city] + [x.strip() for x in re.split(r"[,/-]", city)]:
+                alias = dm.get(unicodedata.normalize("NFKC", c).casefold().strip())
+                if alias:
+                    hits = self.idx.get((cc, alias.casefold())) or self.idx.get((cc, ascii_lower(alias)))
+                    break
         if not hits:
             return None
         hits = sorted(set(hits), key=lambda r: (-r[0], r[1]))
         top = hits[0]
         return {"lat": round(top[3], 4), "lon": round(top[4], 4), "geonames_id": top[1], "matched": top[2],
-                "precision": "city", "confidence": "unique" if len(hits) == 1 else "most-populous-of-%d" % len(hits),
+                "precision": "city (district alias)" if alias else "city", "confidence": "unique" if len(hits) == 1 else "most-populous-of-%d" % len(hits),
                 "source": "GeoNames cities1000 (CC BY 4.0)"}
 
 
@@ -405,6 +440,12 @@ def build(ci: Path, out: Path):
         country_ok = (e["registered_office"]["country"] == hq_cc) or bool(wd)
         publishable_second = any(ev["counts"] for ev in evidence[1:])
         status = decide_status(cls, score, e["validation"], publishable_second, country_ok, hq, hq_check, dup, offshore_reg)
+        # priority regions (owner, 3 Dec 2026): GLEIF "partially corroborated" records are accepted only for members of a
+        # GLEIF-reported corporate group with HQ and legal seat in the same country; flagged in the record
+        partial_ok = (status == "candidate" and e["validation"] == "PARTIALLY_CORROBORATED" and (group_known or group_member)
+                      and e["registered_office"]["country"] == hq_cc and C.group(hq_cc) in PARTIAL_OK_REGIONS)
+        if partial_ok:
+            status = decide_status(cls, score, "FULLY_CORROBORATED", publishable_second, country_ok, hq, hq_check, dup, offshore_reg)
         stats["stage_" + status] += 1
         stats["duplicate_of_existing"] += bool(dup)
         if status == "discovered" and cls == "commercial":
@@ -456,6 +497,8 @@ def build(ci: Path, out: Path):
             "enwiki": (wd or {}).get("enwiki"),
             "evidence": evidence, "internal_evidence": internal,
             "reused": reuse.get(qids[0]) if wd else None,
+            "validation_note": ("GLEIF record partially corroborated; accepted as a member of a GLEIF-reported group (priority region rule)"
+                                if partial_ok else None),
             "needs": (["review: registered offshore, operating HQ elsewhere"] if offshore_reg else []) + (["review: HQ sources conflict"] if hq_check["state"] == "conflict" else []),
             "rights": {"identity": "CC0 (GLEIF, Wikidata)" + (f" + {reg['_licence']}" if reg else ""), "coordinates": hq["source"] if hq else None,
                        "logo": "reused from existing Investedia record" if wd and reuse.get(qids[0], {}).get("logo") else "not collected",

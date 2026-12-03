@@ -62,7 +62,7 @@ def lane(r: dict, e: dict | None, known_parents: dict | None = None) -> tuple[st
         return "hold-registry", "LEI not in the fresh GLEIF Golden Copy for target countries"
     if e.get("lei_status") != "ISSUED":
         return "hold-registry", f"LEI status {e.get('lei_status')}"
-    if e.get("validation") != "FULLY_CORROBORATED":
+    if e.get("validation") != "FULLY_CORROBORATED" and not (r.get("validation_note") and e.get("validation") == "PARTIALLY_CORROBORATED"):
         return "hold-registry", f"GLEIF validation {e.get('validation')}"
     hq_cc = e["headquarters"]["country"] or e["registered_office"]["country"]
     if hq_cc != r["iso2"]:
