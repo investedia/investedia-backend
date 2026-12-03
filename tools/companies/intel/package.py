@@ -83,6 +83,21 @@ def build(reg: Path, facilities: Path, wb: Path, out: Path) -> dict:
             atts = fac[f["iso2"]].setdefault("sites_attribution", [])
             if xd["attribution"] not in atts:
                 atts.append(xd["attribution"])
+    gem = Path(facilities).parent / "gem-power.json"
+    gem_meta = None
+    if gem.exists():
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        from common import Countries
+        C = Countries(Path(__file__).resolve().parents[3] / "data/company-intel/wb-countries.json") if (Path(__file__).resolve().parents[3] / "data/company-intel/wb-countries.json").exists() else Countries(Path("/home/user/ci/raw/wb-countries.json"))
+        gd = json.load(open(gem))
+        gem_meta = {"attribution": gd["attribution"], "licence": gd["licence"], "counts": gd["counts"]}
+        SC = {"operational": "o", "under_construction": "c", "announced": "a", "closed": "x"}
+        for f in gd["facilities"]:
+            cc = C.iso2(f["country"])
+            if not cc:
+                continue
+            fac[cc].setdefault("power_gem", []).append([f["id"], f["name"], f["fuel"], f["capacity_mw"], f["capacity_operating_mw"],
+                                                       f["first_start_year"], f["la"], f["lo"], SC[f["status_code"]], [o["id"] for o in f["owners_verified"]]])
     for cc, v in fac.items():
         dump({"schema": "investedia.country-facilities/v1", "iso2": cc,
               "power_plants_fields": ["id", "name", "fuel", "mw", "commissioned", "lat", "lon", "status", "last_verified_year",
@@ -91,8 +106,12 @@ def build(reg: Path, facilities: Path, wb: Path, out: Path) -> dict:
                                "o": "Operating (Wikidata)", "h": "Decommissioned (Wikidata)"},
               "note": "unverified owner-name candidates are not shipped to the frontend",
               "sites_fields": ["id", "name", "kind", "employees_band", "lat", "lon", "status", "last_verified", "operator_name (not a verified link)"],
+              "power_gem_fields": ["id", "name", "type", "mw_total", "mw_operating", "first_start_year", "lat", "lon", "status", "owners_verified_by_id"],
+              "power_gem_status_codes": {"o": "Operating (GEM, Sept 2026)", "c": "Under construction (GEM, Sept 2026)",
+                                         "a": "Announced or in pre-construction (GEM, Sept 2026)", "x": "Retired or mothballed (GEM, Sept 2026)"},
+              "power_gem_note": "supersedes power_plants (WRI GPPD 2021) from the next release; keep one of the two layers on, not both",
               "wb_programmes_fields": ["id", "name", "type", "status", "approved", "commitment_usd", "url"],
-              "attribution": [fd.get("attribution"), wd.get("attribution")], **v}, out / "facilities" / f"{cc}.json")
+              "attribution": [fd.get("attribution"), wd.get("attribution")] + ([gem_meta["attribution"]] if gem_meta and v.get("power_gem") else []), **v}, out / "facilities" / f"{cc}.json")
     per_cc = collections.Counter(e["iso2"] for e in ents)
     files = []
     for f in sorted(out.rglob("*.json")):
@@ -102,7 +121,11 @@ def build(reg: Path, facilities: Path, wb: Path, out: Path) -> dict:
     manifest = {"schema": "investedia.company-package/v1", "default_view": "B: country clusters + group tree",
                 "optional_view": "A: international connections (arcs for the open group only)",
                 "counts": {"entities": len(ents), "groups": len(groups), "countries": len(per_cc),
-                           "power_plants": len(fd["facilities"]), "wb_programmes": len(wd["programmes"])},
+                           "power_plants": len(fd["facilities"]), "wb_programmes": len(wd["programmes"]),
+                           "power_gem": sum(len(v.get("power_gem", [])) for v in fac.values()),
+                           "sites": sum(len(v.get("sites", [])) for v in fac.values()),
+                           "physical_sites_excluding_gem": sum(len(v["power_plants"]) + len(v.get("sites", [])) for v in fac.values())},
+                "facility_reconciliation": "Release 2 figure 47,372 = 34,934 GPPD plants with a country + 5,718 DENUE + 3,269 OurAirports + 2,426 USGS MRDS sites + 1,025 World Bank programmes (programmes are not physical sites; 2 GPPD plants without a country are not packaged)",
                 "entities_per_country": dict(per_cc.most_common()), "group_bucket": "sha1(group_id)[:2]",
                 "load_order": ["manifest.json", "globe-groups.json", "profiles/<CC>.json", "groups/<bucket>.json",
                                "facilities/<CC>.json", "links-news.json", "links-events.json"],

@@ -78,3 +78,17 @@ class OpenSites(unittest.TestCase):
         from pathlib import Path
         d = json.load(open(Path(__file__).resolve().parents[1] / "data/facilities/sites-airports.json"))
         self.assertTrue(all(f["status"].startswith("Listed with scheduled service") for f in d["facilities"]))
+
+
+class GemPower(unittest.TestCase):
+    def test_status_and_owner_links(self):
+        import json
+        from pathlib import Path
+        p = Path(__file__).resolve().parents[1] / "data/facilities/gem-power.json"
+        if not p.exists():
+            self.skipTest("gem-power.json not built")
+        d = json.load(open(p))
+        self.assertIn("CC BY-NC 4.0) excluded", d["licence"])
+        F = d["facilities"]
+        self.assertTrue(all(f["status_code"] in ("operational", "under_construction", "announced", "closed") for f in F))
+        self.assertTrue(all(o["id"].startswith(("lei:", "q:")) and "->" in o["via"] for f in F for o in f["owners_verified"]))
