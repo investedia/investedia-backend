@@ -299,8 +299,9 @@ def build(data, table, start, end, src_meta):
                        f"{fmt(cur, dec)} {unit} in {year}"
                 if prev is not None:
                     change = yoy(cur, prev)
-                    pct = f", {'up' if change >= 0 else 'down'} {abs(change) * 100:.1f}% from {fmt(prev, dec)} {unit} in {year - 1}" \
-                        if change is not None else f", against {fmt(prev, dec)} {unit} in {year - 1}"
+                    pct = f", against {fmt(prev, dec)} {unit} in {year - 1}"
+                    if change is not None and round(change * 100, 1) != 0:
+                        pct = f", {'up' if change > 0 else 'down'} {abs(change) * 100:.1f}% from {fmt(prev, dec)} {unit} in {year - 1}"
                     lead += pct
                 facts.append(fact("F1", lead + ".", sid))
                 rank = now.get(geo)
