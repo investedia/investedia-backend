@@ -44,9 +44,9 @@ def build(reg: Path, facilities: Path, wb: Path, out: Path) -> dict:
         dst = out / "profiles" / f.name
         dst.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy(f, dst)
-    for f in ("links-news.json", "links-events.json"):
+    for f in ("links-news.json", "links-events.json", "../ids/links-corporate-events.json"):
         if (reg / f).exists():
-            shutil.copy(reg / f, out / f)
+            shutil.copy(reg / f, out / Path(f).name)
     # group trees
     buckets = collections.defaultdict(dict)
     for g in groups:
@@ -58,7 +58,8 @@ def build(reg: Path, facilities: Path, wb: Path, out: Path) -> dict:
             "parent": g.get("parent"), "presence": g.get("presence"), "countries": g.get("countries"), "roles": g.get("roles"),
             "children": dict(tree),
             "members": {m["id"]: {"n": m["name"], "r": m["role"], "o": m["office"]["type"], "s": m["significance"]["level"], "cc": m["iso2"],
-                                  "city": m["hq"].get("city"), "la": m["hq"].get("lat"), "lo": m["hq"].get("lon")} for m in members}}
+                                  "city": m["hq"].get("city"), "la": m["hq"].get("lat"), "lo": m["hq"].get("lon"),
+                                  "v": (m.get("verification") or {}).get("level", "verified")[0]} for m in members}}
     for b, rows in buckets.items():
         dump({"schema": "investedia.company-group-trees/v1", "bucket": b, "groups": rows}, out / "groups" / f"{b}.json")
     # facilities + programmes per country

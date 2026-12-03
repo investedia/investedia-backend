@@ -269,3 +269,19 @@ class PrivateStaysPrivate(unittest.TestCase):
     def test_package_never_reads_private(self):
         src = (Path(__file__).resolve().parents[1] / "tools/companies/intel/package.py").read_text()
         self.assertNotIn("private", src.replace("private preview", ""))
+
+
+class ProvisionalAndSec(unittest.TestCase):
+    def test_provisional_tier_is_labelled(self):
+        import json
+        from pathlib import Path
+        E = json.load(open(Path(__file__).resolve().parents[1] / "data/company-intel/registry/entities.json"))["entities"]
+        prov = [e for e in E if e["verification"]["level"] == "provisional"]
+        self.assertTrue(prov)
+        self.assertTrue(all(e["verification"]["note"] for e in prov))
+
+    def test_event_links_use_identifiers_only(self):
+        import json
+        from pathlib import Path
+        L = json.load(open(Path(__file__).resolve().parents[1] / "data/company-intel/ids/links-corporate-events.json"))["links"]
+        self.assertTrue(all(v["via"] in ("lei", "wikidata", "cik") for v in L.values()))

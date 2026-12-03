@@ -220,7 +220,8 @@ def build(ci: Path, batches: list[Path], out: Path) -> dict:
                          "artist": logo_ok[(r.get("logo") or {}).get("file")].get("artist"),
                          "page": logo_ok[(r.get("logo") or {}).get("file")].get("page"),
                          "note": "logos may be trademarks; shown to identify the company only"}
-                        if (r.get("logo") or {}).get("file") in logo_ok else None), "tier": r.get("tier"), "batch": r.get("_batch")}
+                        if (r.get("logo") or {}).get("file") in logo_ok else None), "tier": r.get("tier"), "batch": r.get("_batch"),
+                 "verification": ({"level": "provisional", "note": r["validation_note"]} if r.get("validation_note") else {"level": "verified"})}
         entities.append(ent)
         if group_id:
             g = groups.setdefault(group_id, {"group_id": group_id, "members": [], "countries": collections.Counter(),

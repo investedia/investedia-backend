@@ -1,0 +1,600 @@
+{
+ "schema": "investedia.listing-corrections-proposal/v1",
+ "note": "proposals only; frontend data/companies.json is owned by the main frontend session",
+ "items": [
+  {
+   "slug": "advanced-micro-devices",
+   "ticker": "AMD",
+   "finding": "unverified: SEC ticker AMD = ADVANCED MICRO DEVICES INC (CIK 0000002488), no identifier link to this company",
+   "proposal": "needs review (no identifier link)"
+  },
+  {
+   "slug": "airbus",
+   "ticker": "AIR",
+   "finding": "collision: SEC ticker AIR belongs to AAR CORP (CIK 0000001750); listing is in EUR -> home-market symbol",
+   "proposal": "relabel exchange to Euronext Paris (MIC XPAR); id EQ:XPAR:AIR"
+  },
+  {
+   "slug": "al-rajhi-bank",
+   "ticker": "RJHI",
+   "finding": "not an SEC ticker (likely home-market symbol mislabelled as US listing)",
+   "proposal": "relabel exchange to Saudi Exchange (Tadawul) (MIC XSAU); id EQ:XSAU:RJHI"
+  },
+  {
+   "slug": "allianz",
+   "ticker": "ALV",
+   "finding": "collision: SEC ticker ALV belongs to AUTOLIV INC (CIK 0001034670); listing is in EUR -> home-market symbol",
+   "proposal": "relabel exchange to Xetra (MIC XETR); id EQ:XETR:ALV"
+  },
+  {
+   "slug": "america-movil",
+   "ticker": "AMX",
+   "finding": "unverified: SEC ticker AMX = AMERICA MOVIL SAB DE CV/ (CIK 0001129137), no identifier link to this company",
+   "proposal": "needs review (no identifier link)"
+  },
+  {
+   "slug": "anglogold-ashanti",
+   "ticker": "ANG",
+   "finding": "not an SEC ticker (likely home-market symbol mislabelled as US listing)",
+   "proposal": "relabel exchange to JSE (MIC XJSE); id EQ:XJSE:ANG"
+  },
+  {
+   "slug": "arm",
+   "ticker": "ARM",
+   "finding": "unverified: SEC ticker ARM = ARM HOLDINGS PLC /UK (CIK 0001973239), no identifier link to this company",
+   "proposal": "needs review (no identifier link)"
+  },
+  {
+   "slug": "axa",
+   "ticker": "AXAHY",
+   "finding": "not an SEC ticker (likely home-market symbol mislabelled as US listing)",
+   "proposal": "relabel from \"US listing\" to the home exchange (not in mapping; review)"
+  },
+  {
+   "slug": "bae-systems",
+   "ticker": "BAESY",
+   "finding": "unverified: SEC ticker BAESY = BAE SYSTEMS PLC /FI/ (CIK 0000895564), no identifier link to this company",
+   "proposal": "needs review (no identifier link)"
+  },
+  {
+   "slug": "banco-santander",
+   "ticker": "SAN",
+   "finding": "collision: SEC ticker SAN belongs to Banco Santander, S.A. (CIK 0000891478); listing is in EUR -> home-market symbol",
+   "proposal": "relabel exchange to BME Madrid (MIC XMAD); id EQ:XMAD:SAN"
+  },
+  {
+   "slug": "berkshire-hathaway",
+   "ticker": "BRKB",
+   "finding": "not an SEC ticker (likely home-market symbol mislabelled as US listing)",
+   "proposal": "relabel from \"US listing\" to the home exchange (not in mapping; review)"
+  },
+  {
+   "slug": "bhp",
+   "ticker": "BHP",
+   "finding": "collision: SEC ticker BHP belongs to BHP Group Ltd (CIK 0000811809); listing is in AUD -> home-market symbol",
+   "proposal": "relabel exchange to ASX (MIC XASX); id EQ:XASX:BHP"
+  },
+  {
+   "slug": "bnp-paribas",
+   "ticker": "BNP",
+   "finding": "not an SEC ticker (likely home-market symbol mislabelled as US listing)",
+   "proposal": "relabel exchange to Euronext Paris (MIC XPAR); id EQ:XPAR:BNP"
+  },
+  {
+   "slug": "byd",
+   "ticker": "BYDDY",
+   "finding": "not an SEC ticker (likely home-market symbol mislabelled as US listing)",
+   "proposal": "relabel from \"US listing\" to the home exchange (not in mapping; review)"
+  },
+  {
+   "slug": "canadian-natural-resources",
+   "ticker": "CNQ",
+   "finding": "collision: SEC ticker CNQ belongs to CANADIAN NATURAL RESOURCES Ltd (CIK 0001017413); listing is in CAD -> home-market symbol",
+   "proposal": "relabel exchange to Toronto Stock Exchange (MIC XTSE); id EQ:XTSE:CNQ"
+  },
+  {
+   "slug": "capitec-bank",
+   "ticker": "CPI",
+   "finding": "not an SEC ticker (likely home-market symbol mislabelled as US listing)",
+   "proposal": "relabel exchange to JSE (MIC XJSE); id EQ:XJSE:CPI"
+  },
+  {
+   "slug": "coca-cola",
+   "ticker": "KO",
+   "finding": "unverified: SEC ticker KO = COCA COLA CO (CIK 0000021344), no identifier link to this company",
+   "proposal": "needs review (no identifier link)"
+  },
+  {
+   "slug": "commercial-international-bank",
+   "ticker": "COMI",
+   "finding": "not an SEC ticker (likely home-market symbol mislabelled as US listing)",
+   "proposal": "relabel exchange to Egyptian Exchange (MIC XCAI); id EQ:XCAI:COMI"
+  },
+  {
+   "slug": "commonwealth-bank",
+   "ticker": "CBA",
+   "finding": "not an SEC ticker (likely home-market symbol mislabelled as US listing)",
+   "proposal": "relabel exchange to ASX (MIC XASX); id EQ:XASX:CBA"
+  },
+  {
+   "slug": "coreweave",
+   "ticker": "CRWV",
+   "finding": "unverified: SEC ticker CRWV = CoreWeave, Inc. (CIK 0001769628), no identifier link to this company",
+   "proposal": "needs review (no identifier link)"
+  },
+  {
+   "slug": "credicorp",
+   "ticker": "BAP",
+   "finding": "unverified: SEC ticker BAP = CREDICORP LTD (CIK 0001001290), no identifier link to this company",
+   "proposal": "needs review (no identifier link)"
+  },
+  {
+   "slug": "csl",
+   "ticker": "CSL",
+   "finding": "collision: SEC ticker CSL belongs to CARLISLE COMPANIES INC (CIK 0000790051); listing is in AUD -> home-market symbol",
+   "proposal": "relabel exchange to ASX (MIC XASX); id EQ:XASX:CSL"
+  },
+  {
+   "slug": "dbs",
+   "ticker": "DBS",
+   "finding": "not an SEC ticker (likely home-market symbol mislabelled as US listing)",
+   "proposal": "relabel exchange to SGX (MIC XSES); id EQ:XSES:DBS"
+  },
+  {
+   "slug": "dell-technologies",
+   "ticker": "DELL",
+   "finding": "unverified: SEC ticker DELL = Dell Technologies Inc. (CIK 0001571996), no identifier link to this company",
+   "proposal": "needs review (no identifier link)"
+  },
+  {
+   "slug": "dow",
+   "ticker": "DOW",
+   "finding": "unverified: SEC ticker DOW = DOW INC. (CIK 0001751788), no identifier link to this company",
+   "proposal": "needs review (no identifier link)"
+  },
+  {
+   "slug": "ecopetrol",
+   "ticker": "EC",
+   "finding": "unverified: SEC ticker EC = ECOPETROL S.A. (CIK 0001444406), no identifier link to this company",
+   "proposal": "needs review (no identifier link)"
+  },
+  {
+   "slug": "emaar-properties",
+   "ticker": "EMAAR",
+   "finding": "not an SEC ticker (likely home-market symbol mislabelled as US listing)",
+   "proposal": "relabel exchange to Dubai Financial Market (MIC XDFM); id EQ:XDFM:EMAAR"
+  },
+  {
+   "slug": "emirates-nbd",
+   "ticker": "ENBD",
+   "finding": "not an SEC ticker (likely home-market symbol mislabelled as US listing)",
+   "proposal": "relabel exchange to Dubai Financial Market (MIC XDFM); id EQ:XDFM:ENBD"
+  },
+  {
+   "slug": "enel",
+   "ticker": "ENEL",
+   "finding": "not an SEC ticker (likely home-market symbol mislabelled as US listing)",
+   "proposal": "relabel exchange to Borsa Italiana (MIC XMIL); id EQ:XMIL:ENEL"
+  },
+  {
+   "slug": "exxon-mobil",
+   "ticker": "XOM",
+   "finding": "unverified: SEC ticker XOM = ExxonMobil Holdings Corp (CIK 0002115436), no identifier link to this company",
+   "proposal": "Keep XOM (NYSE) but note issuer = ExxonMobil Holdings Corp (SEC CIK 0002115436, registrant since Nov 2026); Exxon Mobil Corp (CIK 0000034088, Wikidata Q156238) no longer lists a ticker. Owner/frontend to confirm wording."
+  },
+  {
+   "slug": "femsa",
+   "ticker": "FMX",
+   "finding": "unverified: SEC ticker FMX = MEXICAN ECONOMIC DEVELOPMENT INC (CIK 0001061736), no identifier link to this company",
+   "proposal": "needs review (no identifier link)"
+  },
+  {
+   "slug": "ferrari",
+   "ticker": "RACE",
+   "finding": "collision: SEC ticker RACE belongs to Ferrari N.V. (CIK 0001648416); listing is in EUR -> home-market symbol",
+   "proposal": "relabel exchange to Borsa Italiana (MIC XMIL); id EQ:XMIL:RACE"
+  },
+  {
+   "slug": "first-solar",
+   "ticker": "FSLR",
+   "finding": "unverified: SEC ticker FSLR = FIRST SOLAR, INC. (CIK 0001274494), no identifier link to this company",
+   "proposal": "needs review (no identifier link)"
+  },
+  {
+   "slug": "firstrand",
+   "ticker": "FSR",
+   "finding": "not an SEC ticker (likely home-market symbol mislabelled as US listing)",
+   "proposal": "relabel exchange to JSE (MIC XJSE); id EQ:XJSE:FSR"
+  },
+  {
+   "slug": "fisher-and-paykel-healthcare",
+   "ticker": "FPH",
+   "finding": "collision: SEC ticker FPH belongs to Five Point Holdings, LLC (CIK 0001574197); listing is in NZD -> home-market symbol",
+   "proposal": "relabel exchange to NZX (MIC XNZE); id EQ:XNZE:FPH"
+  },
+  {
+   "slug": "fortescue",
+   "ticker": "FMG",
+   "finding": "not an SEC ticker (likely home-market symbol mislabelled as US listing)",
+   "proposal": "relabel exchange to ASX (MIC XASX); id EQ:XASX:FMG"
+  },
+  {
+   "slug": "gamestop",
+   "ticker": "GME",
+   "finding": "unverified: SEC ticker GME = GameStop Corp. (CIK 0001326380), no identifier link to this company",
+   "proposal": "needs review (no identifier link)"
+  },
+  {
+   "slug": "gold-fields",
+   "ticker": "GFI",
+   "finding": "collision: SEC ticker GFI belongs to GOLD FIELDS LTD (CIK 0001172724); listing is in ZAR -> home-market symbol",
+   "proposal": "relabel exchange to JSE (MIC XJSE); id EQ:XJSE:GFI"
+  },
+  {
+   "slug": "grupo-cibest",
+   "ticker": "CIB",
+   "finding": "unverified: SEC ticker CIB = Grupo Cibest S.A. (CIK 0002058897), no identifier link to this company",
+   "proposal": "needs review (no identifier link)"
+  },
+  {
+   "slug": "honda-motor",
+   "ticker": "HMC",
+   "finding": "unverified: SEC ticker HMC = HONDA MOTOR CO LTD (CIK 0000715153), no identifier link to this company",
+   "proposal": "needs review (no identifier link)"
+  },
+  {
+   "slug": "hsbc",
+   "ticker": "HSBA",
+   "finding": "not an SEC ticker (likely home-market symbol mislabelled as US listing)",
+   "proposal": "relabel exchange to London Stock Exchange (MIC XLON); id EQ:XLON:HSBA"
+  },
+  {
+   "slug": "hyundai-motor",
+   "ticker": "HYMTF",
+   "finding": "not an SEC ticker (likely home-market symbol mislabelled as US listing)",
+   "proposal": "relabel from \"US listing\" to the home exchange (not in mapping; review)"
+  },
+  {
+   "slug": "inditex",
+   "ticker": "ITX",
+   "finding": "not an SEC ticker (likely home-market symbol mislabelled as US listing)",
+   "proposal": "relabel exchange to BME Madrid (MIC XMAD); id EQ:XMAD:ITX"
+  },
+  {
+   "slug": "infosys",
+   "ticker": "INFY",
+   "finding": "collision: SEC ticker INFY belongs to Infosys Ltd (CIK 0001067491); listing is in INR -> home-market symbol",
+   "proposal": "relabel from \"US listing\" to the home exchange (not in mapping; review)"
+  },
+  {
+   "slug": "l-oreal",
+   "ticker": "OR",
+   "finding": "collision: SEC ticker OR belongs to OR Royalties Inc. (CIK 0001627272); listing is in EUR -> home-market symbol",
+   "proposal": "relabel exchange to Euronext Paris (MIC XPAR); id EQ:XPAR:OR"
+  },
+  {
+   "slug": "li-auto",
+   "ticker": "LI",
+   "finding": "unverified: SEC ticker LI = Li Auto Inc. (CIK 0001791706), no identifier link to this company",
+   "proposal": "needs review (no identifier link)"
+  },
+  {
+   "slug": "lucid",
+   "ticker": "LCID",
+   "finding": "unverified: SEC ticker LCID = Lucid Group, Inc. (CIK 0001811210), no identifier link to this company",
+   "proposal": "needs review (no identifier link)"
+  },
+  {
+   "slug": "lvmh",
+   "ticker": "MC",
+   "finding": "collision: SEC ticker MC belongs to Moelis & Co (CIK 0001596967); listing is in EUR -> home-market symbol",
+   "proposal": "relabel exchange to Euronext Paris (MIC XPAR); id EQ:XPAR:MC"
+  },
+  {
+   "slug": "macquarie",
+   "ticker": "MQG",
+   "finding": "not an SEC ticker (likely home-market symbol mislabelled as US listing)",
+   "proposal": "relabel exchange to ASX (MIC XASX); id EQ:XASX:MQG"
+  },
+  {
+   "slug": "marvell-technology",
+   "ticker": "MRVL",
+   "finding": "unverified: SEC ticker MRVL = Marvell Technology, Inc. (CIK 0001835632), no identifier link to this company",
+   "proposal": "needs review (no identifier link)"
+  },
+  {
+   "slug": "mercedes-benz",
+   "ticker": "MBGYY",
+   "finding": "not an SEC ticker (likely home-market symbol mislabelled as US listing)",
+   "proposal": "relabel from \"US listing\" to the home exchange (not in mapping; review)"
+  },
+  {
+   "slug": "meridian-energy",
+   "ticker": "MEL",
+   "finding": "not an SEC ticker (likely home-market symbol mislabelled as US listing)",
+   "proposal": "relabel exchange to NZX (MIC XNZE); id EQ:XNZE:MEL"
+  },
+  {
+   "slug": "microsoft",
+   "ticker": "MSFT",
+   "finding": "unverified: SEC ticker MSFT = MICROSOFT CORP (CIK 0000789019), no identifier link to this company",
+   "proposal": "needs review (no identifier link)"
+  },
+  {
+   "slug": "mitsubishi-ufj-financial",
+   "ticker": "MUFG",
+   "finding": "collision: SEC ticker MUFG belongs to MITSUBISHI UFJ FINANCIAL GROUP INC (CIK 0000067088); listing is in JPY -> home-market symbol",
+   "proposal": "relabel from \"US listing\" to the home exchange (not in mapping; review)"
+  },
+  {
+   "slug": "mtn",
+   "ticker": "MTN",
+   "finding": "collision: SEC ticker MTN belongs to VAIL RESORTS INC (CIK 0000812011); listing is in ZAR -> home-market symbol",
+   "proposal": "relabel exchange to JSE (MIC XJSE); id EQ:XJSE:MTN"
+  },
+  {
+   "slug": "naspers",
+   "ticker": "NPN",
+   "finding": "not an SEC ticker (likely home-market symbol mislabelled as US listing)",
+   "proposal": "relabel exchange to JSE (MIC XJSE); id EQ:XJSE:NPN"
+  },
+  {
+   "slug": "national-australia-bank",
+   "ticker": "NAB",
+   "finding": "not an SEC ticker (likely home-market symbol mislabelled as US listing)",
+   "proposal": "relabel exchange to ASX (MIC XASX); id EQ:XASX:NAB"
+  },
+  {
+   "slug": "nestle",
+   "ticker": "NESN",
+   "finding": "not an SEC ticker (likely home-market symbol mislabelled as US listing)",
+   "proposal": "relabel exchange to SIX Swiss Exchange (MIC XSWX); id EQ:XSWX:NESN"
+  },
+  {
+   "slug": "nice",
+   "ticker": "NICE",
+   "finding": "unverified: SEC ticker NICE = NICE Ltd. (CIK 0001003935), no identifier link to this company",
+   "proposal": "needs review (no identifier link)"
+  },
+  {
+   "slug": "nintendo",
+   "ticker": "NTDOY",
+   "finding": "not an SEC ticker (likely home-market symbol mislabelled as US listing)",
+   "proposal": "relabel from \"US listing\" to the home exchange (not in mapping; review)"
+  },
+  {
+   "slug": "nio",
+   "ticker": "NIO",
+   "finding": "unverified: SEC ticker NIO = NIO Inc. (CIK 0001736541), no identifier link to this company",
+   "proposal": "needs review (no identifier link)"
+  },
+  {
+   "slug": "novartis",
+   "ticker": "NOVN",
+   "finding": "not an SEC ticker (likely home-market symbol mislabelled as US listing)",
+   "proposal": "relabel exchange to SIX Swiss Exchange (MIC XSWX); id EQ:XSWX:NOVN"
+  },
+  {
+   "slug": "novo-nordisk",
+   "ticker": "NVO",
+   "finding": "unverified: SEC ticker NVO = NOVO NORDISK A S (CIK 0000353278), no identifier link to this company",
+   "proposal": "needs review (no identifier link)"
+  },
+  {
+   "slug": "nu",
+   "ticker": "NU",
+   "finding": "unverified: SEC ticker NU = Nu Holdings Ltd. (CIK 0001691493), no identifier link to this company",
+   "proposal": "needs review (no identifier link)"
+  },
+  {
+   "slug": "on-semiconductor",
+   "ticker": "ON",
+   "finding": "unverified: SEC ticker ON = ON SEMICONDUCTOR CORP (CIK 0001097864), no identifier link to this company",
+   "proposal": "needs review (no identifier link)"
+  },
+  {
+   "slug": "porsche",
+   "ticker": "POAHY",
+   "finding": "not an SEC ticker (likely home-market symbol mislabelled as US listing)",
+   "proposal": "relabel from \"US listing\" to the home exchange (not in mapping; review)"
+  },
+  {
+   "slug": "qatar-national-bank",
+   "ticker": "QNBK",
+   "finding": "not an SEC ticker (likely home-market symbol mislabelled as US listing)",
+   "proposal": "relabel exchange to Qatar Stock Exchange (MIC DSMD); id EQ:DSMD:QNBK"
+  },
+  {
+   "slug": "reliance-industries",
+   "ticker": "RELI",
+   "finding": "not an SEC ticker (likely home-market symbol mislabelled as US listing)",
+   "proposal": "relabel from \"US listing\" to the home exchange (not in mapping; review)"
+  },
+  {
+   "slug": "rheinmetall",
+   "ticker": "RHM",
+   "finding": "not an SEC ticker (likely home-market symbol mislabelled as US listing)",
+   "proposal": "relabel exchange to Xetra (MIC XETR); id EQ:XETR:RHM"
+  },
+  {
+   "slug": "rheinmetall",
+   "ticker": "RNMBY",
+   "finding": "not an SEC ticker (likely home-market symbol mislabelled as US listing)",
+   "proposal": "relabel from \"US listing\" to the home exchange (not in mapping; review)"
+  },
+  {
+   "slug": "rio-tinto",
+   "ticker": "RIO",
+   "finding": "collision: SEC ticker RIO belongs to RIO TINTO PLC (CIK 0000863064); listing is in AUD -> home-market symbol",
+   "proposal": "relabel exchange to ASX (MIC XASX); id EQ:XASX:RIO"
+  },
+  {
+   "slug": "rivian-automotive",
+   "ticker": "RIVN",
+   "finding": "unverified: SEC ticker RIVN = Rivian Automotive, Inc. / DE (CIK 0001874178), no identifier link to this company",
+   "proposal": "needs review (no identifier link)"
+  },
+  {
+   "slug": "roche",
+   "ticker": "ROG",
+   "finding": "collision: SEC ticker ROG belongs to ROGERS CORP (CIK 0000084748); listing is in CHF -> home-market symbol",
+   "proposal": "relabel exchange to SIX Swiss Exchange (MIC XSWX); id EQ:XSWX:ROG"
+  },
+  {
+   "slug": "sabic",
+   "ticker": "SABIC",
+   "finding": "not an SEC ticker (likely home-market symbol mislabelled as US listing)",
+   "proposal": "relabel exchange to Saudi Exchange (Tadawul) (MIC XSAU); id EQ:XSAU:SABIC"
+  },
+  {
+   "slug": "safran",
+   "ticker": "SAFRY",
+   "finding": "not an SEC ticker (likely home-market symbol mislabelled as US listing)",
+   "proposal": "relabel from \"US listing\" to the home exchange (not in mapping; review)"
+  },
+  {
+   "slug": "samsung-electronics",
+   "ticker": "SMSN",
+   "finding": "not an SEC ticker (likely home-market symbol mislabelled as US listing)",
+   "proposal": "relabel from \"US listing\" to the home exchange (not in mapping; review)"
+  },
+  {
+   "slug": "sasol",
+   "ticker": "SSL",
+   "finding": "collision: SEC ticker SSL belongs to SASOL LTD (CIK 0000314590); listing is in ZAR -> home-market symbol",
+   "proposal": "relabel exchange to JSE (MIC XJSE); id EQ:XJSE:SSL"
+  },
+  {
+   "slug": "saudi-aramco",
+   "ticker": "ARMCO",
+   "finding": "not an SEC ticker (likely home-market symbol mislabelled as US listing)",
+   "proposal": "relabel exchange to Saudi Exchange (Tadawul) (MIC XSAU); id EQ:XSAU:ARMCO"
+  },
+  {
+   "slug": "saudi-telecom",
+   "ticker": "STC",
+   "finding": "collision: SEC ticker STC belongs to STEWART INFORMATION SERVICES CORP (CIK 0000094344); listing is in SAR -> home-market symbol",
+   "proposal": "relabel exchange to Saudi Exchange (Tadawul) (MIC XSAU); id EQ:XSAU:STC"
+  },
+  {
+   "slug": "shoprite",
+   "ticker": "SHP",
+   "finding": "not an SEC ticker (likely home-market symbol mislabelled as US listing)",
+   "proposal": "relabel exchange to JSE (MIC XJSE); id EQ:XJSE:SHP"
+  },
+  {
+   "slug": "siemens",
+   "ticker": "SIE",
+   "finding": "not an SEC ticker (likely home-market symbol mislabelled as US listing)",
+   "proposal": "relabel exchange to Xetra (MIC XETR); id EQ:XETR:SIE"
+  },
+  {
+   "slug": "softbank",
+   "ticker": "SFTBY",
+   "finding": "not an SEC ticker (likely home-market symbol mislabelled as US listing)",
+   "proposal": "relabel from \"US listing\" to the home exchange (not in mapping; review)"
+  },
+  {
+   "slug": "sony",
+   "ticker": "SONY",
+   "finding": "collision: SEC ticker SONY belongs to Sony Group Corp (CIK 0000313838); listing is in JPY -> home-market symbol",
+   "proposal": "relabel from \"US listing\" to the home exchange (not in mapping; review)"
+  },
+  {
+   "slug": "standard-bank",
+   "ticker": "SBK",
+   "finding": "not an SEC ticker (likely home-market symbol mislabelled as US listing)",
+   "proposal": "relabel exchange to JSE (MIC XJSE); id EQ:XJSE:SBK"
+  },
+  {
+   "slug": "stellantis-nl",
+   "ticker": "STLA",
+   "finding": "unverified: SEC ticker STLA = Stellantis N.V. (CIK 0001605484), no identifier link to this company",
+   "proposal": "needs review (no identifier link)"
+  },
+  {
+   "slug": "taiwan-semiconductor",
+   "ticker": "TSM",
+   "finding": "unverified: SEC ticker TSM = TAIWAN SEMICONDUCTOR MANUFACTURING CO LTD (CIK 0001046179), no identifier link to this company",
+   "proposal": "needs review (no identifier link)"
+  },
+  {
+   "slug": "tencent",
+   "ticker": "TCEHY",
+   "finding": "not an SEC ticker (likely home-market symbol mislabelled as US listing)",
+   "proposal": "relabel from \"US listing\" to the home exchange (not in mapping; review)"
+  },
+  {
+   "slug": "tesla",
+   "ticker": "TSLA",
+   "finding": "unverified: SEC ticker TSLA = Tesla, Inc. (CIK 0001318605), no identifier link to this company",
+   "proposal": "needs review (no identifier link)"
+  },
+  {
+   "slug": "thales",
+   "ticker": "THLLY",
+   "finding": "not an SEC ticker (likely home-market symbol mislabelled as US listing)",
+   "proposal": "relabel from \"US listing\" to the home exchange (not in mapping; review)"
+  },
+  {
+   "slug": "totalenergies",
+   "ticker": "TTE",
+   "finding": "collision: SEC ticker TTE belongs to TotalEnergies SE (CIK 0000879764); listing is in EUR -> home-market symbol",
+   "proposal": "relabel exchange to Euronext Paris (MIC XPAR); id EQ:XPAR:TTE"
+  },
+  {
+   "slug": "unilever",
+   "ticker": "ULVR",
+   "finding": "not an SEC ticker (likely home-market symbol mislabelled as US listing)",
+   "proposal": "relabel exchange to London Stock Exchange (MIC XLON); id EQ:XLON:ULVR"
+  },
+  {
+   "slug": "vale",
+   "ticker": "VALE",
+   "finding": "unverified: SEC ticker VALE = Vale S.A. (CIK 0000917851), no identifier link to this company",
+   "proposal": "needs review (no identifier link)"
+  },
+  {
+   "slug": "vici-properties",
+   "ticker": "VICI",
+   "finding": "unverified: SEC ticker VICI = VICI PROPERTIES INC. (CIK 0001705696), no identifier link to this company",
+   "proposal": "needs review (no identifier link)"
+  },
+  {
+   "slug": "volkswagen",
+   "ticker": "VWAGY",
+   "finding": "not an SEC ticker (likely home-market symbol mislabelled as US listing)",
+   "proposal": "relabel from \"US listing\" to the home exchange (not in mapping; review)"
+  },
+  {
+   "slug": "wesfarmers",
+   "ticker": "WES",
+   "finding": "collision: SEC ticker WES belongs to Western Midstream Partners, LP (CIK 0001423902); listing is in AUD -> home-market symbol",
+   "proposal": "relabel exchange to ASX (MIC XASX); id EQ:XASX:WES"
+  },
+  {
+   "slug": "westpac",
+   "ticker": "WBC",
+   "finding": "not an SEC ticker (likely home-market symbol mislabelled as US listing)",
+   "proposal": "relabel exchange to ASX (MIC XASX); id EQ:XASX:WBC"
+  },
+  {
+   "slug": "xiaomi",
+   "ticker": "XIACY",
+   "finding": "not an SEC ticker (likely home-market symbol mislabelled as US listing)",
+   "proposal": "relabel from \"US listing\" to the home exchange (not in mapping; review)"
+  },
+  {
+   "slug": "xpeng",
+   "ticker": "XPEV",
+   "finding": "unverified: SEC ticker XPEV = XPENG INC. (CIK 0001810997), no identifier link to this company",
+   "proposal": "needs review (no identifier link)"
+  },
+  {
+   "slug": "zurich-insurance",
+   "ticker": "ZURVY",
+   "finding": "not an SEC ticker (likely home-market symbol mislabelled as US listing)",
+   "proposal": "relabel from \"US listing\" to the home exchange (not in mapping; review)"
+  }
+ ]
+}

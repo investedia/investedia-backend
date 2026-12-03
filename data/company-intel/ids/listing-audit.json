@@ -1,0 +1,797 @@
+{
+ "schema": "investedia.listing-audit/v1",
+ "findings": [
+  {
+   "slug": "advanced-micro-devices",
+   "name": "Advanced Micro Devices",
+   "ticker": "AMD",
+   "currency": "USD",
+   "country": "United States",
+   "finding": "unverified: SEC ticker AMD = ADVANCED MICRO DEVICES INC (CIK 0000002488), no identifier link to this company"
+  },
+  {
+   "slug": "airbus",
+   "name": "Airbus",
+   "ticker": "AIR",
+   "currency": "EUR",
+   "country": "France",
+   "finding": "collision: SEC ticker AIR belongs to AAR CORP (CIK 0000001750); listing is in EUR -> home-market symbol"
+  },
+  {
+   "slug": "al-rajhi-bank",
+   "name": "Al Rajhi Bank",
+   "ticker": "RJHI",
+   "currency": "SAR",
+   "country": "Saudi Arabia",
+   "finding": "not an SEC ticker (likely home-market symbol mislabelled as US listing)"
+  },
+  {
+   "slug": "allianz",
+   "name": "Allianz",
+   "ticker": "ALV",
+   "currency": "EUR",
+   "country": "Germany",
+   "finding": "collision: SEC ticker ALV belongs to AUTOLIV INC (CIK 0001034670); listing is in EUR -> home-market symbol"
+  },
+  {
+   "slug": "america-movil",
+   "name": "América Movil",
+   "ticker": "AMX",
+   "currency": "USD",
+   "country": "Mexico",
+   "finding": "unverified: SEC ticker AMX = AMERICA MOVIL SAB DE CV/ (CIK 0001129137), no identifier link to this company"
+  },
+  {
+   "slug": "anglogold-ashanti",
+   "name": "AngloGold Ashanti",
+   "ticker": "ANG",
+   "currency": "ZAR",
+   "country": "South Africa",
+   "finding": "not an SEC ticker (likely home-market symbol mislabelled as US listing)"
+  },
+  {
+   "slug": "arm",
+   "name": "Arm",
+   "ticker": "ARM",
+   "currency": "USD",
+   "country": "United Kingdom",
+   "finding": "unverified: SEC ticker ARM = ARM HOLDINGS PLC /UK (CIK 0001973239), no identifier link to this company"
+  },
+  {
+   "slug": "axa",
+   "name": "AXA",
+   "ticker": "AXAHY",
+   "currency": "USD",
+   "country": "France",
+   "finding": "not an SEC ticker (likely home-market symbol mislabelled as US listing)"
+  },
+  {
+   "slug": "bae-systems",
+   "name": "BAE Systems",
+   "ticker": "BAESY",
+   "currency": "USD",
+   "country": "United Kingdom",
+   "finding": "unverified: SEC ticker BAESY = BAE SYSTEMS PLC /FI/ (CIK 0000895564), no identifier link to this company"
+  },
+  {
+   "slug": "banco-santander",
+   "name": "Banco Santander",
+   "ticker": "SAN",
+   "currency": "EUR",
+   "country": "Spain",
+   "finding": "collision: SEC ticker SAN belongs to Banco Santander, S.A. (CIK 0000891478); listing is in EUR -> home-market symbol"
+  },
+  {
+   "slug": "berkshire-hathaway",
+   "name": "Berkshire Hathaway",
+   "ticker": "BRKB",
+   "currency": "USD",
+   "country": "United States",
+   "finding": "not an SEC ticker (likely home-market symbol mislabelled as US listing)"
+  },
+  {
+   "slug": "bhp",
+   "name": "BHP",
+   "ticker": "BHP",
+   "currency": "AUD",
+   "country": "Australia",
+   "finding": "collision: SEC ticker BHP belongs to BHP Group Ltd (CIK 0000811809); listing is in AUD -> home-market symbol"
+  },
+  {
+   "slug": "bnp-paribas",
+   "name": "BNP Paribas",
+   "ticker": "BNP",
+   "currency": "EUR",
+   "country": "France",
+   "finding": "not an SEC ticker (likely home-market symbol mislabelled as US listing)"
+  },
+  {
+   "slug": "byd",
+   "name": "BYD",
+   "ticker": "BYDDY",
+   "currency": "HKD",
+   "country": "China",
+   "finding": "not an SEC ticker (likely home-market symbol mislabelled as US listing)"
+  },
+  {
+   "slug": "canadian-natural-resources",
+   "name": "Canadian Natural Resources",
+   "ticker": "CNQ",
+   "currency": "CAD",
+   "country": "Canada",
+   "finding": "collision: SEC ticker CNQ belongs to CANADIAN NATURAL RESOURCES Ltd (CIK 0001017413); listing is in CAD -> home-market symbol"
+  },
+  {
+   "slug": "capitec-bank",
+   "name": "Capitec Bank",
+   "ticker": "CPI",
+   "currency": "ZAR",
+   "country": "South Africa",
+   "finding": "not an SEC ticker (likely home-market symbol mislabelled as US listing)"
+  },
+  {
+   "slug": "coca-cola",
+   "name": "Coca-Cola",
+   "ticker": "KO",
+   "currency": "USD",
+   "country": "United States",
+   "finding": "unverified: SEC ticker KO = COCA COLA CO (CIK 0000021344), no identifier link to this company"
+  },
+  {
+   "slug": "commercial-international-bank",
+   "name": "Commercial International Bank",
+   "ticker": "COMI",
+   "currency": "EGP",
+   "country": "Egypt",
+   "finding": "not an SEC ticker (likely home-market symbol mislabelled as US listing)"
+  },
+  {
+   "slug": "commonwealth-bank",
+   "name": "Commonwealth Bank",
+   "ticker": "CBA",
+   "currency": "AUD",
+   "country": "Australia",
+   "finding": "not an SEC ticker (likely home-market symbol mislabelled as US listing)"
+  },
+  {
+   "slug": "coreweave",
+   "name": "CoreWeave",
+   "ticker": "CRWV",
+   "currency": "USD",
+   "country": "United States",
+   "finding": "unverified: SEC ticker CRWV = CoreWeave, Inc. (CIK 0001769628), no identifier link to this company"
+  },
+  {
+   "slug": "credicorp",
+   "name": "Credicorp",
+   "ticker": "BAP",
+   "currency": "USD",
+   "country": "Peru",
+   "finding": "unverified: SEC ticker BAP = CREDICORP LTD (CIK 0001001290), no identifier link to this company"
+  },
+  {
+   "slug": "csl",
+   "name": "CSL",
+   "ticker": "CSL",
+   "currency": "AUD",
+   "country": "Australia",
+   "finding": "collision: SEC ticker CSL belongs to CARLISLE COMPANIES INC (CIK 0000790051); listing is in AUD -> home-market symbol"
+  },
+  {
+   "slug": "dbs",
+   "name": "DBS",
+   "ticker": "DBS",
+   "currency": "SGD",
+   "country": "Singapore",
+   "finding": "not an SEC ticker (likely home-market symbol mislabelled as US listing)"
+  },
+  {
+   "slug": "dell-technologies",
+   "name": "Dell Technologies",
+   "ticker": "DELL",
+   "currency": "USD",
+   "country": "United States",
+   "finding": "unverified: SEC ticker DELL = Dell Technologies Inc. (CIK 0001571996), no identifier link to this company"
+  },
+  {
+   "slug": "dow",
+   "name": "Dow",
+   "ticker": "DOW",
+   "currency": "USD",
+   "country": "United States",
+   "finding": "unverified: SEC ticker DOW = DOW INC. (CIK 0001751788), no identifier link to this company"
+  },
+  {
+   "slug": "ecopetrol",
+   "name": "Ecopetrol",
+   "ticker": "EC",
+   "currency": "USD",
+   "country": "Colombia",
+   "finding": "unverified: SEC ticker EC = ECOPETROL S.A. (CIK 0001444406), no identifier link to this company"
+  },
+  {
+   "slug": "emaar-properties",
+   "name": "Emaar Properties",
+   "ticker": "EMAAR",
+   "currency": "AED",
+   "country": "United Arab Emirates",
+   "finding": "not an SEC ticker (likely home-market symbol mislabelled as US listing)"
+  },
+  {
+   "slug": "emirates-nbd",
+   "name": "Emirates NBD",
+   "ticker": "ENBD",
+   "currency": "AED",
+   "country": "United Arab Emirates",
+   "finding": "not an SEC ticker (likely home-market symbol mislabelled as US listing)"
+  },
+  {
+   "slug": "enel",
+   "name": "Enel",
+   "ticker": "ENEL",
+   "currency": "EUR",
+   "country": "Italy",
+   "finding": "not an SEC ticker (likely home-market symbol mislabelled as US listing)"
+  },
+  {
+   "slug": "exxon-mobil",
+   "name": "Exxon Mobil",
+   "ticker": "XOM",
+   "currency": "USD",
+   "country": "United States",
+   "finding": "unverified: SEC ticker XOM = ExxonMobil Holdings Corp (CIK 0002115436), no identifier link to this company"
+  },
+  {
+   "slug": "femsa",
+   "name": "FEMSA",
+   "ticker": "FMX",
+   "currency": "USD",
+   "country": "Mexico",
+   "finding": "unverified: SEC ticker FMX = MEXICAN ECONOMIC DEVELOPMENT INC (CIK 0001061736), no identifier link to this company"
+  },
+  {
+   "slug": "ferrari",
+   "name": "Ferrari",
+   "ticker": "RACE",
+   "currency": "EUR",
+   "country": "Italy",
+   "finding": "collision: SEC ticker RACE belongs to Ferrari N.V. (CIK 0001648416); listing is in EUR -> home-market symbol"
+  },
+  {
+   "slug": "first-solar",
+   "name": "First Solar",
+   "ticker": "FSLR",
+   "currency": "USD",
+   "country": "United States",
+   "finding": "unverified: SEC ticker FSLR = FIRST SOLAR, INC. (CIK 0001274494), no identifier link to this company"
+  },
+  {
+   "slug": "firstrand",
+   "name": "FirstRand",
+   "ticker": "FSR",
+   "currency": "ZAR",
+   "country": "South Africa",
+   "finding": "not an SEC ticker (likely home-market symbol mislabelled as US listing)"
+  },
+  {
+   "slug": "fisher-and-paykel-healthcare",
+   "name": "Fisher & Paykel Healthcare",
+   "ticker": "FPH",
+   "currency": "NZD",
+   "country": "New Zealand",
+   "finding": "collision: SEC ticker FPH belongs to Five Point Holdings, LLC (CIK 0001574197); listing is in NZD -> home-market symbol"
+  },
+  {
+   "slug": "fortescue",
+   "name": "Fortescue",
+   "ticker": "FMG",
+   "currency": "AUD",
+   "country": "Australia",
+   "finding": "not an SEC ticker (likely home-market symbol mislabelled as US listing)"
+  },
+  {
+   "slug": "gamestop",
+   "name": "GameStop",
+   "ticker": "GME",
+   "currency": "USD",
+   "country": "United States",
+   "finding": "unverified: SEC ticker GME = GameStop Corp. (CIK 0001326380), no identifier link to this company"
+  },
+  {
+   "slug": "gold-fields",
+   "name": "Gold Fields",
+   "ticker": "GFI",
+   "currency": "ZAR",
+   "country": "South Africa",
+   "finding": "collision: SEC ticker GFI belongs to GOLD FIELDS LTD (CIK 0001172724); listing is in ZAR -> home-market symbol"
+  },
+  {
+   "slug": "grupo-cibest",
+   "name": "Grupo Cibest",
+   "ticker": "CIB",
+   "currency": "USD",
+   "country": "Colombia",
+   "finding": "unverified: SEC ticker CIB = Grupo Cibest S.A. (CIK 0002058897), no identifier link to this company"
+  },
+  {
+   "slug": "honda-motor",
+   "name": "Honda Motor",
+   "ticker": "HMC",
+   "currency": "USD",
+   "country": "Japan",
+   "finding": "unverified: SEC ticker HMC = HONDA MOTOR CO LTD (CIK 0000715153), no identifier link to this company"
+  },
+  {
+   "slug": "hsbc",
+   "name": "HSBC",
+   "ticker": "HSBA",
+   "currency": "GBP",
+   "country": "United Kingdom",
+   "finding": "not an SEC ticker (likely home-market symbol mislabelled as US listing)"
+  },
+  {
+   "slug": "hyundai-motor",
+   "name": "Hyundai Motor",
+   "ticker": "HYMTF",
+   "currency": "KRW",
+   "country": "South Korea",
+   "finding": "not an SEC ticker (likely home-market symbol mislabelled as US listing)"
+  },
+  {
+   "slug": "inditex",
+   "name": "Inditex",
+   "ticker": "ITX",
+   "currency": "EUR",
+   "country": "Spain",
+   "finding": "not an SEC ticker (likely home-market symbol mislabelled as US listing)"
+  },
+  {
+   "slug": "infosys",
+   "name": "Infosys",
+   "ticker": "INFY",
+   "currency": "INR",
+   "country": "India",
+   "finding": "collision: SEC ticker INFY belongs to Infosys Ltd (CIK 0001067491); listing is in INR -> home-market symbol"
+  },
+  {
+   "slug": "l-oreal",
+   "name": "L’Oréal",
+   "ticker": "OR",
+   "currency": "EUR",
+   "country": "France",
+   "finding": "collision: SEC ticker OR belongs to OR Royalties Inc. (CIK 0001627272); listing is in EUR -> home-market symbol"
+  },
+  {
+   "slug": "li-auto",
+   "name": "Li Auto",
+   "ticker": "LI",
+   "currency": "USD",
+   "country": "China",
+   "finding": "unverified: SEC ticker LI = Li Auto Inc. (CIK 0001791706), no identifier link to this company"
+  },
+  {
+   "slug": "lucid",
+   "name": "Lucid",
+   "ticker": "LCID",
+   "currency": "USD",
+   "country": "United States",
+   "finding": "unverified: SEC ticker LCID = Lucid Group, Inc. (CIK 0001811210), no identifier link to this company"
+  },
+  {
+   "slug": "lvmh",
+   "name": "LVMH",
+   "ticker": "MC",
+   "currency": "EUR",
+   "country": "France",
+   "finding": "collision: SEC ticker MC belongs to Moelis & Co (CIK 0001596967); listing is in EUR -> home-market symbol"
+  },
+  {
+   "slug": "macquarie",
+   "name": "Macquarie",
+   "ticker": "MQG",
+   "currency": "AUD",
+   "country": "Australia",
+   "finding": "not an SEC ticker (likely home-market symbol mislabelled as US listing)"
+  },
+  {
+   "slug": "marvell-technology",
+   "name": "Marvell Technology",
+   "ticker": "MRVL",
+   "currency": "USD",
+   "country": "United States",
+   "finding": "unverified: SEC ticker MRVL = Marvell Technology, Inc. (CIK 0001835632), no identifier link to this company"
+  },
+  {
+   "slug": "mercedes-benz",
+   "name": "Mercedes-Benz",
+   "ticker": "MBGYY",
+   "currency": "USD",
+   "country": "Germany",
+   "finding": "not an SEC ticker (likely home-market symbol mislabelled as US listing)"
+  },
+  {
+   "slug": "meridian-energy",
+   "name": "Meridian Energy",
+   "ticker": "MEL",
+   "currency": "NZD",
+   "country": "New Zealand",
+   "finding": "not an SEC ticker (likely home-market symbol mislabelled as US listing)"
+  },
+  {
+   "slug": "microsoft",
+   "name": "Microsoft",
+   "ticker": "MSFT",
+   "currency": "USD",
+   "country": "United States",
+   "finding": "unverified: SEC ticker MSFT = MICROSOFT CORP (CIK 0000789019), no identifier link to this company"
+  },
+  {
+   "slug": "mitsubishi-ufj-financial",
+   "name": "Mitsubishi UFJ Financial",
+   "ticker": "MUFG",
+   "currency": "JPY",
+   "country": "Japan",
+   "finding": "collision: SEC ticker MUFG belongs to MITSUBISHI UFJ FINANCIAL GROUP INC (CIK 0000067088); listing is in JPY -> home-market symbol"
+  },
+  {
+   "slug": "mtn",
+   "name": "MTN",
+   "ticker": "MTN",
+   "currency": "ZAR",
+   "country": "South Africa",
+   "finding": "collision: SEC ticker MTN belongs to VAIL RESORTS INC (CIK 0000812011); listing is in ZAR -> home-market symbol"
+  },
+  {
+   "slug": "naspers",
+   "name": "Naspers",
+   "ticker": "NPN",
+   "currency": "ZAR",
+   "country": "South Africa",
+   "finding": "not an SEC ticker (likely home-market symbol mislabelled as US listing)"
+  },
+  {
+   "slug": "national-australia-bank",
+   "name": "National Australia Bank",
+   "ticker": "NAB",
+   "currency": "AUD",
+   "country": "Australia",
+   "finding": "not an SEC ticker (likely home-market symbol mislabelled as US listing)"
+  },
+  {
+   "slug": "nestle",
+   "name": "Nestlé",
+   "ticker": "NESN",
+   "currency": "CHF",
+   "country": "Switzerland",
+   "finding": "not an SEC ticker (likely home-market symbol mislabelled as US listing)"
+  },
+  {
+   "slug": "nice",
+   "name": "NICE",
+   "ticker": "NICE",
+   "currency": "USD",
+   "country": "Israel",
+   "finding": "unverified: SEC ticker NICE = NICE Ltd. (CIK 0001003935), no identifier link to this company"
+  },
+  {
+   "slug": "nintendo",
+   "name": "Nintendo",
+   "ticker": "NTDOY",
+   "currency": "JPY",
+   "country": "Japan",
+   "finding": "not an SEC ticker (likely home-market symbol mislabelled as US listing)"
+  },
+  {
+   "slug": "nio",
+   "name": "NIO",
+   "ticker": "NIO",
+   "currency": "USD",
+   "country": "China",
+   "finding": "unverified: SEC ticker NIO = NIO Inc. (CIK 0001736541), no identifier link to this company"
+  },
+  {
+   "slug": "novartis",
+   "name": "Novartis",
+   "ticker": "NOVN",
+   "currency": "CHF",
+   "country": "Switzerland",
+   "finding": "not an SEC ticker (likely home-market symbol mislabelled as US listing)"
+  },
+  {
+   "slug": "novo-nordisk",
+   "name": "Novo Nordisk",
+   "ticker": "NVO",
+   "currency": "USD",
+   "country": "Denmark",
+   "finding": "unverified: SEC ticker NVO = NOVO NORDISK A S (CIK 0000353278), no identifier link to this company"
+  },
+  {
+   "slug": "nu",
+   "name": "Nu",
+   "ticker": "NU",
+   "currency": "USD",
+   "country": "Brazil",
+   "finding": "unverified: SEC ticker NU = Nu Holdings Ltd. (CIK 0001691493), no identifier link to this company"
+  },
+  {
+   "slug": "on-semiconductor",
+   "name": "ON Semiconductor",
+   "ticker": "ON",
+   "currency": "USD",
+   "country": "United States",
+   "finding": "unverified: SEC ticker ON = ON SEMICONDUCTOR CORP (CIK 0001097864), no identifier link to this company"
+  },
+  {
+   "slug": "porsche",
+   "name": "Porsche",
+   "ticker": "POAHY",
+   "currency": "USD",
+   "country": "Germany",
+   "finding": "not an SEC ticker (likely home-market symbol mislabelled as US listing)"
+  },
+  {
+   "slug": "qatar-national-bank",
+   "name": "Qatar National Bank",
+   "ticker": "QNBK",
+   "currency": "QAR",
+   "country": "Qatar",
+   "finding": "not an SEC ticker (likely home-market symbol mislabelled as US listing)"
+  },
+  {
+   "slug": "reliance-industries",
+   "name": "Reliance Industries",
+   "ticker": "RELI",
+   "currency": "INR",
+   "country": "India",
+   "finding": "not an SEC ticker (likely home-market symbol mislabelled as US listing)"
+  },
+  {
+   "slug": "rheinmetall",
+   "name": "Rheinmetall",
+   "ticker": "RHM",
+   "currency": "EUR",
+   "country": "Germany",
+   "finding": "not an SEC ticker (likely home-market symbol mislabelled as US listing)"
+  },
+  {
+   "slug": "rheinmetall",
+   "name": "Rheinmetall",
+   "ticker": "RNMBY",
+   "currency": "USD",
+   "country": "Germany",
+   "finding": "not an SEC ticker (likely home-market symbol mislabelled as US listing)"
+  },
+  {
+   "slug": "rio-tinto",
+   "name": "Rio Tinto",
+   "ticker": "RIO",
+   "currency": "AUD",
+   "country": "Australia",
+   "finding": "collision: SEC ticker RIO belongs to RIO TINTO PLC (CIK 0000863064); listing is in AUD -> home-market symbol"
+  },
+  {
+   "slug": "rivian-automotive",
+   "name": "Rivian Automotive",
+   "ticker": "RIVN",
+   "currency": "USD",
+   "country": "United States",
+   "finding": "unverified: SEC ticker RIVN = Rivian Automotive, Inc. / DE (CIK 0001874178), no identifier link to this company"
+  },
+  {
+   "slug": "roche",
+   "name": "Roche",
+   "ticker": "ROG",
+   "currency": "CHF",
+   "country": "Switzerland",
+   "finding": "collision: SEC ticker ROG belongs to ROGERS CORP (CIK 0000084748); listing is in CHF -> home-market symbol"
+  },
+  {
+   "slug": "sabic",
+   "name": "SABIC",
+   "ticker": "SABIC",
+   "currency": "SAR",
+   "country": "Saudi Arabia",
+   "finding": "not an SEC ticker (likely home-market symbol mislabelled as US listing)"
+  },
+  {
+   "slug": "safran",
+   "name": "Safran",
+   "ticker": "SAFRY",
+   "currency": "USD",
+   "country": "France",
+   "finding": "not an SEC ticker (likely home-market symbol mislabelled as US listing)"
+  },
+  {
+   "slug": "samsung-electronics",
+   "name": "Samsung Electronics",
+   "ticker": "SMSN",
+   "currency": "KRW",
+   "country": "South Korea",
+   "finding": "not an SEC ticker (likely home-market symbol mislabelled as US listing)"
+  },
+  {
+   "slug": "sasol",
+   "name": "Sasol",
+   "ticker": "SSL",
+   "currency": "ZAR",
+   "country": "South Africa",
+   "finding": "collision: SEC ticker SSL belongs to SASOL LTD (CIK 0000314590); listing is in ZAR -> home-market symbol"
+  },
+  {
+   "slug": "saudi-aramco",
+   "name": "Saudi Aramco",
+   "ticker": "ARMCO",
+   "currency": "SAR",
+   "country": "Saudi Arabia",
+   "finding": "not an SEC ticker (likely home-market symbol mislabelled as US listing)"
+  },
+  {
+   "slug": "saudi-telecom",
+   "name": "Saudi Telecom",
+   "ticker": "STC",
+   "currency": "SAR",
+   "country": "Saudi Arabia",
+   "finding": "collision: SEC ticker STC belongs to STEWART INFORMATION SERVICES CORP (CIK 0000094344); listing is in SAR -> home-market symbol"
+  },
+  {
+   "slug": "shoprite",
+   "name": "Shoprite",
+   "ticker": "SHP",
+   "currency": "ZAR",
+   "country": "South Africa",
+   "finding": "not an SEC ticker (likely home-market symbol mislabelled as US listing)"
+  },
+  {
+   "slug": "siemens",
+   "name": "Siemens",
+   "ticker": "SIE",
+   "currency": "EUR",
+   "country": "Germany",
+   "finding": "not an SEC ticker (likely home-market symbol mislabelled as US listing)"
+  },
+  {
+   "slug": "softbank",
+   "name": "SoftBank",
+   "ticker": "SFTBY",
+   "currency": "JPY",
+   "country": "Japan",
+   "finding": "not an SEC ticker (likely home-market symbol mislabelled as US listing)"
+  },
+  {
+   "slug": "sony",
+   "name": "Sony",
+   "ticker": "SONY",
+   "currency": "JPY",
+   "country": "Japan",
+   "finding": "collision: SEC ticker SONY belongs to Sony Group Corp (CIK 0000313838); listing is in JPY -> home-market symbol"
+  },
+  {
+   "slug": "standard-bank",
+   "name": "Standard Bank",
+   "ticker": "SBK",
+   "currency": "ZAR",
+   "country": "South Africa",
+   "finding": "not an SEC ticker (likely home-market symbol mislabelled as US listing)"
+  },
+  {
+   "slug": "stellantis-nl",
+   "name": "Stellantis",
+   "ticker": "STLA",
+   "currency": "USD",
+   "country": "Netherlands",
+   "finding": "unverified: SEC ticker STLA = Stellantis N.V. (CIK 0001605484), no identifier link to this company"
+  },
+  {
+   "slug": "taiwan-semiconductor",
+   "name": "Taiwan Semiconductor",
+   "ticker": "TSM",
+   "currency": "USD",
+   "country": "Taiwan",
+   "finding": "unverified: SEC ticker TSM = TAIWAN SEMICONDUCTOR MANUFACTURING CO LTD (CIK 0001046179), no identifier link to this company"
+  },
+  {
+   "slug": "tencent",
+   "name": "Tencent",
+   "ticker": "TCEHY",
+   "currency": "HKD",
+   "country": "China",
+   "finding": "not an SEC ticker (likely home-market symbol mislabelled as US listing)"
+  },
+  {
+   "slug": "tesla",
+   "name": "Tesla",
+   "ticker": "TSLA",
+   "currency": "USD",
+   "country": "United States",
+   "finding": "unverified: SEC ticker TSLA = Tesla, Inc. (CIK 0001318605), no identifier link to this company"
+  },
+  {
+   "slug": "thales",
+   "name": "Thales",
+   "ticker": "THLLY",
+   "currency": "USD",
+   "country": "France",
+   "finding": "not an SEC ticker (likely home-market symbol mislabelled as US listing)"
+  },
+  {
+   "slug": "totalenergies",
+   "name": "TotalEnergies",
+   "ticker": "TTE",
+   "currency": "EUR",
+   "country": "France",
+   "finding": "collision: SEC ticker TTE belongs to TotalEnergies SE (CIK 0000879764); listing is in EUR -> home-market symbol"
+  },
+  {
+   "slug": "unilever",
+   "name": "Unilever",
+   "ticker": "ULVR",
+   "currency": "GBP",
+   "country": "United Kingdom",
+   "finding": "not an SEC ticker (likely home-market symbol mislabelled as US listing)"
+  },
+  {
+   "slug": "vale",
+   "name": "Vale",
+   "ticker": "VALE",
+   "currency": "USD",
+   "country": "Brazil",
+   "finding": "unverified: SEC ticker VALE = Vale S.A. (CIK 0000917851), no identifier link to this company"
+  },
+  {
+   "slug": "vici-properties",
+   "name": "VICI Properties",
+   "ticker": "VICI",
+   "currency": "USD",
+   "country": "United States",
+   "finding": "unverified: SEC ticker VICI = VICI PROPERTIES INC. (CIK 0001705696), no identifier link to this company"
+  },
+  {
+   "slug": "volkswagen",
+   "name": "Volkswagen",
+   "ticker": "VWAGY",
+   "currency": "USD",
+   "country": "Germany",
+   "finding": "not an SEC ticker (likely home-market symbol mislabelled as US listing)"
+  },
+  {
+   "slug": "wesfarmers",
+   "name": "Wesfarmers",
+   "ticker": "WES",
+   "currency": "AUD",
+   "country": "Australia",
+   "finding": "collision: SEC ticker WES belongs to Western Midstream Partners, LP (CIK 0001423902); listing is in AUD -> home-market symbol"
+  },
+  {
+   "slug": "westpac",
+   "name": "Westpac",
+   "ticker": "WBC",
+   "currency": "AUD",
+   "country": "Australia",
+   "finding": "not an SEC ticker (likely home-market symbol mislabelled as US listing)"
+  },
+  {
+   "slug": "xiaomi",
+   "name": "Xiaomi",
+   "ticker": "XIACY",
+   "currency": "HKD",
+   "country": "China",
+   "finding": "not an SEC ticker (likely home-market symbol mislabelled as US listing)"
+  },
+  {
+   "slug": "xpeng",
+   "name": "XPeng",
+   "ticker": "XPEV",
+   "currency": "USD",
+   "country": "China",
+   "finding": "unverified: SEC ticker XPEV = XPENG INC. (CIK 0001810997), no identifier link to this company"
+  },
+  {
+   "slug": "zurich-insurance",
+   "name": "Zurich Insurance",
+   "ticker": "ZURVY",
+   "currency": "USD",
+   "country": "Switzerland",
+   "finding": "not an SEC ticker (likely home-market symbol mislabelled as US listing)"
+  }
+ ]
+}
