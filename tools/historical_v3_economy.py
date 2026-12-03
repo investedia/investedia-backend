@@ -464,12 +464,13 @@ def build_country(wdi, info, start, end, existing=frozenset(), high_income=False
             if c is not None and round(c, 1) != 0:
                 demo.append((POP, f"World Bank data show that {pos} population fell {abs(c):.1f}% in {year}, to "
                                   f"{count(g(POP, year), 'people')}, after at least five years of growth.",
-                             f"{pos} population starts to shrink in {year}", 3))
+                             f"{pos} population falls in {year}", 3))
         if TFR in s and (t := first_crossing(s[TFR], year, (2.1,), below=True)):
             demo.append((TFR, f"World Bank data show that {pos} fertility rate fell to {g(TFR, year):.2f} births per "
                               f"woman in {year}, the first year in the series below the replacement level of 2.1.",
                          f"Fertility in {the} drops below replacement level in {year}", 2))
-        if URB in s and first_crossing(s[URB], year, (50,)):
+        if URB in s and first_crossing(s[URB], year, (50,)) and round(g(URB, year), 1) > 50.0 and \
+                (g(URB, year - 1) is None or round(g(URB, year - 1), 1) < 50.0):  # a printed 50.0% is not a majority
             demo.append((URB, f"World Bank data show that {g(URB, year):.1f}% of {pos} population lived in urban "
                               f"areas in {year}, the first year the share reached 50%.",
                          f"Most people in {the} live in cities by {year}", 2))
@@ -561,6 +562,9 @@ def main():
     for iso2, info in sorted(countries().items()):
         if info["region"] and iso2 not in {"TW", "XM"} and income.get(iso2) not in {None, "NA"}:
             rows += build_country(wdi, info, args.start, args.end, existing, income.get(iso2) == "HIC")
+    # South Sudan became independent in July 2011; earlier WDI values are back-cast estimates for a country
+    # that did not yet exist, so events before 2011 are left out
+    rows = [r for r in rows if not (r["event_id"].split("-")[-2] == "SS" and int(r["event_id"].split("-")[-1]) < 2011)]
     clash = [r["event_id"] for r in rows if r["event_id"] in existing]
     assert not clash, clash[:5]
     write_jsonl(args.out, rows)

@@ -1,14 +1,13 @@
 {
  "packet": "v3-batch-0121.jsonl.gz",
- "packet_sha256": "01d0fc1d6b355845bb16a8be7fc1e7279526d5b8f5da5b3d7aeb25ab59c45b3f",
- "records": 99,
+ "packet_sha256": "1345fea35c1d4a549bb60c863c526cb299cf219fb1e5a4620269c1f0c30a95f5",
+ "records": 97,
  "prompt_version": "historical-v3.3",
  "event_ids": [
   "wdi-fiscal-size-shift-TN-2011",
   "wdi-fiscal-size-shift-MO-2020",
   "wdi-industry-shock-MD-2009",
   "wdi-industry-shock-HT-2010",
-  "wdi-resource-rents-SS-2009",
   "wdi-fiscal-size-shift-CG-2003",
   "wdi-industry-shock-MN-2007",
   "wdi-per-capita-income-BG-2002",
@@ -99,7 +98,6 @@
   "wdi-fdi-swing-TD-2005",
   "wdi-per-capita-income-CN-2008",
   "wdi-fdi-swing-AZ-2003",
-  "wdi-demographic-milestone-HN-2008",
   "wdi-productivity-shift-QA-2010",
   "wdi-industry-shock-SS-2013",
   "wdi-industry-shock-UA-2009"
@@ -143,16 +141,16 @@
  "all_eligible_after_dedupe": true,
  "review": "Production packet: eligible after deduplication; machine checks plus editorial sample.",
  "estimate": {
-  "records": 99,
-  "expected_input_tokens": 57901,
-  "expected_output_tokens": 41580,
+  "records": 97,
+  "expected_input_tokens": 56738,
+  "expected_output_tokens": 40740,
   "gpt-4.1-nano": {
-   "expected_usd": 0.022422,
-   "ceiling_microusd": 58816
+   "expected_usd": 0.02197,
+   "ceiling_microusd": 57631
   },
   "gpt-4.1-mini": {
-   "expected_usd": 0.089688,
-   "ceiling_microusd": 235264
+   "expected_usd": 0.087879,
+   "ceiling_microusd": 230521
   }
  }
 }
