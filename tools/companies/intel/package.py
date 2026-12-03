@@ -92,12 +92,31 @@ def build(reg: Path, facilities: Path, wb: Path, out: Path) -> dict:
         gd = json.load(open(gem))
         gem_meta = {"attribution": gd["attribution"], "licence": gd["licence"], "counts": gd["counts"]}
         SC = {"operational": "o", "under_construction": "c", "announced": "a", "closed": "x"}
+        GEM_CC = {"Puerto Rico": "PR", "DR Congo": "CD", "North Korea": "KP", "Réunion": "RE", "French Guiana": "GF", "Western Sahara": "EH",
+                  "The Gambia": "GM", "Guadeloupe": "GP", "Martinique": "MQ", "Åland Islands": "AX", "Somalia": "SO", "Jersey": "JE",
+                  "Saint Kitts and Nevis": "KN", "Mayotte": "YT", "Macao": "MO", "Guernsey": "GG", "Montserrat": "MS", "Norfolk Island": "NF",
+                  "Cook Islands": "CK", "Nauru": "NR", "Bonaire, Sint Eustatius, and Saba": "BQ",
+                  "Saint Helena, Ascension, and Tristan da Cunha": "SH", "Saint Vincent and the Grenadines": "VC", "Saint Pierre and Miquelon": "PM"}
+        gem_unmapped = 0
         for f in gd["facilities"]:
-            cc = C.iso2(f["country"])
+            cc = GEM_CC.get(f["country"]) or C.iso2(f["country"])
+            gem_unmapped += not cc
             if not cc:
                 continue
             fac[cc].setdefault("power_gem", []).append([f["id"], f["name"], f["fuel"], f["capacity_mw"], f["capacity_operating_mw"],
                                                        f["first_start_year"], f["la"], f["lo"], SC[f["status_code"]], [o["id"] for o in f["owners_verified"]]])
+    dd_p = Path(facilities).parent / "dedupe-gem-gppd.json"
+    rel2c = None
+    if dd_p.exists() and gem_meta:
+        dd = json.load(open(dd_p))
+        keep = set(dd["gppd_kept"])
+        for cc, v in fac.items():
+            v["power_wri_not_in_gem"] = [r for r in v["power_plants"] if r[0] in keep]
+        rel2c = {"power_gem": sum(len(v.get("power_gem", [])) for v in fac.values()),
+                 "power_wri_not_in_gem": sum(len(v["power_wri_not_in_gem"]) for v in fac.values()),
+                 "gppd_duplicates_of_gem": dd["gppd_duplicates_of_gem"], "sites": sum(len(v.get("sites", [])) for v in fac.values()),
+                 "rule": dd["rule"]}
+        rel2c["physical_sites_total"] = rel2c["power_gem"] + rel2c["power_wri_not_in_gem"] + rel2c["sites"]
     for cc, v in fac.items():
         dump({"schema": "investedia.country-facilities/v1", "iso2": cc,
               "power_plants_fields": ["id", "name", "fuel", "mw", "commissioned", "lat", "lon", "status", "last_verified_year",
@@ -125,6 +144,8 @@ def build(reg: Path, facilities: Path, wb: Path, out: Path) -> dict:
                            "power_gem": sum(len(v.get("power_gem", [])) for v in fac.values()),
                            "sites": sum(len(v.get("sites", [])) for v in fac.values()),
                            "physical_sites_excluding_gem": sum(len(v["power_plants"]) + len(v.get("sites", [])) for v in fac.values())},
+                "release_2c": rel2c and {**rel2c, "layers": ["power_gem", "power_wri_not_in_gem", "sites"],
+                                          "note": "Release 2a/2b keep power_plants (GPPD); Release 2c shows power_gem + power_wri_not_in_gem instead"},
                 "facility_reconciliation": "Release 2 figure 47,372 = 34,934 GPPD plants with a country + 5,718 DENUE + 3,269 OurAirports + 2,426 USGS MRDS sites + 1,025 World Bank programmes (programmes are not physical sites; 2 GPPD plants without a country are not packaged)",
                 "entities_per_country": dict(per_cc.most_common()), "group_bucket": "sha1(group_id)[:2]",
                 "load_order": ["manifest.json", "globe-groups.json", "profiles/<CC>.json", "groups/<bucket>.json",

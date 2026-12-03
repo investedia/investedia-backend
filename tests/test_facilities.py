@@ -92,3 +92,14 @@ class GemPower(unittest.TestCase):
         F = d["facilities"]
         self.assertTrue(all(f["status_code"] in ("operational", "under_construction", "announced", "closed") for f in F))
         self.assertTrue(all(o["id"].startswith(("lei:", "q:")) and "->" in o["via"] for f in F for o in f["owners_verified"]))
+
+
+class Release2c(unittest.TestCase):
+    def test_manifest_counts_add_up(self):
+        import json
+        from pathlib import Path
+        m = json.load(open(Path(__file__).resolve().parents[1] / "data/company-intel/package/manifest.json"))
+        r = m.get("release_2c")
+        if not r:
+            self.skipTest("GEM layer not built")
+        self.assertEqual(r["physical_sites_total"], r["power_gem"] + r["power_wri_not_in_gem"] + r["sites"])
