@@ -1837,17 +1837,18 @@
   "v3-batch-0078": {
    "articles": 100,
    "counts": {
-    "deterministic": 100
+    "claude_accepted": 100
    },
-   "editorial_review": null,
-   "fallback_reasons": {
-    "no_draft": 100
+   "editorial_review": {
+    "rejected": 0,
+    "reviewed": 100
    },
-   "ingested_at": "2026-12-03T18:34:42Z",
+   "fallback_reasons": {},
+   "ingested_at": "2026-12-03T18:45:35Z",
    "screen": {
-    "at": "2026-12-03T18:41:58Z",
+    "at": "2026-12-03T18:45:35Z",
     "duplicates": [],
-    "epoch": 1796323318.1143086,
+    "epoch": 1796323535.8133945,
     "records": 100,
     "registry_rows": 27468,
     "related_links": 0
@@ -1856,17 +1857,18 @@
   "v3-batch-0079": {
    "articles": 100,
    "counts": {
-    "deterministic": 100
+    "claude_accepted": 100
    },
-   "editorial_review": null,
-   "fallback_reasons": {
-    "no_draft": 100
+   "editorial_review": {
+    "rejected": 0,
+    "reviewed": 100
    },
-   "ingested_at": "2026-12-03T18:34:44Z",
+   "fallback_reasons": {},
+   "ingested_at": "2026-12-03T18:45:38Z",
    "screen": {
-    "at": "2026-12-03T18:42:00Z",
+    "at": "2026-12-03T18:45:38Z",
     "duplicates": [],
-    "epoch": 1796323320.2381833,
+    "epoch": 1796323538.4501069,
     "records": 100,
     "registry_rows": 27468,
     "related_links": 0
@@ -1875,17 +1877,18 @@
   "v3-batch-0080": {
    "articles": 100,
    "counts": {
-    "deterministic": 100
+    "claude_accepted": 100
    },
-   "editorial_review": null,
-   "fallback_reasons": {
-    "no_draft": 100
+   "editorial_review": {
+    "rejected": 0,
+    "reviewed": 100
    },
-   "ingested_at": "2026-12-03T18:34:47Z",
+   "fallback_reasons": {},
+   "ingested_at": "2026-12-03T18:45:41Z",
    "screen": {
-    "at": "2026-12-03T18:42:02Z",
+    "at": "2026-12-03T18:45:41Z",
     "duplicates": [],
-    "epoch": 1796323322.4229124,
+    "epoch": 1796323541.0127304,
     "records": 100,
     "registry_rows": 27468,
     "related_links": 0
@@ -1894,17 +1897,18 @@
   "v3-batch-0081": {
    "articles": 98,
    "counts": {
-    "deterministic": 98
+    "claude_accepted": 98
    },
-   "editorial_review": null,
-   "fallback_reasons": {
-    "no_draft": 98
+   "editorial_review": {
+    "rejected": 0,
+    "reviewed": 98
    },
-   "ingested_at": "2026-12-03T18:41:41Z",
+   "fallback_reasons": {},
+   "ingested_at": "2026-12-03T18:45:43Z",
    "screen": {
-    "at": "2026-12-03T18:42:04Z",
+    "at": "2026-12-03T18:45:43Z",
     "duplicates": [],
-    "epoch": 1796323324.4814827,
+    "epoch": 1796323543.3561695,
     "records": 98,
     "registry_rows": 27468,
     "related_links": 0
