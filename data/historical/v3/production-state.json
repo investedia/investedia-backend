@@ -1476,57 +1476,73 @@
   "v3-batch-0063": {
    "articles": 95,
    "counts": {
-    "deterministic": 95
+    "claude_accepted": 92,
+    "deterministic": 3
    },
-   "editorial_review": null,
+   "editorial_review": {
+    "rejected": 0,
+    "reviewed": 95
+   },
    "fallback_reasons": {
-    "no_draft": 95
+    "no_draft": 3
    },
-   "ingested_at": "2026-12-03T17:45:22Z",
+   "ingested_at": "2026-12-03T17:49:57Z",
    "screen": {
-    "at": "2026-12-03T17:45:22Z",
+    "at": "2026-12-03T17:49:56Z",
     "duplicates": [],
-    "epoch": 1796319922.0955021,
+    "epoch": 1796320196.9387412,
     "records": 95,
-    "registry_rows": 26947,
+    "registry_rows": 26932,
     "related_links": 0
    }
   },
   "v3-batch-0064": {
    "articles": 92,
    "counts": {
-    "deterministic": 92
+    "claude_accepted": 85,
+    "deterministic": 7,
+    "review_rejected": 3
    },
-   "editorial_review": null,
+   "editorial_review": {
+    "rejected": 3,
+    "reviewed": 92
+   },
    "fallback_reasons": {
-    "no_draft": 92
+    "editorial_review": 3,
+    "no_draft": 4
    },
-   "ingested_at": "2026-12-03T17:45:24Z",
+   "ingested_at": "2026-12-03T17:49:59Z",
    "screen": {
-    "at": "2026-12-03T17:45:24Z",
+    "at": "2026-12-03T17:49:59Z",
     "duplicates": [],
-    "epoch": 1796319924.0782998,
+    "epoch": 1796320199.2653794,
     "records": 92,
-    "registry_rows": 26947,
+    "registry_rows": 26932,
     "related_links": 0
    }
   },
   "v3-batch-0065": {
    "articles": 92,
    "counts": {
-    "deterministic": 92
+    "claude_accepted": 86,
+    "deterministic": 6,
+    "review_rejected": 3
    },
-   "editorial_review": null,
+   "editorial_review": {
+    "rejected": 3,
+    "reviewed": 92
+   },
    "fallback_reasons": {
-    "no_draft": 92
+    "editorial_review": 3,
+    "no_draft": 3
    },
-   "ingested_at": "2026-12-03T17:45:26Z",
+   "ingested_at": "2026-12-03T17:50:01Z",
    "screen": {
-    "at": "2026-12-03T17:45:26Z",
+    "at": "2026-12-03T17:50:01Z",
     "duplicates": [],
-    "epoch": 1796319926.1579773,
+    "epoch": 1796320201.248994,
     "records": 92,
-    "registry_rows": 26947,
+    "registry_rows": 26932,
     "related_links": 0
    }
   },
