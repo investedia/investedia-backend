@@ -47,7 +47,7 @@ SENTENCE_WORDS = {"the", "this", "that", "it", "in", "at", "by", "on", "for", "o
                   "by", "these", "those", "there", "as", "between", "within", "of", "to", "compared", "under",
                   "when", "then", "such", "each", "according", "data", "figures", "meanwhile", "however",
                   "also", "one", "two", "first", "second", "elsewhere", "overall", "taken", "together",
-                  "throughout", "later", "earlier"}
+                  "throughout", "later", "earlier", "comparing", "prior"}
 NUMBER_WORDS = re.compile(r"\b(?:three|four|five|six|seven|eight|nine|ten|eleven|twelve|dozen|"
                           r"twenty|thirty|forty|fifty|hundred|thousand|million|billion|trillion|half|"
                           r"double[ds]?|tripl\w*|quarter)\b", re.IGNORECASE)

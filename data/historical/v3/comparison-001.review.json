@@ -1,0 +1,16 @@
+{
+ "comparison": "v3-compare-001 (100 identical evidence records)",
+ "selected_model": "gpt-4.1-nano-2025-04-14",
+ "nano_run": "investedia/investedia-backend/47214862641/1",
+ "mini_run": "investedia/investedia-backend/47218137386/1",
+ "scoring": "Both runs' drafts re-checked offline with the same checker (historical-v3.3 sentence openers); no new generation.",
+ "nano": {"prompt_version": "historical-v3.2", "accepted": 49, "as_reported": 33, "input_tokens": 47443, "output_tokens": 15773,
+          "provisional_usd_upper": 0.0110535, "cost_per_accepted_usd_upper": 0.00023,
+          "main_failures": {"paragraph_count": 47, "banned_wording": 8, "headline_banned_wording": 8, "number_not_in_cited_facts": 4, "name_not_in_evidence": 3}},
+ "mini": {"prompt_version": "historical-v3.3", "accepted": 40, "as_reported": 32, "input_tokens": 55343, "output_tokens": 16446,
+          "provisional_usd_upper": 0.0484508, "cost_per_accepted_usd_upper": 0.00121,
+          "main_failures": {"number_not_in_cited_facts": 28, "headline_banned_wording": 22, "date_not_in_cited_facts": 19, "name_not_in_evidence": 11, "banned_wording": 10}},
+ "decision": "Nano: 5x cheaper per accepted draft and fewer factual-grounding failures. Its main failure (paragraph count) is addressed by prompt v3.3, which cut paragraph failures from 47 to 2 on Mini.",
+ "costs_are": "provisional upper estimates from confirmed token counts, not billed amounts; the ledger settles them against Azure billing before automation is enabled",
+ "automation_gates": "per-batch ceiling 60,000 micro-USD; workflow chains the next packet only when usage is confirmed, nothing stopped early and acceptance >= 60%; ledger keeps the $5.50 cumulative cap and EUR 5 reserve"
+}
