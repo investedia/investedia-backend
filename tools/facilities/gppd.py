@@ -32,8 +32,14 @@ def norm(n: str) -> str:
     return " ".join(n.split())
 
 
+DIRECT = {"afghanistan": "AF", "myanmar": "MM", "jordan": "JO", "north korea": "KP", "laos": "LA", "fiji": "FJ", "macedonia": "MK",
+          "tajikistan": "TJ", "kuwait": "KW", "congo": "CG", "cote divoire": "CI", "kyrgyzstan": "KG", "mongolia": "MN", "lebanon": "LB",
+          "turkmenistan": "TM", "yemen": "YE", "french guiana": "GF", "swaziland": "SZ", "bhutan": "BT", "brunei darussalam": "BN",
+          "gambia": "GM", "liberia": "LR", "palestine": "PS", "saint lucia": "LC", "western sahara": "EH"}
+
+
 def country_map(ents: list[dict], inv: list[dict]) -> dict:
-    m = {}
+    m = dict(DIRECT)
     for c in inv:
         if c.get("c") and c.get("cc"):
             m.setdefault(c["c"].lower(), c["cc"].upper())
@@ -72,12 +78,21 @@ def build(csv_path: Path, registry: Path, inv_path: Path, out: Path) -> dict:
         cand = sorted(names.get((cc, norm(r["owner"])), ())) if r["owner"] and cc else []
         linked += bool(cand)
         yr = r["commissioning_year"]
+        cap_year = r.get("year_of_capacity_data") or None
+        gen_years = [y for y in range(2013, 2020) if r.get(f"generation_gwh_{y}")]
+        yrs = ([int(float(cap_year))] if cap_year else []) + gen_years
+        verified = max(yrs) if yrs else None
         rows.append({"id": f"gppd:{r['gppd_idnr']}", "name": r["name"], "iso2": cc, "country": r["country_long"],
-                     "fuel": r["primary_fuel"], "capacity_mw": mw, "commissioned": int(float(yr)) if yr else None,
+                     "fuel": r["primary_fuel"], "capacity_mw": mw,
+                     "technology": [f for f in (r["primary_fuel"], r["other_fuel1"], r["other_fuel2"], r["other_fuel3"]) if f],
+                     "status": "operational", "status_basis": "listed as operating in GPPD v1.3.0 (snapshot; not re-checked)",
+                     "last_verified_year": verified, "data_source_of_record": r["source"] or None, "commissioned": int(float(yr)) if yr else None,
                      "la": round(la, 4), "lo": round(lo, 4), "owner_name": r["owner"] or None,
                      "owner_candidates": [{"id": i, "status": "unverified-name-match"} for i in cand]})
     res = {"schema": "investedia.facilities-power/v1", "count": len(rows), "with_owner_candidates": linked,
            "status": "existing facilities; database snapshot not maintained since 2022; not projects",
+           "status_values": {"operational": "operating at the source's last check", "historical": "retired/decommissioned",
+                             "under_construction": "construction confirmed by a dated source", "announced": "announced/planned, not started"},
            "attribution": "Global Power Plant Database v1.3.0, World Resources Institute (CC BY 4.0)",
            "source": "https://github.com/wri/global-power-plant-database", "unmapped_countries": dict(no_cc.most_common()),
            "facilities": rows}

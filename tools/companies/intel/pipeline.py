@@ -349,6 +349,14 @@ def build(ci: Path, out: Path):
         group_known = bool(up) and up != lei and (up in ex_leis or gsize >= 20)
         if group_known and cls == "commercial" and NUMBERED.search(ascii_lower(e["name"] or "")):
             cls, why = "project-or-holding-vehicle", "numbered project company inside a group"
+        # Tier E: member of any consolidated group of >= 3 entities (GLEIF Level 2 alone; no Wikidata dependency)
+        group_member = (not group_known) and bool(up) and up != lei and gsize >= 3
+        if group_member and cls == "commercial" and NUMBERED.search(ascii_lower(e["name"] or "")):
+            cls, why = "project-or-holding-vehicle", "numbered project company inside a group"
+        if group_member:
+            score += 4
+            evidence.append({"source": "GLEIF Level 2 consolidation (accounting parent)", "policy": "GLEIF", "id": f"ultimate parent {up}",
+                             "group_size": gsize, "parent_in_investedia": False, "counts": True, "retrieved": today})
         if group_known:
             score -= 3
             score += 4 if up in ex_leis else 3  # parent already on Investedia = significant on its own
@@ -403,7 +411,8 @@ def build(ci: Path, out: Path):
         records.append({
             "id": f"lei:{lei}", "name": name, "legal_name": e["name"], "iso2": hq_cc, "country": C.name(hq_cc), "group": C.group(hq_cc),
             "class": cls, "class_reason": why, "status": status, "relevance": score, "duplicate": dup,
-            "tier": "A: registry + Wikidata" if wd else ("C: GLEIF + national register" if reg and not reg.get("closed") else ("B: registry + securities-issuer mapping" if ISIN.get(lei) else ("D: registry + subsidiary of a known group" if group_known else None))),
+            "tier": "A: registry + Wikidata" if wd else ("C: GLEIF + national register" if reg and not reg.get("closed") else ("B: registry + securities-issuer mapping" if ISIN.get(lei) else ("D: registry + subsidiary of a known group" if group_known else
+                     ("E: registry + member of a consolidated group" if group_member else None)))),
             "corporate_group": {"ultimate_parent": up, "size": gsize, "parent_in_investedia": up in ex_leis} if up else None,
             "ownership": own, "ownership_reason": own_why,
             "parent": ({"lei": pl, "name": display_name((PARENTS.get(pl) or {}).get("name")), "country": (PARENTS.get(pl) or {}).get("country"),

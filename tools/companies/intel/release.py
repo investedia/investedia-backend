@@ -66,7 +66,7 @@ def lane(r: dict, e: dict | None, known_parents: dict | None = None) -> tuple[st
     if hq_cc != r["iso2"]:
         return "hold-registry", f"HQ country now {hq_cc}"
     tier = (r.get("tier") or "?")[:1]
-    if tier == "D":
+    if tier in ("D", "E"):
         names = [r["name"], r.get("legal_name") or ""] + list((e or {}).get("other_names") or [])
         if any(VEHICLE.search(n) or NONLATIN_VEHICLE.search(n) for n in names):
             return "hold-vehicle", "subsidiary named as a holding/financing/securities vehicle"
@@ -74,7 +74,7 @@ def lane(r: dict, e: dict | None, known_parents: dict | None = None) -> tuple[st
         pl = rel.get("gleif_ultimate_parent") or rel.get("gleif_direct_parent") or (r.get("parent") or {}).get("lei")
         if not pl or (known_parents is not None and pl not in known_parents and not (r.get("parent") or {}).get("name")):
             return "hold-parent", "parent not resolvable to a named GLEIF record"
-        return "ready", "Tier D: subsidiary with a resolved GLEIF parent"
+        return "ready", f"Tier {tier}: subsidiary with a resolved GLEIF parent"
     if tier == "B" and ISSUER_VEHICLE.search(r["name"]) and not re.search(r"\b(bank|insurance|assurance)\b", r["name"], re.I):
         return "hold-vehicle", "securities issuer named as a financing vehicle, no Wikidata item"
     if tier == "B" and (r.get("relevance") or 0) <= 4:
