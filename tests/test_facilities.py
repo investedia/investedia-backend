@@ -64,3 +64,17 @@ class Denue(unittest.TestCase):
             self.assertEqual(sorted(x["kind"] for x in o["facilities"]), ["airport", "factory"])
             self.assertNotIn("TELEFONO", json.dumps(o))
             self.assertTrue(all(x["status"] == "active" and x["last_verified"] for x in o["facilities"]))
+
+
+class OpenSites(unittest.TestCase):
+    def test_mrds_never_current(self):
+        import json
+        from pathlib import Path
+        d = json.load(open(Path(__file__).resolve().parents[1] / "data/facilities/sites-mines-mrds.json"))
+        self.assertTrue(all("not verified" in f["status"] or f["status"].startswith("Past producer") for f in d["facilities"]))
+
+    def test_airports_listing_wording(self):
+        import json
+        from pathlib import Path
+        d = json.load(open(Path(__file__).resolve().parents[1] / "data/facilities/sites-airports.json"))
+        self.assertTrue(all(f["status"].startswith("Listed with scheduled service") for f in d["facilities"]))
