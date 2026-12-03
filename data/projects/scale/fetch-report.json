@@ -1,6 +1,6 @@
 {
   "schema": "investedia.projects.scale-fetch.v1",
-  "requests": 1,
+  "requests": 0,
   "cache_hits": 0,
   "bytes": 0,
   "sources": [
@@ -11,7 +11,7 @@
       "completed_batches": 0,
       "pending_ids": 0,
       "slow_ids": [],
-      "reason": "HTTP 429; source requests a 1000 second cooldown",
+      "reason": "Source cooldown until 2026-12-03T02:02:54.564580+00:00",
       "cached_source_retained": false
     }
   ],
