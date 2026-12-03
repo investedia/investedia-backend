@@ -36,6 +36,18 @@ OWN_SECTOR = [
     ("Transport & logistics", re.compile(r"\b(logistics|logistik|freight|shipping|transport)\b", re.I)),
     ("Healthcare & pharma", re.compile(r"\b(pharma\w*|healthcare|medical|hospital)\b", re.I)),
     ("Renewables & utilities", re.compile(r"\b(energy|energie|energia|power|solar|wind|electric\w*)\b", re.I)),
+    ("AI & software", re.compile(r"\b(technologies|infotech|infosystems|softech|cyber|cloud|analytics|systems india)\b", re.I)),
+    ("Mining & metals", re.compile(r"\b(steel|metals?|alumin\w*|copper|zinc|mining|minerals?|ispat|alloys?)\b", re.I)),
+    ("Construction & cement", re.compile(r"\b(cement|construction|constructions|infra|infrastructure|builders?|engineering projects|budownictwo|stavby?)\b", re.I)),
+    ("Industrials & chemicals", re.compile(r"\b(chemicals?|chemie|chimie|plastics?|polymers?|fertili[sz]ers?|paints?|engineering|machinery|"
+                                           r"manufacturing|industries|industrial|equipment|components|textiles?|tubes|packaging)\b", re.I)),
+    ("Automotive & EVs", re.compile(r"\b(automotive|auto ?parts|motors?|autoipari|automobile)\b", re.I)),
+    ("Agriculture & food", re.compile(r"\b(foods?|agro|agri\w*|dairy|beverages?|sugar|seeds?|plantations?|tea|coffee)\b", re.I)),
+    ("Telecoms", re.compile(r"\b(telecom\w*|communications|networks|broadband|fibre|fiber)\b", re.I)),
+    ("Hotels & tourism", re.compile(r"\b(hotels?|resorts?|hospitality|travels?|tours?)\b", re.I)),
+    ("Consumer goods & retail", re.compile(r"\b(retail|stores|fashion|apparel|cosmetics|consumer|trading)\b", re.I)),
+    ("Media & entertainment", re.compile(r"\b(media|entertainment|publishing|publications|broadcast\w*|films?|news)\b", re.I)),
+    ("Oil & gas", re.compile(r"\b(oil|petroleum|gas|petro\w*|lng|refiner\w*)\b", re.I)),
 ]
 
 

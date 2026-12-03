@@ -28,6 +28,8 @@ VEHICLE = re.compile(
     r"real estate holdings?|spv|trustees?|custod\w*|gp|general partner|fund|funds|feeder|carry|co-?invest\w*|lp)\b|\(difc\)|\b[ivx]{1,4}\b(?= \w)", re.I)
 # Tier B (registry + securities issuance, no Wikidata item): bond-issuing vehicles carry these words; banks/insurers do not count
 ISSUER_VEHICLE = re.compile(r"\b(finance|financing|funding|treasury|capital markets?|securiti[sz]ation|issuer|receivables)\b(?!.*\b(bank|insurance|assurance)\b)", re.I)
+PROJECT_SPV = re.compile(r"\b(project|projects|highways?|expressways?|tollways?|toll road|road|ham|spv|solar park|"
+                         r"windfarm|wind farm|transmission)\b.*\b(private limited|pvt|ltd|limited|s\.?a\.?s?)\b|\bspv\b", re.I)
 NONLATIN_VEHICLE = re.compile(r"(هولدنج|القابضة|холдинг|финанс|ホールディングス|控股|투자)", re.I)
 LATIN = re.compile(r"^[\u0000-ɏḀ-ỿ -⁯\s]*$")
 
@@ -70,6 +72,8 @@ def lane(r: dict, e: dict | None, known_parents: dict | None = None) -> tuple[st
         names = [r["name"], r.get("legal_name") or ""] + list((e or {}).get("other_names") or [])
         if any(VEHICLE.search(n) or NONLATIN_VEHICLE.search(n) for n in names):
             return "hold-vehicle", "subsidiary named as a holding/financing/securities vehicle"
+        if tier == "E" and any(PROJECT_SPV.search(n) for n in names):
+            return "hold-vehicle", "single-project company (concession/SPV); candidate link to a project, not a company profile"
         rel = r.get("relationships") or {}
         pl = rel.get("gleif_ultimate_parent") or rel.get("gleif_direct_parent") or (r.get("parent") or {}).get("lei")
         if not pl or (known_parents is not None and pl not in known_parents and not (r.get("parent") or {}).get("name")):
