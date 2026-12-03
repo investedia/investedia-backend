@@ -67,7 +67,7 @@ def build(reg: Path, facilities: Path, wb: Path, out: Path) -> dict:
     for f in fd["facilities"]:
         if f["iso2"]:
             fac[f["iso2"]]["power_plants"].append([f["id"], f["name"], f["fuel"], f["capacity_mw"], f["commissioned"], f["la"], f["lo"],
-                                                   f.get("status", "reported_operating"), f.get("status_display"),
+                                                   {"reported_operating": "r", "operating_corroborated": "o", "historical": "h"}.get(f.get("status"), "r"), f.get("last_verified_year"),
                                                    [o["id"] for o in f.get("owners_verified") or []]])
     wd = json.load(open(wb)) if wb.exists() else {"programmes": []}
     for p in wd["programmes"]:
@@ -76,8 +76,10 @@ def build(reg: Path, facilities: Path, wb: Path, out: Path) -> dict:
                                                     (p.get("source") or {}).get("url")])
     for cc, v in fac.items():
         dump({"schema": "investedia.country-facilities/v1", "iso2": cc,
-              "power_plants_fields": ["id", "name", "fuel", "mw", "commissioned", "lat", "lon", "status", "status_display",
+              "power_plants_fields": ["id", "name", "fuel", "mw", "commissioned", "lat", "lon", "status", "last_verified_year",
                                       "owners_verified_by_id"],
+              "status_codes": {"r": "Reported operating (GPPD <year>); current status not verified",
+                               "o": "Operating (Wikidata)", "h": "Decommissioned (Wikidata)"},
               "note": "unverified owner-name candidates are not shipped to the frontend",
               "wb_programmes_fields": ["id", "name", "type", "status", "approved", "commitment_usd", "url"],
               "attribution": [fd.get("attribution"), wd.get("attribution")], **v}, out / "facilities" / f"{cc}.json")
