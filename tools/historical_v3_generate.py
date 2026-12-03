@@ -72,7 +72,7 @@ Facts:
 def word_bounds(rec):
     """Length follows the evidence: no padding beyond what the facts support."""
     words = sum(len(f["text"].split()) for f in rec["facts"])
-    return max(40, int(words * 0.8)), max(120, int(words * 1.6))
+    return max(25, int(words * 0.8)), max(120, int(words * 1.6))
 
 
 def paragraph_bounds(rec):
