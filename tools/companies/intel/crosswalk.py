@@ -45,6 +45,13 @@ def build(frontend: Path, registry: Path, wd_lei: Path, out: Path) -> dict:
         put(cid, kind="company", name=c["n"], iso2=(c.get("cc") or "").upper() or None, wikidata=c["q"], lei=lei, globe=True)
         if lei:
             aliases[f"q:{c['q']}"] = cid
+    wbi = Path(__file__).resolve().parents[3] / "data/projects/worldbank/project-index.json"
+    wbp = Path(__file__).resolve().parents[3] / "data/projects/worldbank/programmes.json"
+    infra = {p["id"]: p["type"] for p in json.load(open(wbp))["programmes"]} if wbp.exists() else {}
+    if wbi.exists():
+        for pid, p in json.load(open(wbi))["projects"].items():
+            put(f"wb:{pid}", kind="programme", name=p["name"], iso2=p["iso2"], status=p["status"], approved=p["approved"],
+                url=p["url"], infra_type=infra.get(f"wb:{pid}"), borrower_text=p["borrower"], implementing_agency_text=p["implementing_agency"])
     pages = json.load(open(frontend / "data/companies.json"))["companies"]
     unlinked = 0
     for p in pages:
@@ -62,7 +69,7 @@ def build(frontend: Path, registry: Path, wd_lei: Path, out: Path) -> dict:
            "rules": {"company": "lei:<LEI> else q:<QID>", "facility": "gppd:<id> | q:<QID>", "programme": "wb:<id>",
                      "event": "event:<id>", "article": "article:<id>", "listing": "EQ:<MIC>:<symbol> (security, not entity)",
                      "joins": "identifiers only (Wikidata P1278, page Wikidata source); no name matching"},
-           "counts": {"canonical": len(canon), "aliases": len(aliases), "company_pages_linked": len(pages) - unlinked,
+           "counts": {"programmes": sum(1 for k in canon if k.startswith("wb:")), "canonical": len(canon), "aliases": len(aliases), "company_pages_linked": len(pages) - unlinked,
                       "company_pages_without_wikidata": unlinked},
            "aliases": dict(sorted(aliases.items())), "entities": dict(sorted(canon.items()))}
     out.parent.mkdir(parents=True, exist_ok=True)

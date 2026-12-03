@@ -199,11 +199,11 @@ def build(ci: Path, batches: list[Path], out: Path) -> dict:
                             "direct_parent_id": f"lei:{dp}" if dp else None, "ultimate_parent_id": f"lei:{up}" if up else None}
             for p in {dp, up} - {None}:
                 parent_nodes.setdefault(p, node_for_parent(p))
-        elif rel.get("wikidata_parent"):
-            relationship = {"type": "parent organisation", "source": "Wikidata P749 (CC0)",
-                            "direct_parent_id": f"q:{rel['wikidata_parent']}", "ultimate_parent_id": f"q:{rel['wikidata_parent']}"}
         else:
-            relationship = None
+            wp = rel.get("wikidata_parent")
+            wp = (wp[0] if len(wp) == 1 else None) if isinstance(wp, list) else wp  # several P749 values: ambiguous, no link
+            relationship = ({"type": "parent organisation", "source": "Wikidata P749 (CC0)",
+                             "direct_parent_id": f"q:{wp}", "ultimate_parent_id": f"q:{wp}"} if wp else None)
         group_id = (relationship or {}).get("ultimate_parent_id") or (r["id"] if role == "parent" else None)
         hq = r.get("hq") or {}
         ent = {"id": r["id"], "name": r["name"], "legal_name": r.get("legal_name"), "role": role, "role_reason": why,
