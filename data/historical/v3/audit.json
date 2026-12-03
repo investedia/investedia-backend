@@ -1,50 +1,18 @@
 {
  "counts": {
   "articles": 7138,
-  "editorial:rejected": 140,
-  "editorial:rule-built (not reviewed)": 1174,
-  "machine": 1174,
+  "editorial:rejected": 162,
+  "editorial:rule-built (not reviewed)": 743,
+  "machine": 743,
   "percent": 2
  },
  "failures": {
-  "eia-co2-emissions-DE-2024": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
   "eia-co2-emissions-DZ-2009": [
    "editorial:rejected",
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
-  "eia-co2-emissions-HK-2020": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-co2-emissions-ID-2021": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-co2-emissions-ID-2022": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
   "eia-co2-emissions-IR-2008": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-co2-emissions-TM-2015": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-co2-emissions-TM-2023": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-co2-emissions-UA-2022": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-co2-emissions-VN-2019": [
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
@@ -182,43 +150,7 @@
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
-  "eia-electricity-capacity-BD-2020": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-electricity-capacity-BG-2023": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-electricity-capacity-FI-2022": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-electricity-capacity-GB-2015": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-electricity-capacity-ID-2023": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-electricity-capacity-ID-2024": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-electricity-capacity-IN-2024": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
   "eia-electricity-capacity-IT-2004": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-electricity-capacity-IT-2017": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-electricity-capacity-LA-2020": [
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
@@ -227,64 +159,12 @@
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
-  "eia-electricity-capacity-NL-2022": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-electricity-capacity-PL-2020": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-electricity-capacity-SE-2022": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
   "eia-electricity-capacity-TH-2005": [
    "editorial:rejected",
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
-  "eia-electricity-capacity-TR-2021": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-electricity-capacity-UA-2023": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-electricity-capacity-UZ-2025": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-electricity-capacity-VN-2019": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-electricity-capacity-VN-2020": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
   "eia-energy-consumption-BR-2016": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-energy-consumption-DE-2023": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-energy-consumption-FR-2014": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-energy-consumption-HK-2020": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-energy-consumption-ID-2022": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-energy-consumption-ID-2023": [
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
@@ -300,18 +180,6 @@
   ],
   "eia-energy-consumption-SA-2019": [
    "editorial:rejected",
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-energy-consumption-TM-2015": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-energy-consumption-TR-2015": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-energy-consumption-UA-2022": [
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
@@ -425,15 +293,7 @@
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
-  "eia-renewables-generation-AT-2023": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
   "eia-renewables-generation-AU-2025": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-renewables-generation-BG-2024": [
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
@@ -461,35 +321,11 @@
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
-  "eia-renewables-generation-CH-2025": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
   "eia-renewables-generation-CN-2006": [
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
   "eia-renewables-generation-CN-2010": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-renewables-generation-CN-2021": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-renewables-generation-CN-2022": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-renewables-generation-CN-2023": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-renewables-generation-CN-2024": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-renewables-generation-CN-2025": [
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
@@ -513,10 +349,6 @@
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
-  "eia-renewables-generation-ES-2022": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
   "eia-renewables-generation-FI-2005": [
    "editorial:rule-built (not reviewed)",
    "machine"
@@ -525,68 +357,8 @@
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
-  "eia-renewables-generation-FR-2014": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-renewables-generation-FR-2018": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-renewables-generation-FR-2022": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-renewables-generation-FR-2023": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-renewables-generation-GB-2014": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-renewables-generation-GB-2015": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-renewables-generation-GB-2018": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-renewables-generation-GR-2013": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-renewables-generation-HR-2025": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-renewables-generation-HU-2021": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-renewables-generation-HU-2023": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-renewables-generation-HU-2024": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-renewables-generation-IE-2015": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-renewables-generation-IE-2017": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
   "eia-renewables-generation-IN-2006": [
    "editorial:rejected",
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-renewables-generation-IN-2025": [
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
@@ -594,35 +366,7 @@
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
-  "eia-renewables-generation-IT-2023": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
   "eia-renewables-generation-JP-2000": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-renewables-generation-KR-2020": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-renewables-generation-KR-2022": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-renewables-generation-KR-2024": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-renewables-generation-KZ-2023": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-renewables-generation-LT-2024": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-renewables-generation-LT-2025": [
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
@@ -631,55 +375,7 @@
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
-  "eia-renewables-generation-MY-2023": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-renewables-generation-MY-2024": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-renewables-generation-NL-2020": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-renewables-generation-NL-2021": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-renewables-generation-NL-2022": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-renewables-generation-NO-2019": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-renewables-generation-NO-2020": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-renewables-generation-NO-2022": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
   "eia-renewables-generation-PL-2010": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-renewables-generation-PL-2014": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-renewables-generation-PL-2019": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-renewables-generation-PL-2022": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-renewables-generation-PL-2024": [
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
@@ -688,102 +384,12 @@
    "machine"
   ],
   "eia-renewables-generation-RO-2013": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-renewables-generation-RO-2014": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-renewables-generation-RU-2020": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-renewables-generation-RU-2021": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-renewables-generation-RU-2022": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-renewables-generation-SE-2015": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-renewables-generation-SE-2023": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-renewables-generation-TH-2019": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-renewables-generation-TH-2023": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-renewables-generation-TR-2013": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-renewables-generation-TR-2014": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-renewables-generation-TR-2015": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-renewables-generation-TR-2016": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-renewables-generation-TR-2017": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-renewables-generation-TR-2018": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-renewables-generation-TR-2021": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-renewables-generation-TR-2025": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-renewables-generation-TW-2020": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-renewables-generation-TW-2022": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-renewables-generation-TW-2023": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-renewables-generation-TW-2024": [
+   "editorial:rejected",
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
   "eia-renewables-generation-UA-2019": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-renewables-generation-UA-2020": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-renewables-generation-UA-2022": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-renewables-generation-UA-2023": [
+   "editorial:rejected",
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
@@ -792,83 +398,7 @@
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
-  "eia-renewables-generation-VN-2020": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-renewables-generation-VN-2021": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-renewables-generation-VN-2022": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-solar-generation-AT-2023": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-solar-generation-AT-2024": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-solar-generation-AT-2025": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-solar-generation-BE-2020": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-solar-generation-BE-2022": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-solar-generation-BE-2025": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-solar-generation-BG-2024": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-solar-generation-BG-2025": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-solar-generation-CH-2024": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-solar-generation-CH-2025": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
   "eia-solar-generation-CN-2012": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-solar-generation-CN-2020": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-solar-generation-CN-2021": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-solar-generation-CN-2022": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-solar-generation-CN-2023": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-solar-generation-CN-2024": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-solar-generation-CN-2025": [
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
@@ -884,14 +414,6 @@
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
-  "eia-solar-generation-DE-2022": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-solar-generation-DE-2025": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
   "eia-solar-generation-ES-2009": [
    "editorial:rule-built (not reviewed)",
    "machine"
@@ -900,111 +422,8 @@
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
-  "eia-solar-generation-ES-2020": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-solar-generation-ES-2021": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-solar-generation-ES-2022": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-solar-generation-ES-2023": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-solar-generation-ES-2024": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-solar-generation-FR-2014": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-solar-generation-FR-2015": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-solar-generation-FR-2018": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-solar-generation-FR-2019": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-solar-generation-FR-2020": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-solar-generation-FR-2021": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-solar-generation-FR-2022": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-solar-generation-FR-2025": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
   "eia-solar-generation-GB-2015": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-solar-generation-GB-2016": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-solar-generation-GB-2020": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-solar-generation-GB-2025": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-solar-generation-GR-2022": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-solar-generation-GR-2023": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-solar-generation-GR-2024": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-solar-generation-HU-2023": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-solar-generation-HU-2024": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-solar-generation-HU-2025": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-solar-generation-IN-2020": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-solar-generation-IN-2022": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-solar-generation-IN-2023": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-solar-generation-IN-2025": [
+   "editorial:rejected",
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
@@ -1017,39 +436,12 @@
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
-  "eia-solar-generation-IT-2022": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-solar-generation-IT-2023": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-solar-generation-IT-2025": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
   "eia-solar-generation-JP-2012": [
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
-  "eia-solar-generation-JP-2025": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-solar-generation-KR-2020": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-solar-generation-KR-2021": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-solar-generation-KR-2022": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
   "eia-solar-generation-LT-2025": [
+   "editorial:rejected",
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
@@ -1058,115 +450,18 @@
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
-  "eia-solar-generation-MY-2024": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-solar-generation-NL-2019": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-solar-generation-NL-2020": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-solar-generation-NL-2021": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-solar-generation-NL-2022": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-solar-generation-NL-2025": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
   "eia-solar-generation-PL-2022": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-solar-generation-PL-2023": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-solar-generation-PL-2024": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-solar-generation-PL-2025": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-solar-generation-PT-2023": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-solar-generation-PT-2024": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-solar-generation-PT-2025": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-solar-generation-TH-2024": [
+   "editorial:rejected",
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
   "eia-solar-generation-TR-2018": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-solar-generation-TR-2020": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-solar-generation-TR-2021": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-solar-generation-TR-2022": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-solar-generation-TR-2023": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-solar-generation-TR-2024": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-solar-generation-TR-2025": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-solar-generation-TW-2020": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-solar-generation-TW-2021": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-solar-generation-TW-2022": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-solar-generation-TW-2023": [
+   "editorial:rejected",
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
   "eia-solar-generation-UA-2020": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-solar-generation-UA-2022": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-solar-generation-UA-2023": [
+   "editorial:rejected",
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
@@ -1179,43 +474,7 @@
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
-  "eia-solar-generation-VN-2020": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-solar-generation-VN-2021": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-solar-generation-VN-2023": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-wind-generation-AT-2017": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-wind-generation-AT-2019": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
   "eia-wind-generation-AU-2025": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-wind-generation-BE-2015": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-wind-generation-BE-2019": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-wind-generation-BE-2020": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-wind-generation-BE-2023": [
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
@@ -1231,10 +490,6 @@
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
-  "eia-wind-generation-CN-2021": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
   "eia-wind-generation-DE-2000": [
    "editorial:rule-built (not reviewed)",
    "machine"
@@ -1243,47 +498,7 @@
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
-  "eia-wind-generation-DE-2015": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-wind-generation-DE-2017": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-wind-generation-DK-2014": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-wind-generation-DK-2015": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
   "eia-wind-generation-ES-2004": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-wind-generation-ES-2013": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-wind-generation-FI-2018": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-wind-generation-FI-2020": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-wind-generation-FI-2022": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-wind-generation-FI-2023": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-wind-generation-FI-2024": [
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
@@ -1291,55 +506,7 @@
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
-  "eia-wind-generation-FR-2015": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-wind-generation-FR-2019": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-wind-generation-FR-2023": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
   "eia-wind-generation-GB-2009": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-wind-generation-GB-2015": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-wind-generation-GB-2017": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-wind-generation-GB-2018": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-wind-generation-GB-2022": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-wind-generation-GR-2020": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-wind-generation-GR-2021": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-wind-generation-IE-2015": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-wind-generation-IE-2017": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-wind-generation-IE-2019": [
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
@@ -1347,75 +514,7 @@
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
-  "eia-wind-generation-IN-2025": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
   "eia-wind-generation-IT-2009": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-wind-generation-IT-2015": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-wind-generation-IT-2016": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-wind-generation-IT-2017": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-wind-generation-JP-2023": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-wind-generation-NL-2015": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-wind-generation-NL-2017": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-wind-generation-NL-2020": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-wind-generation-NL-2023": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-wind-generation-NO-2019": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-wind-generation-NO-2020": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-wind-generation-NO-2021": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-wind-generation-NO-2022": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-wind-generation-PL-2013": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-wind-generation-PL-2014": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-wind-generation-PL-2015": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-wind-generation-PL-2022": [
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
@@ -1427,83 +526,8 @@
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
-  "eia-wind-generation-PT-2014": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-wind-generation-RO-2014": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-wind-generation-RU-2022": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-wind-generation-SE-2014": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-wind-generation-SE-2015": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-wind-generation-SE-2016": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-wind-generation-SE-2020": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-wind-generation-SE-2021": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-wind-generation-SE-2022": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-wind-generation-SE-2023": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-wind-generation-SE-2025": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-wind-generation-TR-2013": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-wind-generation-TR-2015": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-wind-generation-TR-2016": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-wind-generation-TR-2017": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-wind-generation-TR-2020": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-wind-generation-TR-2021": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-wind-generation-TR-2023": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
   "eia-wind-generation-TW-2023": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-wind-generation-TW-2024": [
+   "editorial:rejected",
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
@@ -1520,10 +544,7 @@
    "machine"
   ],
   "eia-wind-generation-VN-2022": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-wind-generation-VN-2023": [
+   "editorial:rejected",
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
@@ -1926,207 +947,7 @@
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
-  "wdi-credit-boom-AM-2020": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-credit-boom-CH-2020": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-credit-boom-CY-2009": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-credit-boom-DK-2000": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-credit-boom-DK-2009": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-credit-boom-ES-2020": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-credit-boom-FR-2020": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-credit-boom-GB-2020": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-credit-boom-GE-2020": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-credit-boom-GR-2010": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-credit-boom-IS-2005": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-credit-boom-IS-2006": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-credit-boom-IS-2020": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-credit-boom-ME-2006": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-credit-boom-ME-2007": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-credit-boom-ME-2020": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-credit-boom-MO-2020": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-credit-boom-MO-2022": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-credit-boom-NO-2020": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-credit-boom-NO-2023": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-credit-boom-PT-2020": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-credit-boom-SE-2001": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-credit-boom-TL-2004": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-credit-boom-TR-2020": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-debt-service-burden-BZ-2007": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-debt-service-burden-BZ-2021": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-debt-service-burden-EC-2009": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-debt-service-burden-HT-2024": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-debt-service-burden-JM-2019": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-debt-service-burden-KM-2007": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-debt-service-burden-LR-2007": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-debt-service-burden-MN-2003": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-debt-service-burden-MZ-2021": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-debt-service-burden-PG-2016": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-debt-service-burden-SD-2021": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
   "wdi-debt-service-burden-SO-2020": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-debt-service-burden-ST-2012": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-debt-service-burden-ZM-2024": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-equity-market-move-AR-2004": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-equity-market-move-AT-2009": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-equity-market-move-BE-2009": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-equity-market-move-BG-2009": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-equity-market-move-BM-2010": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-equity-market-move-CY-2007": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-equity-market-move-CY-2009": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-equity-market-move-CY-2011": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-equity-market-move-CY-2012": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-equity-market-move-CY-2013": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-equity-market-move-CY-2015": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-equity-market-move-EE-2010": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-equity-market-move-FI-2000": [
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
@@ -2135,120 +956,8 @@
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
-  "wdi-equity-market-move-FI-2009": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-equity-market-move-GR-2009": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-equity-market-move-GR-2011": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-equity-market-move-GR-2012": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-equity-market-move-GR-2015": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-equity-market-move-HR-2009": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-equity-market-move-IE-2009": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-equity-market-move-IN-2003": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-equity-market-move-IS-2009": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-equity-market-move-IS-2021": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-equity-market-move-IT-2009": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-equity-market-move-KW-2004": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-equity-market-move-KZ-2006": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-equity-market-move-KZ-2007": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-equity-market-move-KZ-2016": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-equity-market-move-LT-2010": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-equity-market-move-LU-2009": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-equity-market-move-NL-2009": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-equity-market-move-OM-2009": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-equity-market-move-PK-2005": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-equity-market-move-PK-2009": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-equity-market-move-RS-2009": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
   "wdi-equity-market-move-SA-2007": [
    "editorial:rejected",
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-equity-market-move-SE-2000": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-equity-market-move-SI-2009": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-equity-market-move-SK-2005": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-equity-market-move-TR-2000": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-equity-market-move-TR-2010": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-equity-market-move-UA-2013": [
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
@@ -2292,87 +1001,38 @@
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
-  "wdi-external-debt-jump-AZ-2010": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-external-debt-jump-BY-2007": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-external-debt-jump-CN-2010": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
   "wdi-external-debt-jump-ET-2009": [
+   "editorial:rejected",
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
   "wdi-external-debt-jump-GE-2008": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-external-debt-jump-GT-2004": [
+   "editorial:rejected",
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
   "wdi-external-debt-jump-HN-2010": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-external-debt-jump-IR-2003": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-external-debt-jump-IR-2021": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-external-debt-jump-KZ-2000": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-external-debt-jump-KZ-2006": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-external-debt-jump-LB-2008": [
+   "editorial:rejected",
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
   "wdi-external-debt-jump-ME-2010": [
+   "editorial:rejected",
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
   "wdi-external-debt-jump-MN-2010": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-external-debt-jump-MN-2011": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-external-debt-jump-MN-2012": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-external-debt-jump-MU-2007": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-external-debt-jump-NG-2010": [
+   "editorial:rejected",
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
   "wdi-external-debt-jump-PG-2010": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-external-debt-jump-PG-2011": [
+   "editorial:rejected",
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
   "wdi-external-debt-jump-PY-2003": [
+   "editorial:rejected",
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
@@ -2380,19 +1040,8 @@
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
-  "wdi-external-debt-jump-UA-2001": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-external-debt-jump-UA-2006": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
   "wdi-external-debt-jump-UG-2013": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-external-debt-jump-ZM-2017": [
+   "editorial:rejected",
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
@@ -2414,36 +1063,8 @@
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
-  "wdi-market-cap-shift-AU-2003": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
   "wdi-market-cap-shift-AU-2008": [
    "editorial:rejected",
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-market-cap-shift-AU-2009": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-market-cap-shift-AU-2018": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-market-cap-shift-BD-2002": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-market-cap-shift-BE-2018": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-market-cap-shift-BH-2008": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-market-cap-shift-BM-2004": [
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
@@ -2452,128 +1073,8 @@
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
-  "wdi-market-cap-shift-BR-2008": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-market-cap-shift-BR-2009": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-market-cap-shift-CA-2000": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-market-cap-shift-CA-2002": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
   "wdi-market-cap-shift-CA-2008": [
    "editorial:rejected",
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-market-cap-shift-CA-2009": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-market-cap-shift-CA-2011": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-market-cap-shift-CA-2016": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-market-cap-shift-CA-2018": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-market-cap-shift-CH-2008": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-market-cap-shift-CH-2009": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-market-cap-shift-CH-2011": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-market-cap-shift-CH-2012": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-market-cap-shift-CH-2013": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-market-cap-shift-CH-2017": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-market-cap-shift-CH-2018": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-market-cap-shift-CH-2019": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-market-cap-shift-CL-2011": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-market-cap-shift-CN-2009": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-market-cap-shift-EG-2008": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-market-cap-shift-ES-2009": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-market-cap-shift-GB-2009": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-market-cap-shift-GB-2014": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-market-cap-shift-HK-2003": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-market-cap-shift-HK-2006": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-market-cap-shift-HK-2007": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-market-cap-shift-HK-2008": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-market-cap-shift-HK-2009": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-market-cap-shift-HK-2010": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-market-cap-shift-HK-2011": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-market-cap-shift-HK-2012": [
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
@@ -2582,140 +1083,8 @@
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
-  "wdi-market-cap-shift-HK-2015": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
   "wdi-market-cap-shift-HK-2016": [
    "editorial:rejected",
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-market-cap-shift-HK-2017": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-market-cap-shift-HK-2018": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-market-cap-shift-HK-2019": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-market-cap-shift-HK-2020": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-market-cap-shift-IL-2009": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-market-cap-shift-IN-2007": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-market-cap-shift-IN-2008": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-market-cap-shift-IN-2011": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-market-cap-shift-IR-2020": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-market-cap-shift-JO-2008": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-market-cap-shift-JP-2000": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-market-cap-shift-KR-2000": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-market-cap-shift-KR-2008": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-market-cap-shift-KR-2017": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-market-cap-shift-KY-2011": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-market-cap-shift-KZ-2006": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-market-cap-shift-LU-2007": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-market-cap-shift-LU-2008": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-market-cap-shift-LU-2009": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-market-cap-shift-LU-2011": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-market-cap-shift-LU-2014": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-market-cap-shift-LU-2018": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-market-cap-shift-MU-2008": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-market-cap-shift-MU-2009": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-market-cap-shift-MY-2000": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-market-cap-shift-MY-2009": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-market-cap-shift-MY-2011": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-market-cap-shift-MY-2018": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-market-cap-shift-NL-2017": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-market-cap-shift-NO-2009": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-market-cap-shift-OM-2008": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-market-cap-shift-PE-2009": [
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
@@ -2726,82 +1095,6 @@
   ],
   "wdi-market-cap-shift-PG-2010": [
    "editorial:rejected",
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-market-cap-shift-QA-2008": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-market-cap-shift-SA-2019": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-market-cap-shift-SA-2020": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-market-cap-shift-SG-2003": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-market-cap-shift-SG-2008": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-market-cap-shift-SG-2009": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-market-cap-shift-SG-2011": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-market-cap-shift-SG-2018": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-market-cap-shift-TH-2009": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-market-cap-shift-US-2009": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-market-cap-shift-ZA-2000": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-market-cap-shift-ZA-2001": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-market-cap-shift-ZA-2009": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-market-cap-shift-ZA-2011": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-market-cap-shift-ZA-2015": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-market-cap-shift-ZA-2016": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-market-cap-shift-ZA-2018": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-market-cap-shift-ZA-2019": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-market-cap-shift-ZA-2020": [
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
@@ -2838,6 +1131,7 @@
    "machine"
   ],
   "wdi-remittance-shift-ET-2024": [
+   "editorial:rejected",
    "editorial:rule-built (not reviewed)",
    "machine",
    "percent:imprecise or series break (1223.0%, 1206.8..1227.8)"
@@ -3095,6 +1389,7 @@
    "machine"
   ],
   "wdi-remittance-shift-MM-2013": [
+   "editorial:rejected",
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
@@ -3103,10 +1398,12 @@
    "machine"
   ],
   "wdi-remittance-shift-MY-2023": [
+   "editorial:rejected",
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
   "wdi-remittance-shift-NG-2005": [
+   "editorial:rejected",
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
@@ -3147,6 +1444,7 @@
    "machine"
   ],
   "wdi-remittance-shift-RO-2013": [
+   "editorial:rejected",
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
@@ -4846,5 +3144,5 @@
    "machine"
   ]
  },
- "final_articles": 5964
+ "final_articles": 6395
 }
