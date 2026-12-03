@@ -1,11 +1,10 @@
 {
  "packet": "v3-batch-0096.jsonl.gz",
- "packet_sha256": "d4c25fbc6a3c2e08505b75f0b12ab445df484fdb3013aef27e8891a0467f1b9d",
- "records": 100,
+ "packet_sha256": "3221a962dc4061bf67a6b04818e17de81310e08c71e8d4f4de5e3125aa78263a",
+ "records": 99,
  "prompt_version": "historical-v3.2",
  "event_ids": [
   "wdi-air-traffic-KH-2020",
-  "wdi-port-traffic-UA-2019",
   "wdi-air-traffic-PE-2021",
   "wdi-air-traffic-IQ-2023",
   "wdi-current-account-swing-ST-2005",
@@ -142,16 +141,16 @@
  "all_eligible_after_dedupe": true,
  "review": "Production packet: eligible after deduplication; machine checks plus editorial sample.",
  "estimate": {
-  "records": 100,
-  "expected_input_tokens": 49945,
-  "expected_output_tokens": 42000,
+  "records": 99,
+  "expected_input_tokens": 49456,
+  "expected_output_tokens": 41580,
   "gpt-4.1-nano": {
-   "expected_usd": 0.021794,
-   "ceiling_microusd": 55994
+   "expected_usd": 0.021578,
+   "ceiling_microusd": 55438
   },
   "gpt-4.1-mini": {
-   "expected_usd": 0.087178,
-   "ceiling_microusd": 223975
+   "expected_usd": 0.08631,
+   "ceiling_microusd": 221751
   }
  }
 }

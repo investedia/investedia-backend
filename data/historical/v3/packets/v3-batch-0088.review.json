@@ -1,7 +1,7 @@
 {
  "packet": "v3-batch-0088.jsonl.gz",
- "packet_sha256": "ad9ced92e6cf8fbef425c7a982dc13f6341d66905a8b6ed28ba0a0127b8df32a",
- "records": 100,
+ "packet_sha256": "1bca16d0b68efbe422fbc3490162dbced62335c6e4c94899d82ddd0870600a0f",
+ "records": 97,
  "prompt_version": "historical-v3.2",
  "event_ids": [
   "wdi-digital-milestone-SR-2009",
@@ -25,7 +25,6 @@
   "wdi-digital-milestone-EE-2004",
   "wdi-digital-milestone-GD-2009",
   "wdi-digital-milestone-IR-2017",
-  "wdi-port-traffic-GH-2017",
   "wdi-air-traffic-LK-2012",
   "wdi-air-traffic-AZ-2011",
   "wdi-electricity-access-BO-2012",
@@ -79,11 +78,9 @@
   "wdi-cereal-output-BG-2007",
   "wdi-digital-milestone-DJ-2017",
   "wdi-digital-milestone-NP-2016",
-  "wdi-digital-milestone-BE-2004",
   "wdi-digital-milestone-MX-2009",
   "wdi-digital-milestone-IR-2020",
   "wdi-electricity-access-CV-2018",
-  "wdi-port-traffic-IN-2012",
   "wdi-port-traffic-RU-2011",
   "wdi-electricity-access-PY-2013",
   "wdi-air-traffic-QA-2020",
@@ -144,16 +141,16 @@
  "all_eligible_after_dedupe": true,
  "review": "Production packet: eligible after deduplication; machine checks plus editorial sample.",
  "estimate": {
-  "records": 100,
-  "expected_input_tokens": 49570,
-  "expected_output_tokens": 42000,
+  "records": 97,
+  "expected_input_tokens": 48094,
+  "expected_output_tokens": 40740,
   "gpt-4.1-nano": {
-   "expected_usd": 0.021757,
-   "ceiling_microusd": 55843
+   "expected_usd": 0.021105,
+   "ceiling_microusd": 54172
   },
   "gpt-4.1-mini": {
-   "expected_usd": 0.087028,
-   "ceiling_microusd": 223372
+   "expected_usd": 0.084422,
+   "ceiling_microusd": 216688
   }
  }
 }

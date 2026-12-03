@@ -124,6 +124,12 @@ def import_kind(growth):
     return "fall" if growth <= -15 else "surge" if growth >= 30 else None
 
 
+def printed_clash(prev, t):
+    """True when the previous year, printed to one decimal, already reads as the threshold (e.g. 49.97 -> 50.0),
+    so "the first year the share reached t" would contradict the printed figures."""
+    return prev is not None and round(prev, 1) >= t
+
+
 def first_crossing(series, year, thresholds):
     """Highest threshold first reached in `year`: value>=t now and every earlier known value < t.
 
@@ -251,7 +257,7 @@ def build_country(wdi, info, start, end, stress=None):
         # digital milestones
         if have(NET):
             t = first_crossing(series(NET), year, (25, 50, 75))
-            if t:
+            if t and not printed_clash(g(NET, year - 1), t):
                 v = g(NET, year)
                 lead = (f"World Bank data show that {v:.1f}% of {pos} population used the internet in {year}, "
                         f"the first year the share reached {t}%.")
@@ -262,7 +268,7 @@ def build_country(wdi, info, start, end, stress=None):
                     f"Internet use in {the} passes {t}% of the population in {year}", ctx, 2 if t == 50 else 1)
         if have(MOB):
             t = first_crossing(series(MOB), year, (100,))
-            if t:
+            if t and not printed_clash(g(MOB, year - 1), t):
                 v = g(MOB, year)
                 lead = (f"World Bank data show that {the} had {v:.1f} mobile subscriptions per 100 people in {year}, "
                         f"the first year the figure reached 100.")
@@ -273,7 +279,7 @@ def build_country(wdi, info, start, end, stress=None):
         # electricity access
         if have(ELEC):
             t = first_crossing(series(ELEC), year, (50, 90, 99))
-            if t:
+            if t and not printed_clash(g(ELEC, year - 1), t):
                 v = g(ELEC, year)
                 lead = (f"World Bank data show that {v:.1f}% of {pos} population had access to electricity in "
                         f"{year}, the first year the share reached {t}%.")
@@ -297,7 +303,7 @@ def build_country(wdi, info, start, end, stress=None):
                     flags.append("port traffic change reverses the following year")
                 add("port-traffic", f"port-{'up' if change > 0 else 'down'}", "infrastructure", PORT, lead, head,
                     [], 2 if abs(change) >= 40 else 1, flags)
-            if t:
+            if t and count(now, 'TEU') != count(t, 'TEU') and (before is None or count(before, 'TEU') != count(t, 'TEU')):
                 lead = (f"World Bank data show that container port traffic in {the} reached {count(now, 'TEU')} in "
                         f"{year}, the first year above {count(t, 'TEU')} in the series.")
                 add("port-traffic", "port-milestone", "infrastructure", PORT, lead,

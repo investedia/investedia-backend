@@ -1,7 +1,7 @@
 {
  "packet": "v3-batch-0084.jsonl.gz",
- "packet_sha256": "26103da298f9282b8a9217be341480d8b0f905a47404d23ba88a215151abc082",
- "records": 99,
+ "packet_sha256": "9c14b5df6ecd03b0cac951b3e0a90d4a9a3efe7ce4133d084194059ba0876b13",
+ "records": 98,
  "prompt_version": "historical-v3.2",
  "event_ids": [
   "wdi-digital-milestone-KI-2017",
@@ -58,7 +58,6 @@
   "wdi-air-traffic-VN-2008",
   "wdi-air-traffic-BG-2008",
   "wdi-electricity-access-UY-2009",
-  "wdi-port-traffic-LB-2011",
   "wdi-electricity-access-FJ-2023",
   "wdi-current-account-swing-MU-2001",
   "wdi-current-account-swing-MN-2004",
@@ -145,16 +144,16 @@
  "all_eligible_after_dedupe": true,
  "review": "Production packet: eligible after deduplication; machine checks plus editorial sample.",
  "estimate": {
-  "records": 99,
-  "expected_input_tokens": 48783,
-  "expected_output_tokens": 41580,
+  "records": 98,
+  "expected_input_tokens": 48294,
+  "expected_output_tokens": 41160,
   "gpt-4.1-nano": {
-   "expected_usd": 0.02151,
-   "ceiling_microusd": 55169
+   "expected_usd": 0.021293,
+   "ceiling_microusd": 54613
   },
   "gpt-4.1-mini": {
-   "expected_usd": 0.086041,
-   "ceiling_microusd": 220675
+   "expected_usd": 0.085174,
+   "ceiling_microusd": 218451
   }
  }
 }

@@ -1,7 +1,7 @@
 {
  "packet": "v3-batch-0095.jsonl.gz",
- "packet_sha256": "a05021cc4c200909b7e71b82ab64e41100c7d4677f834a349373bed127f5859e",
- "records": 100,
+ "packet_sha256": "205dc471d4796c8b39e93cec3525b40033d4bc375d73450a30e756bffec5ed66",
+ "records": 99,
  "prompt_version": "historical-v3.2",
  "event_ids": [
   "wdi-digital-milestone-SZ-2021",
@@ -84,7 +84,6 @@
   "wdi-trade-openness-shift-AS-2012",
   "wdi-cereal-output-TN-2011",
   "wdi-cereal-output-RS-2013",
-  "wdi-digital-milestone-ZA-2022",
   "wdi-digital-milestone-RO-2007",
   "wdi-digital-milestone-PA-2015",
   "wdi-air-traffic-ZA-2022",
@@ -141,16 +140,16 @@
  "all_eligible_after_dedupe": true,
  "review": "Production packet: eligible after deduplication; machine checks plus editorial sample.",
  "estimate": {
-  "records": 100,
-  "expected_input_tokens": 49701,
-  "expected_output_tokens": 42000,
+  "records": 99,
+  "expected_input_tokens": 49198,
+  "expected_output_tokens": 41580,
   "gpt-4.1-nano": {
-   "expected_usd": 0.02177,
-   "ceiling_microusd": 55895
+   "expected_usd": 0.021552,
+   "ceiling_microusd": 55334
   },
   "gpt-4.1-mini": {
-   "expected_usd": 0.08708,
-   "ceiling_microusd": 223579
+   "expected_usd": 0.086207,
+   "ceiling_microusd": 221334
   }
  }
 }

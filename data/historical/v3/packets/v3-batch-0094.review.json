@@ -1,7 +1,7 @@
 {
  "packet": "v3-batch-0094.jsonl.gz",
- "packet_sha256": "07f3ea2172fba475bcb96e62b6bdb0d2eac46d88d6d2a5b4c55734545b72fa49",
- "records": 100,
+ "packet_sha256": "e594a2dea801317c5a48ba134bc9e3c753025da1eac76d260f03fb4c92849c65",
+ "records": 97,
  "prompt_version": "historical-v3.2",
  "event_ids": [
   "wdi-digital-milestone-CG-2021",
@@ -44,7 +44,6 @@
   "wdi-digital-milestone-GD-2014",
   "wdi-port-traffic-MA-2021",
   "wdi-air-traffic-BN-2020",
-  "wdi-port-traffic-IE-2018",
   "wdi-air-traffic-CL-2020",
   "wdi-air-traffic-IR-2022",
   "wdi-current-account-swing-NG-2004",
@@ -75,7 +74,6 @@
   "wdi-digital-milestone-KE-2021",
   "wdi-digital-milestone-BG-2006",
   "wdi-digital-milestone-GT-2015",
-  "wdi-port-traffic-CG-2021",
   "wdi-air-traffic-JP-2020",
   "wdi-air-traffic-CZ-2018",
   "wdi-air-traffic-CR-2020",
@@ -91,7 +89,6 @@
   "wdi-digital-milestone-LY-2021",
   "wdi-digital-milestone-DE-2006",
   "wdi-digital-milestone-CL-2015",
-  "wdi-port-traffic-CI-2021",
   "wdi-air-traffic-MV-2020",
   "wdi-air-traffic-CZ-2019",
   "wdi-port-traffic-JM-2021",
@@ -142,16 +139,16 @@
  "all_eligible_after_dedupe": true,
  "review": "Production packet: eligible after deduplication; machine checks plus editorial sample.",
  "estimate": {
-  "records": 100,
-  "expected_input_tokens": 50006,
-  "expected_output_tokens": 42000,
+  "records": 97,
+  "expected_input_tokens": 48521,
+  "expected_output_tokens": 40740,
   "gpt-4.1-nano": {
-   "expected_usd": 0.021801,
-   "ceiling_microusd": 56016
+   "expected_usd": 0.021148,
+   "ceiling_microusd": 54342
   },
   "gpt-4.1-mini": {
-   "expected_usd": 0.087202,
-   "ceiling_microusd": 224064
+   "expected_usd": 0.084592,
+   "ceiling_microusd": 217366
   }
  }
 }
