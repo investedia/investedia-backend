@@ -2463,21 +2463,18 @@
   "v3-batch-0118": {
    "articles": 100,
    "counts": {
-    "claude_accepted": 99,
-    "deterministic": 1
+    "claude_accepted": 100
    },
    "editorial_review": {
-    "rejected": 1,
+    "rejected": 0,
     "reviewed": 100
    },
-   "fallback_reasons": {
-    "no_draft": 1
-   },
-   "ingested_at": "2026-12-03T23:03:43Z",
+   "fallback_reasons": {},
+   "ingested_at": "2026-12-03T23:07:31Z",
    "screen": {
-    "at": "2026-12-03T23:03:43Z",
+    "at": "2026-12-03T23:07:30Z",
     "duplicates": [],
-    "epoch": 1796339023.7064185,
+    "epoch": 1796339250.914951,
     "records": 100,
     "registry_rows": 27468,
     "related_links": 0
@@ -2486,23 +2483,22 @@
   "v3-batch-0119": {
    "articles": 100,
    "counts": {
-    "claude_accepted": 97,
-    "deterministic": 3,
+    "claude_accepted": 99,
+    "deterministic": 1,
     "review_rejected": 1
    },
    "editorial_review": {
-    "rejected": 3,
+    "rejected": 1,
     "reviewed": 100
    },
    "fallback_reasons": {
-    "editorial_review": 1,
-    "no_draft": 2
+    "editorial_review": 1
    },
-   "ingested_at": "2026-12-03T23:03:45Z",
+   "ingested_at": "2026-12-03T23:07:33Z",
    "screen": {
-    "at": "2026-12-03T23:03:45Z",
+    "at": "2026-12-03T23:07:32Z",
     "duplicates": [],
-    "epoch": 1796339025.8297236,
+    "epoch": 1796339252.9789598,
     "records": 100,
     "registry_rows": 27468,
     "related_links": 0
@@ -2511,21 +2507,18 @@
   "v3-batch-0120": {
    "articles": 99,
    "counts": {
-    "claude_accepted": 96,
-    "deterministic": 3
+    "claude_accepted": 99
    },
    "editorial_review": {
     "rejected": 0,
     "reviewed": 99
    },
-   "fallback_reasons": {
-    "no_draft": 3
-   },
-   "ingested_at": "2026-12-03T23:03:47Z",
+   "fallback_reasons": {},
+   "ingested_at": "2026-12-03T23:07:35Z",
    "screen": {
-    "at": "2026-12-03T23:03:47Z",
+    "at": "2026-12-03T23:07:35Z",
     "duplicates": [],
-    "epoch": 1796339027.7753525,
+    "epoch": 1796339255.2168124,
     "records": 99,
     "registry_rows": 27468,
     "related_links": 0
@@ -2534,21 +2527,18 @@
   "v3-batch-0121": {
    "articles": 97,
    "counts": {
-    "claude_accepted": 94,
-    "deterministic": 3
+    "claude_accepted": 97
    },
    "editorial_review": {
     "rejected": 1,
     "reviewed": 99
    },
-   "fallback_reasons": {
-    "no_draft": 3
-   },
-   "ingested_at": "2026-12-03T23:03:49Z",
+   "fallback_reasons": {},
+   "ingested_at": "2026-12-03T23:07:37Z",
    "screen": {
-    "at": "2026-12-03T23:03:49Z",
+    "at": "2026-12-03T23:07:37Z",
     "duplicates": [],
-    "epoch": 1796339029.7139697,
+    "epoch": 1796339257.120817,
     "records": 97,
     "registry_rows": 27468,
     "related_links": 0
@@ -2557,21 +2547,18 @@
   "v3-batch-0122": {
    "articles": 100,
    "counts": {
-    "claude_accepted": 97,
-    "deterministic": 3
+    "claude_accepted": 100
    },
    "editorial_review": {
     "rejected": 0,
     "reviewed": 100
    },
-   "fallback_reasons": {
-    "no_draft": 3
-   },
-   "ingested_at": "2026-12-03T23:03:51Z",
+   "fallback_reasons": {},
+   "ingested_at": "2026-12-03T23:07:39Z",
    "screen": {
-    "at": "2026-12-03T23:03:51Z",
+    "at": "2026-12-03T23:07:39Z",
     "duplicates": [],
-    "epoch": 1796339031.6300266,
+    "epoch": 1796339259.2096944,
     "records": 100,
     "registry_rows": 27468,
     "related_links": 0
@@ -2580,21 +2567,18 @@
   "v3-batch-0123": {
    "articles": 100,
    "counts": {
-    "claude_accepted": 94,
-    "deterministic": 6
+    "claude_accepted": 100
    },
    "editorial_review": {
     "rejected": 0,
     "reviewed": 100
    },
-   "fallback_reasons": {
-    "no_draft": 6
-   },
-   "ingested_at": "2026-12-03T23:03:53Z",
+   "fallback_reasons": {},
+   "ingested_at": "2026-12-03T23:07:41Z",
    "screen": {
-    "at": "2026-12-03T23:03:53Z",
+    "at": "2026-12-03T23:07:41Z",
     "duplicates": [],
-    "epoch": 1796339033.547338,
+    "epoch": 1796339261.1626632,
     "records": 100,
     "registry_rows": 27468,
     "related_links": 0
@@ -2603,21 +2587,18 @@
   "v3-batch-0124": {
    "articles": 100,
    "counts": {
-    "claude_accepted": 93,
-    "deterministic": 7
+    "claude_accepted": 100
    },
    "editorial_review": {
     "rejected": 0,
     "reviewed": 100
    },
-   "fallback_reasons": {
-    "no_draft": 7
-   },
-   "ingested_at": "2026-12-03T23:03:55Z",
+   "fallback_reasons": {},
+   "ingested_at": "2026-12-03T23:07:43Z",
    "screen": {
-    "at": "2026-12-03T23:03:55Z",
+    "at": "2026-12-03T23:07:43Z",
     "duplicates": [],
-    "epoch": 1796339035.5587556,
+    "epoch": 1796339263.1806984,
     "records": 100,
     "registry_rows": 27468,
     "related_links": 0
@@ -2626,21 +2607,18 @@
   "v3-batch-0125": {
    "articles": 100,
    "counts": {
-    "claude_accepted": 95,
-    "deterministic": 5
+    "claude_accepted": 100
    },
    "editorial_review": {
     "rejected": 0,
     "reviewed": 100
    },
-   "fallback_reasons": {
-    "no_draft": 5
-   },
-   "ingested_at": "2026-12-03T23:03:57Z",
+   "fallback_reasons": {},
+   "ingested_at": "2026-12-03T23:07:45Z",
    "screen": {
-    "at": "2026-12-03T23:03:57Z",
+    "at": "2026-12-03T23:07:45Z",
     "duplicates": [],
-    "epoch": 1796339037.4912307,
+    "epoch": 1796339265.3647523,
     "records": 100,
     "registry_rows": 27468,
     "related_links": 0
@@ -2649,22 +2627,18 @@
   "v3-batch-0126": {
    "articles": 100,
    "counts": {
-    "claude_accepted": 91,
-    "deterministic": 9
+    "claude_accepted": 100
    },
    "editorial_review": {
-    "rejected": 4,
+    "rejected": 0,
     "reviewed": 100
    },
-   "fallback_reasons": {
-    "bad_citation": 2,
-    "no_draft": 7
-   },
-   "ingested_at": "2026-12-03T23:03:59Z",
+   "fallback_reasons": {},
+   "ingested_at": "2026-12-03T23:07:47Z",
    "screen": {
-    "at": "2026-12-03T23:03:59Z",
+    "at": "2026-12-03T23:07:47Z",
     "duplicates": [],
-    "epoch": 1796339039.4447541,
+    "epoch": 1796339267.3813374,
     "records": 100,
     "registry_rows": 27468,
     "related_links": 0
@@ -2673,22 +2647,18 @@
   "v3-batch-0127": {
    "articles": 63,
    "counts": {
-    "claude_accepted": 57,
-    "deterministic": 6
+    "claude_accepted": 63
    },
    "editorial_review": {
-    "rejected": 5,
+    "rejected": 0,
     "reviewed": 63
    },
-   "fallback_reasons": {
-    "bad_citation": 2,
-    "no_draft": 4
-   },
-   "ingested_at": "2026-12-03T23:04:01Z",
+   "fallback_reasons": {},
+   "ingested_at": "2026-12-03T23:07:49Z",
    "screen": {
-    "at": "2026-12-03T23:04:01Z",
+    "at": "2026-12-03T23:07:49Z",
     "duplicates": [],
-    "epoch": 1796339041.3540518,
+    "epoch": 1796339269.1209567,
     "records": 63,
     "registry_rows": 27468,
     "related_links": 0
