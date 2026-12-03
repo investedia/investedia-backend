@@ -23,6 +23,7 @@ Facts state only the figures; causes are left to enrichment. Unusual moves are k
 from __future__ import annotations
 
 import argparse
+import re
 import json
 
 from historical_v3_common import countries, fact, fetch, possessive, record, source, with_article, write_jsonl
@@ -66,9 +67,9 @@ class DevWDI(WDI):
                 continue
             self.meta[indicator] = (sha, retrieved)
             for row in rows:
-                # a published 0 (e.g. trade 0.0% of GDP, 0 air passengers) cannot be told apart from a
+                # a published 0, or a value that prints as 0.0 (e.g. trade 0.0% of GDP, 0 air passengers) cannot be told apart from a
                 # gap or a reporting change, so zeros are treated as missing data
-                if row["value"] is not None and row["country"]["id"] and float(row["value"]) != 0:
+                if row["value"] is not None and row["country"]["id"] and round(float(row["value"]), 1) != 0:
                     self.values[(indicator, row["country"]["id"], int(row["date"]))] = float(row["value"])
 
     def source(self, sid, indicator, iso2):
@@ -352,11 +353,17 @@ def build_country(wdi, info, start, end, stress=None):
                     sources.append(wdi.source(sids[indicator], indicator, iso2))
                 return sids[indicator]
 
-            facts = [fact(f"F{i + 1}", text, cite(ind)) for i, (ind, text) in enumerate(c["leads"])]
-            for cind, text in c["ctx"][:2]:
+            facts, seen = [], set()
+            for ind, text in c["leads"]:
+                if text not in seen:  # the same sentence can come from two triggers; state it once
+                    seen.add(text)
+                    facts.append(fact(f"F{len(facts) + 1}", text, cite(ind)))
+            for cind, text in [x for x in c["ctx"] if x[1] not in seen][:2]:
+                seen.add(text)
                 facts.append(fact(f"F{len(facts) + 1}", text, cite(cind), "context"))
             macro = wdi.macro_fact(f"F{len(facts) + 1}", "SX", iso2, name, year)
-            if macro:
+            # inflation or growth that prints as 0.0% / -0.0% may be missing data, so the macro fact is left out
+            if macro and not re.search(r"(?<![\d.])-?0\.0%", macro["text"]):
                 macro["source"] = cite(GDP)
                 facts.append(macro)
             n_ctx = sum(f["kind"] == "context" for f in facts)

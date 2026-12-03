@@ -1,7 +1,7 @@
 {
  "packet": "v3-batch-0094.jsonl.gz",
- "packet_sha256": "e594a2dea801317c5a48ba134bc9e3c753025da1eac76d260f03fb4c92849c65",
- "records": 97,
+ "packet_sha256": "deb0f84692a3a632f1e01b79b040b8cd9688d6ecbc6e6baa6eabe335b78173da",
+ "records": 93,
  "prompt_version": "historical-v3.2",
  "event_ids": [
   "wdi-digital-milestone-CG-2021",
@@ -11,7 +11,6 @@
   "wdi-air-traffic-MA-2021",
   "wdi-electricity-access-MN-2020",
   "wdi-air-traffic-PL-2018",
-  "wdi-air-traffic-BS-2020",
   "wdi-air-traffic-LB-2022",
   "wdi-import-shock-MR-2004",
   "wdi-current-account-swing-BN-2009",
@@ -33,7 +32,6 @@
   "wdi-current-account-swing-ET-2004",
   "wdi-current-account-swing-LK-2009",
   "wdi-current-account-swing-IS-2006",
-  "wdi-current-account-swing-AW-2008",
   "wdi-current-account-swing-OM-2010",
   "wdi-current-account-swing-PF-2011",
   "wdi-cereal-output-TZ-2010",
@@ -49,7 +47,6 @@
   "wdi-current-account-swing-NG-2004",
   "wdi-current-account-swing-MV-2009",
   "wdi-current-account-swing-BA-2006",
-  "wdi-current-account-swing-AG-2008",
   "wdi-current-account-swing-SA-2011",
   "wdi-current-account-swing-KI-2011",
   "wdi-cereal-output-KE-2010",
@@ -74,7 +71,6 @@
   "wdi-digital-milestone-KE-2021",
   "wdi-digital-milestone-BG-2006",
   "wdi-digital-milestone-GT-2015",
-  "wdi-air-traffic-JP-2020",
   "wdi-air-traffic-CZ-2018",
   "wdi-air-traffic-CR-2020",
   "wdi-air-traffic-QA-2022",
@@ -139,16 +135,16 @@
  "all_eligible_after_dedupe": true,
  "review": "Production packet: eligible after deduplication; machine checks plus editorial sample.",
  "estimate": {
-  "records": 97,
-  "expected_input_tokens": 48521,
-  "expected_output_tokens": 40740,
+  "records": 93,
+  "expected_input_tokens": 46505,
+  "expected_output_tokens": 39060,
   "gpt-4.1-nano": {
-   "expected_usd": 0.021148,
-   "ceiling_microusd": 54342
+   "expected_usd": 0.020274,
+   "ceiling_microusd": 52095
   },
   "gpt-4.1-mini": {
-   "expected_usd": 0.084592,
-   "ceiling_microusd": 217366
+   "expected_usd": 0.081098,
+   "ceiling_microusd": 208379
   }
  }
 }

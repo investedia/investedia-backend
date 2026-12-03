@@ -1,7 +1,7 @@
 {
  "packet": "v3-batch-0109.jsonl.gz",
- "packet_sha256": "86a9073b0fa396d23b785ec02e76c05a85697f49feda3e732a1d2b0dd28e0686",
- "records": 100,
+ "packet_sha256": "7454a9013508e0755cb84012f6df831b4083fa099cc276e23d584a823224df59",
+ "records": 98,
  "prompt_version": "historical-v3.2",
  "event_ids": [
   "wdi-current-account-swing-DM-2023",
@@ -26,7 +26,6 @@
   "wdi-current-account-swing-BW-2014",
   "wdi-current-account-swing-CZ-2021",
   "wdi-current-account-swing-PY-2023",
-  "wdi-current-account-swing-LY-2014",
   "wdi-current-account-swing-AZ-2021",
   "wdi-current-account-swing-TT-2024",
   "wdi-trade-openness-shift-LY-2014",
@@ -86,7 +85,6 @@
   "wdi-current-account-swing-LT-2022",
   "wdi-trade-openness-shift-CD-2015",
   "wdi-trade-openness-shift-PT-2022",
-  "wdi-current-account-swing-LR-2015",
   "wdi-trade-openness-shift-SE-2022",
   "wdi-current-account-swing-LY-2015",
   "wdi-current-account-swing-UA-2022",
@@ -127,16 +125,16 @@
  "all_eligible_after_dedupe": true,
  "review": "Production packet: eligible after deduplication; machine checks plus editorial sample.",
  "estimate": {
-  "records": 100,
-  "expected_input_tokens": 50937,
-  "expected_output_tokens": 42000,
+  "records": 98,
+  "expected_input_tokens": 49901,
+  "expected_output_tokens": 41160,
   "gpt-4.1-nano": {
-   "expected_usd": 0.021894,
-   "ceiling_microusd": 56390
+   "expected_usd": 0.021454,
+   "ceiling_microusd": 55256
   },
   "gpt-4.1-mini": {
-   "expected_usd": 0.087575,
-   "ceiling_microusd": 225558
+   "expected_usd": 0.085816,
+   "ceiling_microusd": 221022
   }
  }
 }
