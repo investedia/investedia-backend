@@ -1,23 +1,15 @@
 {
  "counts": {
   "articles": 12416,
-  "editorial:rejected": 135,
-  "editorial:rule-built (not reviewed)": 1128,
+  "editorial:rejected": 178,
+  "editorial:rule-built (not reviewed)": 1018,
   "licence": 182,
-  "machine": 1128,
+  "machine": 1018,
   "percent": 2
  },
  "failures": {
   "eia-co2-emissions-DZ-2009": [
    "editorial:rejected",
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-coal-consumption-ID-2019": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-coal-consumption-IT-2024": [
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
@@ -286,24 +278,6 @@
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
-  "eia-crude-imports-BE-2020": [
-   "editorial:rejected",
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-crude-imports-MY-2001": [
-   "editorial:rejected",
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-crude-imports-SY-2016": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-electricity-capacity-IT-2004": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
   "eia-electricity-capacity-MY-2004": [
    "editorial:rejected",
    "editorial:rule-built (not reviewed)",
@@ -427,25 +401,7 @@
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
-  "eia-energy-consumption-SA-2019": [
-   "editorial:rejected",
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
   "eia-gas-consumption-GB-2015": [
-   "editorial:rejected",
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-gas-consumption-GB-2016": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-gas-consumption-MX-2013": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-gas-consumption-TW-2004": [
    "editorial:rejected",
    "editorial:rule-built (not reviewed)",
    "machine"
@@ -890,15 +846,6 @@
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
-  "eia-gas-production-KW-2005": [
-   "editorial:rejected",
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-gas-production-UZ-2005": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
   "eia-hydro-generation-AO-2018": [
    "editorial:rule-built (not reviewed)",
    "machine"
@@ -1255,122 +1202,12 @@
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
-  "eia-renewables-generation-AU-2025": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
   "eia-renewables-generation-CA-2004": [
    "editorial:rejected",
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
-  "eia-renewables-generation-CA-2014": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-renewables-generation-CN-2010": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-renewables-generation-DK-2010": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-renewables-generation-ES-2010": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-renewables-generation-IT-2010": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-renewables-generation-UA-2019": [
-   "editorial:rejected",
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-solar-generation-DE-2010": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-solar-generation-GB-2015": [
-   "editorial:rejected",
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-solar-generation-MX-2019": [
-   "editorial:rejected",
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-solar-generation-TR-2018": [
-   "editorial:rejected",
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-solar-generation-UA-2020": [
-   "editorial:rejected",
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-wind-generation-AU-2025": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-wind-generation-DE-2004": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-wind-generation-IN-2009": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "eia-wind-generation-TW-2023": [
-   "editorial:rejected",
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
   "eia-wind-generation-ZA-2024": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "pink-copper-2007-04": [
-   "editorial:rejected",
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "pink-lead-2008-02": [
-   "editorial:rejected",
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "pink-platinum-2000-02": [
-   "editorial:rejected",
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "pink-tea-colombo-2017-04": [
-   "editorial:rejected",
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "pink-tin-2008-03": [
-   "editorial:rejected",
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "pink-tin-2008-05": [
-   "editorial:rejected",
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "pink-zinc-2018-07": [
-   "editorial:rejected",
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-air-traffic-IR-2022": [
-   "editorial:rejected",
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
@@ -1388,21 +1225,6 @@
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
-  "wdi-digital-milestone-BD-2024": [
-   "editorial:rejected",
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-digital-milestone-LC-2014": [
-   "editorial:rejected",
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-digital-milestone-PH-2022": [
-   "editorial:rejected",
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
   "wdi-equity-market-move-FI-2001": [
    "editorial:rejected",
    "editorial:rule-built (not reviewed)",
@@ -1410,10 +1232,6 @@
   ],
   "wdi-equity-market-move-SA-2007": [
    "editorial:rejected",
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-export-shock-SY-2003": [
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
@@ -3001,59 +2819,14 @@
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
-  "wdi-port-traffic-NG-2011": [
-   "editorial:rejected",
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-remittance-shift-EG-2025": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
   "wdi-remittance-shift-ET-2024": [
    "editorial:rejected",
    "editorial:rule-built (not reviewed)",
    "machine",
    "percent:imprecise or series break (1223.0%, 1206.8..1227.8)"
   ],
-  "wdi-remittance-shift-GY-2005": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-remittance-shift-HN-2009": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-remittance-shift-HT-2020": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-remittance-shift-JM-2020": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-remittance-shift-JO-2013": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-remittance-shift-KG-2006": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
   "wdi-remittance-shift-KG-2008": [
    "editorial:rejected",
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-remittance-shift-KG-2020": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-remittance-shift-KG-2022": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-remittance-shift-KG-2023": [
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
@@ -3062,84 +2835,12 @@
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
-  "wdi-remittance-shift-LR-2013": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-remittance-shift-LS-2000": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-remittance-shift-LS-2004": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-remittance-shift-LS-2007": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-remittance-shift-MD-2000": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-remittance-shift-MD-2005": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-remittance-shift-MN-2004": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-remittance-shift-NP-2005": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-remittance-shift-NP-2008": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-remittance-shift-NP-2013": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-remittance-shift-NP-2017": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-remittance-shift-TJ-2007": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
   "wdi-remittance-shift-TJ-2008": [
    "editorial:rejected",
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
-  "wdi-remittance-shift-TJ-2021": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-remittance-shift-TJ-2022": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-remittance-shift-TJ-2023": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-remittance-shift-TJ-2024": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-remittance-shift-TJ-2025": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
   "wdi-remittance-shift-TL-2009": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-remittance-shift-TO-2002": [
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
@@ -3148,35 +2849,7 @@
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
-  "wdi-remittance-shift-TO-2010": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-remittance-shift-TO-2021": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-remittance-shift-TO-2024": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-remittance-shift-UZ-2022": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-remittance-shift-UZ-2023": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-remittance-shift-VU-2019": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
   "wdi-remittance-shift-WS-2005": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-remittance-shift-WS-2020": [
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
@@ -3186,10 +2859,12 @@
    "machine"
   ],
   "wdi-reserves-shift-AL-2025": [
+   "editorial:rejected",
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
   "wdi-reserves-shift-AM-2025": [
+   "editorial:rejected",
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
@@ -3204,6 +2879,7 @@
    "machine"
   ],
   "wdi-reserves-shift-AO-2007": [
+   "editorial:rejected",
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
@@ -3213,6 +2889,7 @@
    "machine"
   ],
   "wdi-reserves-shift-AO-2011": [
+   "editorial:rejected",
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
@@ -3232,30 +2909,37 @@
    "machine"
   ],
   "wdi-reserves-shift-BA-2007": [
+   "editorial:rejected",
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
   "wdi-reserves-shift-BD-2007": [
+   "editorial:rejected",
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
   "wdi-reserves-shift-BD-2012": [
+   "editorial:rejected",
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
   "wdi-reserves-shift-BD-2013": [
+   "editorial:rejected",
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
   "wdi-reserves-shift-BE-2025": [
+   "editorial:rejected",
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
   "wdi-reserves-shift-BG-2002": [
+   "editorial:rejected",
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
   "wdi-reserves-shift-BG-2004": [
+   "editorial:rejected",
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
@@ -3265,6 +2949,7 @@
    "machine"
   ],
   "wdi-reserves-shift-BG-2007": [
+   "editorial:rejected",
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
@@ -3274,6 +2959,7 @@
    "machine"
   ],
   "wdi-reserves-shift-BH-2007": [
+   "editorial:rejected",
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
@@ -3288,6 +2974,7 @@
    "machine"
   ],
   "wdi-reserves-shift-BY-2007": [
+   "editorial:rejected",
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
@@ -3297,6 +2984,7 @@
    "machine"
   ],
   "wdi-reserves-shift-BY-2025": [
+   "editorial:rejected",
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
@@ -3306,6 +2994,7 @@
    "machine"
   ],
   "wdi-reserves-shift-CL-2008": [
+   "editorial:rejected",
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
@@ -3335,14 +3024,17 @@
    "machine"
   ],
   "wdi-reserves-shift-CY-2006": [
+   "editorial:rejected",
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
   "wdi-reserves-shift-CZ-2002": [
+   "editorial:rejected",
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
   "wdi-reserves-shift-DE-2025": [
+   "editorial:rejected",
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
@@ -3357,10 +3049,12 @@
    "machine"
   ],
   "wdi-reserves-shift-DZ-2007": [
+   "editorial:rejected",
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
   "wdi-reserves-shift-EC-2007": [
+   "editorial:rejected",
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
@@ -3375,6 +3069,7 @@
    "machine"
   ],
   "wdi-reserves-shift-EG-2005": [
+   "editorial:rejected",
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
@@ -3384,10 +3079,12 @@
    "machine"
   ],
   "wdi-reserves-shift-FR-2006": [
+   "editorial:rejected",
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
   "wdi-reserves-shift-FR-2025": [
+   "editorial:rejected",
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
@@ -3397,6 +3094,7 @@
    "machine"
   ],
   "wdi-reserves-shift-GH-2025": [
+   "editorial:rejected",
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
@@ -3406,6 +3104,7 @@
    "machine"
   ],
   "wdi-reserves-shift-HN-2020": [
+   "editorial:rejected",
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
@@ -3415,6 +3114,7 @@
    "machine"
   ],
   "wdi-reserves-shift-HR-2006": [
+   "editorial:rejected",
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
@@ -3424,6 +3124,7 @@
    "machine"
   ],
   "wdi-reserves-shift-ID-2007": [
+   "editorial:rejected",
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
@@ -3433,22 +3134,27 @@
    "machine"
   ],
   "wdi-reserves-shift-IE-2021": [
+   "editorial:rejected",
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
   "wdi-reserves-shift-IN-2003": [
+   "editorial:rejected",
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
   "wdi-reserves-shift-IN-2007": [
+   "editorial:rejected",
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
   "wdi-reserves-shift-IQ-2005": [
+   "editorial:rejected",
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
   "wdi-reserves-shift-IQ-2006": [
+   "editorial:rejected",
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
@@ -3458,6 +3164,7 @@
    "machine"
   ],
   "wdi-reserves-shift-IQ-2008": [
+   "editorial:rejected",
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
@@ -3467,6 +3174,7 @@
    "machine"
   ],
   "wdi-reserves-shift-IT-2025": [
+   "editorial:rejected",
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
@@ -3476,14 +3184,17 @@
    "machine"
   ],
   "wdi-reserves-shift-JO-2013": [
+   "editorial:rejected",
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
   "wdi-reserves-shift-JP-2003": [
+   "editorial:rejected",
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
   "wdi-reserves-shift-KE-2012": [
+   "editorial:rejected",
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
@@ -3493,18 +3204,22 @@
    "machine"
   ],
   "wdi-reserves-shift-KG-2024": [
+   "editorial:rejected",
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
   "wdi-reserves-shift-KG-2025": [
+   "editorial:rejected",
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
   "wdi-reserves-shift-KH-2017": [
+   "editorial:rejected",
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
   "wdi-reserves-shift-KW-2007": [
+   "editorial:rejected",
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
@@ -3519,18 +3234,22 @@
    "machine"
   ],
   "wdi-reserves-shift-KZ-2025": [
+   "editorial:rejected",
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
   "wdi-reserves-shift-LT-2003": [
+   "editorial:rejected",
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
   "wdi-reserves-shift-LT-2006": [
+   "editorial:rejected",
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
   "wdi-reserves-shift-LU-2021": [
+   "editorial:rejected",
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
@@ -3540,6 +3259,7 @@
    "machine"
   ],
   "wdi-reserves-shift-LY-2005": [
+   "editorial:rejected",
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
@@ -3549,6 +3269,7 @@
    "machine"
   ],
   "wdi-reserves-shift-LY-2007": [
+   "editorial:rejected",
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
@@ -3558,10 +3279,12 @@
    "machine"
   ],
   "wdi-reserves-shift-MM-2007": [
+   "editorial:rejected",
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
   "wdi-reserves-shift-MN-2012": [
+   "editorial:rejected",
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
@@ -3576,10 +3299,12 @@
    "machine"
   ],
   "wdi-reserves-shift-MY-2004": [
+   "editorial:rejected",
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
   "wdi-reserves-shift-NG-2004": [
+   "editorial:rejected",
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
@@ -3594,6 +3319,7 @@
    "machine"
   ],
   "wdi-reserves-shift-NP-2015": [
+   "editorial:rejected",
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
@@ -3613,6 +3339,7 @@
    "machine"
   ],
   "wdi-reserves-shift-PA-2020": [
+   "editorial:rejected",
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
@@ -3622,10 +3349,12 @@
    "machine"
   ],
   "wdi-reserves-shift-PK-2003": [
+   "editorial:rejected",
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
   "wdi-reserves-shift-PK-2015": [
+   "editorial:rejected",
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
@@ -3635,6 +3364,7 @@
    "machine"
   ],
   "wdi-reserves-shift-PT-2025": [
+   "editorial:rejected",
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
@@ -3644,6 +3374,7 @@
    "machine"
   ],
   "wdi-reserves-shift-QA-2005": [
+   "editorial:rejected",
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
@@ -3658,22 +3389,27 @@
    "machine"
   ],
   "wdi-reserves-shift-QA-2012": [
+   "editorial:rejected",
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
   "wdi-reserves-shift-RO-2007": [
+   "editorial:rejected",
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
   "wdi-reserves-shift-RO-2023": [
+   "editorial:rejected",
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
   "wdi-reserves-shift-RS-2023": [
+   "editorial:rejected",
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
   "wdi-reserves-shift-RU-2000": [
+   "editorial:rejected",
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
@@ -3683,10 +3419,12 @@
    "machine"
   ],
   "wdi-reserves-shift-RU-2002": [
+   "editorial:rejected",
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
   "wdi-reserves-shift-RU-2003": [
+   "editorial:rejected",
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
@@ -3711,6 +3449,7 @@
    "machine"
   ],
   "wdi-reserves-shift-SK-2003": [
+   "editorial:rejected",
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
@@ -3730,6 +3469,7 @@
    "machine"
   ],
   "wdi-reserves-shift-TJ-2022": [
+   "editorial:rejected",
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
@@ -3749,6 +3489,7 @@
    "machine"
   ],
   "wdi-reserves-shift-TT-2005": [
+   "editorial:rejected",
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
@@ -3763,38 +3504,47 @@
    "machine"
   ],
   "wdi-reserves-shift-UA-2023": [
+   "editorial:rejected",
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
   "wdi-reserves-shift-UA-2025": [
+   "editorial:rejected",
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
   "wdi-reserves-shift-US-2009": [
+   "editorial:rejected",
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
   "wdi-reserves-shift-UZ-2025": [
+   "editorial:rejected",
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
   "wdi-reserves-shift-VN-2003": [
+   "editorial:rejected",
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
   "wdi-reserves-shift-VN-2007": [
+   "editorial:rejected",
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
   "wdi-reserves-shift-VN-2012": [
+   "editorial:rejected",
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
   "wdi-reserves-shift-VN-2014": [
+   "editorial:rejected",
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
   "wdi-reserves-shift-ZA-2004": [
+   "editorial:rejected",
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
@@ -4450,33 +4200,6 @@
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
-  "wdi-stress-AE-2020": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-stress-AF-2001": [
-   "editorial:rejected",
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-stress-AG-2009": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-stress-AG-2010": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-stress-AO-2000": [
-   "editorial:rejected",
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-stress-AR-2001": [
-   "editorial:rejected",
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
   "wdi-stress-AR-2025": [
    "editorial:rejected",
    "editorial:rule-built (not reviewed)",
@@ -4487,46 +4210,8 @@
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
-  "wdi-stress-BH-2020": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-stress-BM-2012": [
-   "editorial:rejected",
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-stress-BS-2009": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-stress-CA-2020": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-stress-CY-2012": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-stress-CY-2013": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
   "wdi-stress-EG-2016": [
    "editorial:rejected",
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-stress-GH-2000": [
-   "editorial:rejected",
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-stress-GR-2012": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-stress-HN-2020": [
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
@@ -4540,54 +4225,7 @@
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
-  "wdi-stress-LA-2000": [
-   "editorial:rejected",
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-stress-LC-2020": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-stress-MG-2004": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-stress-MM-2001": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-stress-MV-2005": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-stress-MW-2000": [
-   "editorial:rejected",
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-stress-OM-2020": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-stress-PE-2020": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-stress-PT-2009": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
   "wdi-stress-QA-2020": [
-   "editorial:rejected",
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-stress-SA-2020": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-stress-SR-2000": [
    "editorial:rejected",
    "editorial:rule-built (not reviewed)",
    "machine"
@@ -4602,10 +4240,6 @@
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
-  "wdi-stress-SV-2020": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
   "wdi-stress-TH-2020": [
    "editorial:rejected",
    "editorial:rule-built (not reviewed)",
@@ -4616,38 +4250,12 @@
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
-  "wdi-stress-UA-2014": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
   "wdi-stress-UZ-2017": [
    "editorial:rejected",
    "editorial:rule-built (not reviewed)",
    "machine"
   ],
-  "wdi-stress-VC-2020": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-stress-VE-2010": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-stress-WS-2020": [
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
   "wdi-stress-YE-2021": [
-   "editorial:rejected",
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-stress-ZM-2000": [
-   "editorial:rejected",
-   "editorial:rule-built (not reviewed)",
-   "machine"
-  ],
-  "wdi-stress-ZW-2000": [
    "editorial:rejected",
    "editorial:rule-built (not reviewed)",
    "machine"
@@ -5067,10 +4675,7 @@
    "licence:on hold (original publisher's reuse terms unconfirmed)"
   ],
   "wdi-tourism-shock-PT-2020": [
-   "editorial:rejected",
-   "editorial:rule-built (not reviewed)",
-   "licence:on hold (original publisher's reuse terms unconfirmed)",
-   "machine"
+   "licence:on hold (original publisher's reuse terms unconfirmed)"
   ],
   "wdi-tourism-shock-RO-2005": [
    "licence:on hold (original publisher's reuse terms unconfirmed)"
@@ -5202,5 +4807,5 @@
    "licence:on hold (original publisher's reuse terms unconfirmed)"
   ]
  },
- "final_articles": 11107
+ "final_articles": 11216
 }
