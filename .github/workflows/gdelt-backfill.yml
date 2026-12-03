@@ -236,7 +236,7 @@ jobs:
           export HISTORICAL_V3_MODEL="$MODEL" HISTORICAL_V3_MICROUSD="$ceiling" HISTORICAL_V3_PACKET="$packet"
           if [[ "$MODE" == V3_COMPARE ]]; then
             token="$PILOT_TOKEN"; route=reserve; done_route=complete
-            payload="$(jq -cn --arg run "$run" --arg a "historical-v3-$PACKET-${MODEL#gpt-4.1-}" --argjson c "$ceiling" '{run:$run,microusd:$c,allocation:$a}')"
+            payload="$(jq -cn --arg run "$run" --arg a "historical-comparison-${MODEL#gpt-4.1-}-v3" --argjson c "$ceiling" '{run:$run,microusd:$c,allocation:$a}')"
           else
             token="$AUTOMATION_TOKEN"; route=automatic/reserve; done_route=automatic/complete
             payload="$(jq -cn --arg run "$run" --argjson c "$ceiling" --arg m "$MODEL" --arg e "$(jq -r .packet_sha256 "$review")" \
@@ -263,7 +263,22 @@ jobs:
           fi
           jq -c '{model,records,accepted_by_checks,acceptance_rate,cost_usd_upper,cost_per_accepted_usd,seconds,rejection_reasons}' "$report" | tee -a "$GITHUB_STEP_SUMMARY"
           exit "$generation_status"
-        working-directory: .
+      - name: Attach compressed results for the reviewing session (private repository annotations)
+        if: always()
+        run: |
+          python - <<'PYTHON'
+          import base64, os
+          from pathlib import Path
+          directory = Path(os.environ["RUNNER_TEMP"]) / "historical-v3"
+          for name in ("report.json", "results.jsonl.gz"):
+              path = directory / name
+              if not path.is_file():
+                  continue
+              data = base64.b64encode(path.read_bytes()).decode()
+              chunks = [data[i:i + 48000] for i in range(0, len(data), 48000)][:9]
+              for index, chunk in enumerate(chunks):
+                  print(f"::notice title=v3:{name}:{index + 1}/{len(chunks)}::{chunk}")
+          PYTHON
       - name: Upload review artifact
         if: always()
         uses: actions/upload-artifact@v4

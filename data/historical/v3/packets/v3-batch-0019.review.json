@@ -1,0 +1,90 @@
+{
+ "packet": "v3-batch-0019.jsonl.gz",
+ "packet_sha256": "7833e470f6d0c0c0560ea55875410895e889c23e010eace5c40afa727d5e725b",
+ "records": 55,
+ "prompt_version": "historical-v3.2",
+ "event_ids": [
+  "pink-urea-2022-05",
+  "pink-zinc-2022-05",
+  "pink-nickel-2022-05",
+  "pink-eu-gas-2022-06",
+  "pink-brent-2022-06",
+  "pink-eu-gas-2022-07",
+  "pink-copper-2022-07",
+  "pink-urea-2022-07",
+  "pink-silver-2022-07",
+  "pink-nickel-2022-07",
+  "pink-zinc-2022-07",
+  "pink-eu-gas-2022-08",
+  "pink-zinc-2022-08",
+  "pink-eu-gas-2022-09",
+  "pink-urea-2022-09",
+  "pink-zinc-2022-09",
+  "pink-eu-gas-2022-10",
+  "pink-nickel-2022-11",
+  "pink-nickel-2022-12",
+  "pink-silver-2022-12",
+  "pink-urea-2022-12",
+  "pink-brent-2022-12",
+  "pink-eu-gas-2023-01",
+  "pink-urea-2023-01",
+  "pink-eu-gas-2023-02",
+  "pink-urea-2023-02",
+  "pink-urea-2023-03",
+  "pink-eu-gas-2023-03",
+  "pink-nickel-2023-03",
+  "pink-gold-2023-04",
+  "pink-silver-2023-04",
+  "pink-eu-gas-2023-05",
+  "pink-zinc-2023-05",
+  "pink-urea-2023-06",
+  "pink-urea-2023-07",
+  "pink-eu-gas-2023-08",
+  "pink-urea-2023-08",
+  "pink-eu-gas-2023-10",
+  "pink-eu-gas-2023-12",
+  "pink-gold-2023-12",
+  "pink-eu-gas-2024-01",
+  "pink-eu-gas-2024-02",
+  "pink-gold-2024-03",
+  "pink-silver-2024-04",
+  "pink-zinc-2024-04",
+  "pink-aluminium-2024-04",
+  "pink-eu-gas-2024-05",
+  "pink-silver-2024-05",
+  "pink-urea-2024-05",
+  "pink-urea-2024-06",
+  "pink-nickel-2024-06",
+  "pink-gold-2024-07",
+  "pink-eu-gas-2024-08",
+  "pink-silver-2024-09",
+  "pink-urea-2024-10"
+ ],
+ "themes": {
+  "commodities": 55
+ },
+ "regions": {
+  "eu": 55
+ },
+ "years": {
+  "2022": 22,
+  "2023": 18,
+  "2024": 15
+ },
+ "countries": 3,
+ "all_eligible_after_dedupe": true,
+ "review": "Production packet: eligible after deduplication; machine checks plus editorial sample.",
+ "estimate": {
+  "records": 55,
+  "expected_input_tokens": 28346,
+  "expected_output_tokens": 23100,
+  "gpt-4.1-nano": {
+   "expected_usd": 0.012075,
+   "ceiling_microusd": 31149
+  },
+  "gpt-4.1-mini": {
+   "expected_usd": 0.048298,
+   "ceiling_microusd": 124594
+  }
+ }
+}

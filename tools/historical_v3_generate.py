@@ -32,7 +32,7 @@ from pathlib import Path
 from historical_v3_common import MONTHS, numbers_in, read_jsonl, render_deterministic, to_article, write_jsonl
 
 ROOT = Path(__file__).resolve().parents[1]
-PROMPT_VERSION = "historical-v3.1"
+PROMPT_VERSION = "historical-v3.2"
 MIN_WORDS, MAX_WORDS = 110, 380
 MIN_FACT_SHARE = 0.7
 BANNED = re.compile(
@@ -69,9 +69,22 @@ Facts:
 {facts}"""
 
 
+def word_bounds(rec):
+    """Length follows the evidence: no padding beyond what the facts support."""
+    words = sum(len(f["text"].split()) for f in rec["facts"])
+    return max(40, int(words * 0.8)), max(120, int(words * 1.6))
+
+
+def paragraph_bounds(rec):
+    return min(3, max(2, len(rec["facts"]))), 5
+
+
 def prompt_for(rec):
     facts = "\n".join(f"{f['id']}: {f['text']}" for f in rec["facts"])
-    return INSTRUCTIONS.format(date=rec["date"], precision=rec["date_precision"], country=rec["location"]["country"],
+    low, high = word_bounds(rec)
+    first, last = paragraph_bounds(rec)
+    return INSTRUCTIONS.replace("3 to 5 paragraphs, 130 to 330 words in total.",
+                                f"{first} to {last} paragraphs, {low} to {high} words in total; do not pad.").format(date=rec["date"], precision=rec["date_precision"], country=rec["location"]["country"],
                                theme=rec["theme"], facts=facts)
 
 
@@ -111,7 +124,8 @@ def check_draft(rec, draft):
         + " " + rec["location"]["place"]
     evidence_lower = evidence.lower()
     paragraphs = draft["paragraphs"]
-    if not 3 <= len(paragraphs) <= 5:
+    first, last = paragraph_bounds(rec)
+    if not first <= len(paragraphs) <= last:
         reasons.append("paragraph_count")
     used, words = set(), 0
     for index, paragraph in enumerate(paragraphs):
@@ -149,8 +163,9 @@ def check_draft(rec, draft):
                     continue
                 if clean not in evidence:
                     reasons.append("name_not_in_evidence:" + clean[:30])
-    if not MIN_WORDS <= words <= MAX_WORDS:
-        reasons.append(f"length_{words}")
+    low, high = word_bounds(rec)
+    if not low <= words <= high:
+        reasons.append(f"length:{words} outside {low}-{high}")
     if len(used) < MIN_FACT_SHARE * len(facts):
         reasons.append("too_few_facts_used")
     headline = draft["headline"].strip()
