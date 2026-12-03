@@ -284,4 +284,4 @@ class ProvisionalAndSec(unittest.TestCase):
         import json
         from pathlib import Path
         L = json.load(open(Path(__file__).resolve().parents[1] / "data/company-intel/ids/links-corporate-events.json"))["links"]
-        self.assertTrue(all(v["via"] in ("lei", "wikidata", "cik") for v in L.values()))
+        self.assertTrue(all(v["via"] in ("registry_id", "lei", "wikidata", "cik") for v in L.values()))

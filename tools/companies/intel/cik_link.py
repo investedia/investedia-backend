@@ -61,10 +61,14 @@ def run(xw_p, wd_p, sec_p, fe, ev_p, out):
     # corporate events
     R = json.load(open(ev_p))
     links, method = {}, collections.Counter()
+    R = [r for r in R if r.get("release_eligible") is not False]  # only events the owning session marks releasable
     for r in R:
         i = r.get("ids") or {}
         c, how = None, None
-        if i.get("lei") and i["lei"] in lei2c:
+        rid = i.get("registry_id")
+        if rid and (rid in canon or rid in alias):
+            c, how = alias.get(rid, rid), "registry_id"
+        elif i.get("lei") and i["lei"] in lei2c:
             c, how = lei2c[i["lei"]], "lei"
         elif i.get("wikidata") and resolve_q(i["wikidata"]):
             c, how = resolve_q(i["wikidata"]), "wikidata"

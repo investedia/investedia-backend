@@ -1,8 +1,8 @@
 {
   "schema": "investedia.projects.scale-fetch.v1",
-  "requests": 0,
+  "requests": 2,
   "cache_hits": 14,
-  "bytes": 0,
+  "bytes": 205,
   "sources": [
     {
       "class": "mine",
@@ -106,12 +106,12 @@
     },
     {
       "class": "shipyard",
-      "listed_ids": 0,
-      "list_complete": false,
+      "listed_ids": 1,
+      "list_complete": true,
       "completed_batches": 0,
-      "pending_ids": 0,
+      "pending_ids": 1,
       "slow_ids": [],
-      "reason": "Source cooldown until 2026-12-03T13:44:08.990704+00:00",
+      "reason": "HTTP 429; source requests a 1000 second cooldown",
       "cached_source_retained": false
     }
   ],
