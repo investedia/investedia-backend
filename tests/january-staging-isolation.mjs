@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { setTimeout as delay } from 'node:timers/promises';
 
 // Supply pre-created synthetic users. Never print tokens or run against a live project.
 const env = process.env;
@@ -7,14 +8,19 @@ const expected = new URL(env.INV_STAGE_APPROVED_ORIGIN);
 const production = new URL(env.INV_PRODUCTION_ORIGIN);
 assert.equal(origin.origin, expected.origin);
 assert.notEqual(origin.origin, production.origin);
-assert.ok(origin.protocol === 'https:' || origin.hostname === '127.0.0.1');
+assert.equal(env.INV_STAGE_SYNTHETIC_ACCOUNTS, 'confirmed', 'Explicitly confirm disposable staging accounts');
+assert.ok(origin.protocol === 'https:' && origin.pathname === '/' && !origin.username &&
+  !origin.password && !origin.search && !origin.hash &&
+  /^[a-z0-9]+\.supabase\.co$/.test(origin.hostname) &&
+  origin.hostname !== 'lfjyoeusblhfpmgwbrhj.supabase.co', 'Expected a separate hosted Supabase project');
 const key = env.INV_STAGE_PUBLIC_KEY;
-assert.ok(key);
+assert.ok(/^sb_publishable_[a-z0-9_-]+$/i.test(key || ''), 'Supply a staging publishable key');
 
 async function request(path, token, options = {}) {
   const response = await fetch(new URL(path, origin), {
     ...options,
     redirect: 'error',
+    signal: AbortSignal.timeout(15000),
     headers: {
       apikey: key, 'Content-Type': 'application/json',
       ...(token ? { Authorization: 'Bearer ' + token } : {}), ...options.headers
@@ -31,8 +37,32 @@ async function account(label) {
     method: 'POST', body: JSON.stringify({ email, password })
   });
   assert.equal(login.status, 200);
-  assert.equal(login.data.user.email, email);
-  return { id: login.data.user.id, token: login.data.access_token };
+  assert.ok(login.data?.user?.email?.toLowerCase() === email.toLowerCase(), 'Test account identity mismatch');
+  return { id: login.data.user.id, token: login.data.access_token,
+    refreshToken: login.data.refresh_token, expiresIn: login.data.expires_in };
+}
+
+if (process.argv.includes('--verify-expiry')) {
+  const session = await account('B');
+  assert.ok(session.expiresIn >= 300 && session.expiresIn <= 360,
+    'Configure a 300–360 second access-token lifetime in the staging project first');
+  assert.equal((await request('/auth/v1/user', session.token)).status, 200);
+  // Allow for JWT clock skew without using a forged or modified token.
+  await delay((session.expiresIn + 70) * 1000);
+  assert.ok([401,403].includes((await request('/auth/v1/user', session.token)).status),
+    'The original staging token must be rejected after expiry');
+  const refresh = await request('/auth/v1/token?grant_type=refresh_token', null, {
+    method:'POST', body:JSON.stringify({refresh_token:session.refreshToken})
+  });
+  assert.equal(refresh.status, 200);
+  assert.ok(refresh.data?.user?.id === session.id && refresh.data?.access_token !== session.token);
+  const logout = await request('/auth/v1/logout?scope=local', refresh.data.access_token, {method:'POST'});
+  assert.ok([200,204].includes(logout.status));
+  const retry = await request('/auth/v1/token?grant_type=refresh_token', null, {
+    method:'POST', body:JSON.stringify({refresh_token:refresh.data.refresh_token})
+  });
+  assert.ok([400,401,403].includes(retry.status), 'The signed-out refresh token must be rejected');
+  console.log('Hosted access-token expiry, refresh and sign-out revocation passed.');
 }
 
 const a = await account('A');

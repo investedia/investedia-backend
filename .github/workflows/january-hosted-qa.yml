@@ -1,0 +1,58 @@
+name: January account policy and hosted staging checks
+on:
+  pull_request:
+    paths:
+      - 'supabase/migrations/**'
+      - 'tests/january-*.mjs'
+      - 'tools/january-*.mjs'
+      - '.github/workflows/january-hosted-qa.yml'
+  workflow_dispatch:
+    inputs:
+      hosted:
+        description: Run against the protected synthetic-only staging environment
+        type: boolean
+        default: false
+permissions:
+  contents: read
+jobs:
+  contracts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Load verified PostgreSQL WASM
+        run: |
+          mkdir -p "$RUNNER_TEMP/january-pg"
+          curl --fail --silent --show-error --max-time 60 https://registry.npmjs.org/@electric-sql/pglite/-/pglite-0.3.15.tgz -o "$RUNNER_TEMP/january-pg/pglite.tgz"
+          node --input-type=module -e 'import {createHash} from "node:crypto"; import {readFileSync} from "node:fs"; if (createHash("sha512").update(readFileSync(process.argv[1])).digest("base64") !== "Cj++n1Mekf9ETfdc16TlDi+cDDQF0W7EcbyRHYOAeZdsAe8M/FJg18itDTSwyHfar2WIezawM9o0EKaRGVKygQ==") process.exit(1);' "$RUNNER_TEMP/january-pg/pglite.tgz"
+          tar -xf "$RUNNER_TEMP/january-pg/pglite.tgz" -C "$RUNNER_TEMP/january-pg"
+      - run: PGLITE_MODULE="$RUNNER_TEMP/january-pg/package/dist/index.js" node tests/january-postgres-rehearsal.mjs
+      - run: node --test tests/january-billing-sandbox.test.mjs
+  hosted-isolation:
+    if: github.event_name == 'workflow_dispatch' && inputs.hosted
+    runs-on: ubuntu-latest
+    environment: january-synthetic-staging
+    timeout-minutes: 12
+    env:
+      INV_STAGE_URL: ${{ vars.INV_STAGE_APPROVED_ORIGIN }}
+      INV_STAGE_APPROVED_ORIGIN: ${{ vars.INV_STAGE_APPROVED_ORIGIN }}
+      INV_PRODUCTION_ORIGIN: ${{ vars.INV_PRODUCTION_ORIGIN }}
+      INV_STAGE_SYNTHETIC_ACCOUNTS: ${{ vars.INV_STAGE_SYNTHETIC_ACCOUNTS }}
+      INV_STAGE_PUBLIC_KEY: ${{ secrets.INV_STAGE_PUBLIC_KEY }}
+      INV_STAGE_A_EMAIL: ${{ secrets.INV_STAGE_A_EMAIL }}
+      INV_STAGE_A_PASSWORD: ${{ secrets.INV_STAGE_A_PASSWORD }}
+      INV_STAGE_B_EMAIL: ${{ secrets.INV_STAGE_B_EMAIL }}
+      INV_STAGE_B_PASSWORD: ${{ secrets.INV_STAGE_B_PASSWORD }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: node tests/january-staging-isolation.mjs --verify-expiry
