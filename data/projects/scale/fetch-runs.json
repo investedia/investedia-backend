@@ -3364,5 +3364,89 @@
     "max_items_per_class": 500,
     "no_publication": true,
     "gemini_calls": 0
+  },
+  {
+    "schema": "investedia.projects.scale-fetch.v1",
+    "requests": 0,
+    "cache_hits": 5,
+    "bytes": 0,
+    "sources": [
+      {
+        "class": "mine",
+        "listed_ids": 11,
+        "list_complete": true,
+        "completed_batches": 1,
+        "pending_ids": 0,
+        "slow_ids": [],
+        "reason": null,
+        "cached_source_retained": false
+      },
+      {
+        "class": "coalmine",
+        "listed_ids": 0,
+        "list_complete": true,
+        "completed_batches": 0,
+        "pending_ids": 0,
+        "slow_ids": [],
+        "reason": null,
+        "cached_source_retained": false
+      },
+      {
+        "class": "ugmine",
+        "listed_ids": 0,
+        "list_complete": true,
+        "completed_batches": 0,
+        "pending_ids": 0,
+        "slow_ids": [],
+        "reason": null,
+        "cached_source_retained": false
+      },
+      {
+        "class": "coppermine",
+        "listed_ids": 1,
+        "list_complete": true,
+        "completed_batches": 0,
+        "pending_ids": 1,
+        "slow_ids": [],
+        "reason": "Source cooldown until 2026-12-03T07:41:19.001970+00:00",
+        "cached_source_retained": false
+      }
+    ],
+    "unvisited_classes": [
+      "wind",
+      "solar",
+      "hydro",
+      "nuclear",
+      "gas",
+      "coal",
+      "geothermal",
+      "ports",
+      "airports",
+      "dam",
+      "water",
+      "skyscraper",
+      "datacentre",
+      "semiconductor",
+      "factory",
+      "carfactory",
+      "steel",
+      "chemical",
+      "cement",
+      "smelter",
+      "shipyard",
+      "refinery",
+      "lng",
+      "container",
+      "dryport",
+      "desal"
+    ],
+    "queued": {
+      "batteries_hydrogen": "No reviewed physical-project class yet; GEM owner files pending",
+      "rail_metro": "A line coordinate may be a representative route point, not a verified physical development site; await reviewed site/route geometry."
+    },
+    "budget_seconds": 600,
+    "max_items_per_class": 500,
+    "no_publication": true,
+    "gemini_calls": 0
   }
 ]
