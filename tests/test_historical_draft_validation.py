@@ -54,6 +54,7 @@ class HistoricalDraftValidationTest(unittest.TestCase):
              {"2020-03-20": 18, "2020-03-23": 19}, {"quote": "MXN per USD"}, "rose 1 MXN per USD"),
             ("commodity", "usd-per-barrel", "observation-day",
              {"2020-03-20": 30, "2020-03-23": 29}, {}, "fell 1 USD per barrel"),
+            ("commodity", "usd-per-tonne", "year", {"2019": 6000, "2020": 6200}, {}, "rose 200 USD per tonne"),
             ("earnings", "million-usd", "period-end", {"2020-03-31": 20}, {},
              "For the period ending 31 March 2020"),
             ("monetary-policy", "basis-points", "effective-day", {"2020-03-20": 50}, {},
