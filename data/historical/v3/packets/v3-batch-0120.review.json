@@ -1,7 +1,7 @@
 {
  "packet": "v3-batch-0120.jsonl.gz",
- "packet_sha256": "77da6e324768c37425aac9933f5672d12dafda6248b8f60a1273756febbcaf74",
- "records": 100,
+ "packet_sha256": "6cd4f445e48f1e69d9963bb42aadd1d7614d19862018a2ad998c83bad0904a4e",
+ "records": 99,
  "prompt_version": "historical-v3.3",
  "event_ids": [
   "wdi-fdi-swing-GT-2003",
@@ -90,7 +90,6 @@
   "wdi-industry-shock-LS-2002",
   "wdi-demographic-milestone-MM-2006",
   "wdi-per-capita-income-KZ-2002",
-  "wdi-demographic-milestone-PR-2005",
   "wdi-fdi-swing-JO-2007",
   "wdi-fiscal-size-shift-FM-2018",
   "wdi-fiscal-size-shift-GQ-2010",
@@ -143,16 +142,16 @@
  "all_eligible_after_dedupe": true,
  "review": "Production packet: eligible after deduplication; machine checks plus editorial sample.",
  "estimate": {
-  "records": 100,
-  "expected_input_tokens": 58466,
-  "expected_output_tokens": 42000,
+  "records": 99,
+  "expected_input_tokens": 57934,
+  "expected_output_tokens": 41580,
   "gpt-4.1-nano": {
-   "expected_usd": 0.022647,
-   "ceiling_microusd": 59403
+   "expected_usd": 0.022425,
+   "ceiling_microusd": 58830
   },
   "gpt-4.1-mini": {
-   "expected_usd": 0.090586,
-   "ceiling_microusd": 237610
+   "expected_usd": 0.089702,
+   "ceiling_microusd": 235317
   }
  }
 }

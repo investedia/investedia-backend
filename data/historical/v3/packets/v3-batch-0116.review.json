@@ -1,42 +1,9 @@
 {
  "packet": "v3-batch-0116.jsonl.gz",
- "packet_sha256": "e84a3202ab39da155a9f4b93569c4acfdd45178d12b8f0bf7e47c285d062d218",
- "records": 32,
+ "packet_sha256": "a8790f376b256501737bdb2fc12e1d1d8b90bfaf0c639a9cec164cbfee17afd8",
+ "records": 0,
  "prompt_version": "historical-v3.3",
- "event_ids": [
-  "wdi-port-traffic-CG-2021",
-  "wdi-port-traffic-CI-2021",
-  "wdi-air-traffic-CZ-2013",
-  "wdi-cereal-output-GB-2008",
-  "wdi-port-traffic-GH-2017",
-  "wdi-current-account-swing-HU-2023",
-  "wdi-port-traffic-IE-2018",
-  "wdi-port-traffic-IN-2012",
-  "wdi-air-traffic-JM-2010",
-  "wdi-air-traffic-JP-2020",
-  "wdi-port-traffic-KE-2014",
-  "wdi-port-traffic-LB-2011",
-  "wdi-current-account-swing-LC-2000",
-  "wdi-current-account-swing-LR-2015",
-  "wdi-cereal-output-LT-2020",
-  "wdi-current-account-swing-LY-2013",
-  "wdi-current-account-swing-LY-2014",
-  "wdi-port-traffic-MA-2024",
-  "wdi-digital-milestone-ML-2020",
-  "wdi-air-traffic-PT-2020",
-  "wdi-port-traffic-SI-2022",
-  "wdi-port-traffic-TR-2017",
-  "wdi-digital-milestone-TT-2020",
-  "wdi-cereal-output-UA-2013",
-  "wdi-port-traffic-UA-2019",
-  "wdi-current-account-swing-VE-2000",
-  "wdi-current-account-swing-VE-2001",
-  "wdi-current-account-swing-VE-2002",
-  "wdi-current-account-swing-VE-2003",
-  "wdi-current-account-swing-VE-2007",
-  "wdi-trade-openness-shift-VE-2012",
-  "wdi-digital-milestone-ZA-2022"
- ],
+ "event_ids": [],
  "themes": {
   "infrastructure": 15,
   "commodities": 3,
@@ -76,16 +43,16 @@
  "all_eligible_after_dedupe": true,
  "review": "Nano rewrite of remaining deterministic fallbacks plus unpacked eligible records; prompt historical-v3.3.",
  "estimate": {
-  "records": 32,
-  "expected_input_tokens": 18556,
-  "expected_output_tokens": 13440,
+  "records": 0,
+  "expected_input_tokens": 0,
+  "expected_output_tokens": 0,
   "gpt-4.1-nano": {
-   "expected_usd": 0.007232,
-   "ceiling_microusd": 18948
+   "expected_usd": 0.0,
+   "ceiling_microusd": 0
   },
   "gpt-4.1-mini": {
-   "expected_usd": 0.028926,
-   "ceiling_microusd": 75790
+   "expected_usd": 0.0,
+   "ceiling_microusd": 0
   }
  }
 }

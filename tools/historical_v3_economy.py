@@ -219,7 +219,8 @@ def existing_ids(skip=("economy-",)):
         ids |= {r["event_id"] for r in read_jsonl(path)}
     pool = ROOT / "data/historical/v3/pool.jsonl.gz"
     if pool.exists():
-        ids |= {r["event_id"] for r in read_jsonl(pool)}
+        # the pool also holds this adapter's own earlier output; only other datasets count as clashes
+        ids |= {r["event_id"] for r in read_jsonl(pool) if not any(k.startswith("economy|") for k in r.get("dedup_keys", []))}
     return ids
 
 
@@ -315,6 +316,8 @@ def build_country(wdi, info, start, end, existing=frozenset(), high_income=False
                     lead, head, ctx, (t or 0) / 20 + (move or 0) / (typ[DEBT] or 1), 2 if t == 100 else 1, flags)
 
         # fiscal-size-shift
+        fired = {i for i in (REV, EXPN) if i in s and g(i, year) is not None and g(i, year - 1) is not None
+                 and unusual(g(i, year) - g(i, year - 1), typ[i], 5)}
         for ind, label in ((REV, "revenue (excluding grants)"), (EXPN, "expense")):
             if ind not in s:
                 continue
@@ -329,8 +332,8 @@ def build_country(wdi, info, start, end, existing=frozenset(), high_income=False
             other = EXPN if ind == REV else REV
             ctx = []
             if g(ind, year - 2) is not None:
-                ctx.append((ind, f"The ratio had been {g(ind, year - 2):.1f}% of GDP in {year - 2}."))
-            if g(other, year) is not None:
+                ctx.append((ind, f"Government {label} had been {g(ind, year - 2):.1f}% of GDP in {year - 2}."))
+            if g(other, year) is not None and other not in fired:  # a fired twin already states it in its lead
                 ctx.append((other, f"Government {'expense' if other == EXPN else 'revenue (excluding grants)'} was "
                                    f"{g(other, year):.1f}% of GDP in {year}."))
             if g(FISC, year) is not None:
@@ -482,7 +485,8 @@ def build_country(wdi, info, start, end, existing=frozenset(), high_income=False
                     TFR: (lambda: g(TFR, year - 1) and f"The rate had been {g(TFR, year - 1):.2f} in {year - 1}."),
                     URB: (lambda: g(URB, year - 1) and f"The urban share had been {g(URB, year - 1):.1f}% in {year - 1}."),
                     WORK: (lambda: g(WORK, year - 1) and f"The share had been {g(WORK, year - 1):.1f}% in {year - 1}.")}[ind]()
-            if prev:
+            # skip a prior-year level that prints the same as the current one (it would read as no change)
+            if prev and not (ind == POP and count(g(POP, year - 1), 'people') == count(g(POP, year), 'people')):
                 ctx.insert(0, (ind, prev))
             if WORK in s and ind != WORK and g(WORK, year) is not None:
                 ctx.append((WORK, f"People aged 15-64 made up {g(WORK, year):.1f}% of the population in {year}."))

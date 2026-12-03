@@ -1,7 +1,7 @@
 {
  "packet": "v3-batch-0115.jsonl.gz",
- "packet_sha256": "0caf91d30d595cbe2532cbe76369e3b896dc34a225daf7c79c6b40082ab82e93",
- "records": 100,
+ "packet_sha256": "4c1fdd24d2f892001d0766a4c17208d70f69b399d4b2d44348751b47beed0017",
+ "records": 92,
  "prompt_version": "historical-v3.3",
  "event_ids": [
   "wdi-remittance-shift-NP-2017",
@@ -95,15 +95,7 @@
   "wdi-digital-milestone-LC-2014",
   "wdi-air-traffic-IR-2022",
   "wdi-digital-milestone-BD-2024",
-  "wdi-port-traffic-LT-2022",
-  "wdi-current-account-swing-AG-2008",
-  "wdi-current-account-swing-AG-2014",
-  "wdi-current-account-swing-AG-2015",
-  "wdi-current-account-swing-AW-2008",
-  "wdi-current-account-swing-AW-2009",
-  "wdi-digital-milestone-BE-2004",
-  "wdi-current-account-swing-BO-2021",
-  "wdi-air-traffic-BS-2020"
+  "wdi-port-traffic-LT-2022"
  ],
  "themes": {
   "markets": 60,
@@ -149,16 +141,16 @@
  "all_eligible_after_dedupe": true,
  "review": "Nano rewrite of remaining deterministic fallbacks plus unpacked eligible records; prompt historical-v3.3.",
  "estimate": {
-  "records": 100,
-  "expected_input_tokens": 59930,
-  "expected_output_tokens": 42000,
+  "records": 92,
+  "expected_input_tokens": 55148,
+  "expected_output_tokens": 38640,
   "gpt-4.1-nano": {
-   "expected_usd": 0.022793,
-   "ceiling_microusd": 59986
+   "expected_usd": 0.020971,
+   "ceiling_microusd": 55192
   },
   "gpt-4.1-mini": {
-   "expected_usd": 0.091172,
-   "ceiling_microusd": 239943
+   "expected_usd": 0.083883,
+   "ceiling_microusd": 220768
   }
  }
 }
