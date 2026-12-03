@@ -10,6 +10,18 @@ Products (annual series):
   coal-production/-consumption coal, 1000 metric tons, stated as million metric tons (7-1 / 7-2, MT)
   electricity-generation  total electricity net generation, billion kilowatthours (2-12, BKWH);
                           nuclear (27-12) and renewable (29-12) generation give context shares.
+Added products (series and units checked in the bulk file, US row and World row):
+  petroleum-consumption   petroleum and other liquids consumption, thousand barrels per day (5-2, TBPD)
+  crude-exports/-imports  crude oil incl. lease condensate exports / imports, thousand barrels per
+                          day (57-4 / 57-3, TBPD; the file's series end in 2018)
+  nuclear-generation      nuclear electricity net generation, billion kilowatthours (27-12, BKWH)
+  nonhydro-generation     non-hydro renewable electricity net generation, BKWH (34-12)
+  solar-generation        solar electricity net generation, BKWH (116-12)
+  wind-generation         wind electricity net generation, BKWH (37-12)
+  capacity                electricity installed capacity, million kilowatts (2-7, MK)
+  co2-emissions           CO2 emissions (energy), million metric tonnes CO2 (4008-8, MMTCD)
+  energy-consumption      total energy consumption, quadrillion Btu (44-2, QBTU)
+The bulk file has no refinery capacity series, so refinery capacity is not covered.
 
 A country-year becomes an event when, for a product, any of these hold:
   * the year-on-year change is 20% or more either way and the country is above a
@@ -43,19 +55,63 @@ PRODUCTS = {
     "coal-consumption": ("7-2", "MT", "coal", "consumption", "infrastructure", 1000, "million metric tons", 1),
     "electricity-generation": ("2-12", "BKWH", "electricity", "generation", "infrastructure", 1,
                                "billion kilowatthours", 1),
+    # added products; existing keys above stay first so earlier records keep their order and text
+    "petroleum-consumption": ("5-2", "TBPD", "petroleum", "consumption", "commodities", 1,
+                              "thousand barrels per day", 0),
+    "crude-exports": ("57-4", "TBPD", "crude", "exports", "commodities", 1, "thousand barrels per day", 0),
+    "crude-imports": ("57-3", "TBPD", "crude", "imports", "commodities", 1, "thousand barrels per day", 0),
+    "nuclear-generation": ("27-12", "BKWH", "nuclear", "generation", "infrastructure", 1,
+                           "billion kilowatthours", 1),
+    "nonhydro-generation": ("34-12", "BKWH", "renewables", "generation", "infrastructure", 1,
+                            "billion kilowatthours", 1),
+    "solar-generation": ("116-12", "BKWH", "solar", "generation", "infrastructure", 1, "billion kilowatthours", 1),
+    "wind-generation": ("37-12", "BKWH", "wind", "generation", "infrastructure", 1, "billion kilowatthours", 1),
+    "capacity": ("2-7", "MK", "electricity", "capacity", "infrastructure", 1, "million kilowatts", 1),
+    "co2-emissions": ("4008-8", "MMTCD", "co2", "emissions", "infrastructure", 1,
+                      "million metric tons of carbon dioxide", 1),
+    "energy-consumption": ("44-2", "QBTU", "energy", "consumption", "infrastructure", 1,
+                           "quadrillion Btu", 2),
 }
+NEW = {"petroleum-consumption", "crude-exports", "crude-imports", "nuclear-generation", "nonhydro-generation",
+       "solar-generation", "wind-generation", "capacity", "co2-emissions", "energy-consumption"}
+PLURAL = {"crude-exports", "crude-imports", "co2-emissions"}  # labels that take plural verbs
+POWER_SHARE = {"nuclear-generation", "nonhydro-generation", "solar-generation", "wind-generation"}
 CONTEXT = {"nuclear": ("27-12", "BKWH"), "renewable": ("29-12", "BKWH")}
 SIZE = {"oil-production": 100, "gas-production": 5, "gas-consumption": 5, "coal-production": 10,
-        "coal-consumption": 10, "electricity-generation": 20}
+        "coal-consumption": 10, "electricity-generation": 20,
+        # added: about a mid-sized producer/consumer in each unit, so small systems do not qualify
+        "petroleum-consumption": 100,   # 100 thousand b/d (roughly a mid-sized European country)
+        "crude-exports": 100, "crude-imports": 100,  # 100 thousand b/d of crude trade
+        "nuclear-generation": 10,       # 10 BKWH, about one to two large reactors for a year
+        "nonhydro-generation": 5,       # 5 BKWH
+        "solar-generation": 5, "wind-generation": 5,  # 5 BKWH, roughly 3-5 GW of solar or 2 GW of wind
+        "capacity": 10,                 # 10 million kW (10 GW) installed
+        "co2-emissions": 50,            # 50 million t CO2
+        "energy-consumption": 0.5}      # 0.5 quadrillion Btu
 MILESTONES = {"oil-production": (1000, 2000, 5000, 10000), "gas-production": (50, 100, 200, 500),
               "gas-consumption": (50, 100, 200, 500), "coal-production": (100, 500, 1000, 2000),
-              "coal-consumption": (100, 500, 1000, 2000), "electricity-generation": (100, 500, 1000, 5000)}
+              "coal-consumption": (100, 500, 1000, 2000), "electricity-generation": (100, 500, 1000, 5000),
+              "petroleum-consumption": (1000, 2000, 5000, 10000), "crude-exports": (1000, 2000, 5000),
+              "crude-imports": (1000, 2000, 5000), "nuclear-generation": (100, 200, 500),
+              "nonhydro-generation": (50, 100, 500, 1000), "solar-generation": (10, 50, 100, 500),
+              "wind-generation": (10, 50, 100, 500), "capacity": (50, 100, 500, 1000),
+              "co2-emissions": (100, 500, 1000, 5000, 10000), "energy-consumption": (1, 5, 10, 50, 100)}
 LABEL = {"oil-production": "crude oil production", "gas-production": "dry natural gas production",
          "gas-consumption": "dry natural gas consumption", "coal-production": "coal production",
-         "coal-consumption": "coal consumption", "electricity-generation": "electricity net generation"}
+         "coal-consumption": "coal consumption", "electricity-generation": "electricity net generation",
+         "petroleum-consumption": "petroleum and other liquids consumption", "crude-exports": "crude oil exports",
+         "crude-imports": "crude oil imports", "nuclear-generation": "nuclear electricity generation",
+         "nonhydro-generation": "non-hydro renewable electricity generation",
+         "solar-generation": "solar electricity generation", "wind-generation": "wind electricity generation",
+         "capacity": "installed electricity generating capacity",
+         "co2-emissions": "energy-related carbon dioxide emissions", "energy-consumption": "total energy consumption"}
 SHORT = {"oil-production": "oil output", "gas-production": "gas output", "gas-consumption": "gas use",
          "coal-production": "coal output", "coal-consumption": "coal use",
-         "electricity-generation": "power generation"}
+         "electricity-generation": "power generation", "petroleum-consumption": "oil demand",
+         "crude-exports": "crude exports", "crude-imports": "crude imports", "nuclear-generation": "nuclear output",
+         "nonhydro-generation": "non-hydro renewable output", "solar-generation": "solar output",
+         "wind-generation": "wind output", "capacity": "generating capacity", "co2-emissions": "energy CO2 emissions",
+         "energy-consumption": "energy use"}
 CHANGE_MIN = 0.20
 TOP = 10
 
@@ -123,9 +179,19 @@ def triggers(key, series, year, rank_now, rank_prev):
     found = []
     change = yoy(cur, prev)
     size = SIZE[key]
-    if change is not None and abs(change) >= CHANGE_MIN and max(cur, prev) >= size and prev >= size / 4:
+    if key in NEW:
+        # added products: a rise must reach the material size in the current year (no tiny-base
+        # percentages, e.g. a first solar farm), and a fall must start from a material size.
+        material = change is not None and (cur >= size and prev >= size / 4 if change > 0 else prev >= size)
+    else:
+        material = change is not None and max(cur, prev) >= size and prev >= size / 4
+    if change is not None and abs(change) >= CHANGE_MIN and material:
         found.append("change")
-    if rank_now and rank_prev:
+    ranked = bool(rank_now and rank_prev)
+    if key in NEW and ranked:
+        # added products: rank moves count only at material size (early solar/wind ranks churn on tiny values)
+        ranked = (cur or 0) >= size or (prev or 0) >= size
+    if ranked:
         if rank_now == 1 and rank_prev != 1:
             found.append("first")
         elif rank_now <= TOP < rank_prev:
@@ -150,6 +216,8 @@ def headline_for(key, name, year, kinds, cur, prev, rank_now, milestone, unit, d
     label = LABEL[key]
     pick = sum(map(ord, name + key)) % 3
     who = with_article(name)
+    if key in NEW:
+        return new_headline(key, name, year, kinds, cur, prev, milestone, unit, dec)
     if "first" in kinds:
         return f"{who} ranks first in the world for {label} in {year}"
     if "milestone" in kinds:
@@ -164,6 +232,37 @@ def headline_for(key, name, year, kinds, cur, prev, rank_now, milestone, unit, d
     if "top10-in" in kinds:
         return f"{who} enters the global top 10 for {label} in {year}"
     return f"{who} drops out of the global top 10 for {label} in {year}"
+
+
+def new_headline(key, name, year, kinds, cur, prev, milestone, unit, dec):
+    """Fact-led headlines for the added products, rotated per country, product and year."""
+    label, short, who, pos = LABEL[key], SHORT[key], with_article(name), possessive(name)
+    pick = sum(map(ord, name + key + str(year))) % 3
+    many = key in PLURAL
+
+    def v(word):  # 'rises' -> 'rise' for plural subjects such as crude exports
+        return ({"passes": "pass", "reaches": "reach"}.get(word, word[:-1]) if many else word)
+    if "first" in kinds:
+        return [f"{who} becomes the world's largest by {label} in {year}",
+                f"{who} moves to first place worldwide for {label} in {year}",
+                f"{pos} {short} {v('reaches')} {fmt(cur, dec)} {unit} in {year}, the most of any country"][pick]
+    if "milestone" in kinds:
+        return [f"{pos} {label} {v('passes')} {fmt(milestone, 0)} {unit} in {year}",
+                f"{pos} {short} {v('tops')} {fmt(milestone, 0)} {unit} for the first time in {year}",
+                f"{pos} {short} {v('reaches')} {fmt(cur, dec)} {unit} in {year}, first year at {fmt(milestone, 0)} or more"][pick]
+    if "change" in kinds:
+        pct = abs(cur / prev - 1) * 100
+        verb, way = (v("rises"), "up") if cur > prev else (v("falls"), "down")
+        return [f"{pos} {label} {verb} {pct:.1f}% to {fmt(cur, dec)} {unit} in {year}",
+                f"{pos} {short} {v('reaches')} {fmt(cur, dec)} {unit} in {year}, {way} {pct:.1f}%",
+                f"In {year}, {pos} {short} {verb} {pct:.1f}% from {fmt(prev, dec)} {unit}"][pick]
+    if "top10-in" in kinds:
+        return [f"{who} joins the 10 largest countries for {label} in {year}",
+                f"{who} enters the global top 10 for {short} in {year}",
+                f"{pos} {short} of {fmt(cur, dec)} {unit} {v('places')} it in the global top 10 in {year}"][pick]
+    return [f"{who} leaves the 10 largest countries for {label} in {year}",
+            f"{who} drops out of the global top 10 for {short} in {year}",
+            f"{pos} {short} of {fmt(cur, dec)} {unit} {v('falls')} outside the global top 10 in {year}"][pick]
 
 
 # ---------------------------------------------------------------- records
@@ -188,7 +287,8 @@ def build(data, table, start, end, src_meta):
                 sid = "S1"
                 series_id = f"INTL.{prefix}-{geo}-{ucode}.A"
                 facts = []
-                lead = f"EIA data show that {possessive(name)} {LABEL[key]} was {fmt(cur, dec)} {unit} in {year}"
+                lead = f"EIA data show that {possessive(name)} {LABEL[key]} {'were' if key in PLURAL else 'was'} " \
+                       f"{fmt(cur, dec)} {unit} in {year}"
                 if prev is not None:
                     change = yoy(cur, prev)
                     pct = f", {'up' if change >= 0 else 'down'} {abs(change) * 100:.1f}% from {fmt(prev, dec)} {unit} in {year - 1}" \
@@ -217,6 +317,11 @@ def build(data, table, start, end, src_meta):
                             parts.append(f"{ctx} plants generated {fmt(val, 1)} billion kilowatthours ({val / cur * 100:.1f}% of the total)")
                     if parts:
                         facts.append(fact("F4", f"In {year}, EIA data show " + " and ".join(parts) + ".", sid, "context"))
+                elif key in POWER_SHARE and data["electricity-generation"].get(geo, {}).get(year) and len(facts) < 4:
+                    total = data["electricity-generation"][geo][year]
+                    facts.append(fact("F4", f"EIA data show total electricity net generation in {with_article(name)} "
+                                            f"of {fmt(total, 1)} billion kilowatthours in {year}, so "
+                                            f"{LABEL[key]} made up {cur / total * 100:.1f}% of it.", sid, "context"))
                 elif prev is not None and series.get(year - 2) is not None and len(facts) < 4:
                     facts.append(fact("F4", f"EIA data show {possessive(name)} {LABEL[key]} at "
                                             f"{fmt(series[year - 2], dec)} {unit} in {year - 2}.", sid, "context"))
@@ -227,6 +332,9 @@ def build(data, table, start, end, src_meta):
                 headline = headline[0].upper() + headline[1:]
                 if len(headline) > 120:
                     headline = f"{possessive(name)} {LABEL[key]}: {year} shift in EIA data"
+                    if key in NEW:
+                        headline = f"{possessive(name)} {SHORT[key]}: {year} shift in EIA data"
+                        headline = headline[0].upper() + headline[1:]
                 src = source(sid, f"EIA International Energy Statistics ({series_id})", URL, "A",
                              "US government public domain", ATTRIBUTION, src_meta[0], src_meta[1],
                              series_id=series_id)
