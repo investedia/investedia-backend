@@ -60,7 +60,14 @@ def gem_operators():
 
 
 def names():
-    return {e["id"]: e["name"] for e in J(f"{BE}/data/company-intel/registry/entities.json")["entities"]}
+    out = {e["id"]: e["name"] for e in J(f"{BE}/data/company-intel/registry/entities.json")["entities"]}
+    g = "/home/user/ci/work/gleif-owner-names.json"  # GLEIF legal names (CC0) for owners outside the registry
+    if os.path.exists(g):
+        for lei, n in J(g).items(): out.setdefault("lei:" + lei, n)
+    w = "/home/user/ci/work/wikidata-owner-labels.json"
+    if os.path.exists(w):
+        for q, n in J(w).items(): out.setdefault("q:" + q, n)
+    return out
 
 
 def country_codes():
