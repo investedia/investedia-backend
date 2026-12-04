@@ -100,6 +100,10 @@ def infra_shares(p):
     shares = {}
     for key in ("sector1", "sector2", "sector3", "sector4"):
         s = p.get(key)
+        name = (s.get("Name") or "") if isinstance(s, dict) else ""
+        # policy/administration lines inside budget-support operations are not physical infrastructure
+        if name.startswith(("Public Administration", "Other ")):
+            continue
         if isinstance(s, dict) and major_of.get(s.get("Name")) in INFRA:
             code = major_of[s["Name"]]
             shares[code] = shares.get(code, 0) + (s.get("Percent") or 0)
@@ -122,7 +126,8 @@ def screen(p):
     if not amount:
         return False, "commitment missing or zero", None
     shares = infra_shares(p)
-    if shares and sum(shares.values()) >= 50 and amount >= INFRA_MIN:
+    budget_support = "development policy" in (p.get("lendinginstr") or "").lower()
+    if shares and not budget_support and sum(shares.values()) >= 50 and amount >= INFRA_MIN:
         return True, "infrastructure (>=50% of sector allocation) >= $100m", INFRA[max(shares, key=shares.get)]
     if amount >= OTHER_MIN:
         return True, "any sector >= $1bn", "major-financing"
