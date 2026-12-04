@@ -2,7 +2,7 @@
  "azure_queue_records_checked": 15000,
  "pending_keys_checked": 23852,
  "drops_by_reason": {
-  "archive": 57
+  "archive": 79
  },
  "drops": [
   {
@@ -30,16 +30,40 @@
    "reason": "archive n4577885329: Brazil's central bank raises benchmark interest rate to 10.75 pct"
   },
   {
+   "event_id": "sec-revenue-surge-1326801-2022-02-03",
+   "source": "sec",
+   "date": "2022-02-03",
+   "reason": "archive ndd3421f9cc: Meta Platforms\u2019 Shares Sink After Earnings Miss and Weak Forecast"
+  },
+  {
    "event_id": "bis-cbpol-PE-2022-02-11",
    "source": "bis-policy",
    "date": "2022-02-11",
    "reason": "archive nd6ebd5cafe: Peru: Central Bank raises reference interest rate to 3.50%"
   },
   {
+   "event_id": "sec-revenue-surge-1512673-2022-02-24",
+   "source": "sec",
+   "date": "2022-02-24",
+   "reason": "archive na90f8c89f1: Block Posts Impressive $1.96B in Bitcoin Sales for Q4 2021"
+  },
+  {
+   "event_id": "sec-revenue-surge-1323468-2022-02-28",
+   "source": "sec",
+   "date": "2022-02-28",
+   "reason": "archive ne476ab2a75: Summit Midstream Partners, LP Reports Fourth Quarter and Full Year 2021 Financial and Operating Results & Provides Full Year 2022 Guidance"
+  },
+  {
    "event_id": "bis-cbpol-CA-2022-03-03",
    "source": "bis-policy",
    "date": "2022-03-03",
    "reason": "archive n670cdf8690: Macklem says Bank of Canada needed to raise rates to moor inflation expectations"
+  },
+  {
+   "event_id": "bis-cbpol-US-2022-03-17",
+   "source": "bis-policy",
+   "date": "2022-03-17",
+   "reason": "archive n2c5e5095c4: Federal Reserve hikes interest rate to fight inflation, more to come"
   },
   {
    "event_id": "bis-cbpol-NO-2022-03-25",
@@ -88,6 +112,12 @@
    "source": "bis-policy",
    "date": "2022-06-16",
    "reason": "archive n6890580815: Bigger rates rise off the table as Bank of England ponders change"
+  },
+  {
+   "event_id": "bis-cbpol-US-2022-06-16",
+   "source": "bis-policy",
+   "date": "2022-06-16",
+   "reason": "archive n5de4ab1a3f: News brief: Jan. 6 panel hearing, Fighting in eastern Ukraine, Fed rate hike"
   },
   {
    "event_id": "bis-cbpol-MY-2022-07-06",
@@ -162,6 +192,12 @@
    "reason": "archive n403e5c367e: Indonesia hikes rates for second straight month to stem inflation - AFR | Online Free Press release news distribution - TopWireNews.com"
   },
   {
+   "event_id": "bis-cbpol-US-2022-09-22",
+   "source": "bis-policy",
+   "date": "2022-09-22",
+   "reason": "archive nac3dfedb1f: Explainer: As US Fed flags more aggressive interest rate hikes, could Singapore mortgage rates hit 20-year highs?"
+  },
+  {
    "event_id": "bis-cbpol-NO-2022-09-23",
    "source": "bis-policy",
    "date": "2022-09-23",
@@ -178,6 +214,12 @@
    "source": "bis-policy",
    "date": "2022-10-12",
    "reason": "archive nd8a6b33351: South Korea delivers another big hike as Fed rates sink local currency"
+  },
+  {
+   "event_id": "bis-cbpol-US-2022-11-03",
+   "source": "bis-policy",
+   "date": "2022-11-03",
+   "reason": "archive nab564cac74: Fed Rate Hike: Fed set to deliver another big rate hike, debate December downshift | Business"
   },
   {
    "event_id": "bis-cbpol-IL-2022-11-24",
@@ -204,10 +246,28 @@
    "reason": "archive n91454f8f29: Why did the Bank of Morocco raise the key interest rate again for the second time in a few weeks?"
   },
   {
+   "event_id": "bis-cbpol-US-2023-02-02",
+   "source": "bis-policy",
+   "date": "2023-02-02",
+   "reason": "archive nc1b5442422: 10-Year Treasury Yield Declines as Fed Hikes Rates"
+  },
+  {
+   "event_id": "sec-earnings-loss-1018724-2023-02-03",
+   "source": "sec",
+   "date": "2023-02-03",
+   "reason": "archive n66d50b02be: STOCK MARKET NEWS: Apple, Amazon, Starbucks report earnings after Meta powers big day on Wall Street"
+  },
+  {
    "event_id": "bis-cbpol-IN-2023-02-08",
    "source": "bis-policy",
    "date": "2023-02-08",
    "reason": "archive n212965693b: RBI MPC Meet Expectations: Will home loan borrowers get a break from rising interest rates in this RBI February MPC meet?"
+  },
+  {
+   "event_id": "sec-revenue-slump-1570585-2023-02-22",
+   "source": "sec",
+   "date": "2023-02-22",
+   "reason": "archive neecd5370d2: Gengxing achieves record profit in 2022, advancing this year with 5G + AIoT - Liberty Finance"
   },
   {
    "event_id": "bis-cbpol-NZ-2023-02-23",
@@ -232,6 +292,12 @@
    "source": "bis-policy",
    "date": "2023-06-07",
    "reason": "archive n0dae4782cf: Australian Treasurer Chalmers: Rising interest rates clearly affect economic growth"
+  },
+  {
+   "event_id": "sec-ipo-1639438-2023-06-16",
+   "source": "sec",
+   "date": "2023-06-16",
+   "reason": "archive nbc8158a7a4: Cava restaurant chain soars in stock market debut, hits $4.9B valuation"
   },
   {
    "event_id": "bis-cbpol-CN-2023-06-20",
@@ -264,16 +330,70 @@
    "reason": "archive nb1a12920f7: Indonesia cbank unexpectedly raises rates amid weaker rupiah"
   },
   {
+   "event_id": "sec-bankruptcy-1813756-2023-11-07",
+   "source": "sec",
+   "date": "2023-11-07",
+   "reason": "archive n44661ff6fe: WeWork files for bankruptcy in the US"
+  },
+  {
    "event_id": "bis-cbpol-AU-2023-11-08",
    "source": "bis-policy",
    "date": "2023-11-08",
    "reason": "archive n5f0f936a2b: Australian property market may soon cool as rate hikes shrink borrowing capacity"
   },
   {
+   "event_id": "sec-earnings-turnaround-1018724-2024-02-02",
+   "source": "sec",
+   "date": "2024-02-02",
+   "reason": "archive n517f5b7bcb: Amazon and Meta surge after results, while Apple drops"
+  },
+  {
+   "event_id": "sec-revenue-surge-275880-2024-02-14",
+   "source": "sec",
+   "date": "2024-02-14",
+   "reason": "archive n4498f91fcb: Parsons Reports Record Results Since IPO for the Fourth Quarter and Fiscal Year 2023"
+  },
+  {
+   "event_id": "sec-earnings-turnaround-1679788-2024-02-15",
+   "source": "sec",
+   "date": "2024-02-15",
+   "reason": "archive n257f496060: Coinbase Stock Rises After Posting Its First Profit Since Q4 2021"
+  },
+  {
+   "event_id": "sec-revenue-surge-1045810-2024-02-21",
+   "source": "sec",
+   "date": "2024-02-21",
+   "reason": "archive n4232ff10e6: Anxiety Ahead Of Fed Minutes, Nvidia Earnings May Weigh On Wall Street"
+  },
+  {
+   "event_id": "sec-revenue-slump-1324404-2024-02-22",
+   "source": "sec",
+   "date": "2024-02-22",
+   "reason": "archive n5f47874b4d: Sembcorp Industries\u2019 net profit up 11% to $942m in FY2023"
+  },
+  {
+   "event_id": "sec-earnings-loss-1682852-2024-02-23",
+   "source": "sec",
+   "date": "2024-02-23",
+   "reason": "archive neb36bf1ebf: Moderna (MRNA) Q4 2023 Earnings Call Transcript"
+  },
+  {
+   "event_id": "sec-revenue-slump-96943-2024-02-23",
+   "source": "sec",
+   "date": "2024-02-23",
+   "reason": "archive n234bef0f80: Teleflex Reports Fourth Quarter and Full Year 2023 Financial Results"
+  },
+  {
    "event_id": "bis-cbpol-CH-2024-03-22",
    "source": "bis-policy",
    "date": "2024-03-22",
    "reason": "archive nde554e1d09: Swiss central bank makes surprise cut to key interest rate as others hold steady"
+  },
+  {
+   "event_id": "sec-acquisition-1941365-2024-07-11",
+   "source": "sec",
+   "date": "2024-07-11",
+   "reason": "archive n0cd8479b75: MasterBrand Completes Acquisition of Supreme Cabinetry Brands"
   },
   {
    "event_id": "bis-cbpol-CN-2024-07-22",
@@ -300,6 +420,12 @@
    "reason": "archive n0505efc323: Reserve Bank of New Zealand Pivots to Rate Cuts"
   },
   {
+   "event_id": "bis-cbpol-US-2024-09-19",
+   "source": "bis-policy",
+   "date": "2024-09-19",
+   "reason": "archive n004d5e1dee: Energy\u2019s Biggest Gainers After Fed Rate Cut"
+  },
+  {
    "event_id": "bis-cbpol-CN-2024-10-21",
    "source": "bis-policy",
    "date": "2024-10-21",
@@ -312,16 +438,16 @@
    "reason": "archive n7ef09101af: Okanagan real estate takes step towards balance after Bank of Canada\u2019s interest rate cut - Okanagan | Globalnews.ca"
   },
   {
-   "event_id": "bis-cbpol-RU-2024-10-28",
-   "source": "bis-policy",
-   "date": "2024-10-28",
-   "reason": "archive nda715e1e52: Russian Central Bank Hikes Benchmark Rate to 21%"
-  },
-  {
    "event_id": "bis-cbpol-GB-2024-11-07",
    "source": "bis-policy",
    "date": "2024-11-07",
    "reason": "archive n1ba2419178: GBP/USD Weekly Forecast: BoE Rate Cut Weighs on Pound"
+  },
+  {
+   "event_id": "bis-cbpol-US-2024-11-08",
+   "source": "bis-policy",
+   "date": "2024-11-08",
+   "reason": "archive nd819182616: Ammonnews : Economic Implications of the Federal Reserve\u2019s Interest Rate Cut on the Jordanian Economy"
   },
   {
    "event_id": "bis-cbpol-ZA-2024-11-22",
@@ -346,6 +472,12 @@
    "source": "bis-policy",
    "date": "2024-12-12",
    "reason": "archive n2ee19752f6: Banks lower prime rates following Bank of Canada move"
+  },
+  {
+   "event_id": "bis-cbpol-US-2024-12-19",
+   "source": "bis-policy",
+   "date": "2024-12-19",
+   "reason": "archive ndbab69f13b: U.S. stocks face major drop as Fed signals fewer rate cuts"
   }
  ]
 }
