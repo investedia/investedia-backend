@@ -95,6 +95,43 @@ def facility_index():
     return {(norm(r.get("n")), r.get("cc")): r.get("k") for r in rows if isinstance(r, dict)}, norm
 
 
+LICENCES = {
+    "bis-policy": "BIS terms of permitted use of statistics: commercial use allowed with BIS cited, no extra charge; "
+                  "original publisher (central bank) named per record. Clear.",
+    "wb-projects": "World Bank Projects API, CC BY 4.0 (per P3). Clear.",
+    "sec-edgar": "SEC EDGAR, US public domain (per P2).",
+    "fedreg": "Federal Register, US public domain (per P4).",
+}
+
+
+def markdown(r):
+    t = lambda d: " | ".join(f"{k}: {v}" for k, v in d.items())
+    out = ["# Backfill16 P1 report (2016-2018)", "",
+           f"Screened {r['screened']} candidates, kept {r['kept']}, dropped {r['dropped']}.", "",
+           f"- Screened by source: {t(r['screened_by_source'])}",
+           f"- Kept by source: {t(r['kept_by_source'])}",
+           f"- Dropped by reason: {t(r['dropped_by_reason']) or 'none'}",
+           f"- Kept by year (archive before -> added): " +
+           " | ".join(f"{y}: {r['before']['archive_by_year'][y]} -> +{r['kept_by_year'].get(y, 0)}"
+                      for y in r['before']['archive_by_year']),
+           f"- Kept by region: {t(r['kept_by_region'])}",
+           f"- Kept by topic: {t(r['kept_by_topic'])}",
+           f"- Kept in audit thin months: {r['kept_in_thin_months']}; for thin countries: {r['kept_for_thin_countries']}",
+           f"- Links: {t(r['links'])}",
+           f"- licence_hold: {r['licence_hold']}; confidence review: {r['review_confidence']}",
+           f"- Countries covered: {len(r['kept_by_country'])}", "",
+           "## Sources and licences", *[f"- {k}: {LICENCES.get(k, 'see source owner')}" for k in r['screened_by_source']],
+           "", "## Kept by month", t(r['kept_by_month']), "",
+           "## Azure-ready queue", *[f"- {p['packet']}: {p['records']} events" for p in r['packets']], "",
+           "## Remaining gaps",
+           "- BIS covers only 49 areas (no daily policy series for most of Africa, Central Asia and small economies);",
+           "  euro-area members are carried by the ECB series; Argentina and Croatia excluded (market rates).",
+           "- No company or facility links: BIS and WB records are not corporate; WB project names do not match",
+           "  facility names exactly. Corporate thin topics (IPO, M&A, bankruptcy) depend on P2 SEC EDGAR.",
+           "- Frontend Historical Explorer has no policy-rate key; indicator links use v3 asset `policy-rate:<area>`.", ""]
+    return "\n".join(out)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--archive", required=True)
@@ -233,6 +270,7 @@ def main():
     (OUT / "dedup-report.json").write_text(json.dumps({"drops": drops}, indent=1) + "\n")
     (OUT / "report.json").write_text(json.dumps(report, indent=1) + "\n")
     write_jsonl(OUT / "kept-2016-2018.jsonl.gz", kept)
+    (OUT / "report.md").write_text(markdown(report))
     print(json.dumps({k: v for k, v in report.items() if k not in ("before", "kept_by_country", "kept_by_month")},
                      indent=1))
 

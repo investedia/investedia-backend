@@ -1,0 +1,53 @@
+{
+ "packet": "v3-batch-0305.jsonl.gz",
+ "packet_sha256": "3ad5354a0ba867478b0c2b59b583288bfeca23b1b7ba1ada6776b1b54d0364f9",
+ "records": 14,
+ "prompt_version": "historical-v3.3",
+ "event_ids": [
+  "bis-cbpol-MX-2018-12-20",
+  "fedreg-2018-27533",
+  "bis-cbpol-TR-2018-06-01",
+  "bis-cbpol-TR-2018-09-14",
+  "fedreg-2017-14225",
+  "fedreg-2017-18284",
+  "fedreg-2017-21951",
+  "fedreg-2017-21808",
+  "fedreg-2017-25324",
+  "fedreg-2017-27971",
+  "fedreg-2018-19244",
+  "fedreg-2018-20184",
+  "fedreg-2018-22021",
+  "fedreg-2018-24579"
+ ],
+ "themes": {
+  "monetary-policy": 3,
+  "geopolitics": 1,
+  "markets": 10
+ },
+ "regions": {
+  "latam": 1,
+  "asia": 1,
+  "eu": 2,
+  "na": 10
+ },
+ "years": {
+  "2017": 6,
+  "2018": 8
+ },
+ "countries": 4,
+ "all_eligible_after_dedupe": true,
+ "review": "Backfill16 P1 (2016-2018): eligible after backfill16 dedupe; thin months and countries first; deterministic placeholders only (render_deterministic), awaiting Azure Nano.",
+ "estimate": {
+  "records": 14,
+  "expected_input_tokens": 9052,
+  "expected_output_tokens": 5880,
+  "gpt-4.1-nano": {
+   "expected_usd": 0.003257,
+   "ceiling_microusd": 8663
+  },
+  "gpt-4.1-mini": {
+   "expected_usd": 0.013029,
+   "ceiling_microusd": 34651
+  }
+ }
+}
