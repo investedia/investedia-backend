@@ -1,0 +1,207 @@
+{
+ "azure_queue_records_checked": 15000,
+ "pending_keys_checked": 23852,
+ "drops_by_reason": {
+  "archive": 33
+ },
+ "drops": [
+  {
+   "event_id": "sec-revenue-surge-1018724-2019-02-01",
+   "source": "sec",
+   "date": "2019-02-01",
+   "reason": "archive n4239565f09: Amazon profit jumps on strong holiday quarter"
+  },
+  {
+   "event_id": "sec-earnings-turnaround-1467858-2019-02-06",
+   "source": "sec",
+   "date": "2019-02-06",
+   "reason": "archive n2e4f1d1aa8: General Motors: $2 Billion Profit on Strong Truck Sales"
+  },
+  {
+   "event_id": "sec-revenue-surge-1692819-2019-02-28",
+   "source": "sec",
+   "date": "2019-02-28",
+   "reason": "archive n226677e6b2: Vistra Energy Reports 2018 Results Above Consensus; Reaffirms 2019 Guidance"
+  },
+  {
+   "event_id": "bis-cbpol-AU-2019-07-03",
+   "source": "bis-policy",
+   "date": "2019-07-03",
+   "reason": "archive ndd874a6950: Australia cuts key interest rate again"
+  },
+  {
+   "event_id": "bis-cbpol-ID-2019-07-18",
+   "source": "bis-policy",
+   "date": "2019-07-18",
+   "reason": "archive n1b096e4e5c: Indonesia looks ready to pull rate-cut trigger"
+  },
+  {
+   "event_id": "bis-cbpol-US-2019-08-01",
+   "source": "bis-policy",
+   "date": "2019-08-01",
+   "reason": "archive nea790d9e9f: Gold prices slip to two-week low as US Fed dashes hopes of more rate cuts"
+  },
+  {
+   "event_id": "bis-cbpol-US-2019-09-19",
+   "source": "bis-policy",
+   "date": "2019-09-19",
+   "reason": "archive ne8ba2e487d: Trump blasts Fed over interest-rate cut"
+  },
+  {
+   "event_id": "bis-cbpol-AU-2019-10-02",
+   "source": "bis-policy",
+   "date": "2019-10-02",
+   "reason": "archive nd6567f7523: Australian Dollar Under Pressure As RBA Cuts Rates To A Record Low 0.75%"
+  },
+  {
+   "event_id": "bis-cbpol-IN-2019-10-05",
+   "source": "bis-policy",
+   "date": "2019-10-05",
+   "reason": "archive n8b8fbff0b1: RBI repo rate cut: Four successive rate cuts did not help old borrowers: RBI"
+  },
+  {
+   "event_id": "bis-cbpol-US-2019-10-31",
+   "source": "bis-policy",
+   "date": "2019-10-31",
+   "reason": "archive nac2549e0f8: Trump Blasts Fed On Interest Rates As Inflation Remains Anemic"
+  },
+  {
+   "event_id": "bis-cbpol-ZA-2020-01-17",
+   "source": "bis-policy",
+   "date": "2020-01-17",
+   "reason": "archive nea432190af: UPDATE 2-South African central bank surprises with rate cut | Business"
+  },
+  {
+   "event_id": "sec-earnings-loss-1494319-2020-02-25",
+   "source": "sec",
+   "date": "2020-02-25",
+   "reason": "archive n5855b14b1c: Univar Solutions Reports Solid 2019 Fourth Quarter and Full Year Financial Results; Issues Guidance for 2020"
+  },
+  {
+   "event_id": "bis-cbpol-AU-2020-03-04",
+   "source": "bis-policy",
+   "date": "2020-03-04",
+   "reason": "archive n15df43eb02: Australia cuts rate to record low 0.5% to fight virus impact"
+  },
+  {
+   "event_id": "bis-cbpol-CA-2020-03-04",
+   "source": "bis-policy",
+   "date": "2020-03-04",
+   "reason": "archive n419de9d084: RBC first to cut Canada prime rate to 3.45%"
+  },
+  {
+   "event_id": "bis-cbpol-US-2020-03-04",
+   "source": "bis-policy",
+   "date": "2020-03-04",
+   "reason": "archive n0e3978f869: Stocks slide after Fed rate cut fails to stem market's dread as coronavirus spreads"
+  },
+  {
+   "event_id": "bis-cbpol-US-2020-03-16",
+   "source": "bis-policy",
+   "date": "2020-03-16",
+   "reason": "archive n9bed96357f: Bitcoin Price Rose to $5,900 after Fed Zero-Rate Cut but Then Fell Below $5,000"
+  },
+  {
+   "event_id": "sec-earnings-loss-1158041-2020-03-23",
+   "source": "sec",
+   "date": "2020-03-23",
+   "reason": "archive ne2986cb17d: Turquoise Hill announces financial results and review of operations for 2019"
+  },
+  {
+   "event_id": "bis-cbpol-IN-2020-05-22",
+   "source": "bis-policy",
+   "date": "2020-05-22",
+   "reason": "archive nbdc442b850: Tell government to take fiscal measures: Chidambaram to RBI governor after fresh cut in repo rate - Times of India"
+  },
+  {
+   "event_id": "bis-cbpol-ID-2020-07-16",
+   "source": "bis-policy",
+   "date": "2020-07-16",
+   "reason": "archive n1436e717cc: Bank Indonesia cuts rate for fourth time to four-year low to bolster growth - Business"
+  },
+  {
+   "event_id": "sec-earnings-loss-1564708-2020-08-11",
+   "source": "sec",
+   "date": "2020-08-11",
+   "reason": "archive n4b696b7941: Due to the decline in oil demand caused by coronavirus, Saudi Aramco's profit fell by 73% - Business News"
+  },
+  {
+   "event_id": "bis-cbpol-ID-2020-11-19",
+   "source": "bis-policy",
+   "date": "2020-11-19",
+   "reason": "archive na3108d748d: Bank Indonesia cuts benchmark rate to record low"
+  },
+  {
+   "event_id": "sec-ipo-1792789-2020-12-09",
+   "source": "sec",
+   "date": "2020-12-09",
+   "reason": "archive n26f22f697c: GIC-backed DoorDash doubles valuation to raise US$3.4b in US listing: source"
+  },
+  {
+   "event_id": "sec-ipo-1559720-2020-12-11",
+   "source": "sec",
+   "date": "2020-12-11",
+   "reason": "archive n4dc1488a56: Airbnb stock jumps 143% on debut; should you invest? - BusinessToday"
+  },
+  {
+   "event_id": "sec-revenue-surge-872589-2021-02-08",
+   "source": "sec",
+   "date": "2021-02-08",
+   "reason": "archive n36659a20f4: Regeneron Pharmaceuticals\u2019 profit comes in better than expected in Q4."
+  },
+  {
+   "event_id": "sec-revenue-slump-1037676-2021-02-12",
+   "source": "sec",
+   "date": "2021-02-12",
+   "reason": "archive n2d633dee0f: Arch Resources Reports Fourth Quarter 2020 Results"
+  },
+  {
+   "event_id": "sec-ipo-1834584-2021-03-11",
+   "source": "sec",
+   "date": "2021-03-11",
+   "reason": "archive n1b6ba54419: Coupang stock spikes 81% in NYSE debut"
+  },
+  {
+   "event_id": "bis-cbpol-BR-2021-03-18",
+   "source": "bis-policy",
+   "date": "2021-03-18",
+   "reason": "archive n29ea23109e: Brazil kicks off interest rate hikes more aggressively than expected"
+  },
+  {
+   "event_id": "fedreg-2021-14893",
+   "source": "fedreg",
+   "date": "2021-07-13",
+   "reason": "archive n26427f3999: France hails"
+  },
+  {
+   "event_id": "bis-cbpol-CL-2021-07-15",
+   "source": "bis-policy",
+   "date": "2021-07-15",
+   "reason": "archive n6c90a4f3c7: The Central Bank of Chile follows Brazil and Mexico and raises interest rates to 0.75%"
+  },
+  {
+   "event_id": "bis-cbpol-NO-2021-09-24",
+   "source": "bis-policy",
+   "date": "2021-09-24",
+   "reason": "archive n7f9867998b: Norway ups key policy rate, cites normalized economy"
+  },
+  {
+   "event_id": "bis-cbpol-NZ-2021-10-07",
+   "source": "bis-policy",
+   "date": "2021-10-07",
+   "reason": "archive n1b176004fa: Inflation Coming... New Zealand Central Bank Raises Interest Rates"
+  },
+  {
+   "event_id": "bis-cbpol-NZ-2021-11-25",
+   "source": "bis-policy",
+   "date": "2021-11-25",
+   "reason": "archive nbc6629e47d: Rising inflation risks: New Zealand raises interest rates for the second time"
+  },
+  {
+   "event_id": "bis-cbpol-GB-2021-12-16",
+   "source": "bis-policy",
+   "date": "2021-12-16",
+   "reason": "archive n4a5450d646: UK raises rates as Fed signals three hikes"
+  }
+ ]
+}

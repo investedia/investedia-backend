@@ -1,0 +1,403 @@
+{
+ "agent": "P2",
+ "period": "2019-01-01..2021-12-31",
+ "packet_range": "v3-batch-0400..0499",
+ "sec_adapter": {
+  "file": "tools/backfill16_sec.py",
+  "years": "2016-2026",
+  "universe_ciks": 2759,
+  "stats": {
+   "drop:1.01-no-amount-500m": 48,
+   "drop:1.01-not-merger-or-purchase": 1571,
+   "drop:2.01-generic-party": 95,
+   "drop:2.01-no-extractable-party": 2925,
+   "drop:424B4-not-ipo": 11,
+   "drop:annual-below-threshold": 16873,
+   "drop:annual-not-annual-report": 54,
+   "drop:bankruptcy-below-250m-revenue": 740,
+   "drop:doc-unavailable": 1,
+   "drop:no-country": 289,
+   "kept:acquisition": 613,
+   "kept:bankruptcy": 467,
+   "kept:deal-agreement": 32,
+   "kept:divestiture": 309,
+   "kept:earnings-loss": 561,
+   "kept:earnings-turnaround": 429,
+   "kept:ipo": 309,
+   "kept:revenue-slump": 655,
+   "kept:revenue-surge": 2037,
+   "screened:1.01": 1652,
+   "screened:1.03": 299,
+   "screened:1.03-efts": 910,
+   "screened:2.01": 3950,
+   "screened:424B4": 355,
+   "screened:annual": 152628
+  },
+  "thresholds": {
+   "annual": "revenue >= $1bn either year or Investedia profile; revenue change >= 25% (unrounded) or net income sign change with |NI| >= $50m both years; >=+100% or <=-60% -> review",
+   "bankruptcy": "8-K Item 1.03; universe or prior revenue >= $250m",
+   "acquisition": "8-K Item 2.01 with named target in text",
+   "agreement": "8-K Item 1.01 merger/purchase agreement, amount >= $500m, profile companies only (all review)",
+   "ipo": "424B4 before first 10-K/10-Q/20-F; gross >= $50m when price and shares extractable, else review"
+  },
+  "user_agent_note": "data.sec.gov and efts accept the default USER_AGENT; www.sec.gov (ticker file, filing documents) refused it, so the fallback agent is used there only."
+ },
+ "screened_by_source": {
+  "bis-policy": 324,
+  "fedreg": 308,
+  "sec": 1628,
+  "wb-projects": 119
+ },
+ "kept": 2345,
+ "dropped": 34,
+ "dropped_by_reason": {
+  "archive": 34
+ },
+ "dedup_checked": {
+  "azure_queue_records": 15000,
+  "pending_keys": 23852,
+  "archive": "library-index all-*.json 2019-2021",
+  "corporate_intelligence": "companies.json story (only Alphabet, no 2019-2021 items), companies-wd (no dated events), connections-history (2026 only): no overlaps"
+ },
+ "by_source": {
+  "bis-policy": 303,
+  "fedreg": 307,
+  "sec": 1617,
+  "wb-projects": 118
+ },
+ "by_year": {
+  "2019": 694,
+  "2020": 777,
+  "2021": 874
+ },
+ "by_month": {
+  "2019-01": 27,
+  "2019-02": 171,
+  "2019-03": 111,
+  "2019-04": 27,
+  "2019-05": 56,
+  "2019-06": 46,
+  "2019-07": 37,
+  "2019-08": 43,
+  "2019-09": 47,
+  "2019-10": 40,
+  "2019-11": 46,
+  "2019-12": 43,
+  "2020-01": 38,
+  "2020-02": 157,
+  "2020-03": 138,
+  "2020-04": 66,
+  "2020-05": 68,
+  "2020-06": 78,
+  "2020-07": 39,
+  "2020-08": 36,
+  "2020-09": 41,
+  "2020-10": 33,
+  "2020-11": 41,
+  "2020-12": 42,
+  "2021-01": 48,
+  "2021-02": 272,
+  "2021-03": 172,
+  "2021-04": 55,
+  "2021-05": 31,
+  "2021-06": 54,
+  "2021-07": 25,
+  "2021-08": 41,
+  "2021-09": 34,
+  "2021-10": 32,
+  "2021-11": 58,
+  "2021-12": 52
+ },
+ "by_region": {
+  "af": 68,
+  "asia": 290,
+  "eu": 205,
+  "latam": 106,
+  "me": 34,
+  "na": 1636,
+  "oc": 6
+ },
+ "by_country": {
+  "Angola": 2,
+  "Argentina": 7,
+  "Armenia": 1,
+  "Australia": 3,
+  "Austria": 5,
+  "Bahrain": 3,
+  "Bangladesh": 7,
+  "Belarus": 2,
+  "Belgium": 2,
+  "Benin": 3,
+  "Bermuda": 20,
+  "Bosnia and Herzegovina": 1,
+  "Brazil": 21,
+  "Burundi": 1,
+  "Cambodia": 1,
+  "Cameroon": 1,
+  "Canada": 30,
+  "Cayman Islands": 3,
+  "Chile": 10,
+  "China": 94,
+  "Colombia": 13,
+  "Cote d'Ivoire": 2,
+  "Cuba": 4,
+  "Cyprus": 1,
+  "Czech Republic": 11,
+  "Denmark": 4,
+  "Dominican Republic": 1,
+  "Egypt": 2,
+  "Ethiopia": 4,
+  "France": 6,
+  "Germany": 4,
+  "Ghana": 1,
+  "Greece": 1,
+  "Hong Kong": 72,
+  "Hungary": 9,
+  "Iceland": 14,
+  "India": 39,
+  "Indonesia": 12,
+  "Iran": 6,
+  "Iraq": 1,
+  "Ireland": 7,
+  "Israel": 4,
+  "Italy": 4,
+  "Japan": 1,
+  "Jordan": 1,
+  "Kazakhstan": 1,
+  "Kenya": 5,
+  "Kuwait": 3,
+  "Luxembourg": 5,
+  "Macao": 1,
+  "Madagascar": 3,
+  "Malawi": 2,
+  "Malaysia": 7,
+  "Mali": 3,
+  "Mexico": 30,
+  "Moldova": 1,
+  "Mongolia": 1,
+  "Morocco": 5,
+  "Mozambique": 1,
+  "Myanmar": 4,
+  "Nepal": 2,
+  "New Zealand": 3,
+  "Nicaragua": 2,
+  "Niger": 2,
+  "Nigeria": 4,
+  "North Korea": 3,
+  "North Macedonia": 5,
+  "Norway": 9,
+  "Oman": 1,
+  "Pakistan": 6,
+  "Panama": 1,
+  "Peru": 9,
+  "Philippines": 8,
+  "Poland": 7,
+  "Romania": 6,
+  "Russia": 18,
+  "Rwanda": 4,
+  "Saudi Arabia": 5,
+  "Senegal": 2,
+  "Serbia": 8,
+  "Singapore": 8,
+  "Somalia": 2,
+  "South Africa": 9,
+  "South Korea": 9,
+  "Spain": 4,
+  "Sri Lanka": 1,
+  "Sudan": 2,
+  "Sweden": 2,
+  "Switzerland": 3,
+  "Syria": 3,
+  "Taiwan": 2,
+  "Tajikistan": 2,
+  "Tanzania": 3,
+  "Thailand": 10,
+  "Togo": 1,
+  "Tunisia": 1,
+  "Türkiye": 33,
+  "Uganda": 2,
+  "Ukraine": 2,
+  "United Kingdom": 20,
+  "United States": 1586,
+  "Uruguay": 2,
+  "Uzbekistan": 2,
+  "Venezuela": 3,
+  "Vietnam": 8,
+  "Yemen": 1,
+  "Zimbabwe": 1,
+  "euro area": 5
+ },
+ "by_topic": {
+  "acquisition": 200,
+  "bankruptcy": 181,
+  "deal-agreement": 10,
+  "divestiture": 79,
+  "earnings-loss": 196,
+  "earnings-turnaround": 127,
+  "export-controls": 10,
+  "ipo": 148,
+  "major-financial-rule": 53,
+  "policy-rate-change": 303,
+  "revenue-slump": 255,
+  "revenue-surge": 421,
+  "sanctions-executive-action": 15,
+  "sanctions-regulation": 28,
+  "trade-adcvd-order": 86,
+  "trade-adcvd-revocation": 18,
+  "trade-presidential-action": 25,
+  "trade-section232-investigation": 7,
+  "trade-ustr-action": 65,
+  "wb-approval-digital": 8,
+  "wb-approval-energy": 41,
+  "wb-approval-major-financing": 5,
+  "wb-approval-transport": 24,
+  "wb-approval-water": 40
+ },
+ "archive_before_by_year": {
+  "2019": 6644,
+  "2020": 6665,
+  "2021": 6326
+ },
+ "links": {
+  "globe": 2345,
+  "company": 747,
+  "indicator": 303
+ },
+ "review_confidence": 516,
+ "sources": [
+  {
+   "source": "sec",
+   "publisher": "US Securities and Exchange Commission (EDGAR)",
+   "licence": "US government work, public domain",
+   "hold": null
+  },
+  {
+   "source": "bis-policy",
+   "owner": "P1",
+   "publisher": "Bank for International Settlements",
+   "licence": "per P1 adapter",
+   "hold": null
+  },
+  {
+   "source": "wb-projects",
+   "owner": "P3",
+   "publisher": "World Bank",
+   "licence": "CC BY 4.0 per P3 adapter",
+   "hold": null
+  },
+  {
+   "source": "fedreg",
+   "owner": "P4",
+   "publisher": "US Federal Register (NARA/GPO)",
+   "licence": "US government work, public domain",
+   "hold": null
+  }
+ ],
+ "licence_holds": 0,
+ "remaining_gaps": [
+  "SEC events are 94% North America; foreign private issuers limited to USD-reporting 20-F/40-F filers (IFRS frames in local currency not used)",
+  "Oceania (6) and Middle East (34) still thin",
+  "8-K Item 2.01 without an extractable named target (2,925 across 2016-2026) not kept",
+  "8-K Item 1.01 limited to profile companies; deal-agreement records may name an affiliate as counterparty (all review)",
+  "No facility links found for 2019-2021 records"
+ ],
+ "azure_ready_queue": [
+  {
+   "packet": "v3-batch-0400",
+   "events": 100
+  },
+  {
+   "packet": "v3-batch-0401",
+   "events": 100
+  },
+  {
+   "packet": "v3-batch-0402",
+   "events": 100
+  },
+  {
+   "packet": "v3-batch-0403",
+   "events": 100
+  },
+  {
+   "packet": "v3-batch-0404",
+   "events": 100
+  },
+  {
+   "packet": "v3-batch-0405",
+   "events": 100
+  },
+  {
+   "packet": "v3-batch-0406",
+   "events": 100
+  },
+  {
+   "packet": "v3-batch-0407",
+   "events": 100
+  },
+  {
+   "packet": "v3-batch-0408",
+   "events": 100
+  },
+  {
+   "packet": "v3-batch-0409",
+   "events": 100
+  },
+  {
+   "packet": "v3-batch-0410",
+   "events": 100
+  },
+  {
+   "packet": "v3-batch-0411",
+   "events": 100
+  },
+  {
+   "packet": "v3-batch-0412",
+   "events": 100
+  },
+  {
+   "packet": "v3-batch-0413",
+   "events": 100
+  },
+  {
+   "packet": "v3-batch-0414",
+   "events": 100
+  },
+  {
+   "packet": "v3-batch-0415",
+   "events": 100
+  },
+  {
+   "packet": "v3-batch-0416",
+   "events": 100
+  },
+  {
+   "packet": "v3-batch-0417",
+   "events": 100
+  },
+  {
+   "packet": "v3-batch-0418",
+   "events": 100
+  },
+  {
+   "packet": "v3-batch-0419",
+   "events": 100
+  },
+  {
+   "packet": "v3-batch-0420",
+   "events": 100
+  },
+  {
+   "packet": "v3-batch-0421",
+   "events": 100
+  },
+  {
+   "packet": "v3-batch-0422",
+   "events": 100
+  },
+  {
+   "packet": "v3-batch-0423",
+   "events": 45
+  }
+ ],
+ "azure_ready_events": 2345
+}

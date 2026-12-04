@@ -1,0 +1,314 @@
+{
+ "period": "2019-01-01..2021-12-31",
+ "screened_by_source": {
+  "bis-policy": 324,
+  "fedreg": 308,
+  "sec": 1628,
+  "wb-projects": 89
+ },
+ "kept": 2316,
+ "dropped": 33,
+ "dropped_by_reason": {
+  "archive": 33
+ },
+ "by_source": {
+  "bis-policy": 303,
+  "fedreg": 307,
+  "sec": 1617,
+  "wb-projects": 89
+ },
+ "by_year": {
+  "2019": 686,
+  "2020": 762,
+  "2021": 868
+ },
+ "by_month": {
+  "2019-01": 27,
+  "2019-02": 171,
+  "2019-03": 111,
+  "2019-04": 26,
+  "2019-05": 56,
+  "2019-06": 45,
+  "2019-07": 37,
+  "2019-08": 42,
+  "2019-09": 47,
+  "2019-10": 40,
+  "2019-11": 45,
+  "2019-12": 39,
+  "2020-01": 38,
+  "2020-02": 155,
+  "2020-03": 137,
+  "2020-04": 66,
+  "2020-05": 67,
+  "2020-06": 71,
+  "2020-07": 39,
+  "2020-08": 35,
+  "2020-09": 40,
+  "2020-10": 33,
+  "2020-11": 41,
+  "2020-12": 40,
+  "2021-01": 48,
+  "2021-02": 271,
+  "2021-03": 172,
+  "2021-04": 55,
+  "2021-05": 31,
+  "2021-06": 53,
+  "2021-07": 25,
+  "2021-08": 41,
+  "2021-09": 34,
+  "2021-10": 32,
+  "2021-11": 58,
+  "2021-12": 48
+ },
+ "by_region": {
+  "af": 55,
+  "asia": 283,
+  "eu": 200,
+  "latam": 103,
+  "me": 33,
+  "na": 1636,
+  "oc": 6
+ },
+ "by_country": {
+  "Angola": 2,
+  "Argentina": 6,
+  "Armenia": 1,
+  "Australia": 3,
+  "Austria": 5,
+  "Bahrain": 3,
+  "Bangladesh": 6,
+  "Belarus": 2,
+  "Belgium": 2,
+  "Benin": 1,
+  "Bermuda": 20,
+  "Bosnia and Herzegovina": 1,
+  "Brazil": 21,
+  "Burundi": 1,
+  "Cambodia": 1,
+  "Cameroon": 1,
+  "Canada": 30,
+  "Cayman Islands": 3,
+  "Chile": 10,
+  "China": 93,
+  "Colombia": 12,
+  "Cote d'Ivoire": 2,
+  "Cuba": 4,
+  "Cyprus": 1,
+  "Czech Republic": 11,
+  "Denmark": 4,
+  "Dominican Republic": 1,
+  "Egypt": 2,
+  "Ethiopia": 4,
+  "France": 6,
+  "Germany": 4,
+  "Ghana": 1,
+  "Greece": 1,
+  "Hong Kong": 72,
+  "Hungary": 9,
+  "Iceland": 14,
+  "India": 35,
+  "Indonesia": 12,
+  "Iran": 6,
+  "Iraq": 1,
+  "Ireland": 7,
+  "Israel": 4,
+  "Italy": 4,
+  "Japan": 1,
+  "Jordan": 1,
+  "Kazakhstan": 1,
+  "Kenya": 3,
+  "Kuwait": 3,
+  "Luxembourg": 5,
+  "Macao": 1,
+  "Madagascar": 2,
+  "Malawi": 1,
+  "Malaysia": 7,
+  "Mali": 3,
+  "Mexico": 29,
+  "Mongolia": 1,
+  "Morocco": 5,
+  "Mozambique": 1,
+  "Myanmar": 4,
+  "Nepal": 1,
+  "New Zealand": 3,
+  "Nicaragua": 2,
+  "Niger": 1,
+  "Nigeria": 3,
+  "North Korea": 3,
+  "North Macedonia": 5,
+  "Norway": 9,
+  "Oman": 1,
+  "Pakistan": 5,
+  "Panama": 1,
+  "Peru": 9,
+  "Philippines": 8,
+  "Poland": 6,
+  "Romania": 6,
+  "Russia": 18,
+  "Rwanda": 2,
+  "Saudi Arabia": 5,
+  "Serbia": 8,
+  "Singapore": 8,
+  "Somalia": 2,
+  "South Africa": 9,
+  "South Korea": 9,
+  "Spain": 4,
+  "Sri Lanka": 1,
+  "Sudan": 2,
+  "Sweden": 2,
+  "Switzerland": 3,
+  "Syria": 3,
+  "Taiwan": 2,
+  "Tajikistan": 1,
+  "Tanzania": 3,
+  "Thailand": 10,
+  "Tunisia": 1,
+  "Türkiye": 31,
+  "Uganda": 2,
+  "Ukraine": 2,
+  "United Kingdom": 20,
+  "United States": 1586,
+  "Uruguay": 2,
+  "Uzbekistan": 2,
+  "Venezuela": 3,
+  "Vietnam": 8,
+  "Yemen": 1,
+  "Zimbabwe": 1,
+  "euro area": 5
+ },
+ "by_topic": {
+  "acquisition": 200,
+  "bankruptcy": 181,
+  "deal-agreement": 10,
+  "divestiture": 79,
+  "earnings-loss": 196,
+  "earnings-turnaround": 127,
+  "export-controls": 10,
+  "ipo": 148,
+  "major-financial-rule": 53,
+  "policy-rate-change": 303,
+  "revenue-slump": 255,
+  "revenue-surge": 421,
+  "sanctions-executive-action": 15,
+  "sanctions-regulation": 28,
+  "trade-adcvd-order": 86,
+  "trade-adcvd-revocation": 18,
+  "trade-presidential-action": 25,
+  "trade-section232-investigation": 7,
+  "trade-ustr-action": 65,
+  "wb-approval-digital": 6,
+  "wb-approval-energy": 26,
+  "wb-approval-major-financing": 5,
+  "wb-approval-transport": 23,
+  "wb-approval-water": 29
+ },
+ "archive_before_by_year": {
+  "2019": 6644,
+  "2020": 6665,
+  "2021": 6326
+ },
+ "links": {
+  "globe": 2316,
+  "company": 747,
+  "indicator": 303
+ },
+ "packets": [
+  {
+   "packet": "v3-batch-0400",
+   "events": 100
+  },
+  {
+   "packet": "v3-batch-0401",
+   "events": 100
+  },
+  {
+   "packet": "v3-batch-0402",
+   "events": 100
+  },
+  {
+   "packet": "v3-batch-0403",
+   "events": 100
+  },
+  {
+   "packet": "v3-batch-0404",
+   "events": 100
+  },
+  {
+   "packet": "v3-batch-0405",
+   "events": 100
+  },
+  {
+   "packet": "v3-batch-0406",
+   "events": 100
+  },
+  {
+   "packet": "v3-batch-0407",
+   "events": 100
+  },
+  {
+   "packet": "v3-batch-0408",
+   "events": 100
+  },
+  {
+   "packet": "v3-batch-0409",
+   "events": 100
+  },
+  {
+   "packet": "v3-batch-0410",
+   "events": 100
+  },
+  {
+   "packet": "v3-batch-0411",
+   "events": 100
+  },
+  {
+   "packet": "v3-batch-0412",
+   "events": 100
+  },
+  {
+   "packet": "v3-batch-0413",
+   "events": 100
+  },
+  {
+   "packet": "v3-batch-0414",
+   "events": 100
+  },
+  {
+   "packet": "v3-batch-0415",
+   "events": 100
+  },
+  {
+   "packet": "v3-batch-0416",
+   "events": 100
+  },
+  {
+   "packet": "v3-batch-0417",
+   "events": 100
+  },
+  {
+   "packet": "v3-batch-0418",
+   "events": 100
+  },
+  {
+   "packet": "v3-batch-0419",
+   "events": 100
+  },
+  {
+   "packet": "v3-batch-0420",
+   "events": 100
+  },
+  {
+   "packet": "v3-batch-0421",
+   "events": 100
+  },
+  {
+   "packet": "v3-batch-0422",
+   "events": 100
+  },
+  {
+   "packet": "v3-batch-0423",
+   "events": 16
+  }
+ ],
+ "review_confidence": 516
+}
