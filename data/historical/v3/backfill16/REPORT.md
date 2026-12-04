@@ -3,7 +3,7 @@
 Status: **evidence packets only. Nothing is published, no paid runs, no Claude article writing.** Verified articles are unchanged at 11,398 (7,592 licence-cleared, 3,806 held).
 
 ## Screened and staged
-- Screened: 7,839 events from four official sources. Staged: **7,615** in packets `v3-batch-0300`–`0677`, rule-built placeholders, Azure-ready. 0 duplicate IDs.
+- Screened: 7,839 events from four official sources. Staged: **7,615** in packets 0300–0318, 0400–0423, 0500–0523 and 0600–0610, rule-built placeholders, Azure-ready. 0 duplicate IDs.
 - Dropped: 173. All duplicate a published archive article: same entity or country plus event keyword within ±3 days (±7 for annual results).
 - Also checked, with no further drops:
   - pending v3 articles and packets (23,852 keys);
@@ -41,7 +41,7 @@ All four branches are merged into `claude/intelligent-maxwell-olydby`.
 ## By topic
 Topics the audit found thin are now covered:
 - **Company events:** revenue swings 2,671, losses and turnarounds 980, acquisitions 609, divestitures 308, bankruptcies 462, IPOs 297, deal agreements 31.
-- **Policy-rate decisions:** 1,051, from 38 central banks.
+- **Policy-rate decisions:** 1,051, across 37 economies.
 - **Trade and sanctions:** trade actions 667 (AD/CVD orders and revocations, USTR, presidential and Section 232), sanctions 133, export controls 42, major financial rules 93.
 - **World Bank infrastructure and energy approvals:** 242 (transport 82, energy 74, water 70, digital 16), plus 29 $1bn+ financings.
 
