@@ -133,7 +133,7 @@ CORP_WORDS = {"ipo": ("ipo", "public offering", "debut", "listing", "go public",
               "revenue-surge": ("profit", "earnings", "results", "revenue", "sales"),
               "revenue-slump": ("profit", "earnings", "results", "revenue", "sales")}
 CORP_STOP = {"inc", "corp", "corporation", "co", "company", "ltd", "limited", "plc", "holdings", "group", "the",
-             "and", "international", "global", "energy", "financial", "technologies", "services", "american"}
+             "and", "international", "global", "energy", "financial", "technologies", "services", "american", "com", "nv", "sa", "ag", "se"}
 
 
 def corp_dup(rec, archive):
@@ -142,12 +142,12 @@ def corp_dup(rec, archive):
     words = [w for w in norm(ent.get("name", "")) if w not in CORP_STOP and len(w) > 2]
     if not words:
         return None
-    key = words[0]
+    need = set(words[:2])  # both leading distinctive name tokens must appear in the headline
     d0 = date.fromisoformat(rec["date"])
     kws = CORP_WORDS.get(rec["event_type"], ())
     for rows in archive.values():
         for t, toks, head, aid in rows:
-            if key not in toks:
+            if not need <= toks:
                 continue
             try:
                 if abs((date.fromisoformat(t) - d0).days) > 3:
@@ -162,9 +162,7 @@ def corp_dup(rec, archive):
 
 def archive_dup(rec, archive):
     if rec.get("source_key") == "sec":
-        hit = corp_dup(rec, archive)
-        if hit:
-            return hit
+        return corp_dup(rec, archive)  # SEC: entity + event-type rule only, no generic token overlap
     name = ARCHIVE_NAME.get(rec["location"]["country"], rec["location"]["country"])
     d0 = date.fromisoformat(rec["date"])
     mine = tokens(rec["headline_seed"]) | tokens(" ".join(rec.get("dedupe_terms", [])[2:3]))
