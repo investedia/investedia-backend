@@ -1,7 +1,7 @@
 {
  "packet": "v3-batch-0158.jsonl.gz",
- "packet_sha256": "4581ae44abea486327bed3babacbafeb5f3fa47b090b92cb29845a001b356f50",
- "records": 100,
+ "packet_sha256": "7508565137c02a9ca102c1de44adfc457d725e990f95c903968108348c663930",
+ "records": 87,
  "prompt_version": "historical-v3.3",
  "event_ids": [
   "wdi-export-share-BO-2015",
@@ -16,7 +16,6 @@
   "bis-bilateral-fx-ML-2005-05",
   "bis-bilateral-fx-JP-2022-03",
   "wdi-nominal-income-RS-2007",
-  "bis-bilateral-fx-AR-2015-12",
   "bis-bilateral-fx-BF-2005-05",
   "bis-effective-fx-JP-2022-04",
   "bis-property-prices-RU-2007-12",
@@ -34,17 +33,10 @@
   "wdi-nominal-income-AZ-2007",
   "bis-bilateral-fx-PE-2016-03",
   "bis-bilateral-fx-CI-2005-05",
-  "bis-bilateral-fx-MM-2022-08",
   "wdi-nominal-income-LT-2007",
-  "bis-bilateral-fx-CO-2016-03",
   "bis-effective-fx-ZA-2005-06",
-  "bis-bilateral-fx-LA-2022-09",
   "wdi-services-growth-MK-2007",
-  "bis-bilateral-fx-SR-2016-03",
-  "bis-bilateral-fx-CD-2005-06",
-  "bis-bilateral-fx-KR-2022-09",
   "wdi-nominal-income-PL-2007",
-  "bis-bilateral-fx-BR-2016-03",
   "bis-bilateral-fx-ZM-2005-08",
   "bis-property-prices-HK-2022-09",
   "wdi-services-growth-MD-2007",
@@ -58,9 +50,7 @@
   "wdi-nominal-income-IM-2007",
   "bis-bilateral-fx-AR-2016-06",
   "bis-bilateral-fx-LR-2005-10",
-  "bis-bilateral-fx-TH-2022-11",
   "wdi-nominal-gdp-HR-2007",
-  "bis-bilateral-fx-BR-2016-06",
   "bis-bilateral-fx-NA-2005-10",
   "wdi-nominal-income-BD-2022",
   "wdi-nominal-gdp-IT-2007",
@@ -77,14 +67,11 @@
   "wdi-investment-share-LK-2022",
   "wdi-nominal-income-BG-2007",
   "bis-bilateral-fx-CO-2016-07",
-  "bis-bilateral-fx-AO-2005-11",
   "wdi-savings-share-MO-2022",
   "wdi-nominal-gdp-AZ-2007",
-  "bis-bilateral-fx-SR-2016-10",
   "bis-bilateral-fx-ZM-2005-11",
   "wdi-investment-share-BT-2022",
   "wdi-nominal-income-GB-2007",
-  "bis-bilateral-fx-MX-2016-11",
   "wdi-nominal-gdp-TD-2005",
   "bis-property-prices-KR-2022-12",
   "wdi-agriculture-growth-RO-2007",
@@ -106,37 +93,37 @@
   "wdi-agriculture-growth-MD-2007"
  ],
  "themes": {
-  "markets": 100
+  "markets": 87
  },
  "regions": {
-  "latam": 25,
-  "af": 25,
-  "asia": 25,
+  "latam": 18,
+  "af": 23,
+  "asia": 21,
   "eu": 25
  },
  "years": {
-  "2005": 25,
+  "2005": 23,
   "2007": 25,
-  "2015": 5,
-  "2016": 20,
+  "2015": 4,
+  "2016": 14,
   "2021": 2,
-  "2022": 22,
+  "2022": 18,
   "2023": 1
  },
- "countries": 65,
+ "countries": 60,
  "all_eligible_after_dedupe": true,
- "review": "Expansion evidence passed deterministic deduplication. Staged for review.",
+ "review": "Expansion evidence passed deterministic deduplication including frontend archive and PR #370.",
  "estimate": {
-  "records": 100,
-  "expected_input_tokens": 55778,
-  "expected_output_tokens": 42000,
+  "records": 87,
+  "expected_input_tokens": 48578,
+  "expected_output_tokens": 36540,
   "gpt-4.1-nano": {
-   "expected_usd": 0.022378,
-   "ceiling_microusd": 58324
+   "expected_usd": 0.019474,
+   "ceiling_microusd": 50762
   },
   "gpt-4.1-mini": {
-   "expected_usd": 0.089511,
-   "ceiling_microusd": 233294
+   "expected_usd": 0.077895,
+   "ceiling_microusd": 203046
   }
  }
 }

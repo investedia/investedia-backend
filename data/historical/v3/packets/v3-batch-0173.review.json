@@ -1,13 +1,11 @@
 {
  "packet": "v3-batch-0173.jsonl.gz",
- "packet_sha256": "eecea946786d055b69a61dfbdd3d8c4b5ee38d16760c2c3ab8b01c2a2bf98dd2",
- "records": 100,
+ "packet_sha256": "e31813f65b0fbc972b5056954c651a24c59a87d0400119cec0c8dbe2f4054488",
+ "records": 86,
  "prompt_version": "historical-v3.3",
  "event_ids": [
   "wdi-investment-share-CG-2011",
-  "bis-bilateral-fx-AL-2015-01",
   "wdi-export-share-LY-2011",
-  "bis-bilateral-fx-AZ-2015-02",
   "wdi-nominal-gdp-TG-2011",
   "bis-bilateral-fx-RU-2015-03",
   "bis-bilateral-fx-GH-2012-01",
@@ -22,33 +20,27 @@
   "bis-bilateral-fx-KG-2015-04",
   "bis-bilateral-fx-BF-2012-05",
   "bis-bilateral-fx-RU-2015-06",
-  "bis-bilateral-fx-SZ-2012-05",
   "bis-bilateral-fx-BY-2015-08",
   "bis-bilateral-fx-KM-2012-05",
-  "bis-bilateral-fx-KZ-2015-08",
   "bis-bilateral-fx-TD-2012-05",
   "bis-effective-fx-TR-2015-08",
-  "bis-bilateral-fx-LS-2012-05",
   "bis-bilateral-fx-KG-2015-08",
   "bis-bilateral-fx-CF-2012-05",
   "bis-effective-fx-RU-2015-08",
   "bis-bilateral-fx-ST-2012-05",
   "bis-property-prices-IE-2015-09",
-  "bis-bilateral-fx-NA-2012-05",
   "bis-bilateral-fx-MD-2015-09",
   "bis-bilateral-fx-CI-2012-05",
   "bis-property-prices-EE-2015-09",
   "bis-bilateral-fx-NE-2012-05",
   "bis-bilateral-fx-UA-2015-10",
   "bis-bilateral-fx-TG-2012-05",
-  "bis-bilateral-fx-KG-2015-11",
   "bis-bilateral-fx-GA-2012-05",
   "bis-bilateral-fx-KZ-2015-11",
   "bis-bilateral-fx-CM-2012-05",
   "bis-effective-fx-TR-2015-11",
   "bis-bilateral-fx-CG-2012-05",
   "wdi-savings-share-MD-2015",
-  "bis-bilateral-fx-ZA-2012-05",
   "wdi-investment-share-BY-2015",
   "bis-bilateral-fx-ML-2012-05",
   "wdi-consumption-growth-UA-2015",
@@ -62,10 +54,8 @@
   "wdi-export-share-TM-2015",
   "bis-effective-fx-ZA-2012-10",
   "wdi-agriculture-growth-BE-2015",
-  "bis-bilateral-fx-GM-2012-10",
   "wdi-savings-share-AZ-2015",
   "wdi-investment-share-MR-2012",
-  "bis-bilateral-fx-RU-2015-12",
   "wdi-services-growth-SD-2012",
   "wdi-agriculture-growth-SI-2015",
   "wdi-agriculture-growth-SS-2012",
@@ -81,11 +71,9 @@
   "wdi-investment-share-LY-2012",
   "wdi-export-share-KZ-2015",
   "wdi-savings-share-SS-2012",
-  "bis-bilateral-fx-TJ-2016-01",
   "wdi-services-growth-CG-2012",
   "bis-effective-fx-RU-2016-01",
   "wdi-export-share-SS-2012",
-  "bis-bilateral-fx-BY-2016-01",
   "wdi-services-growth-MZ-2012",
   "bis-bilateral-fx-UA-2016-02",
   "wdi-investment-share-MZ-2012",
@@ -95,43 +83,41 @@
   "wdi-manufacturing-share-CF-2012",
   "bis-bilateral-fx-SE-2016-03",
   "wdi-investment-share-CV-2012",
-  "bis-bilateral-fx-RU-2016-03",
   "wdi-export-share-CG-2012",
   "bis-bilateral-fx-PL-2016-03",
   "wdi-investment-share-ZW-2012",
   "bis-bilateral-fx-GE-2016-04",
   "wdi-savings-share-LY-2012",
   "bis-bilateral-fx-TR-2016-05",
-  "wdi-savings-share-BW-2012",
-  "bis-bilateral-fx-GB-2016-06"
+  "wdi-savings-share-BW-2012"
  ],
  "themes": {
-  "markets": 100
+  "markets": 86
  },
  "regions": {
-  "af": 50,
-  "eu": 50
+  "af": 45,
+  "eu": 41
  },
  "years": {
   "2011": 3,
-  "2012": 47,
-  "2015": 38,
-  "2016": 12
+  "2012": 42,
+  "2015": 33,
+  "2016": 8
  },
- "countries": 56,
+ "countries": 50,
  "all_eligible_after_dedupe": true,
- "review": "Expansion evidence passed deterministic deduplication. Staged for review.",
+ "review": "Expansion evidence passed deterministic deduplication including frontend archive and PR #370.",
  "estimate": {
-  "records": 100,
-  "expected_input_tokens": 55724,
-  "expected_output_tokens": 42000,
+  "records": 86,
+  "expected_input_tokens": 47981,
+  "expected_output_tokens": 36120,
   "gpt-4.1-nano": {
-   "expected_usd": 0.022372,
-   "ceiling_microusd": 58303
+   "expected_usd": 0.019246,
+   "ceiling_microusd": 50164
   },
   "gpt-4.1-mini": {
-   "expected_usd": 0.08949,
-   "ceiling_microusd": 233211
+   "expected_usd": 0.076984,
+   "ceiling_microusd": 200656
   }
  }
 }

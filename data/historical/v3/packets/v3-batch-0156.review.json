@@ -1,7 +1,7 @@
 {
  "packet": "v3-batch-0156.jsonl.gz",
- "packet_sha256": "6ac2ff19b45ae5e0e32a1f15dafe6985a7dc9db10d7e2589fe81078831878f8e",
- "records": 100,
+ "packet_sha256": "3f504265f41646ba469e039d7a409244a2b571e54b7496050fd9fd60d525a11b",
+ "records": 99,
  "prompt_version": "historical-v3.3",
  "event_ids": [
   "wdi-export-share-PA-2013",
@@ -64,7 +64,6 @@
   "wdi-nominal-gdp-NA-2004",
   "wdi-consumption-growth-BN-2020",
   "wdi-investment-share-IS-2006",
-  "bis-bilateral-fx-BR-2014-09",
   "wdi-nominal-income-DZ-2004",
   "wdi-consumption-growth-SG-2020",
   "wdi-nominal-gdp-RO-2006",
@@ -106,10 +105,10 @@
   "wdi-consumption-growth-KZ-2006"
  ],
  "themes": {
-  "markets": 100
+  "markets": 99
  },
  "regions": {
-  "latam": 25,
+  "latam": 24,
   "af": 25,
   "asia": 25,
   "eu": 25
@@ -118,25 +117,25 @@
   "2004": 25,
   "2006": 25,
   "2013": 10,
-  "2014": 15,
+  "2014": 14,
   "2018": 10,
   "2019": 2,
   "2020": 13
  },
  "countries": 67,
  "all_eligible_after_dedupe": true,
- "review": "Expansion evidence passed deterministic deduplication. Staged for review.",
+ "review": "Expansion evidence passed deterministic deduplication including frontend archive and PR #370.",
  "estimate": {
-  "records": 100,
-  "expected_input_tokens": 55785,
-  "expected_output_tokens": 42000,
+  "records": 99,
+  "expected_input_tokens": 55234,
+  "expected_output_tokens": 41580,
   "gpt-4.1-nano": {
-   "expected_usd": 0.022378,
-   "ceiling_microusd": 58330
+   "expected_usd": 0.022155,
+   "ceiling_microusd": 57749
   },
   "gpt-4.1-mini": {
-   "expected_usd": 0.089514,
-   "ceiling_microusd": 233317
+   "expected_usd": 0.088622,
+   "ceiling_microusd": 230996
   }
  }
 }

@@ -1,7 +1,7 @@
 {
  "packet": "v3-batch-0174.jsonl.gz",
- "packet_sha256": "df358fe8e51d7c4f28a60d16f98989d6f507ec07264a3a424948fcea0dccdae5",
- "records": 100,
+ "packet_sha256": "30503ed35c335a986100310bf6c28778ad50289b374d4bac232f3b45ddddb0ce",
+ "records": 88,
  "prompt_version": "historical-v3.3",
  "event_ids": [
   "wdi-services-growth-CI-2012",
@@ -17,7 +17,6 @@
   "wdi-investment-share-SL-2012",
   "bis-bilateral-fx-PL-2016-11",
   "wdi-investment-share-GQ-2012",
-  "bis-bilateral-fx-TR-2016-11",
   "wdi-savings-share-GM-2012",
   "bis-bilateral-fx-GE-2016-11",
   "wdi-export-share-SL-2012",
@@ -51,9 +50,7 @@
   "wdi-services-growth-ZW-2012",
   "bis-bilateral-fx-RU-2016-12",
   "bis-bilateral-fx-NA-2013-01",
-  "bis-bilateral-fx-IS-2017-02",
   "bis-bilateral-fx-LS-2013-01",
-  "bis-bilateral-fx-AZ-2017-02",
   "bis-bilateral-fx-EG-2013-01",
   "bis-property-prices-MK-2017-03",
   "bis-bilateral-fx-MW-2013-01",
@@ -62,31 +59,22 @@
   "bis-bilateral-fx-UZ-2017-03",
   "bis-bilateral-fx-ZA-2013-01",
   "bis-property-prices-RS-2017-03",
-  "bis-bilateral-fx-BI-2013-02",
   "bis-bilateral-fx-MD-2017-05",
   "bis-bilateral-fx-SC-2013-02",
   "bis-bilateral-fx-IS-2017-05",
-  "bis-bilateral-fx-ZA-2013-05",
   "bis-property-prices-IS-2017-06",
-  "bis-bilateral-fx-LS-2013-05",
   "bis-bilateral-fx-NO-2017-07",
-  "bis-bilateral-fx-MW-2013-05",
   "bis-effective-fx-RU-2017-07",
-  "bis-bilateral-fx-SZ-2013-05",
   "bis-effective-fx-IS-2017-07",
   "bis-bilateral-fx-GM-2013-05",
   "bis-property-prices-RS-2017-09",
-  "bis-bilateral-fx-NA-2013-05",
   "bis-bilateral-fx-TR-2017-10",
   "bis-bilateral-fx-BW-2013-05",
   "bis-bilateral-fx-GE-2017-11",
   "bis-effective-fx-ZA-2013-06",
   "bis-effective-fx-TR-2017-11",
-  "bis-bilateral-fx-SD-2013-09",
   "wdi-manufacturing-share-UZ-2017",
-  "bis-bilateral-fx-MW-2013-09",
   "wdi-investment-share-TJ-2017",
-  "bis-bilateral-fx-GM-2013-10",
   "wdi-agriculture-growth-IM-2017",
   "wdi-nominal-income-SL-2013",
   "wdi-nominal-income-AL-2017",
@@ -106,33 +94,33 @@
   "bis-property-prices-SK-2018-03"
  ],
  "themes": {
-  "markets": 100
+  "markets": 88
  },
  "regions": {
-  "af": 50,
-  "eu": 50
+  "af": 41,
+  "eu": 47
  },
  "years": {
   "2012": 23,
-  "2013": 27,
-  "2016": 23,
-  "2017": 24,
+  "2013": 18,
+  "2016": 22,
+  "2017": 22,
   "2018": 3
  },
- "countries": 52,
+ "countries": 50,
  "all_eligible_after_dedupe": true,
- "review": "Expansion evidence passed deterministic deduplication. Staged for review.",
+ "review": "Expansion evidence passed deterministic deduplication including frontend archive and PR #370.",
  "estimate": {
-  "records": 100,
-  "expected_input_tokens": 55917,
-  "expected_output_tokens": 42000,
+  "records": 88,
+  "expected_input_tokens": 49300,
+  "expected_output_tokens": 36960,
   "gpt-4.1-nano": {
-   "expected_usd": 0.022392,
-   "ceiling_microusd": 58381
+   "expected_usd": 0.019714,
+   "ceiling_microusd": 51412
   },
   "gpt-4.1-mini": {
-   "expected_usd": 0.089567,
-   "ceiling_microusd": 233522
+   "expected_usd": 0.078856,
+   "ceiling_microusd": 205646
   }
  }
 }

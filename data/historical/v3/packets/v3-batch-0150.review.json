@@ -1,7 +1,7 @@
 {
  "packet": "v3-batch-0150.jsonl.gz",
- "packet_sha256": "3e4668a0a0758fccfdf26b052b212e8b9d12ee7f9a50c410b46aaf99adb61a8f",
- "records": 100,
+ "packet_sha256": "7b8f2ba122ee70dc053d509d0223fca66b661b3881429721d43f6df9c3a299b6",
+ "records": 96,
  "prompt_version": "historical-v3.3",
  "event_ids": [
   "bis-bilateral-fx-BI-2003-08",
@@ -52,13 +52,11 @@
   "wdi-consumption-growth-BS-2009",
   "wdi-manufacturing-share-IR-2020",
   "wdi-export-share-TO-2021",
-  "bis-bilateral-fx-LR-2003-09",
   "wdi-nominal-income-CN-2011",
   "wdi-agriculture-growth-UA-2004",
   "wdi-export-share-HN-2009",
   "wdi-savings-share-AE-2020",
   "wdi-consumption-growth-MP-2021",
-  "bis-bilateral-fx-CD-2003-09",
   "wdi-nominal-gdp-MN-2011",
   "wdi-consumption-growth-RS-2004",
   "wdi-manufacturing-share-SR-2009",
@@ -71,7 +69,6 @@
   "wdi-savings-share-OM-2020",
   "wdi-export-share-PW-2021",
   "bis-bilateral-fx-LS-2003-09",
-  "bis-bilateral-fx-NP-2012-01",
   "wdi-nominal-gdp-BA-2004",
   "wdi-agriculture-growth-TT-2009",
   "wdi-savings-share-SY-2020",
@@ -86,7 +83,6 @@
   "bis-bilateral-fx-IN-2012-01",
   "wdi-nominal-income-KZ-2004",
   "wdi-agriculture-growth-SR-2009",
-  "bis-bilateral-fx-IQ-2020-12",
   "wdi-nominal-gdp-NZ-2021",
   "bis-bilateral-fx-BJ-2003-09",
   "bis-bilateral-fx-LK-2012-02",
@@ -106,40 +102,40 @@
   "wdi-services-growth-TT-2009"
  ],
  "themes": {
-  "markets": 100
+  "markets": 96
  },
  "regions": {
-  "af": 17,
-  "asia": 17,
+  "af": 15,
+  "asia": 16,
   "eu": 17,
   "latam": 17,
-  "me": 16,
+  "me": 15,
   "oc": 16
  },
  "years": {
-  "2003": 17,
+  "2003": 15,
   "2004": 17,
   "2009": 17,
   "2011": 11,
-  "2012": 6,
+  "2012": 5,
   "2019": 2,
-  "2020": 16,
+  "2020": 15,
   "2021": 14
  },
- "countries": 80,
+ "countries": 77,
  "all_eligible_after_dedupe": true,
- "review": "Expansion evidence passed deterministic deduplication. Staged for review.",
+ "review": "Expansion evidence passed deterministic deduplication including frontend archive and PR #370.",
  "estimate": {
-  "records": 100,
-  "expected_input_tokens": 55866,
-  "expected_output_tokens": 42000,
+  "records": 96,
+  "expected_input_tokens": 53639,
+  "expected_output_tokens": 40320,
   "gpt-4.1-nano": {
-   "expected_usd": 0.022387,
-   "ceiling_microusd": 58363
+   "expected_usd": 0.021492,
+   "ceiling_microusd": 56031
   },
   "gpt-4.1-mini": {
-   "expected_usd": 0.089546,
-   "ceiling_microusd": 233450
+   "expected_usd": 0.085968,
+   "ceiling_microusd": 224124
   }
  }
 }

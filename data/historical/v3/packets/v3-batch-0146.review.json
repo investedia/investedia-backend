@@ -1,13 +1,12 @@
 {
  "packet": "v3-batch-0146.jsonl.gz",
- "packet_sha256": "1090bc871398c93abf69940e4ec6bcb180a441f651ff322448a65db51a8382ee",
- "records": 100,
+ "packet_sha256": "9b5646d9f0f7a89c5132637603e791237934a15fe4718e841e4076d809ac85d6",
+ "records": 90,
  "prompt_version": "historical-v3.3",
  "event_ids": [
   "wdi-nominal-income-TM-2003",
   "bis-bilateral-fx-PY-2008-04",
   "wdi-nominal-gdp-MT-2013",
-  "bis-bilateral-fx-NZ-2015-01",
   "wdi-consumption-growth-CG-2002",
   "bis-property-prices-SG-2009-09",
   "wdi-consumption-growth-MD-2003",
@@ -29,13 +28,11 @@
   "wdi-agriculture-growth-GM-2002",
   "bis-bilateral-fx-JP-2009-11",
   "wdi-nominal-gdp-CZ-2003",
-  "bis-bilateral-fx-CO-2008-06",
   "bis-property-prices-MT-2014-12",
   "bis-bilateral-fx-AU-2015-07",
   "wdi-savings-share-MG-2002",
   "wdi-investment-share-MN-2009",
   "wdi-nominal-income-SK-2003",
-  "bis-bilateral-fx-CL-2008-06",
   "wdi-services-growth-MT-2014",
   "bis-bilateral-fx-KI-2015-07",
   "bis-bilateral-fx-GA-2002-12",
@@ -53,25 +50,20 @@
   "bis-bilateral-fx-CI-2002-12",
   "wdi-nominal-gdp-BD-2009",
   "wdi-nominal-gdp-TM-2003",
-  "bis-bilateral-fx-BR-2008-09",
   "wdi-agriculture-growth-QA-2014",
   "wdi-savings-share-VU-2015",
   "wdi-manufacturing-share-MZ-2002",
   "wdi-investment-share-MO-2009",
   "wdi-export-share-IE-2003",
-  "bis-bilateral-fx-CO-2008-09",
-  "bis-bilateral-fx-YE-2015-08",
   "wdi-investment-share-KI-2015",
   "bis-bilateral-fx-ZM-2002-12",
   "wdi-export-share-MY-2009",
   "wdi-nominal-gdp-GB-2003",
-  "bis-bilateral-fx-UY-2008-09",
   "bis-bilateral-fx-AF-2015-11",
   "wdi-export-share-VU-2015",
   "wdi-agriculture-growth-MU-2002",
   "wdi-nominal-gdp-VN-2009",
   "bis-property-prices-AT-2003-12",
-  "bis-bilateral-fx-MX-2008-09",
   "wdi-savings-share-BH-2015",
   "wdi-savings-share-PW-2015",
   "wdi-agriculture-growth-NA-2002",
@@ -89,7 +81,6 @@
   "bis-bilateral-fx-CG-2002-12",
   "wdi-export-share-KH-2009",
   "wdi-nominal-income-NO-2003",
-  "bis-bilateral-fx-AR-2008-10",
   "wdi-agriculture-growth-YE-2015",
   "bis-bilateral-fx-KI-2016-03",
   "wdi-agriculture-growth-LS-2002",
@@ -97,7 +88,6 @@
   "bis-property-prices-MK-2003-12",
   "bis-bilateral-fx-BO-2008-10",
   "wdi-export-share-MT-2015",
-  "bis-bilateral-fx-AU-2016-03",
   "bis-bilateral-fx-SN-2002-12",
   "wdi-consumption-growth-TL-2009",
   "wdi-agriculture-growth-FR-2003",
@@ -106,40 +96,40 @@
   "bis-bilateral-fx-NZ-2016-06"
  ],
  "themes": {
-  "markets": 100
+  "markets": 90
  },
  "regions": {
   "eu": 17,
-  "latam": 17,
-  "me": 17,
-  "oc": 17,
+  "latam": 10,
+  "me": 16,
   "af": 16,
-  "asia": 16
+  "asia": 16,
+  "oc": 15
  },
  "years": {
   "2002": 16,
   "2003": 17,
-  "2008": 17,
+  "2008": 10,
   "2009": 16,
   "2013": 2,
   "2014": 7,
-  "2015": 21,
-  "2016": 4
+  "2015": 19,
+  "2016": 3
  },
- "countries": 70,
+ "countries": 67,
  "all_eligible_after_dedupe": true,
- "review": "Expansion evidence passed deterministic deduplication. Staged for review.",
+ "review": "Expansion evidence passed deterministic deduplication including frontend archive and PR #370.",
  "estimate": {
-  "records": 100,
-  "expected_input_tokens": 55744,
-  "expected_output_tokens": 42000,
+  "records": 90,
+  "expected_input_tokens": 50230,
+  "expected_output_tokens": 37800,
   "gpt-4.1-nano": {
-   "expected_usd": 0.022374,
-   "ceiling_microusd": 58314
+   "expected_usd": 0.020143,
+   "ceiling_microusd": 52507
   },
   "gpt-4.1-mini": {
-   "expected_usd": 0.089498,
-   "ceiling_microusd": 233254
+   "expected_usd": 0.080572,
+   "ceiling_microusd": 210026
   }
  }
 }

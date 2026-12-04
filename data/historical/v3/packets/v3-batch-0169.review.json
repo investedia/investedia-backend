@@ -1,7 +1,7 @@
 {
  "packet": "v3-batch-0169.jsonl.gz",
- "packet_sha256": "f3a53dfb284ebfb8a5846fcf7a521c404ca2178b09648f45acdca5a5c6abd462",
- "records": 100,
+ "packet_sha256": "e4cb4ebe42edd729feb6204b46063661648af1c6081a1f8758f7c34b4a99c785",
+ "records": 76,
  "prompt_version": "historical-v3.3",
  "event_ids": [
   "bis-bilateral-fx-PY-2025-12",
@@ -66,73 +66,49 @@
   "bis-bilateral-fx-CH-2011-04",
   "wdi-savings-share-TD-2009",
   "bis-bilateral-fx-RO-2011-04",
-  "bis-bilateral-fx-MG-2010-01",
   "bis-bilateral-fx-CZ-2011-04",
   "bis-bilateral-fx-ET-2010-01",
   "bis-bilateral-fx-PL-2011-04",
-  "bis-bilateral-fx-GN-2010-03",
-  "bis-bilateral-fx-RS-2011-04",
   "bis-bilateral-fx-ZA-2010-03",
   "bis-bilateral-fx-NO-2011-04",
-  "bis-bilateral-fx-MZ-2010-04",
   "bis-bilateral-fx-TR-2011-05",
-  "bis-bilateral-fx-ST-2010-05",
   "bis-property-prices-RS-2011-06",
-  "bis-bilateral-fx-BJ-2010-05",
   "bis-effective-fx-TR-2011-08",
-  "bis-bilateral-fx-TG-2010-05",
   "bis-effective-fx-CH-2011-08",
-  "bis-bilateral-fx-CM-2010-05",
-  "bis-bilateral-fx-HU-2011-09",
-  "bis-bilateral-fx-SN-2010-05",
   "bis-bilateral-fx-BA-2011-09",
-  "bis-bilateral-fx-CF-2010-05",
-  "bis-bilateral-fx-RU-2011-09",
   "bis-bilateral-fx-TN-2010-05",
-  "bis-bilateral-fx-SE-2011-09",
   "bis-bilateral-fx-ZM-2010-05",
-  "bis-bilateral-fx-PL-2011-09",
-  "bis-bilateral-fx-KM-2010-05",
   "bis-bilateral-fx-MK-2011-09",
-  "bis-bilateral-fx-GW-2010-05",
-  "bis-bilateral-fx-TR-2011-09",
-  "bis-bilateral-fx-GQ-2010-05",
-  "bis-bilateral-fx-NO-2011-09",
-  "bis-bilateral-fx-CG-2010-05",
-  "bis-bilateral-fx-RO-2011-09",
-  "bis-bilateral-fx-BF-2010-05",
-  "bis-bilateral-fx-DK-2011-09",
-  "bis-bilateral-fx-NE-2010-05",
-  "bis-bilateral-fx-CH-2011-09"
+  "bis-bilateral-fx-DK-2011-09"
  ],
  "themes": {
-  "markets": 100
+  "markets": 76
  },
  "regions": {
   "latam": 4,
-  "af": 48,
-  "eu": 48
+  "af": 33,
+  "eu": 39
  },
  "years": {
   "2009": 29,
-  "2010": 44,
-  "2011": 23,
+  "2010": 29,
+  "2011": 14,
   "2025": 4
  },
- "countries": 66,
+ "countries": 51,
  "all_eligible_after_dedupe": true,
- "review": "Expansion evidence passed deterministic deduplication. Staged for review.",
+ "review": "Expansion evidence passed deterministic deduplication including frontend archive and PR #370.",
  "estimate": {
-  "records": 100,
-  "expected_input_tokens": 55775,
-  "expected_output_tokens": 42000,
+  "records": 76,
+  "expected_input_tokens": 42452,
+  "expected_output_tokens": 31920,
   "gpt-4.1-nano": {
-   "expected_usd": 0.022378,
-   "ceiling_microusd": 58324
+   "expected_usd": 0.017013,
+   "ceiling_microusd": 44352
   },
   "gpt-4.1-mini": {
-   "expected_usd": 0.08951,
-   "ceiling_microusd": 233293
+   "expected_usd": 0.068053,
+   "ceiling_microusd": 177407
   }
  }
 }

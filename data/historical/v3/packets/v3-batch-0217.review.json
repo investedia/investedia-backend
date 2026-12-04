@@ -1,0 +1,85 @@
+{
+ "packet": "v3-batch-0217.jsonl.gz",
+ "packet_sha256": "8ed05ac47d97bb2edb403564c37d16cca96f527fdad74397517de580c99d14eb",
+ "records": 52,
+ "prompt_version": "historical-v3.3",
+ "event_ids": [
+  "ember-demand-TR-2025-04",
+  "ember-mix-BA-2025-05",
+  "ember-demand-AT-2025-05",
+  "ember-demand-AM-2025-05",
+  "ember-mix-PL-2025-05",
+  "ember-mix-NL-2025-05",
+  "ember-mix-LT-2025-05",
+  "ember-mix-LT-2025-06",
+  "ember-mix-RS-2025-06",
+  "ember-mix-HR-2025-06",
+  "ember-mix-HU-2025-06",
+  "ember-mix-DE-2025-06",
+  "ember-mix-PL-2025-06",
+  "ember-mix-CZ-2025-06",
+  "ember-mix-SK-2025-06",
+  "ember-demand-ES-2025-06",
+  "ember-mix-BG-2025-07",
+  "ember-mix-KG-2025-07",
+  "ember-demand-RS-2025-07",
+  "ember-mix-BY-2025-07",
+  "ember-mix-RS-2025-07",
+  "ember-mix-BA-2025-07",
+  "ember-mix-BE-2025-07",
+  "ember-mix-SE-2025-07",
+  "ember-mix-SE-2025-08",
+  "ember-demand-HR-2025-08",
+  "ember-demand-IT-2025-08",
+  "ember-mix-BY-2025-09",
+  "ember-demand-BA-2025-09",
+  "ember-demand-TJ-2025-09",
+  "ember-mix-KG-2025-09",
+  "ember-mix-GB-2025-09",
+  "ember-demand-KG-2025-09",
+  "ember-mix-CH-2025-09",
+  "ember-demand-AZ-2025-09",
+  "ember-mix-GR-2025-10",
+  "ember-mix-HR-2025-10",
+  "ember-mix-AT-2025-10",
+  "ember-mix-IT-2025-10",
+  "ember-mix-ES-2025-10",
+  "ember-demand-BG-2025-10",
+  "ember-mix-NL-2025-11",
+  "ember-mix-CZ-2025-11",
+  "ember-demand-IS-2025-11",
+  "ember-mix-ME-2025",
+  "wdi-fixed-investment-growth-IE-2025",
+  "ember-mix-PT-2025-12",
+  "ember-demand-GE-2025-12",
+  "ember-mix-BE-2025-12",
+  "ember-demand-IS-2025-12",
+  "ember-demand-KG-2025",
+  "ember-mix-MD-2025"
+ ],
+ "themes": {
+  "infrastructure": 52
+ },
+ "regions": {
+  "eu": 52
+ },
+ "years": {
+  "2025": 52
+ },
+ "countries": 31,
+ "all_eligible_after_dedupe": true,
+ "review": "Coverage expansion screened against backend evidence and frontend main and PR #370.",
+ "estimate": {
+  "records": 52,
+  "expected_input_tokens": 29141,
+  "expected_output_tokens": 21840,
+  "gpt-4.1-nano": {
+   "expected_usd": 0.01165,
+   "ceiling_microusd": 30384
+  },
+  "gpt-4.1-mini": {
+   "expected_usd": 0.0466,
+   "ceiling_microusd": 121534
+  }
+ }
+}

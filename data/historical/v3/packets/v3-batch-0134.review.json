@@ -1,7 +1,7 @@
 {
  "packet": "v3-batch-0134.jsonl.gz",
- "packet_sha256": "e0794836e641ee6094ea029fd4b596a45ad615bf300d5296ee6852359c460582",
- "records": 100,
+ "packet_sha256": "3b365e3ef42463fa96aeda5a4831ccc5d4a28e13305cecbbda052ea4cc478edb",
+ "records": 96,
  "prompt_version": "historical-v3.3",
  "event_ids": [
   "wdi-deflator-growth-TM-2002",
@@ -29,7 +29,6 @@
   "wdi-investment-share-ER-2000",
   "wdi-manufacturing-share-ID-2001",
   "wdi-export-share-EE-2000",
-  "bis-bilateral-fx-AR-2002-05",
   "wdi-investment-share-JO-2004",
   "wdi-nominal-income-KI-2003",
   "wdi-deflator-growth-LY-2009",
@@ -39,7 +38,6 @@
   "wdi-services-growth-CD-2000",
   "wdi-nominal-income-MV-2001",
   "wdi-agriculture-growth-AZ-2000",
-  "bis-bilateral-fx-PY-2002-05",
   "wdi-nominal-gdp-OM-2004",
   "wdi-nominal-income-NZ-2003",
   "bis-consumer-prices-DZ-2010-05",
@@ -58,7 +56,6 @@
   "wdi-deflator-growth-SR-2023",
   "bis-bilateral-fx-TG-2000-12",
   "bis-bilateral-fx-ID-2002-04",
-  "bis-bilateral-fx-PL-2000-12",
   "bis-effective-fx-MX-2002-05",
   "wdi-nominal-income-IR-2004",
   "wdi-savings-share-SB-2003",
@@ -99,7 +96,6 @@
   "wdi-investment-share-TG-2000",
   "wdi-nominal-gdp-IN-2002",
   "wdi-manufacturing-share-KG-2000",
-  "bis-bilateral-fx-UY-2002-07",
   "wdi-services-growth-LB-2004",
   "bis-bilateral-fx-KI-2004-04",
   "wdi-deflator-growth-LY-2011",
@@ -107,20 +103,20 @@
  ],
  "themes": {
   "monetary-policy": 40,
-  "markets": 60
+  "markets": 56
  },
  "regions": {
-  "eu": 20,
-  "latam": 20,
+  "eu": 19,
+  "latam": 17,
   "af": 20,
   "asia": 20,
   "me": 10,
   "oc": 10
  },
  "years": {
-  "2000": 20,
+  "2000": 19,
   "2001": 4,
-  "2002": 19,
+  "2002": 16,
   "2003": 14,
   "2004": 13,
   "2009": 3,
@@ -133,20 +129,20 @@
   "2023": 6,
   "2024": 2
  },
- "countries": 63,
+ "countries": 61,
  "all_eligible_after_dedupe": true,
- "review": "Expansion evidence passed deterministic deduplication. Staged for review.",
+ "review": "Expansion evidence passed deterministic deduplication including frontend archive and PR #370.",
  "estimate": {
-  "records": 100,
-  "expected_input_tokens": 55973,
-  "expected_output_tokens": 42000,
+  "records": 96,
+  "expected_input_tokens": 53770,
+  "expected_output_tokens": 40320,
   "gpt-4.1-nano": {
-   "expected_usd": 0.022397,
-   "ceiling_microusd": 58406
+   "expected_usd": 0.021505,
+   "ceiling_microusd": 56085
   },
   "gpt-4.1-mini": {
-   "expected_usd": 0.089589,
-   "ceiling_microusd": 233624
+   "expected_usd": 0.08602,
+   "ceiling_microusd": 224337
   }
  }
 }

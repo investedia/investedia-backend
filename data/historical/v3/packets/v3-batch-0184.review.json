@@ -1,11 +1,9 @@
 {
  "packet": "v3-batch-0184.jsonl.gz",
- "packet_sha256": "1f2711886ac571c466f5551885dc3e098d3fcd82dfbe83dcef32f5eef44021c3",
- "records": 100,
+ "packet_sha256": "66ece420a4dee38a3c6f627fbfe32a1271a0fc4afd23fbd9e27655c2473cb54f",
+ "records": 79,
  "prompt_version": "historical-v3.3",
  "event_ids": [
-  "bis-bilateral-fx-AO-2022-10",
-  "bis-bilateral-fx-ZM-2022-11",
   "bis-bilateral-fx-SS-2022-11",
   "wdi-export-share-MZ-2022",
   "wdi-export-share-CG-2022",
@@ -25,9 +23,6 @@
   "wdi-savings-share-SC-2022",
   "wdi-export-share-NA-2022",
   "wdi-investment-share-SN-2022",
-  "bis-bilateral-fx-BW-2023-01",
-  "bis-bilateral-fx-GH-2023-01",
-  "bis-bilateral-fx-EG-2023-01",
   "bis-bilateral-fx-ZW-2023-01",
   "bis-bilateral-fx-LS-2023-02",
   "bis-bilateral-fx-ZA-2023-02",
@@ -37,24 +32,13 @@
   "bis-bilateral-fx-ZM-2023-03",
   "bis-bilateral-fx-SL-2023-03",
   "bis-bilateral-fx-ZW-2023-04",
-  "bis-bilateral-fx-CD-2023-05",
   "bis-bilateral-fx-SS-2023-05",
-  "bis-bilateral-fx-BI-2023-05",
-  "bis-bilateral-fx-NA-2023-05",
-  "bis-bilateral-fx-SZ-2023-05",
-  "bis-bilateral-fx-AO-2023-05",
-  "bis-bilateral-fx-LS-2023-05",
-  "bis-bilateral-fx-ZA-2023-05",
   "bis-bilateral-fx-LR-2023-06",
-  "bis-bilateral-fx-SL-2023-06",
-  "bis-bilateral-fx-ZM-2023-06",
   "bis-bilateral-fx-ZW-2023-07",
-  "bis-bilateral-fx-MR-2023-07",
   "bis-bilateral-fx-NA-2023-08",
   "bis-bilateral-fx-LS-2023-08",
   "bis-bilateral-fx-SZ-2023-08",
   "bis-bilateral-fx-ZA-2023-08",
-  "bis-bilateral-fx-NG-2023-10",
   "bis-bilateral-fx-ZM-2023-10",
   "bis-bilateral-fx-GM-2023-11",
   "wdi-investment-share-GH-2023",
@@ -78,13 +62,8 @@
   "wdi-savings-share-DJ-2023",
   "wdi-nominal-gdp-MR-2023",
   "bis-bilateral-fx-ZM-2024-01",
-  "bis-bilateral-fx-KE-2024-02",
   "bis-bilateral-fx-SS-2024-02",
-  "bis-bilateral-fx-ZM-2024-04",
-  "bis-bilateral-fx-NG-2024-05",
   "bis-bilateral-fx-GH-2024-05",
-  "bis-bilateral-fx-ET-2024-07",
-  "bis-bilateral-fx-ZM-2024-07",
   "bis-bilateral-fx-SS-2024-07",
   "bis-bilateral-fx-SS-2024-10",
   "bis-bilateral-fx-LR-2024-11",
@@ -106,30 +85,30 @@
   "wdi-investment-share-NE-2024"
  ],
  "themes": {
-  "markets": 100
+  "markets": 79
  },
  "regions": {
-  "af": 100
+  "af": 79
  },
  "years": {
-  "2022": 21,
-  "2023": 52,
-  "2024": 27
+  "2022": 19,
+  "2023": 38,
+  "2024": 22
  },
- "countries": 42,
+ "countries": 38,
  "all_eligible_after_dedupe": true,
- "review": "Expansion evidence passed deterministic deduplication. Staged for review.",
+ "review": "Expansion evidence passed deterministic deduplication including frontend archive and PR #370.",
  "estimate": {
-  "records": 100,
-  "expected_input_tokens": 55509,
-  "expected_output_tokens": 42000,
+  "records": 79,
+  "expected_input_tokens": 43903,
+  "expected_output_tokens": 33180,
   "gpt-4.1-nano": {
-   "expected_usd": 0.022351,
-   "ceiling_microusd": 58219
+   "expected_usd": 0.017662,
+   "ceiling_microusd": 46012
   },
   "gpt-4.1-mini": {
-   "expected_usd": 0.089404,
-   "ceiling_microusd": 232873
+   "expected_usd": 0.070649,
+   "ceiling_microusd": 184048
   }
  }
 }

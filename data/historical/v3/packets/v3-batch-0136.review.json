@@ -1,7 +1,7 @@
 {
  "packet": "v3-batch-0136.jsonl.gz",
- "packet_sha256": "ec32394829a0462f22b1d6a638c0545ac5bb0c4ce4c820c1d07883b37ac5db83",
- "records": 100,
+ "packet_sha256": "2c7dfb800f7a52d7e6f40505a8c5d09b18b24af7fdb40a93b9c2216adc05c1e0",
+ "records": 97,
  "prompt_version": "historical-v3.3",
  "event_ids": [
   "wdi-investment-share-IR-2005",
@@ -50,7 +50,6 @@
   "bis-effective-fx-IS-2001-04",
   "wdi-savings-share-PY-2002",
   "wdi-nominal-income-QA-2005",
-  "bis-bilateral-fx-NZ-2006-03",
   "wdi-deflator-growth-LY-2021",
   "bis-consumer-prices-CZ-2008-01",
   "wdi-nominal-income-GQ-2000",
@@ -88,12 +87,10 @@
   "wdi-savings-share-CG-2000",
   "wdi-nominal-gdp-MM-2003",
   "bis-bilateral-fx-TR-2001-06",
-  "bis-bilateral-fx-HT-2003-01",
   "wdi-investment-share-MT-2006",
   "wdi-savings-share-FJ-2006",
   "wdi-deflator-growth-DZ-2022",
   "bis-consumer-prices-NO-2008-11",
-  "bis-bilateral-fx-NG-2000-12",
   "wdi-export-share-HK-2003",
   "bis-bilateral-fx-PL-2001-07",
   "bis-bilateral-fx-VE-2003-02",
@@ -106,24 +103,24 @@
   "bis-effective-fx-TR-2001-07"
  ],
  "themes": {
-  "markets": 71,
+  "markets": 68,
   "monetary-policy": 29
  },
  "regions": {
   "me": 12,
-  "oc": 12,
-  "af": 24,
+  "oc": 11,
+  "af": 23,
   "asia": 17,
   "eu": 24,
-  "latam": 11
+  "latam": 10
  },
  "years": {
-  "2000": 12,
+  "2000": 11,
   "2001": 12,
   "2002": 5,
-  "2003": 18,
+  "2003": 17,
   "2005": 13,
-  "2006": 11,
+  "2006": 10,
   "2007": 4,
   "2008": 8,
   "2016": 1,
@@ -134,20 +131,20 @@
   "2022": 4,
   "2023": 5
  },
- "countries": 63,
+ "countries": 62,
  "all_eligible_after_dedupe": true,
- "review": "Expansion evidence passed deterministic deduplication. Staged for review.",
+ "review": "Expansion evidence passed deterministic deduplication including frontend archive and PR #370.",
  "estimate": {
-  "records": 100,
-  "expected_input_tokens": 55936,
-  "expected_output_tokens": 42000,
+  "records": 97,
+  "expected_input_tokens": 54280,
+  "expected_output_tokens": 40740,
   "gpt-4.1-nano": {
-   "expected_usd": 0.022394,
-   "ceiling_microusd": 58388
+   "expected_usd": 0.021724,
+   "ceiling_microusd": 56645
   },
   "gpt-4.1-mini": {
-   "expected_usd": 0.089574,
-   "ceiling_microusd": 233550
+   "expected_usd": 0.086896,
+   "ceiling_microusd": 226578
   }
  }
 }

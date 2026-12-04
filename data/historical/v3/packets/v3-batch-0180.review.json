@@ -1,7 +1,7 @@
 {
  "packet": "v3-batch-0180.jsonl.gz",
- "packet_sha256": "68d5298c332e1da35f3eac7df413582cc555006ac6ec0083fc9434d5d9197753",
- "records": 100,
+ "packet_sha256": "5c7dafad0decd5c58e281374d87aec5a28e0eaedfe442e0db145dc69df5c41a4",
+ "records": 90,
  "prompt_version": "historical-v3.3",
  "event_ids": [
   "bis-bilateral-fx-TN-2018-05",
@@ -9,10 +9,8 @@
   "bis-bilateral-fx-NA-2018-06",
   "bis-property-prices-LU-2022-12",
   "bis-bilateral-fx-SZ-2018-06",
-  "bis-bilateral-fx-BY-2022-12",
   "bis-bilateral-fx-LS-2018-06",
   "wdi-export-share-GE-2022",
-  "bis-bilateral-fx-ZA-2018-06",
   "wdi-agriculture-growth-ME-2022",
   "bis-bilateral-fx-BW-2018-08",
   "wdi-consumption-growth-KG-2022",
@@ -20,13 +18,11 @@
   "wdi-export-share-SI-2022",
   "bis-effective-fx-ZA-2018-09",
   "wdi-consumption-growth-TJ-2022",
-  "bis-bilateral-fx-ZM-2018-09",
   "wdi-services-growth-UA-2022",
   "bis-bilateral-fx-SZ-2018-11",
   "wdi-nominal-income-RS-2022",
   "bis-bilateral-fx-LS-2018-11",
   "wdi-export-share-FO-2022",
-  "bis-bilateral-fx-ZA-2018-11",
   "bis-effective-fx-RU-2022-12",
   "bis-bilateral-fx-NA-2018-11",
   "wdi-nominal-gdp-KG-2022",
@@ -76,27 +72,21 @@
   "wdi-investment-share-LT-2022",
   "bis-bilateral-fx-ZA-2019-02",
   "wdi-agriculture-growth-ES-2022",
-  "bis-bilateral-fx-ZW-2019-04",
   "wdi-export-share-AM-2022",
   "bis-bilateral-fx-LR-2019-04",
   "wdi-export-share-HR-2022",
   "bis-bilateral-fx-SD-2019-05",
   "wdi-export-share-SM-2022",
-  "bis-bilateral-fx-ZW-2019-07",
   "bis-property-prices-AT-2022-12",
   "bis-bilateral-fx-ZA-2019-08",
   "bis-property-prices-HU-2022-12",
   "bis-bilateral-fx-SZ-2019-08",
   "bis-bilateral-fx-TJ-2023-02",
   "bis-bilateral-fx-LS-2019-08",
-  "bis-bilateral-fx-RU-2023-02",
   "bis-bilateral-fx-NA-2019-08",
   "bis-property-prices-GB-2023-03",
-  "bis-bilateral-fx-AO-2019-10",
   "bis-property-prices-DK-2023-03",
-  "bis-bilateral-fx-LR-2019-11",
   "bis-property-prices-NL-2023-03",
-  "bis-bilateral-fx-ZM-2019-11",
   "bis-property-prices-IS-2023-03",
   "wdi-agriculture-growth-GN-2019",
   "bis-property-prices-CZ-2023-03",
@@ -106,32 +96,32 @@
   "bis-bilateral-fx-TR-2023-05"
  ],
  "themes": {
-  "markets": 100
+  "markets": 90
  },
  "regions": {
-  "af": 50,
-  "eu": 50
+  "af": 42,
+  "eu": 48
  },
  "years": {
-  "2018": 33,
-  "2019": 17,
-  "2022": 41,
-  "2023": 9
+  "2018": 30,
+  "2019": 12,
+  "2022": 40,
+  "2023": 8
  },
- "countries": 53,
+ "countries": 52,
  "all_eligible_after_dedupe": true,
- "review": "Expansion evidence passed deterministic deduplication. Staged for review.",
+ "review": "Expansion evidence passed deterministic deduplication including frontend archive and PR #370.",
  "estimate": {
-  "records": 100,
-  "expected_input_tokens": 56001,
-  "expected_output_tokens": 42000,
+  "records": 90,
+  "expected_input_tokens": 50482,
+  "expected_output_tokens": 37800,
   "gpt-4.1-nano": {
-   "expected_usd": 0.0224,
-   "ceiling_microusd": 58416
+   "expected_usd": 0.020168,
+   "ceiling_microusd": 52606
   },
   "gpt-4.1-mini": {
-   "expected_usd": 0.0896,
-   "ceiling_microusd": 233661
+   "expected_usd": 0.080673,
+   "ceiling_microusd": 210424
   }
  }
 }

@@ -1,7 +1,7 @@
 {
  "packet": "v3-batch-0149.jsonl.gz",
- "packet_sha256": "a82d504edb316835f2297fa84a5bbdae43d12ca542b93ed112c4f7a0be4d9e89",
- "records": 100,
+ "packet_sha256": "7ba4d40bb27710886032c4f4029b74365a0e1869f5dca542cfd9e544576e3a09",
+ "records": 91,
  "prompt_version": "historical-v3.3",
  "event_ids": [
   "wdi-consumption-growth-KZ-2004",
@@ -15,10 +15,8 @@
   "bis-bilateral-fx-YE-2018-02",
   "wdi-export-share-NR-2020",
   "bis-bilateral-fx-TG-2003-05",
-  "bis-bilateral-fx-SG-2011-09",
   "wdi-nominal-gdp-DK-2004",
   "bis-effective-fx-BR-2009-05",
-  "bis-bilateral-fx-IR-2018-04",
   "wdi-consumption-growth-SB-2020",
   "bis-bilateral-fx-GQ-2003-05",
   "bis-bilateral-fx-ID-2011-09",
@@ -30,7 +28,6 @@
   "bis-bilateral-fx-NP-2011-09",
   "wdi-nominal-gdp-EE-2004",
   "bis-bilateral-fx-MX-2009-05",
-  "bis-bilateral-fx-YE-2018-08",
   "wdi-consumption-growth-VU-2020",
   "bis-bilateral-fx-SN-2003-05",
   "bis-property-prices-HK-2011-09",
@@ -39,13 +36,10 @@
   "bis-bilateral-fx-PK-2018-10",
   "wdi-savings-share-PF-2020",
   "bis-bilateral-fx-BJ-2003-05",
-  "bis-bilateral-fx-MY-2011-09",
   "wdi-consumption-growth-RO-2004",
   "bis-property-prices-PE-2009-06",
   "bis-bilateral-fx-YE-2018-11",
   "wdi-export-share-MP-2020",
-  "bis-bilateral-fx-ZA-2003-05",
-  "bis-bilateral-fx-KR-2011-09",
   "wdi-services-growth-KZ-2004",
   "bis-bilateral-fx-CO-2009-07",
   "wdi-savings-share-OM-2018",
@@ -74,11 +68,9 @@
   "bis-bilateral-fx-CL-2009-11",
   "bis-bilateral-fx-YE-2019-03",
   "wdi-savings-share-MH-2020",
-  "bis-bilateral-fx-LY-2003-06",
   "wdi-nominal-income-MY-2011",
   "wdi-nominal-gdp-MK-2004",
   "wdi-investment-share-NI-2009",
-  "bis-bilateral-fx-PK-2019-06",
   "wdi-export-share-FJ-2020",
   "bis-bilateral-fx-LR-2003-06",
   "wdi-nominal-income-BT-2011",
@@ -92,7 +84,6 @@
   "wdi-investment-share-CL-2009",
   "wdi-consumption-growth-SY-2019",
   "wdi-savings-share-VU-2020",
-  "bis-bilateral-fx-MW-2003-07",
   "wdi-nominal-gdp-MM-2011",
   "wdi-nominal-gdp-BG-2004",
   "wdi-investment-share-DO-2009",
@@ -106,40 +97,40 @@
   "wdi-export-share-VU-2020"
  ],
  "themes": {
-  "markets": 100
+  "markets": 91
  },
  "regions": {
   "eu": 17,
   "latam": 17,
-  "me": 17,
+  "me": 14,
   "oc": 17,
-  "af": 16,
-  "asia": 16
+  "af": 13,
+  "asia": 13
  },
  "years": {
-  "2003": 16,
+  "2003": 13,
   "2004": 17,
   "2009": 17,
-  "2011": 16,
+  "2011": 13,
   "2017": 1,
-  "2018": 10,
-  "2019": 6,
+  "2018": 8,
+  "2019": 5,
   "2020": 17
  },
- "countries": 64,
+ "countries": 60,
  "all_eligible_after_dedupe": true,
- "review": "Expansion evidence passed deterministic deduplication. Staged for review.",
+ "review": "Expansion evidence passed deterministic deduplication including frontend archive and PR #370.",
  "estimate": {
-  "records": 100,
-  "expected_input_tokens": 55761,
-  "expected_output_tokens": 42000,
+  "records": 91,
+  "expected_input_tokens": 50797,
+  "expected_output_tokens": 38220,
   "gpt-4.1-nano": {
-   "expected_usd": 0.022376,
-   "ceiling_microusd": 58319
+   "expected_usd": 0.020368,
+   "ceiling_microusd": 53093
   },
   "gpt-4.1-mini": {
-   "expected_usd": 0.089504,
-   "ceiling_microusd": 233276
+   "expected_usd": 0.081471,
+   "ceiling_microusd": 212369
   }
  }
 }

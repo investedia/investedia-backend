@@ -27,6 +27,9 @@ class Dataset:
     threshold: float
     relative: bool
     theme: str
+    area_field: str = "REF_AREA"
+    comparison_months: int = 0
+    level_unit: str = ""
 
 
 DATASETS = (
@@ -38,6 +41,17 @@ DATASETS = (
             {"FREQ": "M", "UNIT_MEASURE": "771"}, 1, 2, False, "monetary-policy"),
     Dataset("SPP", "property-prices", "year-on-year nominal residential property price growth",
             {"FREQ": "Q", "UNIT_MEASURE": "771", "VALUE": "N"}, 3, 5, False, "markets"),
+)
+
+CREDIT_FILTERS = {"FREQ": "Q", "TC_LENDERS": "A", "VALUATION": "M", "UNIT_TYPE": "770", "TC_ADJUST": "A"}
+CREDIT_DATASETS = (
+    Dataset("TC", "household-credit", "household and nonprofit credit", {**CREDIT_FILTERS, "TC_BORROWERS": "H"},
+            3, 8, False, "economic-crisis", "BORROWERS_CTY", 12, " of GDP"),
+    Dataset("TC", "corporate-credit", "non-financial corporate credit", {**CREDIT_FILTERS, "TC_BORROWERS": "N"},
+            3, 8, False, "economic-crisis", "BORROWERS_CTY", 12, " of GDP"),
+    Dataset("DSR", "private-debt-service", "private non-financial sector debt service ratio",
+            {"FREQ": "Q", "DSR_BORROWERS": "P", "UNIT_MEASURE": "367"},
+            3, 2.5, False, "economic-crisis", "BORROWERS_CTY", 12, " of income"),
 )
 
 
@@ -62,7 +76,7 @@ def load(dataset, geographies):
         with archive.open(name) as handle:
             reader = csv.DictReader(io.TextIOWrapper(handle, encoding="utf-8-sig"))
             fields = {name.split(":")[0]: name for name in reader.fieldnames}
-            required = {"REF_AREA", "TIME_PERIOD", "OBS_VALUE", "OBS_STATUS", "OBS_CONF", *dataset.filters}
+            required = {dataset.area_field, "TIME_PERIOD", "OBS_VALUE", "OBS_STATUS", "OBS_CONF", *dataset.filters}
             if dataset.topic == "XRU":
                 required.add("CURRENCY")
             if required - fields.keys():
@@ -72,7 +86,7 @@ def load(dataset, geographies):
                     return row[fields[field]].partition(":")[0]
                 if any(code(field) != value for field, value in dataset.filters.items()):
                     continue
-                iso2 = code("REF_AREA")
+                iso2 = code(dataset.area_field)
                 if iso2 not in geographies or not geographies[iso2]["region"]:
                     continue
                 if code("OBS_STATUS") != "A" or code("OBS_CONF") != "F":
@@ -98,13 +112,16 @@ def build(dataset, info, currency, points, provenance, existing):
     country = possessive(info["name"])
     sha, retrieved, api = provenance
     step = dataset.frequency
+    comparison = dataset.comparison_months or step
     label = f"{currency} per US dollar" if currency else dataset.label
     last = -100
-    cooldown = max(3, step * 2)
+    cooldown = max(3, step * 2, comparison)
     for index, value in sorted(points.items()):
         year, month = divmod(index, 12)
-        previous, earlier = points.get(index - step), points.get(index - 2 * step)
+        previous, earlier = points.get(index - comparison), points.get(index - comparison - step)
         if not 2000 <= year <= 2025 or previous is None or earlier is None:
+            continue
+        if dataset.comparison_months and any(index - gap not in points for gap in range(step, comparison, step)):
             continue
         movement = (value / previous - 1) * 100 if dataset.relative else value - previous
         if abs(movement) < dataset.threshold or index - last < cooldown:
@@ -118,7 +135,7 @@ def build(dataset, info, currency, points, provenance, existing):
         direction = "rise" if movement > 0 else "fall"
         magnitude = f"{abs(movement):.2f}" + ("%" if dataset.relative else " percentage points")
         period = period_label(index, step)
-        suffix = "" if dataset.relative else "%"
+        suffix = "" if dataset.relative else "%" + dataset.level_unit
         title = f"{country} {label}"
         if len(headline := f"{title} {'rises' if movement > 0 else 'falls'} in {period}") > 120:
             continue
@@ -128,9 +145,9 @@ def build(dataset, info, currency, points, provenance, existing):
 
         facts = [
             fact("F1", f"BIS data show that {title} {'rose' if movement > 0 else 'fell'} by {magnitude} "
-                 f"to {level(value)} in {period}.", "S1"),
-            fact("F2", f"{title} was {level(previous)} in {period_label(index - step, step)}.", "S1", "context"),
-            fact("F3", f"{title} was {level(earlier)} in {period_label(index - 2 * step, step)}.", "S1", "context"),
+                 f"{'over the year ' if dataset.comparison_months else ''}to {level(value)} in {period}.", "S1"),
+            fact("F2", f"{title} was {level(previous)} in {period_label(index - comparison, step)}.", "S1", "context"),
+            fact("F3", f"{title} was {level(earlier)} in {period_label(index - comparison - step, step)}.", "S1", "context"),
         ]
         citation = source("S1", f"Bank for International Settlements, WS_{dataset.topic}",
                           f"https://data.bis.org/topics/{TOPIC_PAGES.get(dataset.topic, dataset.topic)}",
@@ -150,16 +167,18 @@ def build(dataset, info, currency, points, provenance, existing):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--out", default="data/historical/v3/candidates/bis-more-2000-2025.jsonl.gz")
+    parser.add_argument("--out")
+    parser.add_argument("--credit", action="store_true", help="use quarterly credit and debt-service data")
     args = parser.parse_args()
     geographies = countries()
     existing = existing_event_ids(ROOT / "data/historical/v3")
     rows = []
-    for dataset in DATASETS:
+    for dataset in CREDIT_DATASETS if args.credit else DATASETS:
         series, *provenance = load(dataset, geographies)
         for (iso2, currency), points in sorted(series.items()):
             rows.extend(build(dataset, geographies[iso2], currency, points, provenance, existing))
-    write_jsonl(args.out, rows, deterministic=True)
+    name = "bis-credit" if args.credit else "bis-more"
+    write_jsonl(args.out or f"data/historical/v3/candidates/{name}-2000-2025.jsonl.gz", rows, deterministic=True)
     print(f"{len(rows)} candidates: {dict(Counter(r['event_type'] for r in rows))}")
 
 

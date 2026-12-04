@@ -1,7 +1,7 @@
 {
  "packet": "v3-batch-0128.jsonl.gz",
- "packet_sha256": "d31bbdaa7eb50da0652ecb038fa45290b5414d09d91ca5087b03e37949a5eece",
- "records": 100,
+ "packet_sha256": "f75b29c345bae0438585cf8a7492d3f6848e7cd50bc31f1249edbb0105f16171",
+ "records": 93,
  "prompt_version": "historical-v3.3",
  "event_ids": [
   "wdi-deflator-growth-ZM-2000",
@@ -13,9 +13,7 @@
   "bis-consumer-prices-AU-2000-07",
   "bis-bilateral-fx-LR-2000-01",
   "bis-bilateral-fx-ID-2000-01",
-  "bis-bilateral-fx-MD-2000-01",
   "bis-bilateral-fx-CO-2000-01",
-  "bis-bilateral-fx-PK-2000-10",
   "wdi-nominal-gdp-US-2000",
   "bis-bilateral-fx-NZ-2000-01",
   "wdi-deflator-growth-SZ-2000",
@@ -27,11 +25,9 @@
   "bis-consumer-prices-AU-2001-07",
   "bis-bilateral-fx-AO-2000-01",
   "bis-bilateral-fx-JP-2000-03",
-  "bis-bilateral-fx-TJ-2000-01",
   "bis-bilateral-fx-HT-2000-02",
   "wdi-export-share-OM-2000",
   "bis-effective-fx-CA-2003-05",
-  "bis-bilateral-fx-PG-2000-01",
   "wdi-deflator-growth-GW-2000",
   "wdi-deflator-growth-LA-2000",
   "bis-consumer-prices-TR-2000-04",
@@ -52,7 +48,6 @@
   "wdi-deflator-growth-QA-2005",
   "wdi-deflator-growth-PG-2006",
   "bis-bilateral-fx-GH-2000-02",
-  "bis-bilateral-fx-ID-2000-05",
   "bis-effective-fx-RU-2000-01",
   "bis-bilateral-fx-SR-2000-07",
   "wdi-export-share-MT-2000",
@@ -67,7 +62,6 @@
   "bis-bilateral-fx-DZ-2000-02",
   "bis-effective-fx-ID-2000-06",
   "bis-property-prices-HU-2000-03",
-  "bis-bilateral-fx-HT-2000-09",
   "wdi-nominal-income-PK-2000",
   "bis-property-prices-US-2006-06",
   "bis-bilateral-fx-NZ-2000-08",
@@ -79,7 +73,6 @@
   "wdi-deflator-growth-AS-2009",
   "bis-property-prices-ZA-2000-03",
   "bis-property-prices-SG-2000-06",
-  "bis-bilateral-fx-PL-2000-04",
   "wdi-investment-share-NI-2000",
   "wdi-savings-share-KW-2000",
   "wdi-nominal-gdp-BM-2006",
@@ -107,19 +100,19 @@
  ],
  "themes": {
   "monetary-policy": 50,
-  "markets": 50
+  "markets": 43
  },
  "regions": {
   "af": 16,
-  "asia": 15,
-  "eu": 15,
-  "latam": 15,
-  "me": 15,
+  "asia": 14,
+  "eu": 12,
+  "latam": 14,
+  "me": 14,
   "na": 9,
-  "oc": 15
+  "oc": 14
  },
  "years": {
-  "2000": 71,
+  "2000": 64,
   "2001": 7,
   "2002": 3,
   "2003": 2,
@@ -131,20 +124,20 @@
   "2009": 3,
   "2010": 1
  },
- "countries": 62,
+ "countries": 59,
  "all_eligible_after_dedupe": true,
- "review": "Expansion evidence passed deterministic deduplication. Staged for review.",
+ "review": "Expansion evidence passed deterministic deduplication including frontend archive and PR #370.",
  "estimate": {
-  "records": 100,
-  "expected_input_tokens": 55854,
-  "expected_output_tokens": 42000,
+  "records": 93,
+  "expected_input_tokens": 51978,
+  "expected_output_tokens": 39060,
   "gpt-4.1-nano": {
-   "expected_usd": 0.022385,
-   "ceiling_microusd": 58357
+   "expected_usd": 0.020822,
+   "ceiling_microusd": 54285
   },
   "gpt-4.1-mini": {
-   "expected_usd": 0.089542,
-   "ceiling_microusd": 233426
+   "expected_usd": 0.083287,
+   "ceiling_microusd": 217139
   }
  }
 }

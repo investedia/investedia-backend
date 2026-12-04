@@ -1,7 +1,7 @@
 {
  "packet": "v3-batch-0183.jsonl.gz",
- "packet_sha256": "fe3ab8a473d308733d6020d7e61a59644fe845fa7b26bae8d9b95452de64b1b6",
- "records": 100,
+ "packet_sha256": "8130d28bba96d67cbcf29d3967a814a67751880009eb121c40bccaec72679c98",
+ "records": 94,
  "prompt_version": "historical-v3.3",
  "event_ids": [
   "bis-bilateral-fx-NA-2021-11",
@@ -66,10 +66,8 @@
   "bis-bilateral-fx-AO-2022-02",
   "bis-bilateral-fx-GH-2022-02",
   "bis-bilateral-fx-NA-2022-03",
-  "bis-bilateral-fx-SD-2022-03",
   "bis-bilateral-fx-ZA-2022-03",
   "bis-bilateral-fx-LS-2022-03",
-  "bis-bilateral-fx-EG-2022-03",
   "bis-bilateral-fx-SZ-2022-03",
   "bis-bilateral-fx-GQ-2022-04",
   "bis-bilateral-fx-KM-2022-04",
@@ -92,7 +90,6 @@
   "bis-bilateral-fx-SN-2022-04",
   "bis-bilateral-fx-UG-2022-05",
   "bis-bilateral-fx-SS-2022-05",
-  "bis-bilateral-fx-MW-2022-05",
   "bis-bilateral-fx-SL-2022-07",
   "bis-bilateral-fx-ZW-2022-07",
   "bis-bilateral-fx-GH-2022-07",
@@ -100,37 +97,34 @@
   "bis-bilateral-fx-LS-2022-09",
   "bis-bilateral-fx-SZ-2022-09",
   "bis-bilateral-fx-NA-2022-09",
-  "bis-bilateral-fx-ZA-2022-09",
-  "bis-bilateral-fx-EG-2022-10",
-  "bis-bilateral-fx-SL-2022-10",
-  "bis-bilateral-fx-GH-2022-10"
+  "bis-bilateral-fx-ZA-2022-09"
  ],
  "themes": {
-  "markets": 100
+  "markets": 94
  },
  "regions": {
-  "af": 72,
+  "af": 66,
   "eu": 28
  },
  "years": {
   "2021": 30,
-  "2022": 42,
+  "2022": 36,
   "2025": 28
  },
- "countries": 58,
+ "countries": 55,
  "all_eligible_after_dedupe": true,
- "review": "Expansion evidence passed deterministic deduplication. Staged for review.",
+ "review": "Expansion evidence passed deterministic deduplication including frontend archive and PR #370.",
  "estimate": {
-  "records": 100,
-  "expected_input_tokens": 55809,
-  "expected_output_tokens": 42000,
+  "records": 94,
+  "expected_input_tokens": 52503,
+  "expected_output_tokens": 39480,
   "gpt-4.1-nano": {
-   "expected_usd": 0.022381,
-   "ceiling_microusd": 58338
+   "expected_usd": 0.021042,
+   "ceiling_microusd": 54855
   },
   "gpt-4.1-mini": {
-   "expected_usd": 0.089524,
-   "ceiling_microusd": 233350
+   "expected_usd": 0.084169,
+   "ceiling_microusd": 219418
   }
  }
 }

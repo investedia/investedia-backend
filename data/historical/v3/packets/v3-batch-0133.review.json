@@ -1,11 +1,10 @@
 {
  "packet": "v3-batch-0133.jsonl.gz",
- "packet_sha256": "871f93036dd7b985db28a2f5e3276d1cc705019a1af6ce3df9b49a0f672619c9",
- "records": 100,
+ "packet_sha256": "bceb896e4604ec130ce3f4cf0b59b0e1db3b9860145dfe31f066d97a90f8e7c5",
+ "records": 96,
  "prompt_version": "historical-v3.3",
  "event_ids": [
   "bis-bilateral-fx-ZM-2000-10",
-  "bis-bilateral-fx-MV-2001-07",
   "wdi-export-share-LU-2000",
   "wdi-manufacturing-share-EC-2001",
   "wdi-nominal-income-OM-2003",
@@ -17,7 +16,6 @@
   "bis-consumer-prices-AR-2021-05",
   "wdi-deflator-growth-LB-2024",
   "bis-bilateral-fx-ST-2000-10",
-  "bis-bilateral-fx-ID-2001-07",
   "bis-property-prices-LT-2000-12",
   "wdi-export-share-GT-2001",
   "wdi-nominal-gdp-JO-2003",
@@ -29,7 +27,6 @@
   "bis-bilateral-fx-SL-2000-11",
   "bis-effective-fx-ID-2001-08",
   "bis-bilateral-fx-CZ-2000-12",
-  "bis-bilateral-fx-BR-2001-12",
   "wdi-investment-share-MT-2003",
   "wdi-savings-share-VU-2002",
   "wdi-deflator-growth-LY-2008",
@@ -91,7 +88,6 @@
   "wdi-consumption-growth-MD-2000",
   "bis-property-prices-PE-2002-03",
   "wdi-consumption-growth-OM-2003",
-  "bis-bilateral-fx-PG-2003-02",
   "wdi-deflator-growth-UG-2009",
   "bis-consumer-prices-HK-2013-07",
   "wdi-deflator-growth-BY-2002",
@@ -106,23 +102,23 @@
   "bis-consumer-prices-ID-2014-07"
  ],
  "themes": {
-  "markets": 61,
+  "markets": 57,
   "monetary-policy": 39
  },
  "regions": {
   "af": 20,
-  "asia": 20,
   "eu": 19,
-  "latam": 19,
+  "latam": 18,
   "me": 11,
   "na": 1,
-  "oc": 10
+  "oc": 9,
+  "asia": 18
  },
  "years": {
   "2000": 20,
-  "2001": 16,
+  "2001": 13,
   "2002": 21,
-  "2003": 11,
+  "2003": 10,
   "2004": 1,
   "2008": 4,
   "2009": 6,
@@ -135,20 +131,20 @@
   "2023": 1,
   "2024": 1
  },
- "countries": 72,
+ "countries": 71,
  "all_eligible_after_dedupe": true,
- "review": "Expansion evidence passed deterministic deduplication. Staged for review.",
+ "review": "Expansion evidence passed deterministic deduplication including frontend archive and PR #370.",
  "estimate": {
-  "records": 100,
-  "expected_input_tokens": 56025,
-  "expected_output_tokens": 42000,
+  "records": 96,
+  "expected_input_tokens": 53805,
+  "expected_output_tokens": 40320,
   "gpt-4.1-nano": {
-   "expected_usd": 0.022402,
-   "ceiling_microusd": 58425
+   "expected_usd": 0.021508,
+   "ceiling_microusd": 56097
   },
   "gpt-4.1-mini": {
-   "expected_usd": 0.08961,
-   "ceiling_microusd": 233700
+   "expected_usd": 0.086034,
+   "ceiling_microusd": 224386
   }
  }
 }

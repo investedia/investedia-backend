@@ -1,7 +1,7 @@
 {
  "packet": "v3-batch-0152.jsonl.gz",
- "packet_sha256": "62928ef2e6b121cbaffbb7f30a4727e975aae7c0db6330d35c99ce7d7e660174",
- "records": 100,
+ "packet_sha256": "91278c0456f5588a48e6603c7c5694c7877f8f9e1ae22d81ad54f6fecb079089",
+ "records": 94,
  "prompt_version": "historical-v3.3",
  "event_ids": [
   "bis-bilateral-fx-HU-2005-05",
@@ -57,7 +57,6 @@
   "wdi-export-share-LB-2021",
   "wdi-savings-share-VU-2022",
   "bis-bilateral-fx-CM-2003-12",
-  "bis-bilateral-fx-NP-2013-06",
   "bis-property-prices-RS-2005-09",
   "wdi-agriculture-growth-AR-2010",
   "wdi-consumption-growth-SY-2021",
@@ -69,25 +68,21 @@
   "wdi-agriculture-growth-AE-2021",
   "wdi-nominal-income-TO-2022",
   "bis-bilateral-fx-MU-2003-12",
-  "bis-bilateral-fx-ID-2013-08",
   "wdi-nominal-income-AL-2005",
   "wdi-nominal-income-PE-2010",
   "wdi-agriculture-growth-MT-2021",
   "wdi-export-share-PF-2022",
   "wdi-savings-share-GN-2003",
-  "bis-bilateral-fx-MN-2013-08",
   "wdi-export-share-BY-2005",
   "wdi-nominal-gdp-BR-2010",
   "wdi-savings-share-SA-2021",
   "wdi-savings-share-WS-2022",
   "wdi-services-growth-TG-2003",
-  "bis-bilateral-fx-IN-2013-08",
   "wdi-consumption-growth-LT-2005",
   "wdi-agriculture-growth-PY-2010",
   "wdi-investment-share-QA-2021",
   "bis-property-prices-AU-2023-09",
   "wdi-services-growth-LR-2003",
-  "bis-bilateral-fx-NP-2013-09",
   "wdi-nominal-gdp-BY-2005",
   "wdi-agriculture-growth-VC-2010",
   "wdi-savings-share-QA-2021",
@@ -102,43 +97,42 @@
   "bis-bilateral-fx-BT-2013-09",
   "wdi-nominal-income-BA-2005",
   "wdi-agriculture-growth-TC-2010",
-  "bis-bilateral-fx-YE-2022-04",
   "wdi-savings-share-TO-2023"
  ],
  "themes": {
-  "markets": 100
+  "markets": 94
  },
  "regions": {
   "eu": 17,
   "latam": 17,
-  "me": 17,
+  "me": 16,
   "oc": 17,
   "af": 16,
-  "asia": 16
+  "asia": 11
  },
  "years": {
   "2003": 16,
   "2005": 17,
   "2010": 17,
-  "2013": 16,
+  "2013": 11,
   "2021": 15,
-  "2022": 15,
+  "2022": 14,
   "2023": 4
  },
- "countries": 73,
+ "countries": 71,
  "all_eligible_after_dedupe": true,
- "review": "Expansion evidence passed deterministic deduplication. Staged for review.",
+ "review": "Expansion evidence passed deterministic deduplication including frontend archive and PR #370.",
  "estimate": {
-  "records": 100,
-  "expected_input_tokens": 55875,
-  "expected_output_tokens": 42000,
+  "records": 94,
+  "expected_input_tokens": 52578,
+  "expected_output_tokens": 39480,
   "gpt-4.1-nano": {
-   "expected_usd": 0.022388,
-   "ceiling_microusd": 58366
+   "expected_usd": 0.02105,
+   "ceiling_microusd": 54886
   },
   "gpt-4.1-mini": {
-   "expected_usd": 0.08955,
-   "ceiling_microusd": 233462
+   "expected_usd": 0.084199,
+   "ceiling_microusd": 219544
   }
  }
 }

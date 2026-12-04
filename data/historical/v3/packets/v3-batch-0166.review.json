@@ -1,7 +1,7 @@
 {
  "packet": "v3-batch-0166.jsonl.gz",
- "packet_sha256": "72a97b6c079edf69299618e59694b7544c9200bee9ad7f09b43c5b93a88ebec4",
- "records": 100,
+ "packet_sha256": "5372cc8d251d8cf8801cd49f74485b47813ebf398d9004e62a02c709c552dcce",
+ "records": 89,
  "prompt_version": "historical-v3.3",
  "event_ids": [
   "wdi-investment-share-CU-2022",
@@ -29,10 +29,8 @@
   "wdi-nominal-income-SO-2008",
   "wdi-investment-share-HR-2009",
   "wdi-savings-share-CU-2022",
-  "bis-bilateral-fx-CV-2008-12",
   "wdi-investment-share-TM-2009",
   "wdi-agriculture-growth-TC-2022",
-  "bis-bilateral-fx-BJ-2008-12",
   "wdi-export-share-NL-2009",
   "wdi-agriculture-growth-BB-2022",
   "wdi-consumption-growth-SC-2008",
@@ -51,12 +49,10 @@
   "wdi-export-share-MK-2009",
   "wdi-nominal-gdp-DO-2022",
   "wdi-investment-share-BW-2008",
-  "bis-bilateral-fx-MD-2009-12",
   "wdi-export-share-BS-2022",
   "wdi-nominal-gdp-TZ-2008",
   "wdi-investment-share-TR-2009",
   "wdi-services-growth-LC-2022",
-  "bis-bilateral-fx-GQ-2008-12",
   "wdi-investment-share-LT-2009",
   "wdi-consumption-growth-CO-2022",
   "wdi-agriculture-growth-ER-2008",
@@ -71,22 +67,17 @@
   "wdi-savings-share-GM-2008",
   "wdi-investment-share-EE-2009",
   "wdi-savings-share-BS-2022",
-  "bis-bilateral-fx-BF-2008-12",
   "wdi-investment-share-BA-2009",
   "bis-effective-fx-CL-2023-01",
   "wdi-nominal-income-MW-2008",
   "bis-property-prices-LV-2009-12",
-  "bis-bilateral-fx-CR-2023-01",
-  "bis-bilateral-fx-TD-2008-12",
   "wdi-export-share-AZ-2009",
   "bis-effective-fx-AR-2023-01",
   "wdi-nominal-income-TD-2008",
   "wdi-investment-share-RO-2009",
   "bis-bilateral-fx-VE-2023-02",
-  "bis-bilateral-fx-CF-2008-12",
   "wdi-savings-share-ME-2009",
   "bis-bilateral-fx-AR-2023-02",
-  "bis-bilateral-fx-GW-2008-12",
   "wdi-consumption-growth-LV-2009",
   "bis-bilateral-fx-CL-2023-03",
   "wdi-nominal-gdp-CM-2008",
@@ -95,44 +86,42 @@
   "wdi-nominal-gdp-ET-2008",
   "wdi-export-share-LU-2009",
   "bis-effective-fx-CO-2023-04",
-  "bis-bilateral-fx-TG-2008-12",
   "wdi-services-growth-LT-2009",
   "bis-effective-fx-AR-2023-04",
   "wdi-investment-share-MG-2008",
   "wdi-export-share-SK-2009",
-  "bis-bilateral-fx-AR-2023-05",
   "wdi-agriculture-growth-NE-2008",
   "wdi-investment-share-SI-2009",
   "bis-bilateral-fx-CO-2023-05"
  ],
  "themes": {
-  "markets": 100
+  "markets": 89
  },
  "regions": {
-  "latam": 34,
-  "af": 33,
-  "eu": 33
+  "latam": 32,
+  "af": 25,
+  "eu": 32
  },
  "years": {
-  "2008": 33,
-  "2009": 33,
+  "2008": 25,
+  "2009": 32,
   "2022": 23,
-  "2023": 11
+  "2023": 9
  },
- "countries": 71,
+ "countries": 65,
  "all_eligible_after_dedupe": true,
- "review": "Expansion evidence passed deterministic deduplication. Staged for review.",
+ "review": "Expansion evidence passed deterministic deduplication including frontend archive and PR #370.",
  "estimate": {
-  "records": 100,
-  "expected_input_tokens": 55883,
-  "expected_output_tokens": 42000,
+  "records": 89,
+  "expected_input_tokens": 49760,
+  "expected_output_tokens": 37380,
   "gpt-4.1-nano": {
-   "expected_usd": 0.022388,
-   "ceiling_microusd": 58369
+   "expected_usd": 0.019928,
+   "ceiling_microusd": 51957
   },
   "gpt-4.1-mini": {
-   "expected_usd": 0.089553,
-   "ceiling_microusd": 233475
+   "expected_usd": 0.079712,
+   "ceiling_microusd": 207828
   }
  }
 }

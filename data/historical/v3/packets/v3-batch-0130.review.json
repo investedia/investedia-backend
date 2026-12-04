@@ -1,7 +1,7 @@
 {
  "packet": "v3-batch-0130.jsonl.gz",
- "packet_sha256": "fee70e1b6224e0facb12fdb16b82af76f7ae14f6c92c952e0b2800e06b47a958",
- "records": 100,
+ "packet_sha256": "26baf1e8af6f0d73bfa75f79f3773c03a5f0b8f9acb0ef7c0390db49df9980f5",
+ "records": 97,
  "prompt_version": "historical-v3.3",
  "event_ids": [
   "bis-bilateral-fx-SL-2000-04",
@@ -54,7 +54,6 @@
   "wdi-deflator-growth-YE-2015",
   "bis-bilateral-fx-GQ-2000-04",
   "wdi-export-share-BN-2000",
-  "bis-bilateral-fx-TJ-2000-08",
   "wdi-export-share-EC-2000",
   "wdi-investment-share-QA-2001",
   "wdi-nominal-income-CA-2011",
@@ -64,7 +63,6 @@
   "wdi-deflator-growth-MD-2000",
   "bis-consumer-prices-AR-2014-01",
   "bis-consumer-prices-SA-2016-01",
-  "bis-bilateral-fx-AO-2000-04",
   "bis-property-prices-TH-2000-12",
   "bis-property-prices-IE-2000-09",
   "wdi-services-growth-HN-2000",
@@ -94,7 +92,6 @@
   "bis-bilateral-fx-BR-2001-03",
   "wdi-export-share-MT-2001",
   "wdi-agriculture-growth-BM-2014",
-  "bis-bilateral-fx-AU-2001-03",
   "wdi-deflator-growth-SC-2004",
   "wdi-deflator-growth-VN-2008",
   "bis-consumer-prices-TR-2001-01",
@@ -106,21 +103,21 @@
   "bis-property-prices-CO-2001-03"
  ],
  "themes": {
-  "markets": 60,
+  "markets": 57,
   "monetary-policy": 40
  },
  "regions": {
-  "af": 17,
+  "af": 16,
   "asia": 17,
-  "eu": 17,
+  "eu": 16,
   "latam": 17,
   "me": 16,
   "na": 8,
-  "oc": 8
+  "oc": 7
  },
  "years": {
-  "2000": 49,
-  "2001": 11,
+  "2000": 47,
+  "2001": 10,
   "2002": 1,
   "2003": 4,
   "2004": 3,
@@ -135,20 +132,20 @@
   "2016": 3,
   "2017": 2
  },
- "countries": 71,
+ "countries": 69,
  "all_eligible_after_dedupe": true,
- "review": "Expansion evidence passed deterministic deduplication. Staged for review.",
+ "review": "Expansion evidence passed deterministic deduplication including frontend archive and PR #370.",
  "estimate": {
-  "records": 100,
-  "expected_input_tokens": 55982,
-  "expected_output_tokens": 42000,
+  "records": 97,
+  "expected_input_tokens": 54327,
+  "expected_output_tokens": 40740,
   "gpt-4.1-nano": {
-   "expected_usd": 0.022398,
-   "ceiling_microusd": 58407
+   "expected_usd": 0.021729,
+   "ceiling_microusd": 56665
   },
   "gpt-4.1-mini": {
-   "expected_usd": 0.089593,
-   "ceiling_microusd": 233627
+   "expected_usd": 0.086915,
+   "ceiling_microusd": 226657
   }
  }
 }

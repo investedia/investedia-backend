@@ -1,7 +1,7 @@
 {
  "packet": "v3-batch-0141.jsonl.gz",
- "packet_sha256": "647a77272cdcd0ece16240e3bad77b488468d46a6c91fc9efb1efe458d5cb9cf",
- "records": 100,
+ "packet_sha256": "d89048da06a38a307d9029fc22f47ccd93bb77bdb51d8f16430b175a6b10cf8f",
+ "records": 90,
  "prompt_version": "historical-v3.3",
  "event_ids": [
   "bis-property-prices-RU-2002-12",
@@ -9,28 +9,22 @@
   "wdi-nominal-gdp-OM-2008",
   "wdi-services-growth-WS-2009",
   "bis-consumer-prices-SI-2022-06",
-  "bis-bilateral-fx-NA-2001-12",
   "bis-effective-fx-JP-2007-08",
   "wdi-agriculture-growth-LU-2002",
   "wdi-nominal-income-PA-2005",
   "bis-bilateral-fx-IL-2009-01",
-  "bis-bilateral-fx-AU-2010-05",
   "bis-consumer-prices-TR-2022-06",
   "wdi-manufacturing-share-CD-2001",
-  "bis-bilateral-fx-TH-2007-08",
   "wdi-agriculture-growth-GB-2002",
   "wdi-services-growth-VE-2005",
   "bis-bilateral-fx-IR-2009-03",
   "bis-bilateral-fx-WS-2010-05",
   "bis-consumer-prices-LV-2022-06",
-  "bis-bilateral-fx-ZA-2001-12",
   "wdi-nominal-income-CN-2007",
   "wdi-agriculture-growth-TJ-2002",
   "wdi-investment-share-GY-2005",
   "bis-property-prices-MT-2009-03",
-  "bis-bilateral-fx-KI-2010-05",
   "bis-consumer-prices-HU-2022-07",
-  "bis-bilateral-fx-EG-2001-12",
   "wdi-services-growth-TL-2007",
   "bis-bilateral-fx-XM-2002-12",
   "wdi-nominal-gdp-GT-2005",
@@ -42,7 +36,6 @@
   "bis-bilateral-fx-CH-2002-12",
   "wdi-nominal-income-VC-2005",
   "wdi-investment-share-BH-2009",
-  "bis-bilateral-fx-NZ-2010-05",
   "bis-consumer-prices-TR-2022-09",
   "wdi-investment-share-ER-2001",
   "wdi-nominal-gdp-BT-2007",
@@ -56,9 +49,7 @@
   "bis-bilateral-fx-DK-2002-12",
   "wdi-nominal-gdp-PY-2005",
   "wdi-savings-share-QA-2009",
-  "bis-bilateral-fx-AU-2010-09",
   "bis-consumer-prices-CZ-2022-10",
-  "bis-bilateral-fx-BW-2001-12",
   "wdi-nominal-gdp-TH-2007",
   "bis-bilateral-fx-NO-2002-12",
   "wdi-export-share-GY-2005",
@@ -70,7 +61,6 @@
   "wdi-nominal-income-EE-2002",
   "wdi-export-share-DO-2005",
   "wdi-consumption-growth-OM-2009",
-  "bis-bilateral-fx-KI-2010-09",
   "wdi-deflator-growth-UA-2022",
   "wdi-savings-share-SD-2001",
   "wdi-export-share-SG-2007",
@@ -106,42 +96,42 @@
   "bis-property-prices-PE-2005-12"
  ],
  "themes": {
-  "markets": 86,
+  "markets": 76,
   "monetary-policy": 14
  },
  "regions": {
   "eu": 29,
   "latam": 15,
   "me": 14,
-  "oc": 14,
-  "af": 14,
-  "asia": 14
+  "oc": 9,
+  "asia": 13,
+  "af": 10
  },
  "years": {
-  "2001": 14,
+  "2001": 10,
   "2002": 13,
   "2003": 2,
   "2005": 15,
-  "2007": 14,
+  "2007": 13,
   "2008": 1,
   "2009": 14,
-  "2010": 13,
+  "2010": 8,
   "2022": 14
  },
- "countries": 74,
+ "countries": 70,
  "all_eligible_after_dedupe": true,
- "review": "Expansion evidence passed deterministic deduplication. Staged for review.",
+ "review": "Expansion evidence passed deterministic deduplication including frontend archive and PR #370.",
  "estimate": {
-  "records": 100,
-  "expected_input_tokens": 56055,
-  "expected_output_tokens": 42000,
+  "records": 90,
+  "expected_input_tokens": 50530,
+  "expected_output_tokens": 37800,
   "gpt-4.1-nano": {
-   "expected_usd": 0.022406,
-   "ceiling_microusd": 58436
+   "expected_usd": 0.020173,
+   "ceiling_microusd": 52624
   },
   "gpt-4.1-mini": {
-   "expected_usd": 0.089622,
-   "ceiling_microusd": 233743
+   "expected_usd": 0.080692,
+   "ceiling_microusd": 210496
   }
  }
 }

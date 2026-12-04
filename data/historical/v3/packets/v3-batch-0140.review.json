@@ -1,7 +1,7 @@
 {
  "packet": "v3-batch-0140.jsonl.gz",
- "packet_sha256": "72ba86284509385ce9cb28edf2b62682d6121751048e445461a248562fa26e75",
- "records": 100,
+ "packet_sha256": "7fddacc088fc845a7ea70922d9b059e9ee49f3f48dd476d26883234c71a7749e",
+ "records": 97,
  "prompt_version": "historical-v3.3",
  "event_ids": [
   "wdi-savings-share-GM-2001",
@@ -13,10 +13,8 @@
   "bis-consumer-prices-CZ-2022-01",
   "wdi-savings-share-GA-2001",
   "wdi-nominal-gdp-LK-2006",
-  "bis-bilateral-fx-CZ-2002-06",
   "wdi-nominal-income-TC-2004",
   "wdi-nominal-income-SA-2008",
-  "bis-bilateral-fx-NZ-2009-05",
   "bis-consumer-prices-LU-2022-02",
   "wdi-services-growth-ML-2001",
   "wdi-investment-share-BT-2006",
@@ -62,7 +60,6 @@
   "bis-consumer-prices-RU-2022-03",
   "wdi-agriculture-growth-ER-2001",
   "wdi-consumption-growth-TL-2006",
-  "bis-bilateral-fx-UZ-2002-10",
   "bis-effective-fx-CL-2005-08",
   "wdi-agriculture-growth-QA-2008",
   "bis-effective-fx-AU-2009-10",
@@ -106,42 +103,42 @@
   "bis-effective-fx-TH-2007-07"
  ],
  "themes": {
-  "markets": 86,
+  "markets": 83,
   "monetary-policy": 14
  },
  "regions": {
   "af": 15,
   "asia": 15,
-  "eu": 28,
+  "eu": 26,
   "latam": 14,
   "me": 14,
-  "oc": 14
+  "oc": 13
  },
  "years": {
   "2001": 15,
-  "2002": 14,
+  "2002": 12,
   "2004": 2,
   "2005": 12,
   "2006": 10,
   "2007": 5,
   "2008": 14,
-  "2009": 14,
+  "2009": 13,
   "2022": 14
  },
- "countries": 69,
+ "countries": 68,
  "all_eligible_after_dedupe": true,
- "review": "Expansion evidence passed deterministic deduplication. Staged for review.",
+ "review": "Expansion evidence passed deterministic deduplication including frontend archive and PR #370.",
  "estimate": {
-  "records": 100,
-  "expected_input_tokens": 56276,
-  "expected_output_tokens": 42000,
+  "records": 97,
+  "expected_input_tokens": 54606,
+  "expected_output_tokens": 40740,
   "gpt-4.1-nano": {
-   "expected_usd": 0.022428,
-   "ceiling_microusd": 58525
+   "expected_usd": 0.021757,
+   "ceiling_microusd": 56776
   },
   "gpt-4.1-mini": {
-   "expected_usd": 0.08971,
-   "ceiling_microusd": 234097
+   "expected_usd": 0.087026,
+   "ceiling_microusd": 227104
   }
  }
 }

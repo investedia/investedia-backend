@@ -1,33 +1,28 @@
 {
  "packet": "v3-batch-0175.jsonl.gz",
- "packet_sha256": "ed7296bf1dddb2e758b6315560aadda39da4f2bd15f05d9636074bbe06414c2a",
- "records": 100,
+ "packet_sha256": "aa83361da7f98399452a698a73970a8ad4f40f93e174b0f28a3a3f9b163aba39",
+ "records": 84,
  "prompt_version": "historical-v3.3",
  "event_ids": [
   "wdi-consumption-growth-GH-2013",
   "bis-property-prices-RS-2018-03",
   "wdi-services-growth-SS-2013",
-  "bis-bilateral-fx-RU-2018-04",
   "wdi-nominal-gdp-NE-2013",
   "bis-bilateral-fx-PL-2018-05",
   "wdi-savings-share-ST-2013",
-  "bis-bilateral-fx-TR-2018-05",
   "wdi-consumption-growth-BI-2013",
   "bis-bilateral-fx-HU-2018-05",
   "wdi-consumption-growth-SL-2013",
   "bis-property-prices-IS-2018-06",
   "wdi-savings-share-LY-2013",
-  "bis-bilateral-fx-RU-2018-08",
   "wdi-investment-share-SL-2013",
   "bis-bilateral-fx-UA-2018-08",
   "wdi-services-growth-CD-2013",
   "bis-bilateral-fx-GE-2018-08",
   "wdi-nominal-gdp-NG-2013",
-  "bis-bilateral-fx-TR-2018-08",
   "wdi-services-growth-GN-2013",
   "bis-effective-fx-TR-2018-09",
   "wdi-agriculture-growth-CF-2013",
-  "bis-bilateral-fx-IS-2018-10",
   "wdi-manufacturing-share-GH-2013",
   "bis-effective-fx-IS-2018-11",
   "wdi-savings-share-GH-2013",
@@ -61,18 +56,11 @@
   "wdi-services-growth-GH-2013",
   "bis-effective-fx-TR-2019-04",
   "wdi-savings-share-SC-2013",
-  "bis-bilateral-fx-UZ-2019-08",
-  "bis-bilateral-fx-LS-2014-01",
   "bis-bilateral-fx-TR-2019-08",
-  "bis-bilateral-fx-ZA-2014-01",
   "bis-bilateral-fx-GB-2019-10",
-  "bis-bilateral-fx-GH-2014-01",
   "bis-bilateral-fx-PL-2019-10",
-  "bis-bilateral-fx-NA-2014-01",
   "wdi-nominal-gdp-RO-2019",
-  "bis-bilateral-fx-SZ-2014-01",
   "wdi-agriculture-growth-IM-2019",
-  "bis-bilateral-fx-ZM-2014-05",
   "wdi-agriculture-growth-GB-2019",
   "bis-bilateral-fx-SC-2014-08",
   "wdi-investment-share-IE-2019",
@@ -86,53 +74,49 @@
   "wdi-agriculture-growth-EE-2019",
   "bis-bilateral-fx-ZA-2014-09",
   "bis-bilateral-fx-UA-2020-01",
-  "bis-bilateral-fx-MW-2014-10",
   "bis-bilateral-fx-NO-2020-01",
   "bis-bilateral-fx-NG-2014-11",
   "bis-bilateral-fx-RU-2020-02",
   "wdi-agriculture-growth-CI-2014",
-  "bis-bilateral-fx-KZ-2020-03",
   "bis-bilateral-fx-NA-2014-12",
   "bis-effective-fx-RU-2020-03",
   "wdi-services-growth-SS-2014",
   "bis-bilateral-fx-TJ-2020-03",
   "wdi-agriculture-growth-ZW-2014",
-  "bis-bilateral-fx-KG-2020-03",
   "wdi-consumption-growth-SC-2014",
-  "bis-bilateral-fx-BY-2020-03",
   "wdi-investment-share-CF-2014",
   "bis-bilateral-fx-HU-2020-03",
   "wdi-savings-share-MA-2014",
   "bis-bilateral-fx-TR-2020-03"
  ],
  "themes": {
-  "markets": 100
+  "markets": 84
  },
  "regions": {
-  "af": 50,
-  "eu": 50
+  "af": 43,
+  "eu": 41
  },
  "years": {
   "2013": 29,
-  "2014": 21,
-  "2018": 25,
-  "2019": 15,
-  "2020": 10
+  "2014": 14,
+  "2018": 20,
+  "2019": 14,
+  "2020": 7
  },
- "countries": 52,
+ "countries": 47,
  "all_eligible_after_dedupe": true,
- "review": "Expansion evidence passed deterministic deduplication. Staged for review.",
+ "review": "Expansion evidence passed deterministic deduplication including frontend archive and PR #370.",
  "estimate": {
-  "records": 100,
-  "expected_input_tokens": 55749,
-  "expected_output_tokens": 42000,
+  "records": 84,
+  "expected_input_tokens": 46917,
+  "expected_output_tokens": 35280,
   "gpt-4.1-nano": {
-   "expected_usd": 0.022375,
-   "ceiling_microusd": 58315
+   "expected_usd": 0.018804,
+   "ceiling_microusd": 49020
   },
   "gpt-4.1-mini": {
-   "expected_usd": 0.0895,
-   "ceiling_microusd": 233257
+   "expected_usd": 0.075215,
+   "ceiling_microusd": 196079
   }
  }
 }

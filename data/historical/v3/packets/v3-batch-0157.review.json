@@ -1,7 +1,7 @@
 {
  "packet": "v3-batch-0157.jsonl.gz",
- "packet_sha256": "2d0487f363d583bed27775773e932e49ab6ff90c528d86caa8d0cfb0df3545ad",
- "records": 100,
+ "packet_sha256": "593e57db9f38800477a114af42134edf9723053ff1b80d175c915d0e4612c687",
+ "records": 89,
  "prompt_version": "historical-v3.3",
  "event_ids": [
   "wdi-nominal-gdp-PA-2014",
@@ -24,31 +24,24 @@
   "wdi-export-share-GM-2004",
   "wdi-export-share-MV-2020",
   "bis-property-prices-EE-2007-03",
-  "bis-bilateral-fx-BR-2015-02",
   "wdi-nominal-gdp-ZM-2004",
   "wdi-export-share-TH-2020",
   "bis-property-prices-DK-2007-03",
   "bis-effective-fx-BR-2015-03",
   "wdi-nominal-gdp-ER-2004",
-  "bis-bilateral-fx-MM-2021-02",
   "bis-property-prices-BG-2007-03",
   "bis-effective-fx-CO-2015-03",
-  "bis-bilateral-fx-ER-2005-01",
   "bis-bilateral-fx-TH-2021-09",
   "bis-property-prices-RU-2007-06",
-  "bis-bilateral-fx-CO-2015-04",
   "bis-bilateral-fx-EG-2005-01",
-  "bis-bilateral-fx-MM-2021-09",
   "bis-effective-fx-IS-2007-08",
   "bis-bilateral-fx-BR-2015-05",
   "bis-bilateral-fx-TZ-2005-01",
   "bis-bilateral-fx-LA-2021-11",
   "bis-bilateral-fx-TR-2007-09",
   "bis-property-prices-PE-2015-06",
-  "bis-bilateral-fx-GN-2005-02",
   "wdi-services-growth-MO-2021",
   "bis-bilateral-fx-NO-2007-09",
-  "bis-bilateral-fx-HT-2015-06",
   "bis-bilateral-fx-BW-2005-03",
   "wdi-export-share-TL-2021",
   "bis-property-prices-EE-2007-09",
@@ -60,12 +53,10 @@
   "bis-bilateral-fx-LS-2005-03",
   "wdi-export-share-BN-2021",
   "bis-property-prices-SK-2007-09",
-  "bis-bilateral-fx-CO-2015-07",
   "bis-bilateral-fx-NA-2005-03",
   "wdi-investment-share-BN-2021",
   "bis-bilateral-fx-PL-2007-10",
   "bis-bilateral-fx-CL-2015-07",
-  "bis-bilateral-fx-ZA-2005-03",
   "wdi-savings-share-MO-2021",
   "bis-bilateral-fx-KG-2007-10",
   "bis-bilateral-fx-BR-2015-08",
@@ -75,12 +66,10 @@
   "bis-effective-fx-BR-2015-09",
   "bis-bilateral-fx-TG-2005-05",
   "wdi-investment-share-MN-2021",
-  "bis-bilateral-fx-RS-2007-11",
   "bis-bilateral-fx-CO-2015-10",
   "bis-bilateral-fx-NE-2005-05",
   "wdi-export-share-KH-2021",
   "wdi-services-growth-RS-2007",
-  "bis-bilateral-fx-SR-2015-11",
   "bis-bilateral-fx-GA-2005-05",
   "wdi-services-growth-MV-2021",
   "wdi-consumption-growth-RO-2007",
@@ -106,38 +95,38 @@
   "wdi-investment-share-TJ-2007"
  ],
  "themes": {
-  "markets": 100
+  "markets": 89
  },
  "regions": {
-  "latam": 25,
-  "af": 25,
-  "asia": 25,
-  "eu": 25
+  "latam": 20,
+  "af": 22,
+  "asia": 23,
+  "eu": 24
  },
  "years": {
   "2004": 7,
-  "2005": 18,
+  "2005": 15,
   "2006": 4,
-  "2007": 21,
+  "2007": 20,
   "2014": 5,
-  "2015": 20,
+  "2015": 15,
   "2020": 6,
-  "2021": 19
+  "2021": 17
  },
- "countries": 71,
+ "countries": 68,
  "all_eligible_after_dedupe": true,
- "review": "Expansion evidence passed deterministic deduplication. Staged for review.",
+ "review": "Expansion evidence passed deterministic deduplication including frontend archive and PR #370.",
  "estimate": {
-  "records": 100,
-  "expected_input_tokens": 55845,
-  "expected_output_tokens": 42000,
+  "records": 89,
+  "expected_input_tokens": 49778,
+  "expected_output_tokens": 37380,
   "gpt-4.1-nano": {
-   "expected_usd": 0.022384,
-   "ceiling_microusd": 58353
+   "expected_usd": 0.01993,
+   "ceiling_microusd": 51964
   },
   "gpt-4.1-mini": {
-   "expected_usd": 0.089538,
-   "ceiling_microusd": 233410
+   "expected_usd": 0.079719,
+   "ceiling_microusd": 207856
   }
  }
 }

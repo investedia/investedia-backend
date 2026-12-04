@@ -1,24 +1,20 @@
 {
  "packet": "v3-batch-0185.jsonl.gz",
- "packet_sha256": "73df534a493db1b83e2a52d06ad2e959c341f2e983ae2e3f8b9f3750114caaec",
- "records": 37,
+ "packet_sha256": "a4840139b443c97ac0eda10c578c94ff7a0b4c643eabe6643f81a9d69fffaa4f",
+ "records": 33,
  "prompt_version": "historical-v3.3",
  "event_ids": [
   "wdi-agriculture-growth-ZW-2024",
-  "bis-bilateral-fx-TZ-2024-12",
   "wdi-savings-share-SL-2024",
   "wdi-investment-share-ZM-2024",
   "wdi-nominal-gdp-DZ-2024",
   "wdi-nominal-income-CV-2024",
   "wdi-nominal-gdp-UG-2024",
   "bis-bilateral-fx-SS-2025-01",
-  "bis-bilateral-fx-LY-2025-04",
   "bis-bilateral-fx-ST-2025-04",
   "bis-bilateral-fx-GH-2025-04",
   "bis-effective-fx-ZA-2025-04",
-  "bis-bilateral-fx-ZM-2025-06",
   "bis-bilateral-fx-GH-2025-08",
-  "bis-bilateral-fx-CD-2025-09",
   "bis-bilateral-fx-ZM-2025-10",
   "wdi-investment-share-GQ-2025",
   "wdi-investment-share-NA-2025",
@@ -43,29 +39,29 @@
   "bis-bilateral-fx-GH-2025-12"
  ],
  "themes": {
-  "markets": 37
+  "markets": 33
  },
  "regions": {
-  "af": 37
+  "af": 33
  },
  "years": {
-  "2024": 7,
-  "2025": 30
+  "2024": 6,
+  "2025": 27
  },
- "countries": 26,
+ "countries": 23,
  "all_eligible_after_dedupe": true,
- "review": "Expansion evidence passed deterministic deduplication. Staged for review.",
+ "review": "Expansion evidence passed deterministic deduplication including frontend archive and PR #370.",
  "estimate": {
-  "records": 37,
-  "expected_input_tokens": 20619,
-  "expected_output_tokens": 15540,
+  "records": 33,
+  "expected_input_tokens": 18385,
+  "expected_output_tokens": 13860,
   "gpt-4.1-nano": {
-   "expected_usd": 0.008278,
-   "ceiling_microusd": 21574
+   "expected_usd": 0.007382,
+   "ceiling_microusd": 19240
   },
   "gpt-4.1-mini": {
-   "expected_usd": 0.033112,
-   "ceiling_microusd": 86295
+   "expected_usd": 0.02953,
+   "ceiling_microusd": 76958
   }
  }
 }
