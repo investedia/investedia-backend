@@ -140,6 +140,14 @@ def archive_dup(rec, archive):
             if "world bank" in low and ("approv" in low or overlap >= 0.5):
                 return f"archive {aid}: {head}"
             continue
+        if rec.get("event_type") == "policy-rate-change":
+            # Same central bank/country + rate decision keyword within 3 days.
+            bank = (rec.get("dedupe_terms") or [""])[0].lower()
+            entity = name.lower() in low or (bank and bank in low) or any(
+                k in low for k in ("fed ", "federal reserve", "ecb", "boe", "rbi", "central bank"))
+            if entity and re.search(r"\brates?\b|interest rate|\blpr\b|basis points|\bbps\b", low):
+                return f"archive {aid}: {head}"
+            continue
         if overlap >= 0.5:
             return f"archive {aid}: {head}"
     return None
@@ -218,12 +226,12 @@ def main():
     OUTDIR.mkdir(parents=True, exist_ok=True)
     (OUTDIR / "dedup-report.json").write_text(json.dumps(
         {"azure_queue_records_checked": azure_n, "pending_keys_checked": len(keys),
-         "drops_by_reason": Counter(d["reason"].split(":")[0] for d in drops), "drops": drops}, indent=1))
+         "drops_by_reason": Counter(d["reason"].split(" ")[0] for d in drops), "drops": drops}, indent=1))
     by = lambda f: dict(sorted(Counter(f(r) for r in kept).items()))
     report = {
         "period": "2022-01-01..2024-12-31", "screened_by_source": dict(screened),
         "kept": len(kept), "dropped": len(drops),
-        "dropped_by_reason": dict(Counter(d["reason"].split(":")[0] for d in drops)),
+        "dropped_by_reason": dict(Counter(d["reason"].split(" ")[0] for d in drops)),
         "by_source": by(lambda r: r["source_key"]), "by_year": by(lambda r: r["date"][:4]),
         "by_month": by(lambda r: r["date"][:7]), "by_region": by(lambda r: r["location"]["region"]),
         "by_country": by(lambda r: r["location"]["country"]), "by_topic": by(lambda r: r["event_type"]),

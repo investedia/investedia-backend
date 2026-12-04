@@ -1,6 +1,351 @@
 {
  "azure_queue_records_checked": 15000,
  "pending_keys_checked": 23852,
- "drops_by_reason": {},
- "drops": []
+ "drops_by_reason": {
+  "archive": 57
+ },
+ "drops": [
+  {
+   "event_id": "bis-cbpol-KR-2022-01-14",
+   "source": "bis-policy",
+   "date": "2022-01-14",
+   "reason": "archive n7bcae344dc: Bank of Korea likely to hike rates again over high inflation, household debt: Reuters poll"
+  },
+  {
+   "event_id": "bis-cbpol-CN-2022-01-20",
+   "source": "bis-policy",
+   "date": "2022-01-20",
+   "reason": "archive nc866771c92: China cuts benchmark lending rate LPR"
+  },
+  {
+   "event_id": "bis-cbpol-CL-2022-01-27",
+   "source": "bis-policy",
+   "date": "2022-01-27",
+   "reason": "archive n2f4dd1eedc: Chile hikes interest rate surprise 150 bps, biggest in 20 years"
+  },
+  {
+   "event_id": "bis-cbpol-BR-2022-02-03",
+   "source": "bis-policy",
+   "date": "2022-02-03",
+   "reason": "archive n4577885329: Brazil's central bank raises benchmark interest rate to 10.75 pct"
+  },
+  {
+   "event_id": "bis-cbpol-PE-2022-02-11",
+   "source": "bis-policy",
+   "date": "2022-02-11",
+   "reason": "archive nd6ebd5cafe: Peru: Central Bank raises reference interest rate to 3.50%"
+  },
+  {
+   "event_id": "bis-cbpol-CA-2022-03-03",
+   "source": "bis-policy",
+   "date": "2022-03-03",
+   "reason": "archive n670cdf8690: Macklem says Bank of Canada needed to raise rates to moor inflation expectations"
+  },
+  {
+   "event_id": "bis-cbpol-NO-2022-03-25",
+   "source": "bis-policy",
+   "date": "2022-03-25",
+   "reason": "archive n9e6d860711: Norway central bank hikes key policy interest rate to 0.75%"
+  },
+  {
+   "event_id": "bis-cbpol-CA-2022-04-14",
+   "source": "bis-policy",
+   "date": "2022-04-14",
+   "reason": "archive n7a3f0b64ed: Bank of Canada interest rate announcement and monetary policy report coming today"
+  },
+  {
+   "event_id": "bis-cbpol-HU-2022-04-27",
+   "source": "bis-policy",
+   "date": "2022-04-27",
+   "reason": "archive n61728c4fb5: Central bank raises base rate by 100 basis points"
+  },
+  {
+   "event_id": "bis-cbpol-AU-2022-05-04",
+   "source": "bis-policy",
+   "date": "2022-05-04",
+   "reason": "archive n60766d5893: Shock interest rate rise shows Australia\u2019s economic exceptionalism is fading"
+  },
+  {
+   "event_id": "bis-cbpol-IN-2022-05-04",
+   "source": "bis-policy",
+   "date": "2022-05-04",
+   "reason": "archive nc9d107fd3b: Inflation shock: RBI raises interest rates, home loans will be more expensive - EMI will also increase, after the decision Sensex drops 1300 points"
+  },
+  {
+   "event_id": "bis-cbpol-NZ-2022-05-26",
+   "source": "bis-policy",
+   "date": "2022-05-26",
+   "reason": "archive nedd08b9040: New Zealand raises interest rates 50 bps, signals more aggressive hikes"
+  },
+  {
+   "event_id": "bis-cbpol-IN-2022-06-08",
+   "source": "bis-policy",
+   "date": "2022-06-08",
+   "reason": "archive n35f7d6d59a: Realtors jittery over RBI's repeated repo rate hikes - BusinessToday"
+  },
+  {
+   "event_id": "bis-cbpol-GB-2022-06-16",
+   "source": "bis-policy",
+   "date": "2022-06-16",
+   "reason": "archive n6890580815: Bigger rates rise off the table as Bank of England ponders change"
+  },
+  {
+   "event_id": "bis-cbpol-MY-2022-07-06",
+   "source": "bis-policy",
+   "date": "2022-07-06",
+   "reason": "archive nf47f424d1f: Malaysia central bank to hike rates again in July and September"
+  },
+  {
+   "event_id": "bis-cbpol-IL-2022-07-07",
+   "source": "bis-policy",
+   "date": "2022-07-07",
+   "reason": "archive nda048ac198: It seems that the increase in interest rates by the Bank of Israel is starting to affect the real estate market"
+  },
+  {
+   "event_id": "bis-cbpol-ZA-2022-07-22",
+   "source": "bis-policy",
+   "date": "2022-07-22",
+   "reason": "archive ne1971919d2: South Africa inflation rate surges to 13-year high"
+  },
+  {
+   "event_id": "bis-cbpol-GB-2022-08-04",
+   "source": "bis-policy",
+   "date": "2022-08-04",
+   "reason": "archive nd1922238e6: Interest rates rise to highest level since 2008 after Bank of England vote"
+  },
+  {
+   "event_id": "bis-cbpol-RO-2022-08-08",
+   "source": "bis-policy",
+   "date": "2022-08-08",
+   "reason": "archive nd097d81004: Romanian Rates Nearly Double: What Does the Key Interest Rate Increase Mean?"
+  },
+  {
+   "event_id": "bis-cbpol-CN-2022-08-20",
+   "source": "bis-policy",
+   "date": "2022-08-20",
+   "reason": "archive n0e5363ad0b: China cuts mortgage rate to support crisis hit property market"
+  },
+  {
+   "event_id": "bis-cbpol-ID-2022-08-23",
+   "source": "bis-policy",
+   "date": "2022-08-23",
+   "reason": "archive n77ce07b50b: Indonesia raises rates for first time since 2018"
+  },
+  {
+   "event_id": "bis-cbpol-IL-2022-08-25",
+   "source": "bis-policy",
+   "date": "2022-08-25",
+   "reason": "archive nb7d18b2359: Expect inflation rates to get back to normal in 2023- Israeli economists | The Jerusalem Post"
+  },
+  {
+   "event_id": "bis-cbpol-KR-2022-08-25",
+   "source": "bis-policy",
+   "date": "2022-08-25",
+   "reason": "archive n92b0da68b7: South Korea records world's lowest fertility rate -- again"
+  },
+  {
+   "event_id": "bis-cbpol-AU-2022-09-07",
+   "source": "bis-policy",
+   "date": "2022-09-07",
+   "reason": "archive ne34081783c: Australia\u2019s central bank hikes by 50 bps, signals more ahead"
+  },
+  {
+   "event_id": "bis-cbpol-GB-2022-09-22",
+   "source": "bis-policy",
+   "date": "2022-09-22",
+   "reason": "archive n3b762cdb97: Bank of England hikes rate again as UK enters recession - AFR | Online Free Press release news distribution - TopWireNews.com"
+  },
+  {
+   "event_id": "bis-cbpol-ID-2022-09-22",
+   "source": "bis-policy",
+   "date": "2022-09-22",
+   "reason": "archive n403e5c367e: Indonesia hikes rates for second straight month to stem inflation - AFR | Online Free Press release news distribution - TopWireNews.com"
+  },
+  {
+   "event_id": "bis-cbpol-NO-2022-09-23",
+   "source": "bis-policy",
+   "date": "2022-09-23",
+   "reason": "archive n37ef4c2bc9: Norway, Swiss central banks hike rates to tame inflation - AFR | Online Free Press release news distribution - TopWireNews.com"
+  },
+  {
+   "event_id": "bis-cbpol-IN-2022-09-30",
+   "source": "bis-policy",
+   "date": "2022-09-30",
+   "reason": "archive n56b07d2f58: Rupee ends volatile week on strong note after RBI raises rates - Times of India"
+  },
+  {
+   "event_id": "bis-cbpol-KR-2022-10-12",
+   "source": "bis-policy",
+   "date": "2022-10-12",
+   "reason": "archive nd8a6b33351: South Korea delivers another big hike as Fed rates sink local currency"
+  },
+  {
+   "event_id": "bis-cbpol-IL-2022-11-24",
+   "source": "bis-policy",
+   "date": "2022-11-24",
+   "reason": "archive n52902736c9: Bank Of Israel Says To Raise Rates More Than Expected Amid High Inflation"
+  },
+  {
+   "event_id": "bis-cbpol-NZ-2022-11-24",
+   "source": "bis-policy",
+   "date": "2022-11-24",
+   "reason": "archive n8f131c8ceb: New Zealand, particularly vulnerable to a housing crash, tightens its belt as rates soar"
+  },
+  {
+   "event_id": "bis-cbpol-IN-2022-12-07",
+   "source": "bis-policy",
+   "date": "2022-12-07",
+   "reason": "archive n6c2b3e7ac8: RBI may break 50-bps rate-hike trend as growth headwinds intensify amid easing inflation pain"
+  },
+  {
+   "event_id": "bis-cbpol-MA-2022-12-22",
+   "source": "bis-policy",
+   "date": "2022-12-22",
+   "reason": "archive n91454f8f29: Why did the Bank of Morocco raise the key interest rate again for the second time in a few weeks?"
+  },
+  {
+   "event_id": "bis-cbpol-IN-2023-02-08",
+   "source": "bis-policy",
+   "date": "2023-02-08",
+   "reason": "archive n212965693b: RBI MPC Meet Expectations: Will home loan borrowers get a break from rising interest rates in this RBI February MPC meet?"
+  },
+  {
+   "event_id": "bis-cbpol-NZ-2023-02-23",
+   "source": "bis-policy",
+   "date": "2023-02-23",
+   "reason": "archive nc1de4c3db8: NZ central bank hikes rates by 50bps, as expected, flags more to come"
+  },
+  {
+   "event_id": "bis-cbpol-GB-2023-05-11",
+   "source": "bis-policy",
+   "date": "2023-05-11",
+   "reason": "archive n27ed1fccce: Bank of England lifts interest rates again as food prices stay higher for longer"
+  },
+  {
+   "event_id": "bis-cbpol-ZA-2023-05-26",
+   "source": "bis-policy",
+   "date": "2023-05-26",
+   "reason": "archive n036ffcb7f6: South Africans brace for increased car and bond instalments after interest rate hike"
+  },
+  {
+   "event_id": "bis-cbpol-AU-2023-06-07",
+   "source": "bis-policy",
+   "date": "2023-06-07",
+   "reason": "archive n0dae4782cf: Australian Treasurer Chalmers: Rising interest rates clearly affect economic growth"
+  },
+  {
+   "event_id": "bis-cbpol-CN-2023-06-20",
+   "source": "bis-policy",
+   "date": "2023-06-20",
+   "reason": "archive na311ac1ddf: Markets wrap: China's central bank tipped to cut interest rates to stimulate demand, boding well for NZ exporters"
+  },
+  {
+   "event_id": "bis-cbpol-GB-2023-06-22",
+   "source": "bis-policy",
+   "date": "2023-06-22",
+   "reason": "archive nbb8201c248: Sunak warns \u2018no alternative\u2019 to curbing inflation as he defends rates hike"
+  },
+  {
+   "event_id": "bis-cbpol-SA-2023-07-26",
+   "source": "bis-policy",
+   "date": "2023-07-26",
+   "reason": "archive nbc7bfbf2c2: Saudi Central Bank\u00a0raises repo and reverse repo rates\u00a0by 25 basis points"
+  },
+  {
+   "event_id": "bis-cbpol-PL-2023-10-05",
+   "source": "bis-policy",
+   "date": "2023-10-05",
+   "reason": "archive n62bb354da2: Poland Inflation Rate Eases in September"
+  },
+  {
+   "event_id": "bis-cbpol-ID-2023-10-19",
+   "source": "bis-policy",
+   "date": "2023-10-19",
+   "reason": "archive nb1a12920f7: Indonesia cbank unexpectedly raises rates amid weaker rupiah"
+  },
+  {
+   "event_id": "bis-cbpol-AU-2023-11-08",
+   "source": "bis-policy",
+   "date": "2023-11-08",
+   "reason": "archive n5f0f936a2b: Australian property market may soon cool as rate hikes shrink borrowing capacity"
+  },
+  {
+   "event_id": "bis-cbpol-CH-2024-03-22",
+   "source": "bis-policy",
+   "date": "2024-03-22",
+   "reason": "archive nde554e1d09: Swiss central bank makes surprise cut to key interest rate as others hold steady"
+  },
+  {
+   "event_id": "bis-cbpol-CN-2024-07-22",
+   "source": "bis-policy",
+   "date": "2024-07-22",
+   "reason": "archive na2734c3463: Ammonnews : China central bank surprises by lending again at lower rates"
+  },
+  {
+   "event_id": "bis-cbpol-CA-2024-07-25",
+   "source": "bis-policy",
+   "date": "2024-07-25",
+   "reason": "archive n00d4fcd82f: Bank of Canada cuts key interest rate"
+  },
+  {
+   "event_id": "bis-cbpol-GB-2024-08-01",
+   "source": "bis-policy",
+   "date": "2024-08-01",
+   "reason": "archive n82b7f37d9c: Bank of England cuts interest rates to 5% in first reduction since March 2020"
+  },
+  {
+   "event_id": "bis-cbpol-NZ-2024-08-15",
+   "source": "bis-policy",
+   "date": "2024-08-15",
+   "reason": "archive n0505efc323: Reserve Bank of New Zealand Pivots to Rate Cuts"
+  },
+  {
+   "event_id": "bis-cbpol-CN-2024-10-21",
+   "source": "bis-policy",
+   "date": "2024-10-21",
+   "reason": "archive n34300c6d72: China slashes key lending rates to bolster ailing economy"
+  },
+  {
+   "event_id": "bis-cbpol-CA-2024-10-24",
+   "source": "bis-policy",
+   "date": "2024-10-24",
+   "reason": "archive n7ef09101af: Okanagan real estate takes step towards balance after Bank of Canada\u2019s interest rate cut - Okanagan | Globalnews.ca"
+  },
+  {
+   "event_id": "bis-cbpol-RU-2024-10-28",
+   "source": "bis-policy",
+   "date": "2024-10-28",
+   "reason": "archive nda715e1e52: Russian Central Bank Hikes Benchmark Rate to 21%"
+  },
+  {
+   "event_id": "bis-cbpol-GB-2024-11-07",
+   "source": "bis-policy",
+   "date": "2024-11-07",
+   "reason": "archive n1ba2419178: GBP/USD Weekly Forecast: BoE Rate Cut Weighs on Pound"
+  },
+  {
+   "event_id": "bis-cbpol-ZA-2024-11-22",
+   "source": "bis-policy",
+   "date": "2024-11-22",
+   "reason": "archive n86bb78df86: South African rand softens as market awaits inflation print, rate decision"
+  },
+  {
+   "event_id": "bis-cbpol-KR-2024-11-28",
+   "source": "bis-policy",
+   "date": "2024-11-28",
+   "reason": "archive nc529b00deb: Asia markets mostly rise as investors assess South Korea's surprise interest rate cut"
+  },
+  {
+   "event_id": "bis-cbpol-BR-2024-12-12",
+   "source": "bis-policy",
+   "date": "2024-12-12",
+   "reason": "archive n0e4dd8cc1c: Brazil's Interest Rate Hits 12.25% as Inflation Concerns Mount"
+  },
+  {
+   "event_id": "bis-cbpol-CA-2024-12-12",
+   "source": "bis-policy",
+   "date": "2024-12-12",
+   "reason": "archive n2ee19752f6: Banks lower prime rates following Bank of Canada move"
+  }
+ ]
 }
