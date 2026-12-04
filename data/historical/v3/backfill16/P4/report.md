@@ -6,7 +6,7 @@ Kept by source: {'fedreg': 228, 'sec': 679, 'bis-policy': 164}
 Kept by year: {'2025': 542, '2026': 529}
 Kept by region: {'na': 752, 'eu': 89, 'asia': 136, 'latam': 47, 'af': 12, 'oc': 13, 'me': 22}
 Kept by topic: {'major-rule': 13, 'divestiture': 59, 'bankruptcy': 54, 'policy-rate-change': 164, 'ipo': 22, 'earnings-turnaround': 82, 'revenue-surge': 264, 'trade': 203, 'earnings-loss': 98, 'acquisition': 53, 'revenue-slump': 45, 'deal-agreement': 2, 'sanctions': 12}
-Kept in thin countries (<5 archive articles in period): 759
+Kept in thin countries (<5 archive articles in period): 30
 Links: {'globe': 1071, 'company': 274, 'facility': 0, 'indicator': 164}
 
 ## Packets (Azure-ready, rule-built placeholders, awaiting owner approval)

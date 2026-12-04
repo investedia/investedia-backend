@@ -9,9 +9,9 @@
  "kept": 1071,
  "dropped": 46,
  "kept_by_source": {
+  "bis-policy": 164,
   "fedreg": 228,
-  "sec": 679,
-  "bis-policy": 164
+  "sec": 679
  },
  "kept_by_year": {
   "2025": 542,
@@ -44,23 +44,23 @@
   "2026-12": 14
  },
  "kept_by_region": {
-  "na": 752,
   "eu": 89,
   "asia": 136,
   "latam": 47,
+  "na": 752,
   "af": 12,
   "oc": 13,
   "me": 22
  },
  "kept_by_topic": {
+  "policy-rate-change": 164,
+  "trade": 203,
+  "revenue-surge": 264,
   "major-rule": 13,
   "divestiture": 59,
   "bankruptcy": 54,
-  "policy-rate-change": 164,
   "ipo": 22,
   "earnings-turnaround": 82,
-  "revenue-surge": 264,
-  "trade": 203,
   "earnings-loss": 98,
   "acquisition": 53,
   "revenue-slump": 45,
@@ -109,7 +109,7 @@
   "Cuba": 3,
   "Iran": 3
  },
- "kept_in_thin_countries": 759,
+ "kept_in_thin_countries": 30,
  "archive_by_region_before": {
   "2025-af": 1638,
   "2025-asia": 4238,

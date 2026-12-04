@@ -214,7 +214,12 @@ def main():
     for v in idx.values():
         for _, c, _ in v:
             arc_country[c] += 1
-    kept.sort(key=lambda r: (arc_country[r["location"]["country"].lower()] >= 5, r["date"], r["event_id"]))
+    alias = {"united states": "united states of america", "south korea": "korea, republic of"}
+
+    def arc(r):
+        c = r["location"]["country"].lower()
+        return max(arc_country[c], arc_country[alias.get(c, c)])
+    kept.sort(key=lambda r: (arc(r) >= 5, r["date"], r["event_id"]))
     OUTDIR.mkdir(parents=True, exist_ok=True)
     from historical_v3_plan import write_packet  # noqa: E402
     packets = []
@@ -245,7 +250,7 @@ def main():
         "kept_by_region": Counter(r["location"]["region"] for r in kept),
         "kept_by_topic": Counter(r.get("topic") or r["event_type"] for r in kept),
         "kept_by_country_top": dict(Counter(r["location"]["country"] for r in kept).most_common(40)),
-        "kept_in_thin_countries": sum(arc_country[r["location"]["country"].lower()] < 5 for r in kept),
+        "kept_in_thin_countries": sum(arc(r) < 5 for r in kept),
         "archive_by_region_before": Counter(), "links": links, "packets": packets,
     }
     (OUTDIR / "report.json").write_text(json.dumps(summary, indent=1, default=dict) + "\n")
