@@ -1,0 +1,483 @@
+{
+ "azure_queue_records_checked": 15000,
+ "pending_keys_checked": 23852,
+ "drops_by_reason": {
+  "archive": 79
+ },
+ "drops": [
+  {
+   "event_id": "bis-cbpol-KR-2022-01-14",
+   "source": "bis-policy",
+   "date": "2022-01-14",
+   "reason": "archive n7bcae344dc: Bank of Korea likely to hike rates again over high inflation, household debt: Reuters poll"
+  },
+  {
+   "event_id": "bis-cbpol-CN-2022-01-20",
+   "source": "bis-policy",
+   "date": "2022-01-20",
+   "reason": "archive nc866771c92: China cuts benchmark lending rate LPR"
+  },
+  {
+   "event_id": "bis-cbpol-CL-2022-01-27",
+   "source": "bis-policy",
+   "date": "2022-01-27",
+   "reason": "archive n2f4dd1eedc: Chile hikes interest rate surprise 150 bps, biggest in 20 years"
+  },
+  {
+   "event_id": "bis-cbpol-BR-2022-02-03",
+   "source": "bis-policy",
+   "date": "2022-02-03",
+   "reason": "archive n4577885329: Brazil's central bank raises benchmark interest rate to 10.75 pct"
+  },
+  {
+   "event_id": "sec-revenue-surge-1326801-2022-02-03",
+   "source": "sec",
+   "date": "2022-02-03",
+   "reason": "archive ndd3421f9cc: Meta Platforms\u2019 Shares Sink After Earnings Miss and Weak Forecast"
+  },
+  {
+   "event_id": "bis-cbpol-PE-2022-02-11",
+   "source": "bis-policy",
+   "date": "2022-02-11",
+   "reason": "archive nd6ebd5cafe: Peru: Central Bank raises reference interest rate to 3.50%"
+  },
+  {
+   "event_id": "sec-revenue-surge-1512673-2022-02-24",
+   "source": "sec",
+   "date": "2022-02-24",
+   "reason": "archive na90f8c89f1: Block Posts Impressive $1.96B in Bitcoin Sales for Q4 2021"
+  },
+  {
+   "event_id": "sec-revenue-surge-1323468-2022-02-28",
+   "source": "sec",
+   "date": "2022-02-28",
+   "reason": "archive ne476ab2a75: Summit Midstream Partners, LP Reports Fourth Quarter and Full Year 2021 Financial and Operating Results & Provides Full Year 2022 Guidance"
+  },
+  {
+   "event_id": "bis-cbpol-CA-2022-03-03",
+   "source": "bis-policy",
+   "date": "2022-03-03",
+   "reason": "archive n670cdf8690: Macklem says Bank of Canada needed to raise rates to moor inflation expectations"
+  },
+  {
+   "event_id": "bis-cbpol-US-2022-03-17",
+   "source": "bis-policy",
+   "date": "2022-03-17",
+   "reason": "archive n2c5e5095c4: Federal Reserve hikes interest rate to fight inflation, more to come"
+  },
+  {
+   "event_id": "bis-cbpol-NO-2022-03-25",
+   "source": "bis-policy",
+   "date": "2022-03-25",
+   "reason": "archive n9e6d860711: Norway central bank hikes key policy interest rate to 0.75%"
+  },
+  {
+   "event_id": "bis-cbpol-CA-2022-04-14",
+   "source": "bis-policy",
+   "date": "2022-04-14",
+   "reason": "archive n7a3f0b64ed: Bank of Canada interest rate announcement and monetary policy report coming today"
+  },
+  {
+   "event_id": "bis-cbpol-HU-2022-04-27",
+   "source": "bis-policy",
+   "date": "2022-04-27",
+   "reason": "archive n61728c4fb5: Central bank raises base rate by 100 basis points"
+  },
+  {
+   "event_id": "bis-cbpol-AU-2022-05-04",
+   "source": "bis-policy",
+   "date": "2022-05-04",
+   "reason": "archive n60766d5893: Shock interest rate rise shows Australia\u2019s economic exceptionalism is fading"
+  },
+  {
+   "event_id": "bis-cbpol-IN-2022-05-04",
+   "source": "bis-policy",
+   "date": "2022-05-04",
+   "reason": "archive nc9d107fd3b: Inflation shock: RBI raises interest rates, home loans will be more expensive - EMI will also increase, after the decision Sensex drops 1300 points"
+  },
+  {
+   "event_id": "bis-cbpol-NZ-2022-05-26",
+   "source": "bis-policy",
+   "date": "2022-05-26",
+   "reason": "archive nedd08b9040: New Zealand raises interest rates 50 bps, signals more aggressive hikes"
+  },
+  {
+   "event_id": "bis-cbpol-IN-2022-06-08",
+   "source": "bis-policy",
+   "date": "2022-06-08",
+   "reason": "archive n35f7d6d59a: Realtors jittery over RBI's repeated repo rate hikes - BusinessToday"
+  },
+  {
+   "event_id": "bis-cbpol-GB-2022-06-16",
+   "source": "bis-policy",
+   "date": "2022-06-16",
+   "reason": "archive n6890580815: Bigger rates rise off the table as Bank of England ponders change"
+  },
+  {
+   "event_id": "bis-cbpol-US-2022-06-16",
+   "source": "bis-policy",
+   "date": "2022-06-16",
+   "reason": "archive n5de4ab1a3f: News brief: Jan. 6 panel hearing, Fighting in eastern Ukraine, Fed rate hike"
+  },
+  {
+   "event_id": "bis-cbpol-MY-2022-07-06",
+   "source": "bis-policy",
+   "date": "2022-07-06",
+   "reason": "archive nf47f424d1f: Malaysia central bank to hike rates again in July and September"
+  },
+  {
+   "event_id": "bis-cbpol-IL-2022-07-07",
+   "source": "bis-policy",
+   "date": "2022-07-07",
+   "reason": "archive nda048ac198: It seems that the increase in interest rates by the Bank of Israel is starting to affect the real estate market"
+  },
+  {
+   "event_id": "bis-cbpol-ZA-2022-07-22",
+   "source": "bis-policy",
+   "date": "2022-07-22",
+   "reason": "archive ne1971919d2: South Africa inflation rate surges to 13-year high"
+  },
+  {
+   "event_id": "bis-cbpol-GB-2022-08-04",
+   "source": "bis-policy",
+   "date": "2022-08-04",
+   "reason": "archive nd1922238e6: Interest rates rise to highest level since 2008 after Bank of England vote"
+  },
+  {
+   "event_id": "bis-cbpol-RO-2022-08-08",
+   "source": "bis-policy",
+   "date": "2022-08-08",
+   "reason": "archive nd097d81004: Romanian Rates Nearly Double: What Does the Key Interest Rate Increase Mean?"
+  },
+  {
+   "event_id": "bis-cbpol-CN-2022-08-20",
+   "source": "bis-policy",
+   "date": "2022-08-20",
+   "reason": "archive n0e5363ad0b: China cuts mortgage rate to support crisis hit property market"
+  },
+  {
+   "event_id": "bis-cbpol-ID-2022-08-23",
+   "source": "bis-policy",
+   "date": "2022-08-23",
+   "reason": "archive n77ce07b50b: Indonesia raises rates for first time since 2018"
+  },
+  {
+   "event_id": "bis-cbpol-IL-2022-08-25",
+   "source": "bis-policy",
+   "date": "2022-08-25",
+   "reason": "archive nb7d18b2359: Expect inflation rates to get back to normal in 2023- Israeli economists | The Jerusalem Post"
+  },
+  {
+   "event_id": "bis-cbpol-KR-2022-08-25",
+   "source": "bis-policy",
+   "date": "2022-08-25",
+   "reason": "archive n92b0da68b7: South Korea records world's lowest fertility rate -- again"
+  },
+  {
+   "event_id": "bis-cbpol-AU-2022-09-07",
+   "source": "bis-policy",
+   "date": "2022-09-07",
+   "reason": "archive ne34081783c: Australia\u2019s central bank hikes by 50 bps, signals more ahead"
+  },
+  {
+   "event_id": "bis-cbpol-GB-2022-09-22",
+   "source": "bis-policy",
+   "date": "2022-09-22",
+   "reason": "archive n3b762cdb97: Bank of England hikes rate again as UK enters recession - AFR | Online Free Press release news distribution - TopWireNews.com"
+  },
+  {
+   "event_id": "bis-cbpol-ID-2022-09-22",
+   "source": "bis-policy",
+   "date": "2022-09-22",
+   "reason": "archive n403e5c367e: Indonesia hikes rates for second straight month to stem inflation - AFR | Online Free Press release news distribution - TopWireNews.com"
+  },
+  {
+   "event_id": "bis-cbpol-US-2022-09-22",
+   "source": "bis-policy",
+   "date": "2022-09-22",
+   "reason": "archive nac3dfedb1f: Explainer: As US Fed flags more aggressive interest rate hikes, could Singapore mortgage rates hit 20-year highs?"
+  },
+  {
+   "event_id": "bis-cbpol-NO-2022-09-23",
+   "source": "bis-policy",
+   "date": "2022-09-23",
+   "reason": "archive n37ef4c2bc9: Norway, Swiss central banks hike rates to tame inflation - AFR | Online Free Press release news distribution - TopWireNews.com"
+  },
+  {
+   "event_id": "bis-cbpol-IN-2022-09-30",
+   "source": "bis-policy",
+   "date": "2022-09-30",
+   "reason": "archive n56b07d2f58: Rupee ends volatile week on strong note after RBI raises rates - Times of India"
+  },
+  {
+   "event_id": "bis-cbpol-KR-2022-10-12",
+   "source": "bis-policy",
+   "date": "2022-10-12",
+   "reason": "archive nd8a6b33351: South Korea delivers another big hike as Fed rates sink local currency"
+  },
+  {
+   "event_id": "bis-cbpol-US-2022-11-03",
+   "source": "bis-policy",
+   "date": "2022-11-03",
+   "reason": "archive nab564cac74: Fed Rate Hike: Fed set to deliver another big rate hike, debate December downshift | Business"
+  },
+  {
+   "event_id": "bis-cbpol-IL-2022-11-24",
+   "source": "bis-policy",
+   "date": "2022-11-24",
+   "reason": "archive n52902736c9: Bank Of Israel Says To Raise Rates More Than Expected Amid High Inflation"
+  },
+  {
+   "event_id": "bis-cbpol-NZ-2022-11-24",
+   "source": "bis-policy",
+   "date": "2022-11-24",
+   "reason": "archive n8f131c8ceb: New Zealand, particularly vulnerable to a housing crash, tightens its belt as rates soar"
+  },
+  {
+   "event_id": "bis-cbpol-IN-2022-12-07",
+   "source": "bis-policy",
+   "date": "2022-12-07",
+   "reason": "archive n6c2b3e7ac8: RBI may break 50-bps rate-hike trend as growth headwinds intensify amid easing inflation pain"
+  },
+  {
+   "event_id": "bis-cbpol-MA-2022-12-22",
+   "source": "bis-policy",
+   "date": "2022-12-22",
+   "reason": "archive n91454f8f29: Why did the Bank of Morocco raise the key interest rate again for the second time in a few weeks?"
+  },
+  {
+   "event_id": "bis-cbpol-US-2023-02-02",
+   "source": "bis-policy",
+   "date": "2023-02-02",
+   "reason": "archive nc1b5442422: 10-Year Treasury Yield Declines as Fed Hikes Rates"
+  },
+  {
+   "event_id": "sec-earnings-loss-1018724-2023-02-03",
+   "source": "sec",
+   "date": "2023-02-03",
+   "reason": "archive n66d50b02be: STOCK MARKET NEWS: Apple, Amazon, Starbucks report earnings after Meta powers big day on Wall Street"
+  },
+  {
+   "event_id": "bis-cbpol-IN-2023-02-08",
+   "source": "bis-policy",
+   "date": "2023-02-08",
+   "reason": "archive n212965693b: RBI MPC Meet Expectations: Will home loan borrowers get a break from rising interest rates in this RBI February MPC meet?"
+  },
+  {
+   "event_id": "sec-revenue-slump-1570585-2023-02-22",
+   "source": "sec",
+   "date": "2023-02-22",
+   "reason": "archive neecd5370d2: Gengxing achieves record profit in 2022, advancing this year with 5G + AIoT - Liberty Finance"
+  },
+  {
+   "event_id": "bis-cbpol-NZ-2023-02-23",
+   "source": "bis-policy",
+   "date": "2023-02-23",
+   "reason": "archive nc1de4c3db8: NZ central bank hikes rates by 50bps, as expected, flags more to come"
+  },
+  {
+   "event_id": "bis-cbpol-GB-2023-05-11",
+   "source": "bis-policy",
+   "date": "2023-05-11",
+   "reason": "archive n27ed1fccce: Bank of England lifts interest rates again as food prices stay higher for longer"
+  },
+  {
+   "event_id": "bis-cbpol-ZA-2023-05-26",
+   "source": "bis-policy",
+   "date": "2023-05-26",
+   "reason": "archive n036ffcb7f6: South Africans brace for increased car and bond instalments after interest rate hike"
+  },
+  {
+   "event_id": "bis-cbpol-AU-2023-06-07",
+   "source": "bis-policy",
+   "date": "2023-06-07",
+   "reason": "archive n0dae4782cf: Australian Treasurer Chalmers: Rising interest rates clearly affect economic growth"
+  },
+  {
+   "event_id": "sec-ipo-1639438-2023-06-16",
+   "source": "sec",
+   "date": "2023-06-16",
+   "reason": "archive nbc8158a7a4: Cava restaurant chain soars in stock market debut, hits $4.9B valuation"
+  },
+  {
+   "event_id": "bis-cbpol-CN-2023-06-20",
+   "source": "bis-policy",
+   "date": "2023-06-20",
+   "reason": "archive na311ac1ddf: Markets wrap: China's central bank tipped to cut interest rates to stimulate demand, boding well for NZ exporters"
+  },
+  {
+   "event_id": "bis-cbpol-GB-2023-06-22",
+   "source": "bis-policy",
+   "date": "2023-06-22",
+   "reason": "archive nbb8201c248: Sunak warns \u2018no alternative\u2019 to curbing inflation as he defends rates hike"
+  },
+  {
+   "event_id": "bis-cbpol-SA-2023-07-26",
+   "source": "bis-policy",
+   "date": "2023-07-26",
+   "reason": "archive nbc7bfbf2c2: Saudi Central Bank\u00a0raises repo and reverse repo rates\u00a0by 25 basis points"
+  },
+  {
+   "event_id": "bis-cbpol-PL-2023-10-05",
+   "source": "bis-policy",
+   "date": "2023-10-05",
+   "reason": "archive n62bb354da2: Poland Inflation Rate Eases in September"
+  },
+  {
+   "event_id": "bis-cbpol-ID-2023-10-19",
+   "source": "bis-policy",
+   "date": "2023-10-19",
+   "reason": "archive nb1a12920f7: Indonesia cbank unexpectedly raises rates amid weaker rupiah"
+  },
+  {
+   "event_id": "sec-bankruptcy-1813756-2023-11-07",
+   "source": "sec",
+   "date": "2023-11-07",
+   "reason": "archive n44661ff6fe: WeWork files for bankruptcy in the US"
+  },
+  {
+   "event_id": "bis-cbpol-AU-2023-11-08",
+   "source": "bis-policy",
+   "date": "2023-11-08",
+   "reason": "archive n5f0f936a2b: Australian property market may soon cool as rate hikes shrink borrowing capacity"
+  },
+  {
+   "event_id": "sec-earnings-turnaround-1018724-2024-02-02",
+   "source": "sec",
+   "date": "2024-02-02",
+   "reason": "archive n517f5b7bcb: Amazon and Meta surge after results, while Apple drops"
+  },
+  {
+   "event_id": "sec-revenue-surge-275880-2024-02-14",
+   "source": "sec",
+   "date": "2024-02-14",
+   "reason": "archive n4498f91fcb: Parsons Reports Record Results Since IPO for the Fourth Quarter and Fiscal Year 2023"
+  },
+  {
+   "event_id": "sec-earnings-turnaround-1679788-2024-02-15",
+   "source": "sec",
+   "date": "2024-02-15",
+   "reason": "archive n257f496060: Coinbase Stock Rises After Posting Its First Profit Since Q4 2021"
+  },
+  {
+   "event_id": "sec-revenue-surge-1045810-2024-02-21",
+   "source": "sec",
+   "date": "2024-02-21",
+   "reason": "archive n4232ff10e6: Anxiety Ahead Of Fed Minutes, Nvidia Earnings May Weigh On Wall Street"
+  },
+  {
+   "event_id": "sec-revenue-slump-1324404-2024-02-22",
+   "source": "sec",
+   "date": "2024-02-22",
+   "reason": "archive n5f47874b4d: Sembcorp Industries\u2019 net profit up 11% to $942m in FY2023"
+  },
+  {
+   "event_id": "sec-earnings-loss-1682852-2024-02-23",
+   "source": "sec",
+   "date": "2024-02-23",
+   "reason": "archive neb36bf1ebf: Moderna (MRNA) Q4 2023 Earnings Call Transcript"
+  },
+  {
+   "event_id": "sec-revenue-slump-96943-2024-02-23",
+   "source": "sec",
+   "date": "2024-02-23",
+   "reason": "archive n234bef0f80: Teleflex Reports Fourth Quarter and Full Year 2023 Financial Results"
+  },
+  {
+   "event_id": "bis-cbpol-CH-2024-03-22",
+   "source": "bis-policy",
+   "date": "2024-03-22",
+   "reason": "archive nde554e1d09: Swiss central bank makes surprise cut to key interest rate as others hold steady"
+  },
+  {
+   "event_id": "sec-acquisition-1941365-2024-07-11",
+   "source": "sec",
+   "date": "2024-07-11",
+   "reason": "archive n0cd8479b75: MasterBrand Completes Acquisition of Supreme Cabinetry Brands"
+  },
+  {
+   "event_id": "bis-cbpol-CN-2024-07-22",
+   "source": "bis-policy",
+   "date": "2024-07-22",
+   "reason": "archive na2734c3463: Ammonnews : China central bank surprises by lending again at lower rates"
+  },
+  {
+   "event_id": "bis-cbpol-CA-2024-07-25",
+   "source": "bis-policy",
+   "date": "2024-07-25",
+   "reason": "archive n00d4fcd82f: Bank of Canada cuts key interest rate"
+  },
+  {
+   "event_id": "bis-cbpol-GB-2024-08-01",
+   "source": "bis-policy",
+   "date": "2024-08-01",
+   "reason": "archive n82b7f37d9c: Bank of England cuts interest rates to 5% in first reduction since March 2020"
+  },
+  {
+   "event_id": "bis-cbpol-NZ-2024-08-15",
+   "source": "bis-policy",
+   "date": "2024-08-15",
+   "reason": "archive n0505efc323: Reserve Bank of New Zealand Pivots to Rate Cuts"
+  },
+  {
+   "event_id": "bis-cbpol-US-2024-09-19",
+   "source": "bis-policy",
+   "date": "2024-09-19",
+   "reason": "archive n004d5e1dee: Energy\u2019s Biggest Gainers After Fed Rate Cut"
+  },
+  {
+   "event_id": "bis-cbpol-CN-2024-10-21",
+   "source": "bis-policy",
+   "date": "2024-10-21",
+   "reason": "archive n34300c6d72: China slashes key lending rates to bolster ailing economy"
+  },
+  {
+   "event_id": "bis-cbpol-CA-2024-10-24",
+   "source": "bis-policy",
+   "date": "2024-10-24",
+   "reason": "archive n7ef09101af: Okanagan real estate takes step towards balance after Bank of Canada\u2019s interest rate cut - Okanagan | Globalnews.ca"
+  },
+  {
+   "event_id": "bis-cbpol-GB-2024-11-07",
+   "source": "bis-policy",
+   "date": "2024-11-07",
+   "reason": "archive n1ba2419178: GBP/USD Weekly Forecast: BoE Rate Cut Weighs on Pound"
+  },
+  {
+   "event_id": "bis-cbpol-US-2024-11-08",
+   "source": "bis-policy",
+   "date": "2024-11-08",
+   "reason": "archive nd819182616: Ammonnews : Economic Implications of the Federal Reserve\u2019s Interest Rate Cut on the Jordanian Economy"
+  },
+  {
+   "event_id": "bis-cbpol-ZA-2024-11-22",
+   "source": "bis-policy",
+   "date": "2024-11-22",
+   "reason": "archive n86bb78df86: South African rand softens as market awaits inflation print, rate decision"
+  },
+  {
+   "event_id": "bis-cbpol-KR-2024-11-28",
+   "source": "bis-policy",
+   "date": "2024-11-28",
+   "reason": "archive nc529b00deb: Asia markets mostly rise as investors assess South Korea's surprise interest rate cut"
+  },
+  {
+   "event_id": "bis-cbpol-BR-2024-12-12",
+   "source": "bis-policy",
+   "date": "2024-12-12",
+   "reason": "archive n0e4dd8cc1c: Brazil's Interest Rate Hits 12.25% as Inflation Concerns Mount"
+  },
+  {
+   "event_id": "bis-cbpol-CA-2024-12-12",
+   "source": "bis-policy",
+   "date": "2024-12-12",
+   "reason": "archive n2ee19752f6: Banks lower prime rates following Bank of Canada move"
+  },
+  {
+   "event_id": "bis-cbpol-US-2024-12-19",
+   "source": "bis-policy",
+   "date": "2024-12-19",
+   "reason": "archive ndbab69f13b: U.S. stocks face major drop as Fed signals fewer rate cuts"
+  }
+ ]
+}
