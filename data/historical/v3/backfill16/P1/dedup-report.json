@@ -1,67 +1,99 @@
 {
+ "azure_queue_records_checked": 15000,
+ "pending_keys_checked": 23852,
+ "drops_by_reason": {
+  "archive": 15
+ },
  "drops": [
+  {
+   "event_id": "sec-agreement-1551152-2016-04-29",
+   "source": "sec",
+   "date": "2016-04-29",
+   "reason": "archive n88f1ccdcae: AbbVie tops Street 1Q forecasts, buying StemCentrx"
+  },
+  {
+   "event_id": "bis-cbpol-AU-2016-08-03",
+   "source": "bis-policy",
+   "date": "2016-08-03",
+   "reason": "archive n1c6a0cffd6: Australia cuts key interest rate to record-low 1.5 percent"
+  },
+  {
+   "event_id": "sec-acquisition-1048286-2016-09-23",
+   "source": "sec",
+   "date": "2016-09-23",
+   "reason": "archive n035aa833c2: Marriott buys Starwood, becoming world's largest hotel chain"
+  },
   {
    "event_id": "bis-cbpol-US-2016-12-15",
    "source": "bis-policy",
    "date": "2016-12-15",
-   "rule": "archive_monetary_same_country_3d",
-   "ref": "n0a35c925c4",
-   "headline": "Gold falls to 10-month low on Fed rate hike bets",
-   "offset_days": -3
+   "reason": "archive n0a35c925c4: Gold falls to 10-month low on Fed rate hike bets"
+  },
+  {
+   "event_id": "sec-revenue-surge-1039828-2017-02-27",
+   "source": "sec",
+   "date": "2017-02-27",
+   "reason": "archive ne4103fb8b8: National Foods\u2019 earnings drop to Rs484m"
+  },
+  {
+   "event_id": "sec-earnings-loss-1564708-2017-08-14",
+   "source": "sec",
+   "date": "2017-08-14",
+   "reason": "archive n9006287540: ECONOMIC NEWS MOSAIC: Nuclearelectrica reported a net profit up 77-fold | Ziarul de Vrancea"
+  },
+  {
+   "event_id": "bis-cbpol-MY-2018-01-25",
+   "source": "bis-policy",
+   "date": "2018-01-25",
+   "reason": "archive n92c5379f71: Malaysia raises key rate for first time in 3.5 years"
+  },
+  {
+   "event_id": "sec-ipo-1467623-2018-03-23",
+   "source": "sec",
+   "date": "2018-03-23",
+   "reason": "archive n1102b36f97: Dropbox shares close up 35 percent in biggest tech debut since Snap"
+  },
+  {
+   "event_id": "bis-cbpol-IN-2018-06-06",
+   "source": "bis-policy",
+   "date": "2018-06-06",
+   "reason": "archive n7d294945f0: CNG and domestic piped gas rates hiked in Mumbai region | Mumbai News - Times of India"
   },
   {
    "event_id": "bis-cbpol-US-2018-06-14",
    "source": "bis-policy",
    "date": "2018-06-14",
-   "rule": "archive_monetary_same_country_3d",
-   "ref": "nc7bae9ee39",
-   "headline": "Fed raises rates, drops crisis-era guidance",
-   "offset_days": 0
-  },
-  {
-   "event_id": "bis-cbpol-CZ-2018-06-28",
-   "source": "bis-policy",
-   "date": "2018-06-28",
-   "rule": "archive_monetary_same_country_3d",
-   "ref": "n60b81943b3",
-   "headline": "CNB surprisingly raises interest rates to one percent - Novinky",
-   "offset_days": -1
+   "reason": "archive nc7bae9ee39: Fed raises rates, drops crisis-era guidance"
   },
   {
    "event_id": "bis-cbpol-IN-2018-08-01",
    "source": "bis-policy",
    "date": "2018-08-01",
-   "rule": "archive_monetary_same_country_3d",
-   "ref": "naa508a9aae",
-   "headline": "Sensex slips from record after RBI hikes rate; bank, auto stocks drag",
-   "offset_days": 0
+   "reason": "archive naa508a9aae: Sensex slips from record after RBI hikes rate; bank, auto stocks drag"
   },
   {
    "event_id": "bis-cbpol-GB-2018-08-02",
    "source": "bis-policy",
    "date": "2018-08-02",
-   "rule": "archive_monetary_same_country_3d",
-   "ref": "n2678e9f9f8",
-   "headline": "Here's whether the Bank of England will raise rates again - and what it means",
-   "offset_days": 0
+   "reason": "archive n2678e9f9f8: Here's whether the Bank of England will raise rates again - and what it means"
   },
   {
-   "event_id": "bis-cbpol-CZ-2018-09-27",
+   "event_id": "sec-bankruptcy-1310067-2018-10-15",
+   "source": "sec",
+   "date": "2018-10-15",
+   "reason": "archive nea037db579: Iconic US retailer Sears files for bankruptcy"
+  },
+  {
+   "event_id": "bis-cbpol-PH-2018-11-16",
    "source": "bis-policy",
-   "date": "2018-09-27",
-   "rule": "archive_monetary_same_country_3d",
-   "ref": "n6213996740",
-   "headline": "Czech National Bank raised interest rates for the third consecutive time. Real estate companies sound the alarm",
-   "offset_days": -1
+   "date": "2018-11-16",
+   "reason": "archive n4155ad2233: Philippines Hikes Rates Again to Cool Prices, Tightening May Be Over"
   },
   {
    "event_id": "bis-cbpol-US-2018-12-20",
    "source": "bis-policy",
    "date": "2018-12-20",
-   "rule": "archive_monetary_same_country_3d",
-   "ref": "n04919094a5",
-   "headline": "US stock market hits one-year low after Fed defies Trump with rate hike - as it happened",
-   "offset_days": -1
+   "reason": "archive n04919094a5: US stock market hits one-year low after Fed defies Trump with rate hike - as it happened"
   }
  ]
 }
