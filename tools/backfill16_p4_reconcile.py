@@ -115,8 +115,35 @@ def topic_key(rec):
     return None
 
 
+CORP_WORDS = {"acquisition": r"acqui|buy|deal|merge|takeover", "divestiture": r"sell|sale|divest|deal|spin",
+              "deal-agreement": r"acqui|buy|deal|merge|agree", "bankruptcy": r"bankrupt|chapter 11|insolven",
+              "ipo": r"\bipo\b|listing|debut|public", "earnings-loss": r"loss|results|earnings|quarter|profit",
+              "earnings-turnaround": r"profit|results|earnings", "revenue-surge": r"revenue|sales|results|earnings",
+              "revenue-slump": r"revenue|sales|results|earnings"}
+SUFFIX = re.compile(r"\b(inc|corp|corporation|co|ltd|plc|holdings?|group|company|sa|nv|ag|se|llc|lp|the)\b\.?", re.I)
+
+
+def corporate_match(rec, idx):
+    name = (rec.get("entity") or {}).get("name")
+    pat = CORP_WORDS.get(rec["event_type"])
+    if not name or not pat:
+        return None
+    core = SUFFIX.sub(" ", name).strip(" ,.&")
+    core = re.sub(r"\s+", " ", core)
+    if len(core) < 3:
+        return None
+    rx = re.compile(r"(?<!\w)" + re.escape(core) + r"(?!\w)", re.I)
+    days = 3 if rec["event_type"] not in ("revenue-surge", "revenue-slump", "earnings-loss", "earnings-turnaround") else 7
+    for _, _, head in near(rec["date"], idx, days):
+        if head and rx.search(head) and re.search(pat, head, re.I):
+            return head
+    return None
+
+
 def event_match(rec, idx):
     """Same entity + same event type within +-3 days, archive keyword match (news already covers it)."""
+    if rec.get("entity"):
+        return corporate_match(rec, idx)
     key = topic_key(rec)
     if not key:
         return None
@@ -176,7 +203,7 @@ def main():
             seen_ids.add(rec["event_id"])
             rec = dict(rec)
             rec.setdefault("links", {})
-            rec["links"]["globe"] = centroid_link(rec)
+            rec["links"].setdefault("globe", centroid_link(rec))
             rec["status"] = "eligible"
             rec["dedupe"] = {"checked": ["archive", "v3-packets", "v3-articles", "azure-queue", "backfill16"]}
             rec["placeholder_article"] = render_deterministic(rec)

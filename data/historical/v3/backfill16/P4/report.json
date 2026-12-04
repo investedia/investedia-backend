@@ -3,81 +3,95 @@
  "archive_articles_in_period": 43899,
  "screened_by_source": {
   "bis-policy": 188,
-  "fedreg": 238
+  "fedreg": 238,
+  "sec": 691
  },
- "kept": 392,
- "dropped": 34,
+ "kept": 1071,
+ "dropped": 46,
  "kept_by_source": {
   "fedreg": 228,
+  "sec": 679,
   "bis-policy": 164
  },
  "kept_by_year": {
-  "2025": 215,
-  "2026": 177
+  "2025": 542,
+  "2026": 529
  },
  "kept_by_month": {
-  "2025-01": 15,
-  "2025-02": 20,
-  "2025-03": 23,
-  "2025-04": 14,
-  "2025-05": 24,
-  "2025-06": 18,
-  "2025-07": 13,
-  "2025-08": 16,
-  "2025-09": 20,
-  "2025-10": 18,
-  "2025-11": 13,
-  "2025-12": 21,
-  "2026-01": 15,
-  "2026-02": 11,
-  "2026-03": 14,
-  "2026-04": 14,
-  "2026-05": 10,
-  "2026-06": 17,
-  "2026-07": 23,
-  "2026-08": 15,
-  "2026-09": 23,
-  "2026-10": 7,
-  "2026-11": 14,
+  "2025-01": 26,
+  "2025-02": 181,
+  "2025-03": 71,
+  "2025-04": 28,
+  "2025-05": 35,
+  "2025-06": 30,
+  "2025-07": 22,
+  "2025-08": 34,
+  "2025-09": 30,
+  "2025-10": 25,
+  "2025-11": 28,
+  "2025-12": 32,
+  "2026-01": 28,
+  "2026-02": 190,
+  "2026-03": 66,
+  "2026-04": 30,
+  "2026-05": 23,
+  "2026-06": 32,
+  "2026-07": 36,
+  "2026-08": 31,
+  "2026-09": 32,
+  "2026-10": 19,
+  "2026-11": 28,
   "2026-12": 14
  },
  "kept_by_region": {
-  "na": 93,
-  "eu": 84,
-  "asia": 126,
-  "latam": 45,
+  "na": 752,
+  "eu": 89,
+  "asia": 136,
+  "latam": 47,
   "af": 12,
   "oc": 13,
-  "me": 19
+  "me": 22
  },
  "kept_by_topic": {
   "major-rule": 13,
+  "divestiture": 59,
+  "bankruptcy": 54,
   "policy-rate-change": 164,
+  "ipo": 22,
+  "earnings-turnaround": 82,
+  "revenue-surge": 264,
   "trade": 203,
+  "earnings-loss": 98,
+  "acquisition": 53,
+  "revenue-slump": 45,
+  "deal-agreement": 2,
   "sanctions": 12
  },
  "kept_by_country_top": {
-  "United States": 83,
-  "China": 53,
+  "United States": 729,
+  "China": 60,
   "India": 16,
   "Mexico": 15,
   "Brazil": 14,
+  "Canada": 14,
   "Russia": 12,
-  "Canada": 10,
+  "Bermuda": 9,
+  "Israel": 9,
   "T\u00fcrkiye": 8,
   "euro area": 8,
   "Indonesia": 8,
   "Iceland": 7,
+  "United Kingdom": 7,
   "New Zealand": 7,
   "South Korea": 7,
   "Poland": 7,
   "Philippines": 7,
   "Denmark": 6,
   "South Africa": 6,
+  "Switzerland": 6,
   "Malaysia": 6,
   "Australia": 6,
   "Vietnam": 6,
-  "Israel": 6,
   "Hungary": 6,
   "Czech Republic": 5,
   "Sweden": 5,
@@ -86,23 +100,35 @@
   "Taiwan": 5,
   "Saudi Arabia": 5,
   "Hong Kong": 4,
-  "United Kingdom": 4,
-  "Switzerland": 4,
+  "Singapore": 4,
   "Norway": 4,
   "North Macedonia": 3,
   "Peru": 3,
   "Syria": 3,
   "Algeria": 3,
   "Cuba": 3,
-  "Iran": 3,
-  "Germany": 2,
-  "Morocco": 2
+  "Iran": 3
  },
- "kept_in_thin_countries": 112,
- "archive_by_region_before": {},
+ "kept_in_thin_countries": 759,
+ "archive_by_region_before": {
+  "2025-af": 1638,
+  "2025-asia": 4238,
+  "2025-eu": 3607,
+  "2025-latam": 614,
+  "2025-me": 528,
+  "2025-na": 3191,
+  "2025-oc": 1012,
+  "2026-af": 2623,
+  "2026-asia": 8289,
+  "2026-eu": 6221,
+  "2026-latam": 3082,
+  "2026-me": 2047,
+  "2026-na": 5296,
+  "2026-oc": 1513
+ },
  "links": {
-  "globe": 392,
-  "company": 0,
+  "globe": 1071,
+  "company": 274,
   "facility": 0,
   "indicator": 164
  },
@@ -121,7 +147,96 @@
   },
   {
    "packet": "v3-batch-0603",
-   "records": 92
+   "records": 100
+  },
+  {
+   "packet": "v3-batch-0604",
+   "records": 100
+  },
+  {
+   "packet": "v3-batch-0605",
+   "records": 100
+  },
+  {
+   "packet": "v3-batch-0606",
+   "records": 100
+  },
+  {
+   "packet": "v3-batch-0607",
+   "records": 100
+  },
+  {
+   "packet": "v3-batch-0608",
+   "records": 100
+  },
+  {
+   "packet": "v3-batch-0609",
+   "records": 100
+  },
+  {
+   "packet": "v3-batch-0610",
+   "records": 71
   }
+ ],
+ "sources": [
+  {
+   "source": "Federal Register API (fedreg, P4)",
+   "publisher": "Office of the Federal Register (NARA) / GPO",
+   "licence": "US government work, public domain",
+   "licence_hold": false
+  },
+  {
+   "source": "BIS central bank policy rates (bis-policy, P1 adapter; P1's 2025-2026 candidate files used as authoritative)",
+   "publisher": "Bank for International Settlements",
+   "licence": "see P1 adapter header / record rights",
+   "licence_hold": "as set per record by P1"
+  },
+  {
+   "source": "SEC EDGAR (sec, P2 adapter run by P4 for 2025-2026)",
+   "publisher": "US Securities and Exchange Commission",
+   "licence": "US government work, public domain",
+   "licence_hold": false
+  },
+  {
+   "source": "World Bank Projects (wb-projects, P3 adapter run by P4)",
+   "publisher": "World Bank",
+   "licence": "CC BY 4.0",
+   "licence_hold": false,
+   "note": "exhausted: search.worldbank.org/api/v2/projects returns 0 projects with board approval in 2025 or 2026 (latest approval 2024-12-20), so no 2025-2026 records"
+  }
+ ],
+ "elections_and_trade_agreements": {
+  "finding": "No official, commercially reusable, reachable open-data source found for global elections or trade agreements.",
+  "checked": {
+   "api.open.fec.gov": "unreachable from sandbox (US-only, campaign finance, not results)",
+   "results.elections.europa.eu": "unreachable",
+   "data.europa.eu": "unreachable",
+   "eci.gov.in": "unreachable",
+   "electionguide.org (IFES)": "reachable but an aggregator under its own Terms and Conditions; not used (licence-restricted)"
+  },
+  "partial_cover": "US trade-agreement implementation actions (proclamations, USTR notices) are captured by the fedreg adapter; foreign elections remain a gap."
+ },
+ "fedreg_all_years_kept": {
+  "2016": 51,
+  "2017": 73,
+  "2018": 88,
+  "2019": 106,
+  "2020": 98,
+  "2021": 104,
+  "2022": 65,
+  "2023": 45,
+  "2024": 68,
+  "2025": 115,
+  "2026": 123
+ },
+ "thresholds": {
+  "fedreg": "see tools/backfill16_fedreg.py docstring: routine notices (emergency continuations, observances, AD/CVD reviews, exclusions, hearings, corrections) dropped",
+  "dedup": "published archive: same country/entity + same event type within +-3 days (+-7 for annual results) with topic keyword, or >=60% headline-token overlap within +-3 days; pending v3 packets/articles + Azure queue 0128-0285 by event id and headline"
+ },
+ "remaining_gaps": [
+  "foreign elections (no reusable official source)",
+  "World Bank projects 2025-2026 (source has no data)",
+  "Africa and Middle East still thin (fedreg is US-centric)",
+  "company links for Entity List additions: exact-name matches to profiles found 0 hits"
  ]
 }
