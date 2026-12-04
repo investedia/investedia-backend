@@ -1,0 +1,35 @@
+{
+ "packet": "v3-batch-0303.jsonl.gz",
+ "packet_sha256": "b37808d1deee8b4c4c6de348ae4c061635fa4b6853f4ad1f40ac71e3d029397a",
+ "records": 2,
+ "prompt_version": "historical-v3.3",
+ "event_ids": [
+  "bis-cbpol-TR-2018-06-01",
+  "bis-cbpol-TR-2018-09-14"
+ ],
+ "themes": {
+  "monetary-policy": 2
+ },
+ "regions": {
+  "eu": 2
+ },
+ "years": {
+  "2018": 2
+ },
+ "countries": 1,
+ "all_eligible_after_dedupe": true,
+ "review": "Backfill16 P1 (2016-2018): eligible after backfill16 dedupe; thin months and countries first; deterministic placeholders only (render_deterministic), awaiting Azure Nano.",
+ "estimate": {
+  "records": 2,
+  "expected_input_tokens": 1369,
+  "expected_output_tokens": 840,
+  "gpt-4.1-nano": {
+   "expected_usd": 0.000473,
+   "ceiling_microusd": 1268
+  },
+  "gpt-4.1-mini": {
+   "expected_usd": 0.001892,
+   "ceiling_microusd": 5072
+  }
+ }
+}

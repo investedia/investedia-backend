@@ -1,0 +1,246 @@
+{
+ "period": "2016-01-01..2018-12-31",
+ "packet_range": "v3-batch-0300..0399",
+ "dedup_inputs": {
+  "archive_items": 104686,
+  "v3": 23556,
+  "azure": 45108,
+  "known_ids": 60296
+ },
+ "screened_by_source": {
+  "bis-policy": 185,
+  "wb-projects": 124
+ },
+ "screened": 309,
+ "kept": 302,
+ "dropped": 7,
+ "dropped_by_reason": {
+  "archive_monetary_same_country_3d": 7
+ },
+ "dropped_by_source": {
+  "bis-policy": 7
+ },
+ "kept_by_source": {
+  "bis-policy": 178,
+  "wb-projects": 124
+ },
+ "kept_by_year": {
+  "2016": 94,
+  "2017": 95,
+  "2018": 113
+ },
+ "kept_by_month": {
+  "2016-01": 6,
+  "2016-02": 9,
+  "2016-03": 12,
+  "2016-04": 5,
+  "2016-05": 9,
+  "2016-06": 15,
+  "2016-07": 5,
+  "2016-08": 5,
+  "2016-09": 4,
+  "2016-10": 7,
+  "2016-11": 4,
+  "2016-12": 13,
+  "2017-01": 5,
+  "2017-02": 9,
+  "2017-03": 14,
+  "2017-04": 7,
+  "2017-05": 13,
+  "2017-06": 9,
+  "2017-07": 7,
+  "2017-08": 4,
+  "2017-09": 8,
+  "2017-10": 5,
+  "2017-11": 5,
+  "2017-12": 9,
+  "2018-01": 8,
+  "2018-02": 6,
+  "2018-03": 15,
+  "2018-04": 3,
+  "2018-05": 11,
+  "2018-06": 27,
+  "2018-07": 2,
+  "2018-08": 4,
+  "2018-09": 10,
+  "2018-10": 6,
+  "2018-11": 9,
+  "2018-12": 12
+ },
+ "kept_by_region": {
+  "af": 52,
+  "asia": 82,
+  "eu": 61,
+  "latam": 73,
+  "me": 19,
+  "na": 10,
+  "oc": 5
+ },
+ "kept_by_country": {
+  "Angola": 2,
+  "Argentina": 5,
+  "Australia": 2,
+  "Azerbaijan": 1,
+  "Bangladesh": 5,
+  "Benin": 1,
+  "Bolivia": 1,
+  "Botswana": 1,
+  "Brazil": 15,
+  "Burkina Faso": 3,
+  "Cambodia": 1,
+  "Cameroon": 4,
+  "Canada": 5,
+  "Chile": 5,
+  "China": 10,
+  "Colombia": 20,
+  "Cote d'Ivoire": 3,
+  "Czech Republic": 5,
+  "Denmark": 1,
+  "Ecuador": 2,
+  "Egypt": 4,
+  "Ethiopia": 4,
+  "Ghana": 1,
+  "Haiti": 1,
+  "Hong Kong": 8,
+  "Hungary": 3,
+  "Iceland": 6,
+  "India": 20,
+  "Indonesia": 18,
+  "Iraq": 2,
+  "Israel": 1,
+  "Jordan": 1,
+  "Kazakhstan": 1,
+  "Kenya": 3,
+  "Kuwait": 3,
+  "Lebanon": 2,
+  "Malawi": 1,
+  "Malaysia": 2,
+  "Mexico": 14,
+  "Morocco": 2,
+  "Nepal": 1,
+  "New Zealand": 3,
+  "Niger": 1,
+  "Nigeria": 3,
+  "North Macedonia": 7,
+  "Norway": 2,
+  "Pakistan": 6,
+  "Paraguay": 1,
+  "Peru": 9,
+  "Philippines": 7,
+  "Romania": 3,
+  "Russia": 12,
+  "Rwanda": 2,
+  "Saudi Arabia": 4,
+  "Senegal": 2,
+  "Serbia": 6,
+  "South Africa": 5,
+  "South Korea": 3,
+  "Sri Lanka": 1,
+  "Sweden": 1,
+  "Tajikistan": 1,
+  "Tanzania": 7,
+  "Thailand": 1,
+  "T\u00fcrkiye": 7,
+  "Uganda": 2,
+  "Ukraine": 1,
+  "United Kingdom": 2,
+  "United States": 5,
+  "Uzbekistan": 1,
+  "Vietnam": 5,
+  "Zambia": 1,
+  "euro area": 1
+ },
+ "kept_by_topic": {
+  "infrastructure": 117,
+  "monetary-policy": 185
+ },
+ "kept_in_thin_months": 151,
+ "kept_for_thin_countries": 57,
+ "before": {
+  "archive_by_year": {
+   "2016": 1285,
+   "2017": 2704,
+   "2018": 5146
+  },
+  "archive_by_year_region": {
+   "2016": {
+    "na": 191,
+    "eu": 473,
+    "asia": 295,
+    "af": 153,
+    "me": 48,
+    "latam": 94,
+    "oc": 31
+   },
+   "2017": {
+    "na": 270,
+    "eu": 825,
+    "asia": 776,
+    "af": 347,
+    "me": 125,
+    "latam": 263,
+    "oc": 98
+   },
+   "2018": {
+    "na": 588,
+    "eu": 1396,
+    "asia": 1736,
+    "af": 547,
+    "me": 243,
+    "latam": 403,
+    "oc": 233
+   }
+  },
+  "archive_central_bank_topic": {
+   "2016": 44,
+   "2017": 42,
+   "2018": 112
+  },
+  "thin_months": {
+   "2016-01": 36,
+   "2016-02": 67,
+   "2016-03": 57,
+   "2016-04": 100,
+   "2016-05": 129,
+   "2016-06": 82,
+   "2016-07": 100,
+   "2016-08": 121,
+   "2016-09": 126,
+   "2016-10": 173,
+   "2016-11": 175,
+   "2016-12": 119,
+   "2017-01": 120,
+   "2017-02": 146,
+   "2017-03": 170,
+   "2017-04": 181,
+   "2017-05": 200,
+   "2017-06": 209
+  }
+ },
+ "links": {
+  "globe": 302,
+  "indicator": 178,
+  "company": 0,
+  "facility": 0
+ },
+ "licence_hold": 0,
+ "review_confidence": 2,
+ "packets": [
+  {
+   "packet": "v3-batch-0300",
+   "records": 100
+  },
+  {
+   "packet": "v3-batch-0301",
+   "records": 100
+  },
+  {
+   "packet": "v3-batch-0302",
+   "records": 100
+  },
+  {
+   "packet": "v3-batch-0303",
+   "records": 2
+  }
+ ]
+}
