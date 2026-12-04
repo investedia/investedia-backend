@@ -1,0 +1,326 @@
+{
+ "period": "2022-01-01..2024-12-31",
+ "screened_by_source": {
+  "bis-policy": 480,
+  "wb-projects": 106
+ },
+ "kept": 529,
+ "dropped": 57,
+ "dropped_by_reason": {
+  "archive": 57
+ },
+ "by_source": {
+  "bis-policy": 423,
+  "wb-projects": 106
+ },
+ "by_year": {
+  "2022": 246,
+  "2023": 173,
+  "2024": 110
+ },
+ "by_month": {
+  "2022-01": 6,
+  "2022-02": 10,
+  "2022-03": 21,
+  "2022-04": 13,
+  "2022-05": 31,
+  "2022-06": 34,
+  "2022-07": 23,
+  "2022-08": 17,
+  "2022-09": 28,
+  "2022-10": 14,
+  "2022-11": 22,
+  "2022-12": 27,
+  "2023-01": 11,
+  "2023-02": 16,
+  "2023-03": 29,
+  "2023-04": 5,
+  "2023-05": 19,
+  "2023-06": 24,
+  "2023-07": 13,
+  "2023-08": 12,
+  "2023-09": 16,
+  "2023-10": 8,
+  "2023-11": 5,
+  "2023-12": 15,
+  "2024-01": 5,
+  "2024-02": 7,
+  "2024-03": 6,
+  "2024-04": 4,
+  "2024-05": 7,
+  "2024-06": 14,
+  "2024-07": 6,
+  "2024-08": 7,
+  "2024-09": 18,
+  "2024-10": 12,
+  "2024-11": 11,
+  "2024-12": 13
+ },
+ "by_region": {
+  "af": 61,
+  "asia": 85,
+  "eu": 203,
+  "latam": 102,
+  "me": 36,
+  "na": 24,
+  "oc": 18
+ },
+ "by_country": {
+  "Angola": 1,
+  "Argentina": 4,
+  "Australia": 9,
+  "Bangladesh": 4,
+  "Benin": 1,
+  "Botswana": 1,
+  "Brazil": 13,
+  "Burkina Faso": 2,
+  "Burundi": 1,
+  "Cambodia": 1,
+  "Cameroon": 3,
+  "Canada": 10,
+  "Chad": 1,
+  "Chile": 17,
+  "China": 3,
+  "Colombia": 21,
+  "Cote d'Ivoire": 2,
+  "Czech Republic": 12,
+  "Denmark": 14,
+  "Dominican Republic": 3,
+  "Ecuador": 1,
+  "Egypt": 1,
+  "El Salvador": 2,
+  "Ethiopia": 3,
+  "Georgia": 1,
+  "Ghana": 2,
+  "Haiti": 1,
+  "Hong Kong": 17,
+  "Hungary": 20,
+  "Iceland": 12,
+  "India": 10,
+  "Indonesia": 11,
+  "Israel": 8,
+  "Jordan": 3,
+  "Kenya": 4,
+  "Kuwait": 10,
+  "Kyrgyzstan": 1,
+  "Laos": 1,
+  "Madagascar": 3,
+  "Malawi": 1,
+  "Malaysia": 4,
+  "Mauritius": 1,
+  "Mexico": 16,
+  "Mongolia": 1,
+  "Morocco": 6,
+  "Mozambique": 4,
+  "Nepal": 3,
+  "New Zealand": 9,
+  "Nigeria": 2,
+  "North Macedonia": 17,
+  "Norway": 10,
+  "Pakistan": 2,
+  "Panama": 1,
+  "Peru": 23,
+  "Philippines": 14,
+  "Poland": 9,
+  "Republic of the Congo": 1,
+  "Romania": 10,
+  "Russia": 15,
+  "Saudi Arabia": 13,
+  "Senegal": 4,
+  "Serbia": 18,
+  "South Africa": 10,
+  "South Korea": 6,
+  "Sweden": 12,
+  "Switzerland": 8,
+  "Tanzania": 3,
+  "Thailand": 9,
+  "Togo": 1,
+  "Tunisia": 2,
+  "Türkiye": 17,
+  "Uganda": 1,
+  "Ukraine": 5,
+  "United Kingdom": 8,
+  "United States": 14,
+  "Uzbekistan": 1,
+  "Vietnam": 1,
+  "euro area": 13
+ },
+ "by_topic": {
+  "policy-rate-change": 423,
+  "wb-approval-digital": 11,
+  "wb-approval-energy": 29,
+  "wb-approval-major-financing": 16,
+  "wb-approval-transport": 30,
+  "wb-approval-water": 20
+ },
+ "archive_before_by_year": {
+  "2022": 8597,
+  "2023": 9970,
+  "2024": 13450
+ },
+ "links": {
+  "globe": 529,
+  "indicator": 423
+ },
+ "packets": [
+  {
+   "packet": "v3-batch-0500",
+   "events": 100
+  },
+  {
+   "packet": "v3-batch-0501",
+   "events": 100
+  },
+  {
+   "packet": "v3-batch-0502",
+   "events": 100
+  },
+  {
+   "packet": "v3-batch-0503",
+   "events": 100
+  },
+  {
+   "packet": "v3-batch-0504",
+   "events": 100
+  },
+  {
+   "packet": "v3-batch-0505",
+   "events": 29
+  }
+ ],
+ "review_confidence": 15,
+ "wb_projects_adapter_by_year": {
+  "2016": {
+   "screened": 231,
+   "kept": 39,
+   "dropped": {
+    "below threshold": 163,
+    "multi-country or regional operation": 9,
+    "commitment missing or zero": 17,
+    "failed validation: garbled text": 2,
+    "country not on Globe list": 1
+   }
+  },
+  "2017": {
+   "screened": 323,
+   "kept": 35,
+   "dropped": {
+    "below threshold": 253,
+    "multi-country or regional operation": 16,
+    "commitment missing or zero": 15,
+    "country not on Globe list": 2,
+    "failed validation: garbled text": 2
+   }
+  },
+  "2018": {
+   "screened": 291,
+   "kept": 50,
+   "dropped": {
+    "below threshold": 211,
+    "multi-country or regional operation": 17,
+    "failed validation: garbled text": 3,
+    "commitment missing or zero": 10
+   }
+  },
+  "2019": {
+   "screened": 294,
+   "kept": 31,
+   "dropped": {
+    "below threshold": 237,
+    "multi-country or regional operation": 13,
+    "failed validation: garbled text": 5,
+    "commitment missing or zero": 8
+   }
+  },
+  "2020": {
+   "screened": 416,
+   "kept": 47,
+   "dropped": {
+    "below threshold": 338,
+    "multi-country or regional operation": 21,
+    "failed validation: garbled text": 3,
+    "commitment missing or zero": 7
+   }
+  },
+  "2021": {
+   "screened": 341,
+   "kept": 41,
+   "dropped": {
+    "commitment missing or zero": 5,
+    "multi-country or regional operation": 11,
+    "below threshold": 277,
+    "country not on Globe list": 1,
+    "failed validation: garbled text": 6
+   }
+  },
+  "2022": {
+   "screened": 399,
+   "kept": 45,
+   "dropped": {
+    "below threshold": 323,
+    "country not on Globe list": 5,
+    "multi-country or regional operation": 23,
+    "failed validation: garbled text": 1,
+    "commitment missing or zero": 2
+   }
+  },
+  "2023": {
+   "screened": 352,
+   "kept": 52,
+   "dropped": {
+    "below threshold": 267,
+    "multi-country or regional operation": 24,
+    "failed validation: garbled text": 6,
+    "country not on Globe list": 1,
+    "commitment missing or zero": 2
+   }
+  },
+  "2024": {
+   "screened": 344,
+   "kept": 9,
+   "dropped": {
+    "below threshold": 277,
+    "multi-country or regional operation": 18,
+    "commitment missing or zero": 40
+   }
+  },
+  "2025": {
+   "screened": 0,
+   "kept": 0,
+   "dropped": {}
+  },
+  "2026": {
+   "screened": 0,
+   "kept": 0,
+   "dropped": {}
+  }
+ },
+ "sources": [
+  {
+   "source": "wb-projects",
+   "publisher": "The World Bank",
+   "url": "https://search.worldbank.org/api/v2/projects",
+   "licence": "CC BY 4.0 (World Bank Data Catalog 'World Bank Projects & Operations', Terms of Use for Datasets)",
+   "licence_check": "Catalog/terms pages not machine-readable from this sandbox (datacatalog API blocked, terms page JS); recorded from the published dataset terms; no hold applied",
+   "holds": 0,
+   "thresholds": "single-country; infrastructure majors TX/LX/WX/CX >=50% of sector allocation and IBRD+IDA >= US$100m; other sectors >= US$1bn; >= US$1.5bn flagged review; missing/zero commitments skipped as missing"
+  },
+  {
+   "source": "bis-policy",
+   "owner": "P1",
+   "publisher": "Bank for International Settlements",
+   "licence": "as recorded by P1 adapter (authoritative)"
+  }
+ ],
+ "not_run": {
+  "sec-edgar (P2)": "branch not pushed at run time",
+  "federal-register (P4)": "branch not pushed at run time"
+ },
+ "remaining_gaps": [
+  "World Bank search API index ends 2024-12-20: no 2025/2026 approvals available (files written empty)",
+  "2024: 41 of 344 WB projects carry zero/missing commitments in the API (skipped as missing, e.g. Amaravati, Zambia DPF)",
+  "No facility links: no distinctive facility name in globe/projects*.json or data/projects matched WB project names exactly",
+  "Alternative infra sources blocked by proxy: ppi.worldbank.org, IFC disclosures, financesone.worldbank.org, adb.org; api.eia.gov 403",
+  "SEC EDGAR and Federal Register 2022-2024 candidates still to be merged when P2/P4 push"
+ ]
+}
