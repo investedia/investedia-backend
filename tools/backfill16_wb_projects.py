@@ -8,8 +8,9 @@ Projects & Operations (CC BY 4.0)".
 
 Screen (documented threshold):
 * single-country operations only (regional/multi-country codes skipped);
-* infrastructure/energy: major sector Transportation (TX), Energy & Extractives
-  (EX), Water/Sanitation/Waste (WX) or Information & Communications (CX) with a
+* infrastructure/energy: major sectors Transportation (TX), Energy & Extractives
+  (LX), Water/Sanitation/Waste (WX) and Information & Communications (CX) making
+  up >= 50% of the sector allocation, with a
   current IBRD+IDA commitment >= US$100m;
 * any other sector: commitment >= US$1bn (major financing, e.g. budget support);
 * dropped projects (status "Dropped") are skipped; commitment 0 is skipped as
@@ -34,9 +35,9 @@ API = "https://search.worldbank.org/api/v2/projects"
 LICENCE = "CC BY 4.0"
 ATTRIBUTION = "The World Bank: Projects & Operations (CC BY 4.0)"
 FIELDS = ("id,project_name,boardapprovaldate,countrycode,countryshortname,curr_total_commitment,"
-          "curr_ibrd_commitment,curr_ida_commitment,mjsectorcode,sector1,sector2,themev2_level2_exact,"
+          "curr_ibrd_commitment,curr_ida_commitment,mjsectorcode,sector1,sector2,sector3,sector4,sector,themev2_level2_exact,"
           "status,lendinginstr,supplementprojectflg,url,locations,borrower,impagency")
-INFRA = {"TX": "transport", "EX": "energy", "WX": "water", "CX": "digital"}
+INFRA = {"TX": "transport", "LX": "energy", "WX": "water", "CX": "digital"}
 INFRA_MIN, OTHER_MIN, REVIEW_MIN = 100.0, 1000.0, 1500.0
 OUT = C.ROOT / "data/historical/v3/candidates/backfill16"
 
@@ -93,6 +94,23 @@ def clean_name(name):
     return name
 
 
+def infra_shares(p):
+    """Percent of the project's sector allocation by infrastructure major sector."""
+    major_of = {s.get("Name"): s.get("code") for s in (p.get("sector") or []) if isinstance(s, dict)}
+    shares = {}
+    for key in ("sector1", "sector2", "sector3", "sector4"):
+        s = p.get(key)
+        if isinstance(s, dict) and major_of.get(s.get("Name")) in INFRA:
+            code = major_of[s["Name"]]
+            shares[code] = shares.get(code, 0) + (s.get("Percent") or 0)
+    return shares
+
+
+def ibrd_ida(p):
+    """Current IBRD + IDA commitment in US$m (trust funds and co-financing excluded)."""
+    return (_num(p.get("curr_ibrd_commitment")) or 0.0) + (_num(p.get("curr_ida_commitment")) or 0.0)
+
+
 def screen(p):
     """Return (keep, reason, kind)."""
     if (p.get("status") or "").lower() == "dropped":
@@ -100,12 +118,12 @@ def screen(p):
     codes = p.get("countrycode") or []
     if len(codes) != 1 or not re.fullmatch(r"[A-Z]{2}", codes[0]):
         return False, "multi-country or regional operation", None
-    amount = _num(p.get("curr_total_commitment"))
+    amount = ibrd_ida(p)
     if not amount:
         return False, "commitment missing or zero", None
-    majors = [c for c in (p.get("mjsectorcode") or []) if c in INFRA]
-    if majors and amount >= INFRA_MIN:
-        return True, "infrastructure >= $100m", INFRA[max(set(majors), key=majors.count)]
+    shares = infra_shares(p)
+    if shares and sum(shares.values()) >= 50 and amount >= INFRA_MIN:
+        return True, "infrastructure (>=50% of sector allocation) >= $100m", INFRA[max(shares, key=shares.get)]
     if amount >= OTHER_MIN:
         return True, "any sector >= $1bn", "major-financing"
     return False, "below threshold", None
@@ -116,7 +134,8 @@ def build(p, meta_by_id, countries):
     if cc not in countries or not countries[cc]["region"]:
         return None, "country not on Globe list"
     day = p["boardapprovaldate"][:10]
-    amount = _num(p["curr_total_commitment"])
+    amount = ibrd_ida(p)
+    total = _num(p.get("curr_total_commitment"))
     ibrd, ida = _num(p.get("curr_ibrd_commitment")) or 0.0, _num(p.get("curr_ida_commitment")) or 0.0
     name = clean_name(p["project_name"])
     cname = countries[cc]["name"]
@@ -132,7 +151,7 @@ def build(p, meta_by_id, countries):
     if ida:
         parts.append(f"{money(ida)} from IDA")
     split = f" ({' and '.join(parts)})" if parts else ""
-    facts = [C.fact("F1", f"On {C.human_date(day)}, the World Bank's Board approved {money(amount)} in financing"
+    facts = [C.fact("F1", f"On {C.human_date(day)}, the World Bank's Board approved {money(amount)} in IBRD/IDA financing"
                           f"{split} for the {name} ({p['id']}) in {C.with_article(cname)}.", "S1")]
     sectors = [s["Name"] for s in (p.get("sector1"), p.get("sector2")) if isinstance(s, dict) and s.get("Name")]
     if sectors:
@@ -144,7 +163,8 @@ def build(p, meta_by_id, countries):
                             "S1", "context"))
     if p.get("impagency"):
         facts.append(C.fact("F4", f"The implementing agency is {clean_name(p['impagency'])}.", "S1", "context"))
-    head = f"World Bank approves {money(amount)} for {name} in {cname}"
+    where = "" if cname.lower() in name.lower() or (p.get("countryshortname") or "~").lower() in name.lower() else f" in {cname}"
+    head = f"World Bank approves {money(amount)} for {name}{where}"
     if len(head) > 120:
         label = {"major-financing": "financing"}.get(kind, f"{kind} project")
         head = f"World Bank approves {money(amount)} {label} for {cname}"
@@ -163,7 +183,7 @@ def build(p, meta_by_id, countries):
                    place=place, lat=lat, lon=lon, confidence="review" if amount >= REVIEW_MIN else "high",
                    dedupe_terms=[cname, p["id"], name], importance=2 if amount >= 500 else 1)
     rec["source_key"] = "wb-projects"
-    rec["wb"] = {"project_id": p["id"], "commitment_musd": amount, "ibrd_musd": ibrd, "ida_musd": ida,
+    rec["wb"] = {"project_id": p["id"], "commitment_musd": amount, "total_commitment_musd": total, "ibrd_musd": ibrd, "ida_musd": ida,
                  "sector_kind": kind, "major_sectors": p.get("mjsectorcode") or [],
                  "themes": p.get("themev2_level2_exact") or [], "status": p.get("status")}
     rec["dedup_keys"] = [f"wb-project|{p['id']}", f"infrastructure|wb-approval|{cc}|{day}"]

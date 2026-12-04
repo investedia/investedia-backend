@@ -10,92 +10,94 @@
  "years": {
   "2016": {
    "screened": 231,
-   "kept": 50,
+   "kept": 39,
    "dropped": {
-    "below threshold": 169,
+    "below threshold": 163,
     "multi-country or regional operation": 9,
-    "failed validation: garbled text": 1,
-    "country not on Globe list": 1,
-    "commitment missing or zero": 1
+    "commitment missing or zero": 17,
+    "failed validation: garbled text": 2,
+    "country not on Globe list": 1
    }
   },
   "2017": {
    "screened": 323,
-   "kept": 69,
+   "kept": 35,
    "dropped": {
-    "below threshold": 228,
+    "below threshold": 253,
     "multi-country or regional operation": 16,
-    "commitment missing or zero": 3,
-    "failed validation: garbled text": 6,
-    "country not on Globe list": 1
+    "commitment missing or zero": 15,
+    "country not on Globe list": 2,
+    "failed validation: garbled text": 2
    }
   },
   "2018": {
    "screened": 291,
-   "kept": 59,
+   "kept": 50,
    "dropped": {
-    "below threshold": 208,
+    "below threshold": 211,
     "multi-country or regional operation": 17,
     "failed validation: garbled text": 3,
-    "commitment missing or zero": 4
+    "commitment missing or zero": 10
    }
   },
   "2019": {
    "screened": 294,
-   "kept": 61,
+   "kept": 31,
    "dropped": {
-    "below threshold": 215,
+    "below threshold": 237,
     "multi-country or regional operation": 13,
-    "failed validation: garbled text": 5
+    "failed validation: garbled text": 5,
+    "commitment missing or zero": 8
    }
   },
   "2020": {
    "screened": 416,
-   "kept": 106,
+   "kept": 47,
    "dropped": {
-    "below threshold": 285,
+    "below threshold": 338,
     "multi-country or regional operation": 21,
-    "failed validation: garbled text": 2,
-    "country not on Globe list": 2
+    "failed validation: garbled text": 3,
+    "commitment missing or zero": 7
    }
   },
   "2021": {
    "screened": 341,
-   "kept": 75,
+   "kept": 41,
    "dropped": {
-    "commitment missing or zero": 1,
+    "commitment missing or zero": 5,
     "multi-country or regional operation": 11,
-    "below threshold": 242,
-    "failed validation: garbled text": 8,
-    "country not on Globe list": 4
+    "below threshold": 277,
+    "country not on Globe list": 1,
+    "failed validation: garbled text": 6
    }
   },
   "2022": {
    "screened": 399,
-   "kept": 85,
+   "kept": 45,
    "dropped": {
-    "below threshold": 282,
-    "country not on Globe list": 7,
+    "below threshold": 323,
+    "country not on Globe list": 5,
     "multi-country or regional operation": 23,
-    "failed validation: garbled text": 2
+    "failed validation: garbled text": 1,
+    "commitment missing or zero": 2
    }
   },
   "2023": {
    "screened": 352,
-   "kept": 88,
+   "kept": 52,
    "dropped": {
-    "below threshold": 231,
+    "below threshold": 267,
     "multi-country or regional operation": 24,
-    "failed validation: garbled text": 3,
-    "country not on Globe list": 4,
+    "failed validation: garbled text": 6,
+    "country not on Globe list": 1,
     "commitment missing or zero": 2
    }
   },
   "2024": {
    "screened": 344,
-   "kept": 11,
+   "kept": 9,
    "dropped": {
-    "below threshold": 275,
+    "below threshold": 277,
     "multi-country or regional operation": 18,
     "commitment missing or zero": 40
    }
