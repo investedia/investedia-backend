@@ -12,18 +12,7 @@
     "v3-batch-0113": 100,
     "v3-batch-0114": 100,
     "v3-batch-0115": 92,
-    "v3-batch-0116": 0,
-    "v3-batch-0117": 100,
-    "v3-batch-0118": 100,
-    "v3-batch-0119": 100,
-    "v3-batch-0120": 99,
-    "v3-batch-0121": 99,
-    "v3-batch-0122": 100,
-    "v3-batch-0123": 100,
-    "v3-batch-0124": 100,
-    "v3-batch-0125": 100,
-    "v3-batch-0126": 100,
-    "v3-batch-0127": 63
+    "v3-batch-0116": 0
    },
    "exclude_event_ids": [
     "eia-coal-consumption-ID-2019",
@@ -137,7 +126,8 @@
     "wdi-stress-ZW-2000",
     "wdi-tourism-shock-PT-2020"
    ],
-   "note": "110 events already have verified articles; drop before generation"
+   "note": "110 events already have verified articles; drop before generation",
+   "events": 182
   },
   {
    "name": "azure-codex-15000",
