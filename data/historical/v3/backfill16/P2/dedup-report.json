@@ -2,7 +2,7 @@
  "azure_queue_records_checked": 15000,
  "pending_keys_checked": 23852,
  "drops_by_reason": {
-  "archive": 34
+  "archive": 33
  },
  "drops": [
   {
@@ -166,12 +166,6 @@
    "source": "bis-policy",
    "date": "2021-03-18",
    "reason": "archive n29ea23109e: Brazil kicks off interest rate hikes more aggressively than expected"
-  },
-  {
-   "event_id": "wb-project-P174553",
-   "source": "wb-projects",
-   "date": "2021-06-28",
-   "reason": "archive nd61383c2b0: World Bank approves $800mln for clean energy, human capital"
   },
   {
    "event_id": "fedreg-2021-14893",

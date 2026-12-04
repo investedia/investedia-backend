@@ -9,6 +9,7 @@ Every drop is recorded with a reason. No network, no models.
 """
 from __future__ import annotations
 
+import os
 import gzip
 import json
 import re
@@ -24,10 +25,13 @@ import historical_v3_common as C  # noqa: E402
 ROOT = C.ROOT
 FRONT = Path("/home/user/investedia-frontend/assets/globe")
 CAND = ROOT / "data/historical/v3/candidates/backfill16"
-OUTDIR = ROOT / "data/historical/v3/backfill16/P2"
+PERIODS = {"P1": (("2016", "2017", "2018"), 300, 399), "P2": (("2019", "2020", "2021"), 400, 499),
+           "P3": (("2022", "2023", "2024"), 500, 599), "P4": (("2025", "2026"), 600, 699)}
+PERIOD = os.environ.get("BACKFILL16_PERIOD", "P2")
+OUTDIR = ROOT / f"data/historical/v3/backfill16/{PERIOD}"
 PACKETS = ROOT / "data/historical/v3/packets"
-YEARS = ("2019", "2020", "2021")
-FIRST, LAST, SIZE = 400, 499, 100
+YEARS, FIRST, LAST = PERIODS[PERIOD]
+SIZE = 100
 AZURE_BRANCH = "origin/codex/azure-historical-expansion"
 STOP = {"the", "of", "and", "for", "in", "on", "to", "a", "project", "program", "programme", "world", "bank",
         "approves", "phase", "additional", "financing", "development", "s"}
