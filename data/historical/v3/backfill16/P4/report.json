@@ -1,0 +1,127 @@
+{
+ "period": "2025-01-01..2026-12-04",
+ "archive_articles_in_period": 43899,
+ "screened_by_source": {
+  "bis-policy": 188,
+  "fedreg": 238
+ },
+ "kept": 392,
+ "dropped": 34,
+ "kept_by_source": {
+  "fedreg": 228,
+  "bis-policy": 164
+ },
+ "kept_by_year": {
+  "2025": 215,
+  "2026": 177
+ },
+ "kept_by_month": {
+  "2025-01": 15,
+  "2025-02": 20,
+  "2025-03": 23,
+  "2025-04": 14,
+  "2025-05": 24,
+  "2025-06": 18,
+  "2025-07": 13,
+  "2025-08": 16,
+  "2025-09": 20,
+  "2025-10": 18,
+  "2025-11": 13,
+  "2025-12": 21,
+  "2026-01": 15,
+  "2026-02": 11,
+  "2026-03": 14,
+  "2026-04": 14,
+  "2026-05": 10,
+  "2026-06": 17,
+  "2026-07": 23,
+  "2026-08": 15,
+  "2026-09": 23,
+  "2026-10": 7,
+  "2026-11": 14,
+  "2026-12": 14
+ },
+ "kept_by_region": {
+  "na": 93,
+  "eu": 84,
+  "asia": 126,
+  "latam": 45,
+  "af": 12,
+  "oc": 13,
+  "me": 19
+ },
+ "kept_by_topic": {
+  "major-rule": 13,
+  "policy-rate-change": 164,
+  "trade": 203,
+  "sanctions": 12
+ },
+ "kept_by_country_top": {
+  "United States": 83,
+  "China": 53,
+  "India": 16,
+  "Mexico": 15,
+  "Brazil": 14,
+  "Russia": 12,
+  "Canada": 10,
+  "T\u00fcrkiye": 8,
+  "euro area": 8,
+  "Indonesia": 8,
+  "Iceland": 7,
+  "New Zealand": 7,
+  "South Korea": 7,
+  "Poland": 7,
+  "Philippines": 7,
+  "Denmark": 6,
+  "South Africa": 6,
+  "Malaysia": 6,
+  "Australia": 6,
+  "Vietnam": 6,
+  "Israel": 6,
+  "Hungary": 6,
+  "Czech Republic": 5,
+  "Sweden": 5,
+  "Thailand": 5,
+  "Colombia": 5,
+  "Taiwan": 5,
+  "Saudi Arabia": 5,
+  "Hong Kong": 4,
+  "United Kingdom": 4,
+  "Switzerland": 4,
+  "Norway": 4,
+  "North Macedonia": 3,
+  "Peru": 3,
+  "Syria": 3,
+  "Algeria": 3,
+  "Cuba": 3,
+  "Iran": 3,
+  "Germany": 2,
+  "Morocco": 2
+ },
+ "kept_in_thin_countries": 112,
+ "archive_by_region_before": {},
+ "links": {
+  "globe": 392,
+  "company": 0,
+  "facility": 0,
+  "indicator": 164
+ },
+ "packets": [
+  {
+   "packet": "v3-batch-0600",
+   "records": 100
+  },
+  {
+   "packet": "v3-batch-0601",
+   "records": 100
+  },
+  {
+   "packet": "v3-batch-0602",
+   "records": 100
+  },
+  {
+   "packet": "v3-batch-0603",
+   "records": 92
+  }
+ ]
+}
