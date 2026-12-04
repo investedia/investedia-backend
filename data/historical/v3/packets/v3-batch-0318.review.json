@@ -1,0 +1,54 @@
+{
+ "packet": "v3-batch-0318.jsonl.gz",
+ "packet_sha256": "3b5e6a7a10c8574ec2cef4e249c5d5e7092aec989d8e27bb73e1b701498da8f9",
+ "records": 19,
+ "prompt_version": "historical-v3.3",
+ "event_ids": [
+  "sec-acquisition-906553-2018-10-18",
+  "sec-acquisition-1161154-2018-10-19",
+  "sec-acquisition-1564822-2018-10-26",
+  "sec-acquisition-23217-2018-10-26",
+  "sec-acquisition-796343-2018-11-05",
+  "fedreg-2018-24579",
+  "sec-acquisition-943819-2018-11-14",
+  "sec-acquisition-1704720-2018-11-16",
+  "sec-agreement-1326380-2018-11-21",
+  "sec-acquisition-724571-2018-11-27",
+  "sec-acquisition-64803-2018-11-28",
+  "sec-acquisition-1539838-2018-12-06",
+  "sec-acquisition-1707925-2018-12-06",
+  "sec-acquisition-730464-2018-12-06",
+  "sec-acquisition-91928-2018-12-06",
+  "sec-acquisition-724571-2018-12-11",
+  "sec-acquisition-1394074-2018-12-17",
+  "sec-acquisition-769397-2018-12-20",
+  "sec-acquisition-880285-2018-12-20"
+ ],
+ "themes": {
+  "corporate": 18,
+  "markets": 1
+ },
+ "regions": {
+  "na": 18,
+  "eu": 1
+ },
+ "years": {
+  "2018": 19
+ },
+ "countries": 2,
+ "all_eligible_after_dedupe": true,
+ "review": "Backfill16 P1 (2016-2018): eligible after backfill16 dedupe; thin months and countries first; deterministic placeholders only (render_deterministic), awaiting Azure Nano.",
+ "estimate": {
+  "records": 19,
+  "expected_input_tokens": 10379,
+  "expected_output_tokens": 7980,
+  "gpt-4.1-nano": {
+   "expected_usd": 0.00423,
+   "ceiling_microusd": 10995
+  },
+  "gpt-4.1-mini": {
+   "expected_usd": 0.01692,
+   "ceiling_microusd": 43977
+  }
+ }
+}

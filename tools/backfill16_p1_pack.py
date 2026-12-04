@@ -99,7 +99,7 @@ LICENCES = {
     "bis-policy": "BIS terms of permitted use of statistics: commercial use allowed with BIS cited, no extra charge; "
                   "original publisher (central bank) named per record. Clear.",
     "wb-projects": "World Bank Projects API, CC BY 4.0 (per P3). Clear.",
-    "sec-edgar": "SEC EDGAR, US public domain (per P2).",
+    "sec": "SEC EDGAR, US government work, public domain (per P2); adapter run by P1 for 2016-2018. Clear.",
     "fedreg": "Federal Register, US public domain (per P4).",
 }
 

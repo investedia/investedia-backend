@@ -10,10 +10,11 @@
  "screened_by_source": {
   "bis-policy": 185,
   "fedreg": 212,
+  "sec": 1305,
   "wb-projects": 124
  },
- "screened": 521,
- "kept": 514,
+ "screened": 1826,
+ "kept": 1819,
  "dropped": 7,
  "dropped_by_reason": {
   "archive_monetary_same_country_3d": 7
@@ -24,58 +25,59 @@
  "kept_by_source": {
   "bis-policy": 178,
   "fedreg": 212,
+  "sec": 1305,
   "wb-projects": 124
  },
  "kept_by_year": {
-  "2016": 145,
-  "2017": 168,
-  "2018": 201
+  "2016": 604,
+  "2017": 545,
+  "2018": 670
  },
  "kept_by_month": {
-  "2016-01": 12,
-  "2016-02": 11,
-  "2016-03": 17,
-  "2016-04": 8,
-  "2016-05": 11,
-  "2016-06": 15,
-  "2016-07": 10,
-  "2016-08": 11,
-  "2016-09": 7,
-  "2016-10": 13,
-  "2016-11": 11,
-  "2016-12": 19,
-  "2017-01": 9,
-  "2017-02": 12,
-  "2017-03": 25,
-  "2017-04": 15,
-  "2017-05": 24,
-  "2017-06": 17,
-  "2017-07": 11,
-  "2017-08": 8,
-  "2017-09": 11,
-  "2017-10": 10,
-  "2017-11": 12,
-  "2017-12": 14,
-  "2018-01": 16,
-  "2018-02": 8,
-  "2018-03": 23,
-  "2018-04": 9,
-  "2018-05": 17,
-  "2018-06": 38,
-  "2018-07": 8,
-  "2018-08": 14,
-  "2018-09": 20,
-  "2018-10": 14,
-  "2018-11": 20,
-  "2018-12": 14
+  "2016-01": 23,
+  "2016-02": 222,
+  "2016-03": 66,
+  "2016-04": 45,
+  "2016-05": 38,
+  "2016-06": 29,
+  "2016-07": 33,
+  "2016-08": 31,
+  "2016-09": 27,
+  "2016-10": 24,
+  "2016-11": 31,
+  "2016-12": 35,
+  "2017-01": 30,
+  "2017-02": 137,
+  "2017-03": 96,
+  "2017-04": 47,
+  "2017-05": 43,
+  "2017-06": 32,
+  "2017-07": 25,
+  "2017-08": 23,
+  "2017-09": 24,
+  "2017-10": 28,
+  "2017-11": 32,
+  "2017-12": 28,
+  "2018-01": 45,
+  "2018-02": 190,
+  "2018-03": 109,
+  "2018-04": 37,
+  "2018-05": 39,
+  "2018-06": 51,
+  "2018-07": 25,
+  "2018-08": 26,
+  "2018-09": 37,
+  "2018-10": 40,
+  "2018-11": 40,
+  "2018-12": 31
  },
  "kept_by_region": {
-  "af": 59,
-  "asia": 163,
-  "eu": 78,
-  "latam": 91,
-  "me": 27,
-  "na": 91,
+  "af": 61,
+  "asia": 192,
+  "eu": 132,
+  "latam": 102,
+  "me": 28,
+  "na": 1299,
   "oc": 5
  },
  "kept_by_country": {
@@ -87,16 +89,18 @@
   "Bangladesh": 5,
   "Belgium": 1,
   "Benin": 1,
+  "Bermuda": 20,
   "Bolivia": 2,
   "Botswana": 1,
-  "Brazil": 19,
+  "Brazil": 20,
   "Burkina Faso": 3,
   "Burundi": 1,
   "Cambodia": 1,
   "Cameroon": 4,
-  "Canada": 9,
-  "Chile": 5,
-  "China": 59,
+  "Canada": 28,
+  "Cayman Islands": 5,
+  "Chile": 6,
+  "China": 78,
   "Colombia": 20,
   "Cote d'Ivoire": 3,
   "Cuba": 6,
@@ -106,7 +110,9 @@
   "Ecuador": 2,
   "Egypt": 4,
   "Ethiopia": 4,
+  "France": 1,
   "Ghana": 1,
+  "Greece": 2,
   "Haiti": 1,
   "Hong Kong": 8,
   "Hungary": 3,
@@ -115,7 +121,8 @@
   "Indonesia": 18,
   "Iran": 7,
   "Iraq": 3,
-  "Israel": 1,
+  "Ireland": 14,
+  "Israel": 2,
   "Italy": 2,
   "Japan": 3,
   "Jordan": 1,
@@ -124,22 +131,25 @@
   "Kuwait": 3,
   "Lebanon": 2,
   "Libya": 1,
+  "Luxembourg": 8,
   "Malawi": 1,
   "Malaysia": 2,
   "Mexico": 14,
   "Morocco": 2,
   "Myanmar": 2,
   "Nepal": 1,
+  "Netherlands": 4,
   "New Zealand": 3,
   "Nicaragua": 1,
   "Niger": 2,
   "Nigeria": 3,
   "North Korea": 3,
   "North Macedonia": 7,
-  "Norway": 2,
+  "Norway": 3,
   "Pakistan": 6,
+  "Panama": 1,
   "Paraguay": 1,
-  "Peru": 9,
+  "Peru": 10,
   "Philippines": 7,
   "Romania": 3,
   "Russia": 14,
@@ -147,12 +157,14 @@
   "Saudi Arabia": 4,
   "Senegal": 2,
   "Serbia": 6,
-  "South Africa": 6,
+  "Singapore": 10,
+  "South Africa": 8,
   "South Korea": 14,
   "Spain": 3,
   "Sri Lanka": 2,
   "Sudan": 2,
   "Sweden": 1,
+  "Switzerland": 5,
   "Taiwan": 3,
   "Tajikistan": 1,
   "Tanzania": 7,
@@ -160,8 +172,9 @@
   "T\u00fcrkiye": 11,
   "Uganda": 2,
   "Ukraine": 1,
-  "United Kingdom": 3,
-  "United States": 82,
+  "United Kingdom": 22,
+  "United States": 1251,
+  "Uruguay": 2,
   "Uzbekistan": 1,
   "Venezuela": 3,
   "Vietnam": 5,
@@ -169,13 +182,14 @@
   "euro area": 4
  },
  "kept_by_topic": {
+  "corporate": 1305,
   "geopolitics": 193,
   "infrastructure": 117,
   "markets": 19,
   "monetary-policy": 185
  },
- "kept_in_thin_months": 247,
- "kept_for_thin_countries": 75,
+ "kept_in_thin_months": 989,
+ "kept_for_thin_countries": 111,
  "before": {
   "archive_by_year": {
    "2016": 1285,
@@ -238,13 +252,13 @@
   }
  },
  "links": {
-  "globe": 514,
+  "globe": 1819,
   "indicator": 178,
-  "company": 0,
+  "company": 642,
   "facility": 0
  },
  "licence_hold": 0,
- "review_confidence": 21,
+ "review_confidence": 367,
  "packets": [
   {
    "packet": "v3-batch-0300",
@@ -268,7 +282,59 @@
   },
   {
    "packet": "v3-batch-0305",
-   "records": 14
+   "records": 100
+  },
+  {
+   "packet": "v3-batch-0306",
+   "records": 100
+  },
+  {
+   "packet": "v3-batch-0307",
+   "records": 100
+  },
+  {
+   "packet": "v3-batch-0308",
+   "records": 100
+  },
+  {
+   "packet": "v3-batch-0309",
+   "records": 100
+  },
+  {
+   "packet": "v3-batch-0310",
+   "records": 100
+  },
+  {
+   "packet": "v3-batch-0311",
+   "records": 100
+  },
+  {
+   "packet": "v3-batch-0312",
+   "records": 100
+  },
+  {
+   "packet": "v3-batch-0313",
+   "records": 100
+  },
+  {
+   "packet": "v3-batch-0314",
+   "records": 100
+  },
+  {
+   "packet": "v3-batch-0315",
+   "records": 100
+  },
+  {
+   "packet": "v3-batch-0316",
+   "records": 100
+  },
+  {
+   "packet": "v3-batch-0317",
+   "records": 100
+  },
+  {
+   "packet": "v3-batch-0318",
+   "records": 19
   }
  ]
 }
