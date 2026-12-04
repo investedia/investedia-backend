@@ -69,11 +69,24 @@ _last = [0.0]
 
 
 def _throttle():
-    with _lock:  # <= 8 requests per second (SEC limit is 10)
-        wait = _last[0] + 0.125 - time.time()
+    """<= 8 requests per second across every process sharing the cache (SEC limit is 10)."""
+    import fcntl
+    CACHE.mkdir(parents=True, exist_ok=True)
+    with _lock, open(CACHE / "sec-throttle.lock", "a+") as handle:
+        fcntl.flock(handle, fcntl.LOCK_EX)
+        handle.seek(0)
+        try:
+            last = float(handle.read() or 0)
+        except ValueError:
+            last = 0.0
+        wait = last + 0.125 - time.time()
         if wait > 0:
             time.sleep(wait)
-        _last[0] = time.time()
+        handle.seek(0)
+        handle.truncate()
+        handle.write(repr(time.time()))
+        handle.flush()
+        fcntl.flock(handle, fcntl.LOCK_UN)
 
 
 def get(url, *, max_age_days=60):
