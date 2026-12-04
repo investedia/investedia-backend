@@ -1,0 +1,22 @@
+{
+ "source": "https://search.worldbank.org/api/v2/projects",
+ "licence": "CC BY 4.0",
+ "attribution": "The World Bank: Projects & Operations (CC BY 4.0)",
+ "thresholds": {
+  "infra_musd": 100.0,
+  "other_musd": 1000.0,
+  "review_musd": 1500.0
+ },
+ "years": {
+  "2025": {
+   "screened": 0,
+   "kept": 0,
+   "dropped": {}
+  },
+  "2026": {
+   "screened": 0,
+   "kept": 0,
+   "dropped": {}
+  }
+ }
+}

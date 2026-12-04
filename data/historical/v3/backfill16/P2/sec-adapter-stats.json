@@ -1,0 +1,34 @@
+{
+ "years": [
+  2025,
+  2026
+ ],
+ "universe": 1845,
+ "profile_ciks": 168,
+ "stats": {
+  "drop:1.01-no-amount-500m": 6,
+  "drop:1.01-not-merger-or-purchase": 287,
+  "drop:2.01-generic-party": 7,
+  "drop:2.01-no-extractable-party": 452,
+  "drop:annual-below-threshold": 4531,
+  "drop:annual-not-annual-report": 8,
+  "drop:bankruptcy-below-250m-revenue": 94,
+  "drop:no-country": 36,
+  "kept:acquisition": 53,
+  "kept:bankruptcy": 57,
+  "kept:deal-agreement": 2,
+  "kept:divestiture": 60,
+  "kept:earnings-loss": 98,
+  "kept:earnings-turnaround": 83,
+  "kept:ipo": 23,
+  "kept:revenue-slump": 46,
+  "kept:revenue-surge": 270,
+  "screened:1.01": 295,
+  "screened:1.03": 22,
+  "screened:1.03-efts": 129,
+  "screened:2.01": 574,
+  "screened:424B4": 23,
+  "screened:annual": 21279
+ },
+ "user_agent_note": "data.sec.gov and efts accept the default USER_AGENT; www.sec.gov (ticker file, filing documents) refused it, so the fallback agent is used there only."
+}

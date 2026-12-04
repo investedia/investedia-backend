@@ -1,0 +1,193 @@
+{
+ "period": "2019-01-01..2021-12-31",
+ "screened_by_source": {
+  "bis-policy": 188,
+  "fedreg": 238,
+  "sec": 709
+ },
+ "kept": 1089,
+ "dropped": 46,
+ "dropped_by_reason": {
+  "archive": 46
+ },
+ "by_source": {
+  "bis-policy": 156,
+  "fedreg": 238,
+  "sec": 695
+ },
+ "by_year": {
+  "2025": 544,
+  "2026": 545
+ },
+ "by_month": {
+  "2025-01": 26,
+  "2025-02": 180,
+  "2025-03": 70,
+  "2025-04": 32,
+  "2025-05": 34,
+  "2025-06": 28,
+  "2025-07": 24,
+  "2025-08": 36,
+  "2025-09": 31,
+  "2025-10": 23,
+  "2025-11": 29,
+  "2025-12": 31,
+  "2026-01": 30,
+  "2026-02": 193,
+  "2026-03": 68,
+  "2026-04": 30,
+  "2026-05": 24,
+  "2026-06": 34,
+  "2026-07": 37,
+  "2026-08": 30,
+  "2026-09": 32,
+  "2026-10": 24,
+  "2026-11": 29,
+  "2026-12": 14
+ },
+ "by_region": {
+  "af": 12,
+  "asia": 140,
+  "eu": 87,
+  "latam": 49,
+  "me": 23,
+  "na": 765,
+  "oc": 13
+ },
+ "by_country": {
+  "Algeria": 3,
+  "Angola": 1,
+  "Australia": 6,
+  "Bangladesh": 2,
+  "Bermuda": 9,
+  "Brazil": 16,
+  "Bulgaria": 1,
+  "Cambodia": 2,
+  "Canada": 14,
+  "Cayman Islands": 1,
+  "Chile": 2,
+  "China": 64,
+  "Colombia": 5,
+  "Cuba": 3,
+  "Czech Republic": 5,
+  "Denmark": 6,
+  "Germany": 2,
+  "Hong Kong": 4,
+  "Hungary": 6,
+  "Iceland": 7,
+  "India": 14,
+  "Indonesia": 9,
+  "Iran": 3,
+  "Israel": 9,
+  "Japan": 2,
+  "Kazakhstan": 1,
+  "Kuwait": 2,
+  "Laos": 1,
+  "Malaysia": 6,
+  "Mexico": 15,
+  "Morocco": 2,
+  "New Zealand": 7,
+  "Nicaragua": 1,
+  "North Macedonia": 3,
+  "Norway": 4,
+  "Peru": 3,
+  "Philippines": 7,
+  "Poland": 7,
+  "Russia": 12,
+  "Saudi Arabia": 5,
+  "Serbia": 1,
+  "Singapore": 4,
+  "South Africa": 6,
+  "South Korea": 7,
+  "Sri Lanka": 1,
+  "Sweden": 5,
+  "Switzerland": 6,
+  "Syria": 4,
+  "Taiwan": 6,
+  "Thailand": 5,
+  "Türkiye": 9,
+  "United Kingdom": 4,
+  "United States": 742,
+  "Uruguay": 1,
+  "Venezuela": 2,
+  "Vietnam": 6,
+  "euro area": 8
+ },
+ "by_topic": {
+  "acquisition": 55,
+  "bankruptcy": 54,
+  "deal-agreement": 2,
+  "divestiture": 74,
+  "earnings-loss": 98,
+  "earnings-turnaround": 82,
+  "export-controls": 4,
+  "ipo": 20,
+  "major-financial-rule": 13,
+  "policy-rate-change": 156,
+  "revenue-slump": 45,
+  "revenue-surge": 265,
+  "sanctions-executive-action": 3,
+  "sanctions-regulation": 10,
+  "trade-adcvd-order": 70,
+  "trade-adcvd-revocation": 12,
+  "trade-presidential-action": 70,
+  "trade-section232-investigation": 13,
+  "trade-ustr-action": 43
+ },
+ "archive_before_by_year": {
+  "2025": 14828,
+  "2026": 29071
+ },
+ "links": {
+  "globe": 1089,
+  "indicator": 156,
+  "company": 277
+ },
+ "packets": [
+  {
+   "packet": "v3-batch-0600",
+   "events": 100
+  },
+  {
+   "packet": "v3-batch-0601",
+   "events": 100
+  },
+  {
+   "packet": "v3-batch-0602",
+   "events": 100
+  },
+  {
+   "packet": "v3-batch-0603",
+   "events": 100
+  },
+  {
+   "packet": "v3-batch-0604",
+   "events": 100
+  },
+  {
+   "packet": "v3-batch-0605",
+   "events": 100
+  },
+  {
+   "packet": "v3-batch-0606",
+   "events": 100
+  },
+  {
+   "packet": "v3-batch-0607",
+   "events": 100
+  },
+  {
+   "packet": "v3-batch-0608",
+   "events": 100
+  },
+  {
+   "packet": "v3-batch-0609",
+   "events": 100
+  },
+  {
+   "packet": "v3-batch-0610",
+   "events": 89
+  }
+ ],
+ "review_confidence": 135
+}
