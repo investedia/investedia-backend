@@ -190,10 +190,12 @@ def build(series_points, area, start, end, *, switches, bank, country, wdi, bis_
             facts.append(fact("F5", f"It was change number {len(same_year)} in {day.year}; the rate had "
                                     f"started the year at {pct(year_open)}.", "S1", "context"))
         sources = [bis_source]
-        macro = wdi.macro_fact("F6", "S2", country["iso2"] if area != "XM" else "XC", name, day.year)
+        # Real GDP growth only: WDI FP.CPI.TOTL.ZG originates with the IMF (IFS) and is on the licence-hold list
+        # (historical_v3_audit.LICENCE_HOLD), so inflation is no longer used as context (4 Dec 2026).
+        macro = wdi.growth_fact("F6", "S2", country["iso2"] if area != "XM" else "XC", name, day.year)
         if macro:
             facts.append(macro)
-            sources.append(wdi.source("S2", "FP.CPI.TOTL.ZG", country["iso2"] if area != "XM" else "XC"))
+            sources.append(wdi.source("S2", "NY.GDP.MKTP.KD.ZG", country["iso2"] if area != "XM" else "XC"))
         month = human_date(iso, "month")
         if midpoint:
             headline = f"{bank} {'raises' if new > old else 'cuts'} its rate target by {format((size * 100).normalize(), 'f')} basis points ({month})"

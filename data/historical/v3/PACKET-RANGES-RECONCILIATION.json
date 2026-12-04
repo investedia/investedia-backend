@@ -1,0 +1,79 @@
+{
+ "schema": "investedia.packet-range-reconciliation/v1",
+ "as_of": "2026-12-04",
+ "checked_against": {
+  "azure_codex_branch": "codex/azure-historical-expansion",
+  "azure_commit": "174554a (Complete 15000-event historical evidence queue)",
+  "claude_branch": "claude/intelligent-maxwell-olydby @ 288ae1f + claude/backfill16-final-review"
+ },
+ "ranges": [
+  {
+   "range": "0001-0112",
+   "owner": "shared history (Claude v3 packets)",
+   "status": "done; identical blobs on both branches"
+  },
+  {
+   "range": "0113-0116",
+   "owner": "Azure Codex rewrites",
+   "events_in_packets": 292,
+   "queue_events": 182,
+   "status": "queue; 110 already verified are excluded (exclude_event_ids)"
+  },
+  {
+   "range": "0117-0127",
+   "owner": "Claude economy (done, not queued)",
+   "status": "same events on both branches except 2 dropped on the Claude branch (0121: wdi-demographic-milestone-HN-2008, wdi-resource-rents-SS-2009); the Claude branch has later accuracy fixes (commits 19be8f6, 287d6af). Claude versions win at merge."
+  },
+  {
+   "range": "0128-0285",
+   "owner": "Azure Codex 15,000",
+   "events": 15000,
+   "status": "queue; counts per packet match AZURE-QUEUE.json"
+  },
+  {
+   "range": "0286-0289",
+   "owner": null,
+   "status": "free"
+  },
+  {
+   "range": "0290-0294",
+   "owner": "energy2-markets (Azure packs)",
+   "events": 484,
+   "status": "reserved; not packed"
+  },
+  {
+   "range": "0295-0299",
+   "owner": null,
+   "status": "free"
+  },
+  {
+   "range": "0300-0318, 0400-0423, 0500-0523, 0600-0610",
+   "owner": "backfill16 (Azure generates)",
+   "events": 4613,
+   "status": "generation-ready only after final review"
+  },
+  {
+   "range": "0700",
+   "owner": "backfill16 restored (Azure generates)",
+   "events": 20,
+   "status": "generation-ready"
+  },
+  {
+   "range": "0701+",
+   "owner": null,
+   "status": "free; record first"
+  }
+ ],
+ "event_overlap_checks": {
+  "backfill16 (ready and held) vs Azure 0113-0285": 0,
+  "energy2-markets vs Azure 0113-0285 (event id and series/country/year)": 0,
+  "energy2-markets vs backfill16": 0,
+  "duplicate packet numbers across branches": 0
+ },
+ "generation_ready_total_if_authorised": 20299,
+ "not_for_generation": {
+  "backfill16-holds-editorial-review": 1380,
+  "backfill16-holds-licence-pending-worldbank": 271,
+  "backfill16-holds-duplicates-to-confirm": 1504
+ }
+}
