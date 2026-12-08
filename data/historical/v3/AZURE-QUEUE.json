@@ -773,9 +773,20 @@
    },
    "events": 361,
    "note": "Central-bank (BIS WS_CBPOL, Fed), SEC EDGAR corporate events 2000-2015. Bankruptcy petition-date rule, event-level dedupe, joint 8-K, 75% holds applied. 19 near-duplicates, 10 Paris Club licence-uncertain, 103 CVM (ODbL) held for owner licence decision. Thinnest year then least-covered country first."
+  },
+  {
+   "name": "bisfx-xp7",
+   "branch": "claude/intelligent-maxwell-olydby",
+   "file": "data/historical/v3/candidates/bisfx-xp7-2000-2015.jsonl.gz",
+   "packets": {
+    "v3-batch-0990": 70,
+    "v3-batch-0991": 5
+   },
+   "events": 75,
+   "note": "BIS exchange-rate and consumer-price events 2000-2015 (BIS terms of permitted use). 313 near-duplicates held; 76 held for review (75%+ changes, later currency units, series breaks). Least-covered country first."
   }
  ],
- "reserved_free_ranges": "0286-0289 and 0295-0299 unused; 0290-0294 reserved for energy2-markets; 0700 used (backfill16 restored); 0701 used (split from 0606); 0702 used (split from 0607); 0703 used (split from 0501); 0704-0707 used (energy3); 0708-0922 used (codex-balanced); 0923-0956 used (wdi-xp2); 0957-0959 used (pinkannual-xp5); 0960-0983 used (bis-xp3, fedreg-xp4); 0984-0989 used (events-xp6); 0990+ unassigned. Record any new range here first.",
+ "reserved_free_ranges": "0286-0289 and 0295-0299 unused; 0290-0294 reserved for energy2-markets; 0700 used (backfill16 restored); 0701 used (split from 0606); 0702 used (split from 0607); 0703 used (split from 0501); 0704-0707 used (energy3); 0708-0922 used (codex-balanced); 0923-0956 used (wdi-xp2); 0957-0959 used (pinkannual-xp5); 0960-0983 used (bis-xp3, fedreg-xp4); 0984-0989 used (events-xp6); 0990-0991 used (bisfx-xp7); 0992+ unassigned. Record any new range here first.",
  "licence_holds": {
   "rule": "Licence holds are kept on every segment. Held events and articles are never deleted and never generated for publication until cleared.",
   "series": "tools/historical_v3_audit.py LICENCE_HOLD (IMF IFS/BoP/GFS/FSI, UN Tourism, Bloomberg, WFE)",
