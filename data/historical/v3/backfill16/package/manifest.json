@@ -2,7 +2,7 @@
  "schema": "investedia.historical-package-candidate/v1",
  "status": "CANDIDATE - not published; publication needs separate owner approval (release ledger)",
  "inputs": {
-  "backend_commit": "776e4a6cfb1beb7797b9d1de9c2bc3c3acf67271",
+  "backend_commit": "51920be6fe49b7183c3645da744dd59ac32501c9",
   "frontend_commit": "3fddd19996ae07f77ad52e39c709e0c14a06e91a",
   "news_archive_rows": 105065,
   "historical_rows": 36000,
@@ -12,8 +12,8 @@
    "sec-revenue-surge-1318742-2016-02-29"
   ]
  },
- "articles": 1001,
- "rejected": 173,
+ "articles": 1052,
+ "rejected": 178,
  "by_packet": {
   "v3-batch-0300": 59,
   "v3-batch-0301": 77,
@@ -39,17 +39,18 @@
   "v3-batch-0403": 45,
   "v3-batch-0404": 29,
   "v3-batch-0405": 31,
-  "v3-batch-0406": 31
+  "v3-batch-0406": 31,
+  "v3-batch-0407": 51
  },
  "by_year": {
   "2016": 230,
   "2017": 235,
   "2018": 214,
   "2019": 317,
-  "2020": 5
+  "2020": 56
  },
  "by_source": {
-  "BIS central bank policy rates": 11,
+  "BIS central bank policy rates": 13,
   "Federal Register document 2016-00088": 1,
   "Federal Register document 2016-00437": 1,
   "Federal Register document 2016-00856": 1,
@@ -206,22 +207,26 @@
   "Federal Register document 2019-27028": 1,
   "Federal Register document 2019-27306": 1,
   "Federal Register document 2019-27641": 1,
-  "SEC EDGAR": 834
+  "Federal Register document 2020-00534": 1,
+  "Federal Register document 2020-00904": 1,
+  "Federal Register document 2020-01650": 1,
+  "Federal Register document 2020-02441": 1,
+  "SEC EDGAR": 879
  },
  "stats": {
-  "articles seen": 1174,
-  "packets with articles": 25,
-  "packets without ingested articles": 57,
+  "articles seen": 1230,
+  "packets with articles": 26,
+  "packets without ingested articles": 56,
   "rejected:editorial:EDGAR": 11,
-  "rejected:editorial:deterministic": 99,
-  "rejected:editorial:rule-built": 99,
+  "rejected:editorial:deterministic": 104,
+  "rejected:editorial:rule-built": 104,
   "rejected:editorial:sentence": 1,
-  "rejected:editorial:title-case": 48,
+  "rejected:editorial:title-case": 49,
   "rejected:factual:bankruptcy": 9,
   "rejected:factual:direction": 1,
   "rejected:factual:number": 2,
   "rejected:hold:name-at-filing-generated.jsonl.gz": 30,
-  "rejected:machine": 99
+  "rejected:machine": 104
  },
- "candidate_sha256": "b9e577b94847ac4fcbd33b5d2e35332bb12d87d892899bcc8873255abea16df4"
+ "candidate_sha256": "12cb61333a9b8ed079496a5719740da1418e7916fb47a6efc6367cec9c23f1cb"
 }
