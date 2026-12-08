@@ -1,0 +1,999 @@
+{
+ "schema": "investedia.backfill16-parent-subsidiary/v1",
+ "stats": {
+  "groups same": 57,
+  "groups possible": 3,
+  "moved v3-batch -> parent-subsidiary-duplicates": 35,
+  "moved editorial-review -> parent-subsidiary-duplicates": 10
+ },
+ "changed_packets": [
+  "v3-batch-0304",
+  "v3-batch-0305",
+  "v3-batch-0306",
+  "v3-batch-0308",
+  "v3-batch-0310",
+  "v3-batch-0311",
+  "v3-batch-0313",
+  "v3-batch-0314",
+  "v3-batch-0400",
+  "v3-batch-0401",
+  "v3-batch-0405",
+  "v3-batch-0409",
+  "v3-batch-0411",
+  "v3-batch-0412",
+  "v3-batch-0416",
+  "v3-batch-0417",
+  "v3-batch-0500",
+  "v3-batch-0504",
+  "v3-batch-0507",
+  "v3-batch-0511",
+  "v3-batch-0513",
+  "v3-batch-0519",
+  "v3-batch-0602",
+  "v3-batch-0608",
+  "v3-batch-0609",
+  "v3-batch-0610"
+ ],
+ "groups": [
+  {
+   "strength": "same",
+   "members": [
+    {
+     "event_id": "sec-acquisition-1649338-2017-11-17",
+     "file": "v3-batch-0311",
+     "action": "kept"
+    },
+    {
+     "event_id": "sec-acquisition-1649345-2017-11-17",
+     "file": "v3-batch-0311",
+     "action": "held in parent-subsidiary-duplicates"
+    }
+   ],
+   "event_text": "<FILER> reported that it had completed the acquisition of Brocade, for about $6.1 billion."
+  },
+  {
+   "strength": "same",
+   "members": [
+    {
+     "event_id": "sec-acquisition-1567683-2016-09-06",
+     "file": "v3-batch-0305",
+     "action": "kept"
+    },
+    {
+     "event_id": "sec-acquisition-1637757-2016-09-06",
+     "file": "v3-batch-0305",
+     "action": "held in parent-subsidiary-duplicates"
+    }
+   ],
+   "event_text": "<FILER> reported that it had completed the acquisition of the remaining 51, for about $78 million."
+  },
+  {
+   "strength": "same",
+   "members": [
+    {
+     "event_id": "sec-acquisition-1108524-2019-08-01",
+     "file": "duplicates-to-confirm",
+     "action": "kept"
+    },
+    {
+     "event_id": "sec-acquisition-1303652-2019-08-01",
+     "file": "editorial-review",
+     "action": "held in parent-subsidiary-duplicates"
+    }
+   ],
+   "event_text": "In a Form 8-K filed with the SEC on 1 August 2019, <FILER> reported under Item 2.01 that it had completed the acquisition of Tableau Software."
+  },
+  {
+   "strength": "same",
+   "members": [
+    {
+     "event_id": "sec-acquisition-350563-2016-07-01",
+     "file": "editorial-review",
+     "action": "kept"
+    },
+    {
+     "event_id": "sec-acquisition-96271-2016-07-01",
+     "file": "editorial-review",
+     "action": "held in parent-subsidiary-duplicates"
+    }
+   ],
+   "event_text": "In a Form 8-K filed with the SEC on 1 July 2016, <FILER> reported under Item 2.01 that it had completed the acquisition of TECO Energy."
+  },
+  {
+   "strength": "same",
+   "members": [
+    {
+     "event_id": "sec-acquisition-1236275-2026-07-01",
+     "file": "editorial-review",
+     "action": "kept"
+    },
+    {
+     "event_id": "sec-acquisition-1633931-2026-07-01",
+     "file": "editorial-review",
+     "action": "held in parent-subsidiary-duplicates"
+    }
+   ],
+   "event_text": "In a Form 8-K filed with the SEC on 1 July 2026, <FILER> reported under Item 2.01 that it had completed the acquisition of TopBuild."
+  },
+  {
+   "strength": "same",
+   "members": [
+    {
+     "event_id": "sec-acquisition-1109357-2016-03-24",
+     "file": "duplicates-to-confirm",
+     "action": "kept"
+    },
+    {
+     "event_id": "sec-acquisition-1135971-2016-03-24",
+     "file": "editorial-review",
+     "action": "held in parent-subsidiary-duplicates"
+    }
+   ],
+   "event_text": "In a Form 8-K filed with the SEC on 24 March 2016, <FILER> reported under Item 2.01 that it had completed the acquisition of Pepco Holdings."
+  },
+  {
+   "strength": "same",
+   "members": [
+    {
+     "event_id": "sec-acquisition-1564822-2018-10-26",
+     "file": "editorial-review",
+     "action": "held in parent-subsidiary-duplicates"
+    },
+    {
+     "event_id": "sec-acquisition-23217-2018-10-26",
+     "file": "editorial-review",
+     "action": "kept"
+    }
+   ],
+   "event_text": "In a Form 8-K filed with the SEC on 26 October 2018, <FILER> reported under Item 2.01 that it had completed the acquisition of Pinnacle Foods."
+  },
+  {
+   "strength": "same",
+   "members": [
+    {
+     "event_id": "sec-acquisition-1018724-2017-08-28",
+     "file": "editorial-review",
+     "action": "kept"
+    },
+    {
+     "event_id": "sec-acquisition-865436-2017-08-28",
+     "file": "editorial-review",
+     "action": "held in parent-subsidiary-duplicates"
+    }
+   ],
+   "event_text": "In a Form 8-K filed with the SEC on 28 August 2017, <FILER> reported under Item 2.01 that it had completed the acquisition of Whole Foods Market."
+  },
+  {
+   "strength": "same",
+   "members": [
+    {
+     "event_id": "sec-acquisition-1507615-2017-10-31",
+     "file": "editorial-review",
+     "action": "kept"
+    },
+    {
+     "event_id": "sec-acquisition-1581908-2017-10-31",
+     "file": "editorial-review",
+     "action": "held in parent-subsidiary-duplicates"
+    }
+   ],
+   "event_text": "In a Form 8-K filed with the SEC on 31 October 2017, <FILER> reported under Item 2.01 that it had completed the acquisition of WNRL through the Merger and the GP Merger."
+  },
+  {
+   "strength": "same",
+   "members": [
+    {
+     "event_id": "sec-acquisition-1034563-2016-02-04",
+     "file": "editorial-review",
+     "action": "held in parent-subsidiary-duplicates"
+    },
+    {
+     "event_id": "sec-acquisition-813762-2016-02-04",
+     "file": "editorial-review",
+     "action": "kept"
+    }
+   ],
+   "event_text": "In a Form 8-K filed with the SEC on 4 February 2016, <FILER> reported under Item 2.01 that it had completed the acquisition of The Pep Boys — Manny."
+  },
+  {
+   "strength": "same",
+   "members": [
+    {
+     "event_id": "sec-acquisition-887921-2016-09-09",
+     "file": "editorial-review",
+     "action": "kept"
+    },
+    {
+     "event_id": "sec-acquisition-890547-2016-09-09",
+     "file": "editorial-review",
+     "action": "held in parent-subsidiary-duplicates"
+    }
+   ],
+   "event_text": "In a Form 8-K filed with the SEC on 9 September 2016, <FILER> reported under Item 2.01 that it had completed the acquisition of Elizabeth Arden through the Merger."
+  },
+  {
+   "strength": "possible",
+   "members": [
+    {
+     "event_id": "sec-bankruptcy-1265107-2019-07-01",
+     "file": "v3-batch-0404",
+     "action": "flagged for an editor (not moved)"
+    },
+    {
+     "event_id": "sec-bankruptcy-1437106-2019-07-01",
+     "file": "v3-batch-0404",
+     "action": "flagged for an editor (not moved)"
+    }
+   ],
+   "event_text": "<FILER> reported under Item 1.03 (Bankruptcy or Receivership) of a Form 8-K filed with the SEC on 1 July 2019 that it had filed for protection under Chapter 11 of the US Bankruptcy Code."
+  },
+  {
+   "strength": "same",
+   "members": [
+    {
+     "event_id": "sec-bankruptcy-1518403-2019-09-12",
+     "file": "v3-batch-0405",
+     "action": "held in parent-subsidiary-duplicates"
+    },
+    {
+     "event_id": "sec-bankruptcy-1690769-2019-09-12",
+     "file": "v3-batch-0405",
+     "action": "kept"
+    }
+   ],
+   "event_text": "<FILER> reported under Item 1.03 (Bankruptcy or Receivership) of a Form 8-K filed with the SEC on 12 September 2019 that it had filed for protection under Chapter 11 of the US Bankruptcy Code."
+  },
+  {
+   "strength": "possible",
+   "members": [
+    {
+     "event_id": "sec-bankruptcy-1265107-2019-08-13",
+     "file": "v3-batch-0404",
+     "action": "flagged for an editor (not moved)"
+    },
+    {
+     "event_id": "sec-bankruptcy-1437106-2019-08-13",
+     "file": "v3-batch-0404",
+     "action": "flagged for an editor (not moved)"
+    }
+   ],
+   "event_text": "<FILER> reported under Item 1.03 (Bankruptcy or Receivership) of a Form 8-K filed with the SEC on 13 August 2019 that it had filed for protection under Chapter 11 of the US Bankruptcy Code."
+  },
+  {
+   "strength": "same",
+   "members": [
+    {
+     "event_id": "sec-bankruptcy-1657853-2021-06-16",
+     "file": "duplicates-to-confirm",
+     "action": "kept"
+    },
+    {
+     "event_id": "sec-bankruptcy-47129-2021-06-16",
+     "file": "duplicates-to-confirm",
+     "action": "unchanged"
+    }
+   ],
+   "event_text": "<FILER> reported under Item 1.03 (Bankruptcy or Receivership) of a Form 8-K filed with the SEC on 16 June 2021 that it had filed for protection under Chapter 11 of the US Bankruptcy Code."
+  },
+  {
+   "strength": "same",
+   "members": [
+    {
+     "event_id": "sec-bankruptcy-887921-2022-06-16",
+     "file": "v3-batch-0507",
+     "action": "kept"
+    },
+    {
+     "event_id": "sec-bankruptcy-890547-2022-06-16",
+     "file": "v3-batch-0507",
+     "action": "held in parent-subsidiary-duplicates"
+    }
+   ],
+   "event_text": "<FILER> reported under Item 1.03 (Bankruptcy or Receivership) of a Form 8-K filed with the SEC on 16 June 2022 that it had filed for protection under Chapter 11 of the US Bankruptcy Code."
+  },
+  {
+   "strength": "same",
+   "members": [
+    {
+     "event_id": "sec-bankruptcy-1169055-2020-11-23",
+     "file": "duplicates-to-confirm",
+     "action": "kept"
+    },
+    {
+     "event_id": "sec-bankruptcy-1458891-2020-11-23",
+     "file": "duplicates-to-confirm",
+     "action": "unchanged"
+    }
+   ],
+   "event_text": "<FILER> reported under Item 1.03 (Bankruptcy or Receivership) of a Form 8-K filed with the SEC on 23 November 2020 that it had filed for protection under Chapter 11 of the US Bankruptcy Code."
+  },
+  {
+   "strength": "same",
+   "members": [
+    {
+     "event_id": "sec-bankruptcy-1254699-2026-07-24",
+     "file": "v3-batch-0609",
+     "action": "kept"
+    },
+    {
+     "event_id": "sec-bankruptcy-1355096-2026-07-24",
+     "file": "v3-batch-0609",
+     "action": "held in parent-subsidiary-duplicates"
+    }
+   ],
+   "event_text": "<FILER> reported under Item 1.03 (Bankruptcy or Receivership) of a Form 8-K filed with the SEC on 24 July 2026 that it had filed for protection under Chapter 11 of the US Bankruptcy Code."
+  },
+  {
+   "strength": "same",
+   "members": [
+    {
+     "event_id": "sec-bankruptcy-1532750-2016-07-28",
+     "file": "v3-batch-0304",
+     "action": "kept"
+    },
+    {
+     "event_id": "sec-bankruptcy-1623595-2016-07-28",
+     "file": "v3-batch-0304",
+     "action": "held in parent-subsidiary-duplicates"
+    }
+   ],
+   "event_text": "<FILER> reported under Item 1.03 (Bankruptcy or Receivership) of a Form 8-K filed with the SEC on 28 July 2016 that it had filed for protection under Chapter 11 of the US Bankruptcy Code."
+  },
+  {
+   "strength": "same",
+   "members": [
+    {
+     "event_id": "sec-bankruptcy-1023291-2016-08-30",
+     "file": "v3-batch-0304",
+     "action": "kept"
+    },
+    {
+     "event_id": "sec-bankruptcy-1445049-2016-08-30",
+     "file": "v3-batch-0304",
+     "action": "held in parent-subsidiary-duplicates"
+    }
+   ],
+   "event_text": "<FILER> reported under Item 1.03 (Bankruptcy or Receivership) of a Form 8-K filed with the SEC on 30 August 2016 that it had filed for protection under Chapter 11 of the US Bankruptcy Code."
+  },
+  {
+   "strength": "possible",
+   "members": [
+    {
+     "event_id": "sec-bankruptcy-1458891-2020-07-31",
+     "file": "v3-batch-0412",
+     "action": "flagged for an editor (not moved)"
+    },
+    {
+     "event_id": "sec-bankruptcy-945764-2020-07-31",
+     "file": "v3-batch-0412",
+     "action": "flagged for an editor (not moved)"
+    }
+   ],
+   "event_text": "<FILER> reported under Item 1.03 (Bankruptcy or Receivership) of a Form 8-K filed with the SEC on 31 July 2020 that it had filed for protection under Chapter 11 of the US Bankruptcy Code."
+  },
+  {
+   "strength": "same",
+   "members": [
+    {
+     "event_id": "sec-bankruptcy-887921-2023-04-04",
+     "file": "duplicates-to-confirm",
+     "action": "kept"
+    },
+    {
+     "event_id": "sec-bankruptcy-890547-2023-04-04",
+     "file": "duplicates-to-confirm",
+     "action": "unchanged"
+    }
+   ],
+   "event_text": "<FILER> reported under Item 1.03 (Bankruptcy or Receivership) of a Form 8-K filed with the SEC on 4 April 2023 that it had filed for protection under Chapter 11 of the US Bankruptcy Code."
+  },
+  {
+   "strength": "same",
+   "members": [
+    {
+     "event_id": "sec-bankruptcy-1555082-2019-10-04",
+     "file": "duplicates-to-confirm",
+     "action": "unchanged"
+    },
+    {
+     "event_id": "sec-bankruptcy-1584952-2019-10-04",
+     "file": "duplicates-to-confirm",
+     "action": "kept"
+    }
+   ],
+   "event_text": "<FILER> reported under Item 1.03 (Bankruptcy or Receivership) of a Form 8-K filed with the SEC on 4 October 2019 that it had filed for protection under Chapter 11 of the US Bankruptcy Code."
+  },
+  {
+   "strength": "same",
+   "members": [
+    {
+     "event_id": "sec-acquisition-1042773-2026-10-01",
+     "file": "v3-batch-0610",
+     "action": "held in parent-subsidiary-duplicates"
+    },
+    {
+     "event_id": "sec-acquisition-1130310-2026-10-01",
+     "file": "v3-batch-0610",
+     "action": "kept"
+    }
+   ],
+   "event_text": "<FILER> reported that it had completed the sale of all of the issued and outstanding equity interests in Vectren Energy Delivery of Ohio, for about $2.6 billion."
+  },
+  {
+   "strength": "same",
+   "members": [
+    {
+     "event_id": "sec-acquisition-1070423-2026-05-12",
+     "file": "v3-batch-0608",
+     "action": "kept"
+    },
+    {
+     "event_id": "sec-acquisition-1581990-2026-05-12",
+     "file": "v3-batch-0608",
+     "action": "held in parent-subsidiary-duplicates"
+    }
+   ],
+   "event_text": "<FILER> reported that it had completed the sale of all of the issued and outstanding shares of Plains Midstream Canada ULC, for about $5.1 billion."
+  },
+  {
+   "strength": "same",
+   "members": [
+    {
+     "event_id": "sec-acquisition-1042773-2022-01-10",
+     "file": "v3-batch-0500",
+     "action": "held in parent-subsidiary-duplicates"
+    },
+    {
+     "event_id": "sec-acquisition-1130310-2022-01-10",
+     "file": "v3-batch-0500",
+     "action": "kept"
+    }
+   ],
+   "event_text": "<FILER> reported that it had completed the sale of its Arkansas and Oklahoma regulated natural gas LDC businesses, for about $2.1 billion."
+  },
+  {
+   "strength": "same",
+   "members": [
+    {
+     "event_id": "sec-acquisition-1042773-2025-04-01",
+     "file": "v3-batch-0602",
+     "action": "held in parent-subsidiary-duplicates"
+    },
+    {
+     "event_id": "sec-acquisition-1130310-2025-04-01",
+     "file": "v3-batch-0602",
+     "action": "kept"
+    }
+   ],
+   "event_text": "<FILER> reported that it had completed the sale of its Louisiana and Mississippi regulated natural gas local distribution company businesses, for about $1.2 billion."
+  },
+  {
+   "strength": "same",
+   "members": [
+    {
+     "event_id": "sec-acquisition-1042773-2020-06-01",
+     "file": "v3-batch-0411",
+     "action": "held in parent-subsidiary-duplicates"
+    },
+    {
+     "event_id": "sec-acquisition-1130310-2020-06-01",
+     "file": "v3-batch-0411",
+     "action": "kept"
+    }
+   ],
+   "event_text": "<FILER> reported that it had completed the sale of the outstanding membership interests of Symmetry Energy Solutions, for about $286 million."
+  },
+  {
+   "strength": "same",
+   "members": [
+    {
+     "event_id": "sec-revenue-slump-1498828-2024-02-27",
+     "file": "duplicates-recheck",
+     "action": "kept"
+    },
+    {
+     "event_id": "sec-revenue-slump-1981792-2024-02-27",
+     "file": "v3-batch-0519",
+     "action": "held in parent-subsidiary-duplicates"
+    }
+   ],
+   "event_text": "<FILER> reported revenue of $1 billion for the fiscal year ended 31 December 2023 in its 10-K filed with the SEC on 27 February 2024. Revenue was 36.3% lower than the $1.6 billion reported for the pre"
+  },
+  {
+   "strength": "same",
+   "members": [
+    {
+     "event_id": "sec-revenue-surge-1555082-2018-03-02",
+     "file": "duplicates-recheck",
+     "action": "kept"
+    },
+    {
+     "event_id": "sec-revenue-surge-1584952-2018-03-02",
+     "file": "v3-batch-0314",
+     "action": "held in parent-subsidiary-duplicates"
+    }
+   ],
+   "event_text": "<FILER> reported revenue of $1.1 billion for the fiscal year ended 31 December 2017 in its 10-K filed with the SEC on 2 March 2018. Revenue was 39.0% higher than the $767 million reported for the prev"
+  },
+  {
+   "strength": "same",
+   "members": [
+    {
+     "event_id": "sec-revenue-surge-1540947-2019-02-14",
+     "file": "duplicates-recheck",
+     "action": "kept"
+    },
+    {
+     "event_id": "sec-revenue-surge-1747009-2019-02-14",
+     "file": "v3-batch-0400",
+     "action": "held in parent-subsidiary-duplicates"
+    }
+   ],
+   "event_text": "<FILER> reported revenue of $1.5 billion for the fiscal year ended 31 December 2018 in its 10-K filed with the SEC on 14 February 2019. Revenue was 66.9% higher than the $896 million reported for the "
+  },
+  {
+   "strength": "same",
+   "members": [
+    {
+     "event_id": "sec-revenue-surge-1526520-2023-02-17",
+     "file": "v3-batch-0511",
+     "action": "held in parent-subsidiary-duplicates"
+    },
+    {
+     "event_id": "sec-revenue-surge-1606745-2023-02-17",
+     "file": "duplicates-recheck",
+     "action": "kept"
+    }
+   ],
+   "event_text": "<FILER> reported revenue of $1.5 billion for the fiscal year ended 31 December 2022 in its 10-K filed with the SEC on 17 February 2023. Revenue was 65.4% higher than the $902 million reported for the "
+  },
+  {
+   "strength": "same",
+   "members": [
+    {
+     "event_id": "sec-revenue-surge-1502756-2016-08-26",
+     "file": "duplicates-recheck",
+     "action": "kept"
+    },
+    {
+     "event_id": "sec-revenue-surge-1608249-2016-08-26",
+     "file": "v3-batch-0304",
+     "action": "held in parent-subsidiary-duplicates"
+    }
+   ],
+   "event_text": "<FILER> reported revenue of $1.7 billion for the fiscal year ended 30 June 2016 in its 10-K filed with the SEC on 26 August 2016. Revenue was 27.8% higher than the $1.3 billion reported for the previo"
+  },
+  {
+   "strength": "same",
+   "members": [
+    {
+     "event_id": "sec-revenue-slump-1555082-2016-02-22",
+     "file": "duplicates-recheck",
+     "action": "unchanged"
+    },
+    {
+     "event_id": "sec-revenue-slump-1584952-2016-02-22",
+     "file": "v3-batch-0301",
+     "action": "kept"
+    }
+   ],
+   "event_text": "<FILER> reported revenue of $1.9 billion for the fiscal year ended 31 December 2015 in its 10-K filed with the SEC on 22 February 2016. Revenue was 38.1% lower than the $3.1 billion reported for the p"
+  },
+  {
+   "strength": "same",
+   "members": [
+    {
+     "event_id": "sec-revenue-surge-1649338-2016-12-23",
+     "file": "v3-batch-0306",
+     "action": "held in parent-subsidiary-duplicates"
+    },
+    {
+     "event_id": "sec-revenue-surge-1649345-2016-12-23",
+     "file": "duplicates-recheck",
+     "action": "kept"
+    }
+   ],
+   "event_text": "<FILER> reported revenue of $13.2 billion for the fiscal year ended 30 October 2016 in its 10-K filed with the SEC on 23 December 2016. Revenue was 94.0% higher than the $6.8 billion reported for the "
+  },
+  {
+   "strength": "same",
+   "members": [
+    {
+     "event_id": "sec-revenue-surge-1701605-2018-02-23",
+     "file": "v3-batch-0313",
+     "action": "held in parent-subsidiary-duplicates"
+    },
+    {
+     "event_id": "sec-revenue-surge-808362-2018-02-23",
+     "file": "duplicates-recheck",
+     "action": "kept"
+    }
+   ],
+   "event_text": "<FILER> reported revenue of $17.3 billion for the fiscal year ended 31 December 2017 in its 10-K filed with the SEC on 23 February 2018. Revenue was 30.1% higher than the $13.3 billion reported for th"
+  },
+  {
+   "strength": "same",
+   "members": [
+    {
+     "event_id": "sec-revenue-surge-1502756-2017-08-22",
+     "file": "duplicates-recheck",
+     "action": "kept"
+    },
+    {
+     "event_id": "sec-revenue-surge-1608249-2017-08-22",
+     "file": "v3-batch-0310",
+     "action": "held in parent-subsidiary-duplicates"
+    }
+   ],
+   "event_text": "<FILER> reported revenue of $2.2 billion for the fiscal year ended 30 June 2017 in its 10-K filed with the SEC on 22 August 2017. Revenue was 27.8% higher than the $1.7 billion reported for the previo"
+  },
+  {
+   "strength": "same",
+   "members": [
+    {
+     "event_id": "sec-revenue-surge-1701605-2019-02-19",
+     "file": "v3-batch-0400",
+     "action": "held in parent-subsidiary-duplicates"
+    },
+    {
+     "event_id": "sec-revenue-surge-808362-2019-02-19",
+     "file": "duplicates-recheck",
+     "action": "kept"
+    }
+   ],
+   "event_text": "<FILER> reported revenue of $22.9 billion for the fiscal year ended 31 December 2018 in its 10-K filed with the SEC on 19 February 2019. Revenue was 33.2% higher than the $17.2 billion reported for th"
+  },
+  {
+   "strength": "same",
+   "members": [
+    {
+     "event_id": "sec-revenue-slump-1070423-2016-02-25",
+     "file": "v3-batch-0301",
+     "action": "kept"
+    },
+    {
+     "event_id": "sec-revenue-slump-1581990-2016-02-25",
+     "file": "duplicates-recheck",
+     "action": "unchanged"
+    }
+   ],
+   "event_text": "<FILER> reported revenue of $23.2 billion for the fiscal year ended 31 December 2015 in its 10-K filed with the SEC on 25 February 2016. Revenue was 46.7% lower than the $43.5 billion reported for the"
+  },
+  {
+   "strength": "same",
+   "members": [
+    {
+     "event_id": "sec-revenue-slump-1070423-2021-03-01",
+     "file": "v3-batch-0417",
+     "action": "held in parent-subsidiary-duplicates"
+    },
+    {
+     "event_id": "sec-revenue-slump-1581990-2021-03-01",
+     "file": "duplicates-recheck",
+     "action": "kept"
+    }
+   ],
+   "event_text": "<FILER> reported revenue of $23.3 billion for the fiscal year ended 31 December 2020 in its 10-K filed with the SEC on 1 March 2021. Revenue was 30.8% lower than the $33.7 billion reported for the pre"
+  },
+  {
+   "strength": "same",
+   "members": [
+    {
+     "event_id": "sec-revenue-surge-1070423-2018-02-27",
+     "file": "v3-batch-0313",
+     "action": "held in parent-subsidiary-duplicates"
+    },
+    {
+     "event_id": "sec-revenue-surge-1581990-2018-02-27",
+     "file": "duplicates-recheck",
+     "action": "kept"
+    }
+   ],
+   "event_text": "<FILER> reported revenue of $26.2 billion for the fiscal year ended 31 December 2017 in its 10-K filed with the SEC on 27 February 2018. Revenue was 29.9% higher than the $20.2 billion reported for th"
+  },
+  {
+   "strength": "same",
+   "members": [
+    {
+     "event_id": "sec-revenue-surge-1070423-2019-02-27",
+     "file": "v3-batch-0401",
+     "action": "held in parent-subsidiary-duplicates"
+    },
+    {
+     "event_id": "sec-revenue-surge-1581990-2019-02-27",
+     "file": "duplicates-recheck",
+     "action": "kept"
+    }
+   ],
+   "event_text": "<FILER> reported revenue of $34.1 billion for the fiscal year ended 31 December 2018 in its 10-K filed with the SEC on 27 February 2019. Revenue was 29.9% higher than the $26.2 billion reported for th"
+  },
+  {
+   "strength": "same",
+   "members": [
+    {
+     "event_id": "sec-revenue-slump-1161154-2021-02-19",
+     "file": "duplicates-recheck",
+     "action": "kept"
+    },
+    {
+     "event_id": "sec-revenue-slump-1276187-2021-02-19",
+     "file": "v3-batch-0416",
+     "action": "held in parent-subsidiary-duplicates"
+    }
+   ],
+   "event_text": "<FILER> reported revenue of $39 billion for the fiscal year ended 31 December 2020 in its 10-K filed with the SEC on 19 February 2021. Revenue was 28.1% lower than the $54.2 billion reported for the p"
+  },
+  {
+   "strength": "same",
+   "members": [
+    {
+     "event_id": "sec-revenue-surge-1318742-2016-02-29",
+     "file": "v3-batch-0302",
+     "action": "unchanged"
+    },
+    {
+     "event_id": "sec-revenue-surge-1513761-2016-02-29",
+     "file": "v3-batch-0302",
+     "action": "kept"
+    }
+   ],
+   "event_text": "<FILER> reported revenue of $4.3 billion for the fiscal year ended 31 December 2015 in its 10-K filed with the SEC on 29 February 2016. Revenue was 39.0% higher than the $3.1 billion reported for the "
+  },
+  {
+   "strength": "same",
+   "members": [
+    {
+     "event_id": "sec-revenue-surge-1179060-2016-02-17",
+     "file": "v3-batch-0300",
+     "action": "kept"
+    },
+    {
+     "event_id": "sec-revenue-surge-1592000-2016-02-17",
+     "file": "duplicates-recheck",
+     "action": "unchanged"
+    }
+   ],
+   "event_text": "<FILER> reported revenue of $4.5 billion for the fiscal year ended 31 December 2015 in its 10-K filed with the SEC on 17 February 2016. Revenue was 26.9% higher than the $3.5 billion reported for the "
+  },
+  {
+   "strength": "same",
+   "members": [
+    {
+     "event_id": "sec-revenue-surge-1070423-2022-03-01",
+     "file": "v3-batch-0504",
+     "action": "held in parent-subsidiary-duplicates"
+    },
+    {
+     "event_id": "sec-revenue-surge-1581990-2022-03-01",
+     "file": "duplicates-recheck",
+     "action": "kept"
+    }
+   ],
+   "event_text": "<FILER> reported revenue of $42.1 billion for the fiscal year ended 31 December 2021 in its 10-K filed with the SEC on 1 March 2022. Revenue was 80.7% higher than the $23.3 billion reported for the pr"
+  },
+  {
+   "strength": "same",
+   "members": [
+    {
+     "event_id": "sec-revenue-surge-1179060-2018-02-21",
+     "file": "v3-batch-0313",
+     "action": "held in parent-subsidiary-duplicates"
+    },
+    {
+     "event_id": "sec-revenue-surge-1592000-2018-02-21",
+     "file": "duplicates-recheck",
+     "action": "kept"
+    }
+   ],
+   "event_text": "<FILER> reported revenue of $5.7 billion for the fiscal year ended 31 December 2017 in its 10-K filed with the SEC on 21 February 2018. Revenue was 35.0% higher than the $4.3 billion reported for the "
+  },
+  {
+   "strength": "same",
+   "members": [
+    {
+     "event_id": "sec-revenue-surge-1161154-2019-02-22",
+     "file": "duplicates-recheck",
+     "action": "kept"
+    },
+    {
+     "event_id": "sec-revenue-surge-1276187-2019-02-22",
+     "file": "v3-batch-0401",
+     "action": "held in parent-subsidiary-duplicates"
+    }
+   ],
+   "event_text": "<FILER> reported revenue of $54.1 billion for the fiscal year ended 31 December 2018 in its 10-K filed with the SEC on 22 February 2019. Revenue was 33.5% higher than the $40.5 billion reported for th"
+  },
+  {
+   "strength": "same",
+   "members": [
+    {
+     "event_id": "sec-revenue-surge-1070423-2023-03-01",
+     "file": "v3-batch-0513",
+     "action": "held in parent-subsidiary-duplicates"
+    },
+    {
+     "event_id": "sec-revenue-surge-1581990-2023-03-01",
+     "file": "duplicates-recheck",
+     "action": "kept"
+    }
+   ],
+   "event_text": "<FILER> reported revenue of $57.3 billion for the fiscal year ended 31 December 2022 in its 10-K filed with the SEC on 1 March 2023. Revenue was 36.3% higher than the $42.1 billion reported for the pr"
+  },
+  {
+   "strength": "same",
+   "members": [
+    {
+     "event_id": "sec-revenue-surge-1005011-2019-02-13",
+     "file": "duplicates-recheck",
+     "action": "kept"
+    },
+    {
+     "event_id": "sec-revenue-surge-1408075-2019-02-13",
+     "file": "v3-batch-0400",
+     "action": "held in parent-subsidiary-duplicates"
+    }
+   ],
+   "event_text": "<FILER> reported revenue of $6 billion for the fiscal year ended 31 December 2018 in its 10-K filed with the SEC on 13 February 2019. Revenue was 36.8% higher than the $4.4 billion reported for the pr"
+  },
+  {
+   "strength": "same",
+   "members": [
+    {
+     "event_id": "sec-revenue-surge-1179060-2019-02-20",
+     "file": "v3-batch-0400",
+     "action": "held in parent-subsidiary-duplicates"
+    },
+    {
+     "event_id": "sec-revenue-surge-1592000-2019-02-20",
+     "file": "duplicates-recheck",
+     "action": "kept"
+    }
+   ],
+   "event_text": "<FILER> reported revenue of $7.7 billion for the fiscal year ended 31 December 2018 in its 10-K filed with the SEC on 20 February 2019. Revenue was 34.1% higher than the $5.7 billion reported for the "
+  },
+  {
+   "strength": "same",
+   "members": [
+    {
+     "event_id": "sec-revenue-slump-1039684-2016-02-23",
+     "file": "v3-batch-0301",
+     "action": "kept"
+    },
+    {
+     "event_id": "sec-revenue-slump-909281-2016-02-23",
+     "file": "duplicates-recheck",
+     "action": "unchanged"
+    }
+   ],
+   "event_text": "<FILER> reported revenue of $7.8 billion for the fiscal year ended 31 December 2015 in its 10-K filed with the SEC on 23 February 2016. Revenue was 36.3% lower than the $12.2 billion reported for the "
+  },
+  {
+   "strength": "same",
+   "members": [
+    {
+     "event_id": "sec-revenue-slump-1555082-2017-03-03",
+     "file": "duplicates-recheck",
+     "action": "kept"
+    },
+    {
+     "event_id": "sec-revenue-slump-1584952-2017-03-03",
+     "file": "v3-batch-0308",
+     "action": "held in parent-subsidiary-duplicates"
+    }
+   ],
+   "event_text": "<FILER> reported revenue of $767 million for the fiscal year ended 31 December 2016 in its 10-K filed with the SEC on 3 March 2017. Revenue was 59.8% lower than the $1.9 billion reported for the previ"
+  },
+  {
+   "strength": "same",
+   "members": [
+    {
+     "event_id": "sec-revenue-slump-1555082-2020-03-25",
+     "file": "duplicates-recheck",
+     "action": "kept"
+    },
+    {
+     "event_id": "sec-revenue-slump-1584952-2020-03-25",
+     "file": "v3-batch-0409",
+     "action": "held in parent-subsidiary-duplicates"
+    }
+   ],
+   "event_text": "<FILER> reported revenue of $820 million for the fiscal year ended 31 December 2019 in its 10-K filed with the SEC on 25 March 2020. Revenue was 38.1% lower than the $1.3 billion reported for the prev"
+  },
+  {
+   "strength": "same",
+   "members": [
+    {
+     "event_id": "sec-revenue-surge-1618755-2016-02-26",
+     "file": "duplicates-to-confirm",
+     "action": "kept"
+    },
+    {
+     "event_id": "sec-revenue-surge-1618756-2016-02-26",
+     "file": "duplicates-to-confirm",
+     "action": "unchanged"
+    }
+   ],
+   "event_text": "<FILER>'s revenue rose 238.0% to $4.1 billion in the fiscal year ended 31 December 2015, from $1.2 billion a year earlier, according to its 10-K filed with the SEC on 26 February 2016."
+  },
+  {
+   "strength": "same",
+   "members": [
+    {
+     "event_id": "sec-revenue-surge-1414475-2018-02-16",
+     "file": "sec-original-not-qualifying",
+     "action": "unchanged"
+    },
+    {
+     "event_id": "sec-revenue-surge-1423902-2018-02-16",
+     "file": "sec-original-not-qualifying",
+     "action": "kept"
+    }
+   ],
+   "event_text": "<FILER>'s revenue rose 25.2% to $2.4 billion in the fiscal year ended 31 December 2017, from $1.9 billion a year earlier, according to its 10-K filed with the SEC on 16 February 2018."
+  },
+  {
+   "strength": "same",
+   "members": [
+    {
+     "event_id": "sec-acquisition-1012569-2017-04-28",
+     "file": "editorial-review",
+     "action": "kept"
+    },
+    {
+     "event_id": "sec-acquisition-1161154-2017-04-28",
+     "file": "editorial-review",
+     "action": "held in parent-subsidiary-duplicates"
+    }
+   ],
+   "event_text": "In a Form 8-K filed with the SEC on 28 April 2017, <FILER> reported under Item 2.01 that it had completed its merger with and into SXL Acquisition Sub LP."
+  },
+  {
+   "strength": "same",
+   "members": [
+    {
+     "event_id": "sec-bankruptcy-1169055-2020-07-31",
+     "file": "v3-batch-0412",
+     "action": "kept"
+    },
+    {
+     "event_id": "sec-bankruptcy-1458891-2020-07-31",
+     "file": "v3-batch-0412",
+     "action": "held in parent-subsidiary-duplicates"
+    }
+   ],
+   "event_text": "<FILER> reported that it had filed for protection under Chapter 11 of the US Bankruptcy Code."
+  },
+  {
+   "strength": "same",
+   "members": [
+    {
+     "event_id": "sec-bankruptcy-1254699-2026-04-17",
+     "file": "v3-batch-0608",
+     "action": "kept"
+    },
+    {
+     "event_id": "sec-bankruptcy-1355096-2026-04-17",
+     "file": "v3-batch-0608",
+     "action": "held in parent-subsidiary-duplicates"
+    }
+   ],
+   "event_text": "<FILER> reported under Item 1.03 (Bankruptcy or Receivership) of a Form 8-K filed with the SEC on 17 April 2026 that it had filed for protection under Chapter 11 of the US Bankruptcy Code."
+  },
+  {
+   "strength": "same",
+   "members": [
+    {
+     "event_id": "sec-earnings-loss-1056239-2016-02-26",
+     "file": "v3-batch-0301",
+     "action": "kept"
+    },
+    {
+     "event_id": "sec-earnings-loss-1039101-2016-02-26",
+     "file": "sec-original-not-qualifying",
+     "action": "unchanged"
+    }
+   ],
+   "event_text": "<FILER> reported a net loss of $240 million for the fiscal year ended 31 December 2015 in its 10-K filed with the SEC on 26 February 2016. For the previous fiscal year, which ended 31 December 2014, t"
+  }
+ ]
+}

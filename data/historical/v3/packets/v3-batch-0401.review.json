@@ -1,7 +1,7 @@
 {
  "packet": "v3-batch-0401.jsonl.gz",
- "packet_sha256": "28f2cf1dbc9a02d70525fc554c4c13061e6f560c03c61f6c65224b7e085492f7",
- "records": 74,
+ "packet_sha256": "977d0970c9dd39c271a74a9ce6705367fa394399c76bc2f88fda95ca42914628",
+ "records": 72,
  "prompt_version": "historical-v3.4",
  "event_ids": [
   "sec-revenue-surge-101778-2019-02-21",
@@ -16,7 +16,6 @@
   "sec-earnings-turnaround-831001-2019-02-22",
   "sec-earnings-turnaround-874766-2019-02-22",
   "sec-revenue-surge-1267238-2019-02-22",
-  "sec-revenue-surge-1276187-2019-02-22",
   "sec-revenue-surge-1552275-2019-02-22",
   "sec-revenue-surge-1711269-2019-02-22",
   "sec-revenue-surge-716133-2019-02-22",
@@ -37,7 +36,6 @@
   "sec-earnings-loss-85408-2019-02-27",
   "sec-earnings-turnaround-791915-2019-02-27",
   "sec-earnings-turnaround-874761-2019-02-27",
-  "sec-revenue-surge-1070423-2019-02-27",
   "sec-revenue-surge-1345126-2019-02-27",
   "sec-revenue-surge-1512673-2019-02-27",
   "sec-revenue-surge-1594466-2019-02-27",
@@ -80,29 +78,29 @@
   "sec-acquisition-1345126-2019-03-01"
  ],
  "themes": {
-  "corporate": 74
+  "corporate": 72
  },
  "regions": {
-  "na": 71,
+  "na": 69,
   "eu": 3
  },
  "years": {
-  "2019": 74
+  "2019": 72
  },
  "countries": 3,
  "all_eligible_after_dedupe": true,
  "review": "Backfill16 2016-2026, 8 Dec 2026: unified library final review + SEC original-filing rebuild + same-source fact split + duplicate re-check against frontend main (39,052 historical rows)",
  "estimate": {
-  "records": 74,
-  "expected_input_tokens": 54615,
-  "expected_output_tokens": 31080,
+  "records": 72,
+  "expected_input_tokens": 53126,
+  "expected_output_tokens": 30240,
   "gpt-4.1-nano": {
-   "expected_usd": 0.017894,
-   "ceiling_microusd": 48497
+   "expected_usd": 0.017409,
+   "ceiling_microusd": 47181
   },
   "gpt-4.1-mini": {
-   "expected_usd": 0.071574,
-   "ceiling_microusd": 193987
+   "expected_usd": 0.069634,
+   "ceiling_microusd": 188722
   }
  }
 }

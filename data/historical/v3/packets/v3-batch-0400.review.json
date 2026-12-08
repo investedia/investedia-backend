@@ -1,7 +1,7 @@
 {
  "packet": "v3-batch-0400.jsonl.gz",
- "packet_sha256": "fae28dd34d404d1330797158d622f28c2d8f2669efa0593e7ecfbad3f1641015",
- "records": 65,
+ "packet_sha256": "b2a496f145d3bc35f6678ca34318871141904613aaf5d2a39ff1ce37d713afdb",
+ "records": 61,
  "prompt_version": "historical-v3.4",
  "event_ids": [
   "sec-acquisition-1439404-2019-01-02",
@@ -29,7 +29,6 @@
   "sec-acquisition-1653477-2019-02-13",
   "sec-earnings-turnaround-45012-2019-02-13",
   "sec-revenue-slump-1527166-2019-02-13",
-  "sec-revenue-surge-1408075-2019-02-13",
   "sec-revenue-surge-1498710-2019-02-13",
   "sec-revenue-surge-1576940-2019-02-13",
   "sec-revenue-surge-1598968-2019-02-13",
@@ -39,7 +38,6 @@
   "sec-earnings-turnaround-879169-2019-02-14",
   "sec-revenue-surge-1528129-2019-02-14",
   "sec-revenue-surge-1722684-2019-02-14",
-  "sec-revenue-surge-1747009-2019-02-14",
   "sec-revenue-surge-33213-2019-02-14",
   "fedreg-2019-02656",
   "fedreg-2019-02657",
@@ -56,12 +54,10 @@
   "sec-earnings-turnaround-59478-2019-02-19",
   "sec-earnings-turnaround-83246-2019-02-19",
   "sec-revenue-surge-1121484-2019-02-19",
-  "sec-revenue-surge-1701605-2019-02-19",
   "sec-revenue-surge-732834-2019-02-19",
   "sec-earnings-loss-1108827-2019-02-20",
   "sec-earnings-loss-1111711-2019-02-20",
   "sec-earnings-turnaround-1739104-2019-02-20",
-  "sec-revenue-surge-1179060-2019-02-20",
   "sec-revenue-surge-1358071-2019-02-20",
   "sec-revenue-surge-1524741-2019-02-20",
   "sec-revenue-surge-860748-2019-02-20",
@@ -71,31 +67,31 @@
   "sec-earnings-turnaround-1418091-2019-02-21"
  ],
  "themes": {
-  "corporate": 61,
+  "corporate": 57,
   "geopolitics": 4
  },
  "regions": {
-  "na": 61,
+  "na": 57,
   "latam": 1,
   "asia": 3
  },
  "years": {
-  "2019": 65
+  "2019": 61
  },
  "countries": 3,
  "all_eligible_after_dedupe": true,
  "review": "Backfill16 2016-2026, 8 Dec 2026: unified library final review + SEC original-filing rebuild + same-source fact split + duplicate re-check against frontend main (39,052 historical rows)",
  "estimate": {
-  "records": 65,
-  "expected_input_tokens": 48208,
-  "expected_output_tokens": 27300,
+  "records": 61,
+  "expected_input_tokens": 45232,
+  "expected_output_tokens": 25620,
   "gpt-4.1-nano": {
-   "expected_usd": 0.015741,
-   "ceiling_microusd": 42692
+   "expected_usd": 0.014771,
+   "ceiling_microusd": 40061
   },
   "gpt-4.1-mini": {
-   "expected_usd": 0.062963,
-   "ceiling_microusd": 170767
+   "expected_usd": 0.059085,
+   "ceiling_microusd": 160244
   }
  }
 }

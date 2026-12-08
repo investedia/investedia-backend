@@ -1,7 +1,7 @@
 {
  "packet": "v3-batch-0304.jsonl.gz",
- "packet_sha256": "541388dac4b740a4d27c072dfb9b74ab4dfea68c09e089bdd8bf26572e7f9a0c",
- "records": 36,
+ "packet_sha256": "c06d5ee3d35287e09a5a8ba5117ebfdd875b0a3a06de8b549116ad940a78735f",
+ "records": 33,
  "prompt_version": "historical-v3.4",
  "event_ids": [
   "sec-acquisition-93389-2016-06-01",
@@ -25,7 +25,6 @@
   "sec-acquisition-1548621-2016-07-25",
   "sec-bankruptcy-1301063-2016-07-27",
   "sec-bankruptcy-1532750-2016-07-28",
-  "sec-bankruptcy-1623595-2016-07-28",
   "sec-bankruptcy-38079-2016-08-03",
   "fedreg-2016-19155",
   "fedreg-2016-19248",
@@ -33,40 +32,38 @@
   "fedreg-2016-19256",
   "sec-acquisition-1611702-2016-08-23",
   "sec-acquisition-35214-2016-08-26",
-  "sec-revenue-surge-1608249-2016-08-26",
   "sec-acquisition-918965-2016-08-30",
   "sec-bankruptcy-1023291-2016-08-30",
-  "sec-bankruptcy-1445049-2016-08-30",
   "sec-revenue-slump-1239188-2016-08-30",
   "sec-bankruptcy-1060990-2016-09-01",
   "sec-bankruptcy-1489137-2016-09-01"
  ],
  "themes": {
-  "corporate": 30,
+  "corporate": 27,
   "geopolitics": 6
  },
  "regions": {
-  "na": 29,
+  "na": 26,
   "eu": 5,
   "asia": 2
  },
  "years": {
-  "2016": 36
+  "2016": 33
  },
  "countries": 12,
  "all_eligible_after_dedupe": true,
  "review": "Backfill16 2016-2026, 8 Dec 2026: unified library final review + SEC original-filing rebuild + same-source fact split + duplicate re-check against frontend main (39,052 historical rows)",
  "estimate": {
-  "records": 36,
-  "expected_input_tokens": 26614,
-  "expected_output_tokens": 15120,
+  "records": 33,
+  "expected_input_tokens": 24438,
+  "expected_output_tokens": 13860,
   "gpt-4.1-nano": {
-   "expected_usd": 0.008709,
-   "ceiling_microusd": 23610
+   "expected_usd": 0.007988,
+   "ceiling_microusd": 21659
   },
   "gpt-4.1-mini": {
-   "expected_usd": 0.034838,
-   "ceiling_microusd": 94437
+   "expected_usd": 0.031951,
+   "ceiling_microusd": 86634
   }
  }
 }

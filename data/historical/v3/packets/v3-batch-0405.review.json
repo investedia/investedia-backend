@@ -1,7 +1,7 @@
 {
  "packet": "v3-batch-0405.jsonl.gz",
- "packet_sha256": "8f302428bf396979b71349a5e5c7b7d6d39e22e903b119a1f3942a5404ec74a7",
- "records": 38,
+ "packet_sha256": "91bcc0f32a4f36ce995e6151de6b747a090f5638d708d32d904140b8bbdc982e",
+ "records": 37,
  "prompt_version": "historical-v3.4",
  "event_ids": [
   "sec-earnings-turnaround-1564708-2019-08-13",
@@ -18,7 +18,6 @@
   "fedreg-2019-19411",
   "sec-bankruptcy-724571-2019-09-09",
   "sec-acquisition-743238-2019-09-12",
-  "sec-bankruptcy-1518403-2019-09-12",
   "sec-bankruptcy-1690769-2019-09-12",
   "sec-bankruptcy-1603923-2019-09-13",
   "sec-acquisition-76334-2019-09-16",
@@ -44,34 +43,34 @@
   "sec-acquisition-1070081-2019-10-30"
  ],
  "themes": {
-  "corporate": 26,
+  "corporate": 25,
   "geopolitics": 11,
   "monetary-policy": 1
  },
  "regions": {
-  "na": 27,
+  "na": 26,
   "asia": 6,
   "latam": 2,
   "eu": 2,
   "me": 1
  },
  "years": {
-  "2019": 38
+  "2019": 37
  },
  "countries": 6,
  "all_eligible_after_dedupe": true,
  "review": "Backfill16 2016-2026, 8 Dec 2026: unified library final review + SEC original-filing rebuild + same-source fact split + duplicate re-check against frontend main (39,052 historical rows)",
  "estimate": {
-  "records": 38,
-  "expected_input_tokens": 28004,
-  "expected_output_tokens": 15960,
+  "records": 37,
+  "expected_input_tokens": 27288,
+  "expected_output_tokens": 15540,
   "gpt-4.1-nano": {
-   "expected_usd": 0.009184,
-   "ceiling_microusd": 24888
+   "expected_usd": 0.008945,
+   "ceiling_microusd": 24242
   },
   "gpt-4.1-mini": {
-   "expected_usd": 0.036738,
-   "ceiling_microusd": 99552
+   "expected_usd": 0.035779,
+   "ceiling_microusd": 96966
   }
  }
 }

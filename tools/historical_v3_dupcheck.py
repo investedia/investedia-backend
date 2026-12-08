@@ -340,3 +340,126 @@ class Historical:
                     if x["type"] == "project-finance" and "world bank" in (x["h"] or "").lower()]
             return ("possible", same[:5]) if same else ("distinct", [])
         return "distinct", []
+
+
+# ---------------------------------------------------------------- parent / subsidiary filings (owner, 8 Dec 2026)
+# A parent and its subsidiary (or the two parties to one deal) can each file the same event with the SEC under
+# different CIKs: Zayo Group LLC and Zayo Group Holdings, EP Energy LLC and EP Energy Corp, Exelon and Pepco
+# Holdings LLC ("completed the acquisition of Pepco Holdings"). Two records are the SAME UNDERLYING EVENT only
+# when, with each filer's own names removed, their facts read word for word the same (same figures, period,
+# filing date and counterparty) within 10 days. Texts with no amount, percentage or counterparty (for example a
+# bare Chapter 11 notice) also need related names. Different figures or a different counterparty is a distinct
+# event and is never grouped, so distinct subsidiaries' own events are preserved.
+SUBSIDIARY = re.compile(r"\b(llc|l ?p|lp|partners|operating|cayman|finance|funding|capital corp|"
+                        r"utility holdings|electric co|competitive holdings)\b")
+FIGURE = re.compile(r"\$[\d.,]+(?: (?:billion|million|thousand))?|-?[\d.]+%")
+COUNTERPARTY = re.compile(r"\b(acquisition of|merger with|sale of|divestiture of|disposition of)\s+(the\s+)?[A-Z]")
+
+
+def _names(rec):
+    ent = rec.get("entity") or {}
+    return [n for n in {ent.get("name_at_filing"), ent.get("name")} if n]
+
+
+def event_text(rec, full=False):
+    """The event-defining fact texts with the filer's own names replaced, so two filers of one event compare equal.
+    Annual results: the first two facts (this year's figure, and last year's / the change). A parent and a
+    consolidated subsidiary report the same revenue but different net profit (minority interests), as with ONEOK
+    Inc / ONEOK Partners and NCL Corp / Norwegian Cruise Line Holdings; the profit context does not make it another
+    event. Other kinds: every fact."""
+    facts = rec.get("facts", [])
+    if rec.get("event_type") in RESULTS_TYPES:
+        facts = facts[:2]
+    elif not full and any(f.get("kind") == "event" for f in facts):
+        facts = [f for f in facts if f.get("kind") == "event"]   # the filing itself, not the revenue context
+    text = " ".join(f["text"] for f in facts)
+    for n in sorted(_names(rec), key=len, reverse=True):
+        text = text.replace(n, "<FILER>")
+    return re.sub(r"\s+", " ", text).strip()
+
+
+def related_names(a, b):
+    """Shared distinctive name token, the same full name (legal suffixes removed), or a shared leading stem of at
+    least 5 letters (iHeartMedia / iHeartCommunications)."""
+    fa = [company_names({"entity": {"name": n}})[0] for n in _names(a)]
+    fb = [company_names({"entity": {"name": n}})[0] for n in _names(b)]
+    for x in fa:
+        for y in fb:
+            if x and y and (x == y or x[:len(y)] == y or y[:len(x)] == x):
+                return True
+            if x and y and len(x[0]) >= 5 and len(y[0]) >= 5 and x[0][:6] == y[0][:6] and x[0] not in COMMON:
+                return True
+    def cores(r):
+        out = set()
+        for n in _names(r):
+            full, core, _ = company_names({"entity": {"name": n}})
+            out |= {w for w in (core or full) if len(w) >= 3 and w not in COMMON}
+        return out
+    return bool(cores(a) & cores(b))
+
+
+def parent_score(rec):
+    """Higher = more likely the parent: listed (tickers) and not a subsidiary-type name."""
+    ent = rec.get("entity") or {}
+    name = " ".join(norm(ent.get("name_at_filing") or ent.get("name", "")))
+    return (2 if ent.get("tickers") else 0) + (0 if SUBSIDIARY.search(name) else 1)
+
+
+def _specific(text):
+    """Two or more distinct figures, or a named counterparty: enough detail that a match is not a coincidence.
+    One rounded figure is not (Noble Corp and Denbury both filed Chapter 11 on 31 July 2020 with revenue that
+    rounds to $1.3 billion)."""
+    return len(set(FIGURE.findall(text))) >= 2 or bool(COUNTERPARTY.search(text))
+
+
+def same_event_groups(records, days=10):
+    """[(strength, [records])] for SEC records from different CIKs describing the same underlying event.
+    strength 'same': identical facts (filer names removed) with specific detail or related names, or the same
+    company name under two CIKs on the same day and kind of event. 'possible': identical facts carried only by one
+    rounded figure, names unrelated - for an editor, never held automatically."""
+    sec = [r for r in records if r.get("source_key") == "sec"]
+    cik = lambda r: (r.get("entity") or {}).get("cik")
+    fam = lambda r: SEC_FAMILY.get(r["event_type"], r["event_type"])
+    by = defaultdict(list)
+    for r in sec:
+        by[(fam(r), event_text(r))].append(r)
+    out, seen = [], set()
+    for (_f, text), rs in sorted(by.items()):
+        rs = sorted(rs, key=lambda r: (r["date"], r["event_id"]))
+        clusters, cur = [], []
+        for r in rs:
+            if cur and (date.fromisoformat(r["date"]) - date.fromisoformat(cur[0]["date"])).days > days:
+                clusters.append(cur); cur = []
+            cur.append(r)
+        clusters.append(cur)
+        for g in clusters:
+            g = list({cik(r): r for r in g}.values())
+            if len(g) < 2:
+                continue
+            related = all(any(related_names(r, o) for o in g if o is not r) for r in g)
+            whole = {event_text(r, full=True) for r in g}
+            if _specific(text) or related:
+                strength = "same"
+            elif len(whole) == 1 and len(set(FIGURE.findall(next(iter(whole))))) == 1:
+                strength = "possible"   # generic notice + one identical rounded figure, names unrelated: an editor
+            else:
+                continue                # generic notice, nothing in common but the day: different events
+            out.append((strength, g))
+            seen |= {r["event_id"] for r in g}
+    # Same company name, different CIK, same day and kind of event (e.g. two Noble Corp registrants).
+    by_name = defaultdict(list)
+    for r in sec:
+        for n in _names(r):
+            full, _core, _t = company_names({"entity": {"name": n}})
+            if full:
+                by_name[(fam(r), r["date"], " ".join(full))].append(r)
+    figs = lambda r: set(FIGURE.findall(event_text(r)))
+    for _k, rs in sorted(by_name.items()):
+        g = list({cik(r): r for r in rs}.values())
+        # Same name is not enough on its own: the figures must agree (one record's figures all appear in the
+        # other's; a record may carry none). Zayo Group Holdings and Zayo Group LLC with different revenue stay apart.
+        g = [r for r in g if any(figs(r) <= figs(o) or figs(o) <= figs(r) for o in g if o is not r)]
+        if len(g) >= 2 and not {r["event_id"] for r in g} <= seen:
+            out.append(("same", g))
+            seen |= {r["event_id"] for r in g}
+    return out
