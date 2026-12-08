@@ -115,7 +115,7 @@
   "duplicate_to_confirm": 1504
  },
  "generation_ready": {
-  "events": 4297,
+  "events": 4196,
   "packets": [
    {
     "packet": "v3-batch-0300",
@@ -195,7 +195,7 @@
    },
    {
     "packet": "v3-batch-0400",
-    "events": 61
+    "events": 60
    },
    {
     "packet": "v3-batch-0401",
@@ -207,19 +207,19 @@
    },
    {
     "packet": "v3-batch-0403",
-    "events": 48
+    "events": 47
    },
    {
     "packet": "v3-batch-0404",
-    "events": 37
+    "events": 30
    },
    {
     "packet": "v3-batch-0405",
-    "events": 37
+    "events": 32
    },
    {
     "packet": "v3-batch-0406",
-    "events": 36
+    "events": 34
    },
    {
     "packet": "v3-batch-0407",
@@ -231,27 +231,27 @@
    },
    {
     "packet": "v3-batch-0409",
-    "events": 33
+    "events": 32
    },
    {
     "packet": "v3-batch-0410",
-    "events": 32
+    "events": 29
    },
    {
     "packet": "v3-batch-0411",
-    "events": 32
+    "events": 27
    },
    {
     "packet": "v3-batch-0412",
-    "events": 41
+    "events": 30
    },
    {
     "packet": "v3-batch-0413",
-    "events": 42
+    "events": 36
    },
    {
     "packet": "v3-batch-0414",
-    "events": 42
+    "events": 40
    },
    {
     "packet": "v3-batch-0415",
@@ -267,11 +267,11 @@
    },
    {
     "packet": "v3-batch-0418",
-    "events": 59
+    "events": 57
    },
    {
     "packet": "v3-batch-0419",
-    "events": 46
+    "events": 42
    },
    {
     "packet": "v3-batch-0420",
@@ -279,15 +279,15 @@
    },
    {
     "packet": "v3-batch-0421",
-    "events": 37
+    "events": 34
    },
    {
     "packet": "v3-batch-0422",
-    "events": 49
+    "events": 48
    },
    {
     "packet": "v3-batch-0423",
-    "events": 6
+    "events": 5
    },
    {
     "packet": "v3-batch-0500",
@@ -307,7 +307,7 @@
    },
    {
     "packet": "v3-batch-0504",
-    "events": 76
+    "events": 75
    },
    {
     "packet": "v3-batch-0505",
@@ -351,15 +351,15 @@
    },
    {
     "packet": "v3-batch-0515",
-    "events": 37
+    "events": 32
    },
    {
     "packet": "v3-batch-0516",
-    "events": 39
+    "events": 37
    },
    {
     "packet": "v3-batch-0517",
-    "events": 51
+    "events": 44
    },
    {
     "packet": "v3-batch-0518",
@@ -367,27 +367,27 @@
    },
    {
     "packet": "v3-batch-0519",
-    "events": 70
+    "events": 69
    },
    {
     "packet": "v3-batch-0520",
-    "events": 60
+    "events": 55
    },
    {
     "packet": "v3-batch-0521",
-    "events": 38
+    "events": 33
    },
    {
     "packet": "v3-batch-0522",
-    "events": 41
+    "events": 40
    },
    {
     "packet": "v3-batch-0523",
-    "events": 9
+    "events": 8
    },
    {
     "packet": "v3-batch-0600",
-    "events": 70
+    "events": 69
    },
    {
     "packet": "v3-batch-0601",
@@ -399,15 +399,15 @@
    },
    {
     "packet": "v3-batch-0603",
-    "events": 51
+    "events": 48
    },
    {
     "packet": "v3-batch-0604",
-    "events": 55
+    "events": 51
    },
    {
     "packet": "v3-batch-0605",
-    "events": 64
+    "events": 62
    },
    {
     "packet": "v3-batch-0606",
@@ -419,15 +419,15 @@
    },
    {
     "packet": "v3-batch-0608",
-    "events": 77
+    "events": 74
    },
    {
     "packet": "v3-batch-0609",
-    "events": 83
+    "events": 81
    },
    {
     "packet": "v3-batch-0610",
-    "events": 73
+    "events": 70
    },
    {
     "packet": "v3-batch-0700",
@@ -454,10 +454,12 @@
    "sec-original-review": 5,
    "single-fact": 9,
    "duplicates-recheck": 34,
-   "parent-subsidiary-duplicates": 45
+   "parent-subsidiary-duplicates": 45,
+   "bankruptcy-debtor-unverified": 101
   },
-  "total": 346,
+  "total": 447,
   "note": "8 Dec 2026 (Azure backfill session): SEC annual results rebuilt from the original filing (253 no longer qualify, 5 change >= 100% or <= -60%); 9 Federal Register corrections/reprints/technical amendments; 9 same company + fiscal year already in batch-5-sec-corporate. Kept, never deleted; not for generation. Plus 25 parent/subsidiary repeat filings (same date and figures; backfill16_parent_sub_dedupe.py).",
-  "parent_subsidiary_note": "8 Dec 2026 (owner approval): parent/subsidiary filings of the same underlying event (tools/backfill16_parent_subsidiary.py). One record per event stays; the others are held in parent-subsidiary-duplicates (same event), kept, never deleted. Possible pairs (one rounded figure in common, names unrelated) are only listed in backfill16/parent-subsidiary-report.json for an editor; nothing moved."
+  "parent_subsidiary_note": "8 Dec 2026 (owner approval): parent/subsidiary filings of the same underlying event (tools/backfill16_parent_subsidiary.py). One record per event stays; the others are held in parent-subsidiary-duplicates (same event), kept, never deleted. Possible pairs (one rounded figure in common, names unrelated) are only listed in backfill16/parent-subsidiary-report.json for an editor; nothing moved.",
+  "bankruptcy_note": "8 Dec 2026: SEC Item 1.03 records whose 8-K does not confirm the filer as debtor, or that re-report an earlier petition (record date is not the petition date). tools/backfill16_bankruptcy_debtor.py; kept, never deleted."
  }
 }

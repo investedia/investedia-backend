@@ -1,8 +1,8 @@
 {
  "packet": "v3-batch-0515.jsonl.gz",
- "packet_sha256": "affe07f82927e6b7cfbc789a8b9b69b129951d3331b198541aa00c653da9b52d",
- "records": 37,
- "prompt_version": "historical-v3.6",
+ "packet_sha256": "2c16c5b643e39864366d57ea219a7b0ceea84b500b58ff458396c88567c3be40",
+ "records": 32,
+ "prompt_version": "historical-v3.7",
  "event_ids": [
   "sec-bankruptcy-57725-2023-05-03",
   "bis-cbpol-HK-2023-05-04",
@@ -19,20 +19,15 @@
   "sec-earnings-loss-1411688-2023-05-26",
   "sec-revenue-surge-946581-2023-05-26",
   "sec-bankruptcy-1839412-2023-05-31",
-  "sec-bankruptcy-28823-2023-06-01",
   "fedreg-2023-12055",
   "sec-bankruptcy-1794905-2023-06-05",
   "sec-revenue-surge-1852131-2023-06-09",
-  "sec-bankruptcy-57725-2023-06-13",
   "fedreg-2023-12726",
   "sec-revenue-slump-886158-2023-06-14",
-  "sec-bankruptcy-57725-2023-06-20",
   "bis-cbpol-XM-2023-06-21",
   "bis-cbpol-CH-2023-06-23",
   "sec-bankruptcy-870826-2023-06-29",
-  "sec-bankruptcy-1839412-2023-07-07",
   "fedreg-2023-14265",
-  "sec-bankruptcy-1839412-2023-07-17",
   "fedreg-2023-15347",
   "fedreg-2023-15343",
   "sec-revenue-surge-16160-2023-07-25",
@@ -43,33 +38,33 @@
   "bis-cbpol-XM-2023-08-02"
  ],
  "themes": {
-  "corporate": 19,
+  "corporate": 14,
   "monetary-policy": 8,
   "geopolitics": 10
  },
  "regions": {
-  "na": 24,
+  "na": 19,
   "asia": 4,
   "af": 2,
   "eu": 7
  },
  "years": {
-  "2023": 37
+  "2023": 32
  },
  "countries": 18,
  "all_eligible_after_dedupe": true,
  "review": "Backfill16 2016-2026, 8 Dec 2026: unified library final review + SEC original-filing rebuild + same-source fact split + duplicate re-check against frontend main (39,052 historical rows)",
  "estimate": {
-  "records": 37,
-  "expected_input_tokens": 30803,
-  "expected_output_tokens": 15540,
+  "records": 32,
+  "expected_input_tokens": 27827,
+  "expected_output_tokens": 13440,
   "gpt-4.1-nano": {
-   "expected_usd": 0.009296,
-   "ceiling_microusd": 25648
+   "expected_usd": 0.008159,
+   "ceiling_microusd": 22656
   },
   "gpt-4.1-mini": {
-   "expected_usd": 0.037185,
-   "ceiling_microusd": 102592
+   "expected_usd": 0.032635,
+   "ceiling_microusd": 90622
   }
  }
 }

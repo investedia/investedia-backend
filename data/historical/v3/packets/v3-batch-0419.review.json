@@ -1,8 +1,8 @@
 {
  "packet": "v3-batch-0419.jsonl.gz",
- "packet_sha256": "39e1dc4a49055d655301fbf54a06d42536e9858dbfc5d672f521f9a1fdafa871",
- "records": 46,
- "prompt_version": "historical-v3.6",
+ "packet_sha256": "fb44ead5ceded0e03261ffd508ec0c52abfff3ee4df65a3dca7fd96fc662367b",
+ "records": 42,
+ "prompt_version": "historical-v3.7",
  "event_ids": [
   "fedreg-2021-06186",
   "sec-revenue-slump-1483510-2021-03-25",
@@ -34,8 +34,6 @@
   "fedreg-2021-07400",
   "sec-revenue-slump-912463-2021-04-09",
   "fedreg-2021-07630",
-  "sec-bankruptcy-931336-2021-04-14",
-  "sec-bankruptcy-949039-2021-04-14",
   "fedreg-2021-08098",
   "fedreg-2021-08112",
   "sec-revenue-slump-1050825-2021-04-20",
@@ -44,8 +42,6 @@
   "fedreg-2021-08713",
   "fedreg-2021-08714",
   "fedreg-2021-08836",
-  "sec-bankruptcy-874499-2021-04-29",
-  "sec-bankruptcy-931336-2021-04-29",
   "sec-revenue-slump-1508478-2021-04-29",
   "sec-earnings-loss-1469395-2021-04-30",
   "fedreg-2021-09318",
@@ -53,33 +49,33 @@
  ],
  "themes": {
   "geopolitics": 20,
-  "corporate": 26
+  "corporate": 22
  },
  "regions": {
   "asia": 7,
-  "na": 23,
+  "na": 19,
   "latam": 3,
   "eu": 9,
   "af": 2,
   "me": 2
  },
  "years": {
-  "2021": 46
+  "2021": 42
  },
  "countries": 31,
  "all_eligible_after_dedupe": true,
  "review": "Backfill16 2016-2026, 8 Dec 2026: unified library final review + SEC original-filing rebuild + same-source fact split + duplicate re-check against frontend main (39,052 historical rows)",
  "estimate": {
-  "records": 46,
-  "expected_input_tokens": 38699,
-  "expected_output_tokens": 19320,
+  "records": 42,
+  "expected_input_tokens": 36817,
+  "expected_output_tokens": 17640,
   "gpt-4.1-nano": {
-   "expected_usd": 0.011598,
-   "ceiling_microusd": 32048
+   "expected_usd": 0.010738,
+   "ceiling_microusd": 29854
   },
   "gpt-4.1-mini": {
-   "expected_usd": 0.046392,
-   "ceiling_microusd": 128189
+   "expected_usd": 0.042951,
+   "ceiling_microusd": 119413
   }
  }
 }

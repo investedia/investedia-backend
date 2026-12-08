@@ -1,20 +1,16 @@
 {
  "packet": "v3-batch-0412.jsonl.gz",
- "packet_sha256": "c1c4428aa8f512a08a1d28383611f1c7359268ef123644924ec85041bb207050",
- "records": 41,
- "prompt_version": "historical-v3.6",
+ "packet_sha256": "ea5cb2a139ccffcf1ea994021e44bb1246d2d915e9f63b224dae3cd6b050863d",
+ "records": 30,
+ "prompt_version": "historical-v3.7",
  "event_ids": [
-  "sec-bankruptcy-1004980-2020-06-24",
   "sec-bankruptcy-1579252-2020-06-24",
   "sec-earnings-loss-891024-2020-06-24",
   "sec-bankruptcy-1606180-2020-06-25",
   "sec-bankruptcy-798949-2020-06-25",
   "sec-earnings-loss-107140-2020-06-26",
   "sec-bankruptcy-1722287-2020-06-30",
-  "sec-bankruptcy-1282266-2020-07-01",
   "sec-acquisition-1439404-2020-07-02",
-  "sec-bankruptcy-1650445-2020-07-07",
-  "sec-bankruptcy-1549848-2020-07-13",
   "fedreg-2020-15312",
   "fedreg-2020-15401",
   "sec-earnings-loss-940944-2020-07-24",
@@ -22,9 +18,7 @@
   "fedreg-2020-16326",
   "sec-bankruptcy-1169055-2020-07-31",
   "sec-bankruptcy-945764-2020-07-31",
-  "sec-bankruptcy-884217-2020-08-04",
   "sec-ipo-1810019-2020-08-05",
-  "sec-bankruptcy-798949-2020-08-12",
   "sec-bankruptcy-884940-2020-08-12",
   "sec-earnings-loss-1116132-2020-08-13",
   "sec-earnings-loss-721371-2020-08-13",
@@ -32,47 +26,42 @@
   "fedreg-2020-17973",
   "sec-earnings-loss-1618673-2020-08-18",
   "sec-earnings-loss-730464-2020-08-18",
-  "sec-bankruptcy-939930-2020-08-24",
-  "sec-bankruptcy-1022646-2020-08-25",
   "fedreg-2020-18792",
   "sec-revenue-surge-820318-2020-08-26",
   "fedreg-2020-18909",
-  "sec-bankruptcy-1579252-2020-08-27",
-  "sec-bankruptcy-20520-2020-08-27",
   "sec-earnings-loss-918965-2020-08-31",
   "sec-revenue-slump-716643-2020-08-31",
   "fedreg-2020-19595",
   "fedreg-2020-19507",
-  "sec-bankruptcy-278130-2020-09-04",
-  "sec-bankruptcy-945764-2020-09-04"
+  "sec-bankruptcy-278130-2020-09-04"
  ],
  "themes": {
-  "corporate": 32,
+  "corporate": 21,
   "geopolitics": 9
  },
  "regions": {
-  "na": 36,
+  "na": 25,
   "eu": 1,
   "latam": 2,
   "asia": 2
  },
  "years": {
-  "2020": 41
+  "2020": 30
  },
  "countries": 10,
  "all_eligible_after_dedupe": true,
  "review": "Backfill16 2016-2026, 8 Dec 2026: unified library final review + SEC original-filing rebuild + same-source fact split + duplicate re-check against frontend main (39,052 historical rows)",
  "estimate": {
-  "records": 41,
-  "expected_input_tokens": 33655,
-  "expected_output_tokens": 17220,
+  "records": 30,
+  "expected_input_tokens": 25745,
+  "expected_output_tokens": 12600,
   "gpt-4.1-nano": {
-   "expected_usd": 0.010254,
-   "ceiling_microusd": 28229
+   "expected_usd": 0.007614,
+   "ceiling_microusd": 21103
   },
   "gpt-4.1-mini": {
-   "expected_usd": 0.041014,
-   "ceiling_microusd": 112913
+   "expected_usd": 0.030458,
+   "ceiling_microusd": 84411
   }
  }
 }

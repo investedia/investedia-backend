@@ -1,8 +1,8 @@
 {
  "packet": "v3-batch-0603.jsonl.gz",
- "packet_sha256": "7ce198758bf2469605166850e387e0d4ce9bc94f47953e19474593686e69b8f8",
- "records": 51,
- "prompt_version": "historical-v3.6",
+ "packet_sha256": "2b3a02e9a34b5a3e53e832459af3b4e1c5f8fd0ddafd933cf47cd9ea3663a662",
+ "records": 48,
+ "prompt_version": "historical-v3.7",
  "event_ids": [
   "fedreg-2025-07260",
   "fedreg-2025-07273",
@@ -26,7 +26,6 @@
   "fedreg-2025-09455",
   "sec-revenue-surge-1600033-2025-05-29",
   "sec-acquisition-2014596-2025-06-02",
-  "sec-bankruptcy-105319-2025-06-02",
   "sec-acquisition-837465-2025-06-05",
   "sec-ipo-1876042-2025-06-05",
   "fedreg-2025-10524",
@@ -34,9 +33,7 @@
   "bis-cbpol-XM-2025-06-11",
   "fedreg-2025-10630",
   "fedreg-2025-10660",
-  "sec-bankruptcy-105319-2025-06-12",
   "fedreg-2025-11175",
-  "sec-bankruptcy-105319-2025-06-18",
   "bis-cbpol-CH-2025-06-20",
   "fedreg-2025-11588",
   "fedreg-2025-11589",
@@ -58,32 +55,32 @@
  ],
  "themes": {
   "geopolitics": 31,
-  "corporate": 18,
+  "corporate": 15,
   "monetary-policy": 2
  },
  "regions": {
-  "na": 31,
+  "na": 28,
   "asia": 16,
   "eu": 3,
   "me": 1
  },
  "years": {
-  "2025": 51
+  "2025": 48
  },
  "countries": 16,
  "all_eligible_after_dedupe": true,
  "review": "Backfill16 2016-2026, 8 Dec 2026: unified library final review + SEC original-filing rebuild + same-source fact split + duplicate re-check against frontend main (39,052 historical rows)",
  "estimate": {
-  "records": 51,
-  "expected_input_tokens": 42415,
-  "expected_output_tokens": 21420,
+  "records": 48,
+  "expected_input_tokens": 41556,
+  "expected_output_tokens": 20160,
   "gpt-4.1-nano": {
-   "expected_usd": 0.01281,
-   "ceiling_microusd": 35334
+   "expected_usd": 0.01222,
+   "ceiling_microusd": 33911
   },
   "gpt-4.1-mini": {
-   "expected_usd": 0.051238,
-   "ceiling_microusd": 141335
+   "expected_usd": 0.048878,
+   "ceiling_microusd": 135644
   }
  }
 }

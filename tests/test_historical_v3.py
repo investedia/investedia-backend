@@ -36,11 +36,10 @@ GOOD = {"headline": "Bank of Korea cuts its policy rate to 3% in December 2008",
             {"text": "The Bank of Korea cut its policy rate from 4% to 3% in December 2008. The new rate took effect "
                      "on 11 December 2008, according to the BIS central bank policy rate series for South Korea. "
                      "The move was a cut of 100 basis points.", "facts": ["F1", "F2"]},
-            {"text": "It followed a smaller change only weeks before. The previous change had taken effect on "
-                     "7 November 2008, when the rate moved from 4.25% to 4%, 34 days earlier.", "facts": ["F3"]},
-            {"text": "The decisions came in a year in which World Bank data put South Korea's consumer-price "
-                     "inflation at 4.7% and real GDP growth at 3.0%. Those annual figures describe the economy "
-                     "in which the central bank set its rate in 2008.", "facts": ["F4"]}]}
+            {"text": "The previous change had taken effect on 7 November 2008, when the rate moved from 4.25% "
+                     "to 4%, 34 days earlier.", "facts": ["F3"]},
+            {"text": "World Bank data put South Korea's consumer-price inflation at 4.7% in 2008 and real GDP "
+                     "growth at 3.0%.", "facts": ["F4"]}]}
 
 
 class FakeEditor:
@@ -81,6 +80,15 @@ class HistoricalV3Tests(unittest.TestCase):
             record(event_id="x", day="2005-01-01", precision="day", theme="monetary-policy", event_type="x",
                    country="KR", headline="A headline long enough 2005", sources=sample()["sources"],
                    facts=[fact("F1", "x", "S9")])
+
+    def test_unsupported_sentence_rejected(self):
+        bad = variant(["paragraphs", 1, "text"], GOOD["paragraphs"][1]["text"] +
+                      " The central bank reported this decision prior to its annual review meeting.")
+        self.assertTrue(any(r.startswith("sentence_not_in_facts") for r in check_draft(sample(), bad)))
+
+    def test_title_case_and_direction_rejected(self):
+        bad = variant(["headline"], "Bank of Korea Raises Its Policy Rate In December 2008")
+        self.assertIn("headline_title_case", check_draft(sample(), bad))
 
     def test_good_draft_passes(self):
         self.assertEqual(check_draft(sample(), GOOD), [])

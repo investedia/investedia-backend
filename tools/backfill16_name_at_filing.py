@@ -41,9 +41,10 @@ def display(name):
 
 
 def same(a, b):
-    """Punctuation, case or legal-suffix-only difference: not a rename."""
-    k = lambda s: re.sub(r"\b(inc|corp|corporation|co|ltd|limited|plc|llc|lp|l p)\b|[^a-z0-9]", "",
-                         s.lower().replace("&", "and"))
+    """Case- and punctuation-only difference: not a rename. A change of legal form (Inc to LLC,
+    Corp to LLC, Co LLC to Corp) IS a rename: the name in force at filing must keep its legal form."""
+    k = lambda s: re.sub(r"[^a-z0-9]", "", s.lower().replace("&", "and").replace("corporation", "corp")
+                         .replace("company", "co").replace("limited", "ltd").replace("incorporated", "inc"))
     return k(a) == k(b)
 
 
@@ -70,8 +71,8 @@ def name_on(cik, day):
 
 def fix(rec, renames):
     ent = rec["entity"]
-    if "name_at_filing" in ent:
-        return rec
+    if ent.get("name_at_filing") and ent["name_at_filing"] != ent["name"]:
+        return rec   # already renamed by name; only the unchanged ones are re-checked for legal form
     at, former = name_on(int(ent["cik"]), rec["date"])
     if not at:
         STATS["edgar unavailable (name kept)"] += 1
@@ -100,7 +101,8 @@ def fix(rec, renames):
 def main():
     q = json.loads((V3 / "AZURE-QUEUE.json").read_text())
     seg = next(s for s in q["segments"] if s["name"] == "backfill16-2016-2026")
-    files = [V3 / f"packets/{p}.jsonl.gz" for p in sorted(seg["packets"])] + \
+    done = set(sys.argv[1:])   # packets already generated: never rewritten
+    files = [V3 / f"packets/{p}.jsonl.gz" for p in sorted(seg["packets"]) if p not in done] + \
         sorted(Path(p) for p in glob.glob(str(V3 / "backfill16/holds/*.jsonl.gz")))
     renames = []
     for path in files:
@@ -111,8 +113,11 @@ def main():
                 for r in out:
                     f.write(json.dumps(r, sort_keys=True) + "\n")
         print(path.name, dict(STATS), flush=True)
-    (V3 / "backfill16/NAME-AT-FILING.json").write_text(json.dumps(
-        {"generated": "2026-12-08", "stats": dict(STATS), "renames": renames}, indent=1))
+    out = V3 / "backfill16/NAME-AT-FILING.json"
+    prev = json.loads(out.read_text()) if out.exists() else {"renames": []}
+    seen = {r["event_id"] for r in renames}
+    out.write_text(json.dumps({"generated": "2026-12-08", "stats": dict(STATS),
+                               "renames": [r for r in prev["renames"] if r["event_id"] not in seen] + renames}, indent=1))
 
 
 if __name__ == "__main__":

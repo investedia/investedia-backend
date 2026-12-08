@@ -1,8 +1,8 @@
 {
  "packet": "v3-batch-0605.jsonl.gz",
- "packet_sha256": "37db1aa8b412e2f493eccf0f2a2ba4667b03c6933efe80f9a4a11825613d0ecc",
- "records": 64,
- "prompt_version": "historical-v3.6",
+ "packet_sha256": "07c15303eb08bed671749497ae3606d492e70965732837b6955521158d2d7d0a",
+ "records": 62,
+ "prompt_version": "historical-v3.7",
  "event_ids": [
   "sec-acquisition-894315-2025-11-24",
   "sec-revenue-surge-1837240-2025-11-24",
@@ -24,7 +24,6 @@
   "fedreg-2025-23454",
   "sec-acquisition-1232582-2025-12-23",
   "sec-acquisition-922864-2025-12-23",
-  "sec-bankruptcy-1220754-2025-12-29",
   "sec-acquisition-63296-2025-12-31",
   "fedreg-2025-24130",
   "sec-acquisition-26780-2026-01-02",
@@ -49,7 +48,6 @@
   "fedreg-2026-01604",
   "fedreg-2026-01605",
   "sec-bankruptcy-1705012-2026-01-27",
-  "sec-bankruptcy-2011954-2026-01-27",
   "sec-earnings-loss-1803599-2026-01-28",
   "bis-cbpol-CO-2026-02-02",
   "fedreg-2026-02106",
@@ -70,12 +68,12 @@
   "sec-earnings-turnaround-106640-2026-02-11"
  ],
  "themes": {
-  "corporate": 36,
+  "corporate": 34,
   "geopolitics": 23,
   "monetary-policy": 5
  },
  "regions": {
-  "na": 42,
+  "na": 40,
   "latam": 7,
   "asia": 8,
   "eu": 3,
@@ -83,23 +81,23 @@
   "oc": 1
  },
  "years": {
-  "2025": 22,
-  "2026": 42
+  "2025": 21,
+  "2026": 41
  },
  "countries": 22,
  "all_eligible_after_dedupe": true,
  "review": "Backfill16 2016-2026, 8 Dec 2026: unified library final review + SEC original-filing rebuild + same-source fact split + duplicate re-check against frontend main (39,052 historical rows)",
  "estimate": {
-  "records": 64,
-  "expected_input_tokens": 53279,
-  "expected_output_tokens": 26880,
+  "records": 62,
+  "expected_input_tokens": 53686,
+  "expected_output_tokens": 26040,
   "gpt-4.1-nano": {
-   "expected_usd": 0.01608,
-   "ceiling_microusd": 44362
+   "expected_usd": 0.015785,
+   "ceiling_microusd": 43803
   },
   "gpt-4.1-mini": {
-   "expected_usd": 0.06432,
-   "ceiling_microusd": 177447
+   "expected_usd": 0.063138,
+   "ceiling_microusd": 175212
   }
  }
 }

@@ -32,7 +32,7 @@ from pathlib import Path
 from historical_v3_common import MONTHS, numbers_in, read_jsonl, render_deterministic, to_article, write_jsonl
 
 ROOT = Path(__file__).resolve().parents[1]
-PROMPT_VERSION = "historical-v3.6"
+PROMPT_VERSION = "historical-v3.7"
 MIN_WORDS, MAX_WORDS = 110, 380
 MIN_FACT_SHARE = 0.7
 BANNED = re.compile(
@@ -77,7 +77,8 @@ Write one historical article using ONLY the numbered facts below. Rules:
 - Do not explain causes or motives, speculate, predict, or give investment views.
   Avoid words such as because, due to, amid, likely, expected, analysts, soared, plunged.
 - Keep source attributions (for example "World Bank data show") where the facts have them.
-- Plain, precise sentences. No "story". Headline: 40 to 110 characters, states the main fact of F1
+- Plain, precise sentences. No "story". Headline in sentence case (capital only for the first word and
+  names, e.g. "Acme Corp reports revenue of $2 billion for 2015"). Headline: 40 to 110 characters, states the main fact of F1
   and includes one year written in F1 (for annual results, the fiscal year; never add "in <year>"
   on top of it). It may only use numbers and names that appear in the facts.
 
@@ -137,6 +138,20 @@ def _sentences(text):
     return [s for s in re.split(r"(?<=[.!?])\s+", text.strip()) if s]
 
 
+TITLE_WORDS = {"Reports", "Report", "Revenue", "Revenues", "Billion", "Million", "Filing", "Net", "Loss", "Profit",
+               "Completes", "Acquisition", "Files", "For", "In", "Of", "And", "To", "With", "Fiscal", "Year", "Annual",
+               "Swings", "Posts", "Falls", "Rises", "Jumps", "Drops", "Declines", "Increase", "Decrease", "Sale"}
+UP = re.compile(r"\b(?:up|rise[sn]?|rose|higher|increase[sd]?|jump(?:s|ed)?|grow(?:s|th)?|grew|surge[sd]?|gain(?:s|ed)?)\b", re.I)
+DOWN = re.compile(r"\b(?:down|fall(?:s|en)?|fell|lower|decrease[sd]?|decline[sd]?|drop(?:s|ped)?|slump(?:s|ed)?|"
+                  r"shr[iau]nk\w*)\b", re.I)
+STOP = {"the", "a", "an", "of", "in", "on", "for", "and", "to", "its", "it", "was", "were", "with", "by", "at",
+        "from", "that", "this", "as", "is", "be", "had", "has", "have", "which", "year", "same", "company"}
+
+
+def _content(text):
+    return {w for w in re.findall(r"[a-z0-9$%.,]+", text.lower().replace(",", "")) if w.strip(".") and w not in STOP}
+
+
 def check_draft(rec, draft):
     """Return a list of rejection reasons (empty list = passes machine checks)."""
     reasons = []
@@ -186,6 +201,14 @@ def check_draft(rec, draft):
         for match in BANNED.finditer(text):
             if match.group(0).lower() not in cited_text.lower():
                 reasons.append("banned_wording:" + match.group(0).lower())
+        cited_words = _content(cited_text) | _content(rec["location"]["country"])
+        for sentence in _sentences(text):
+            sw = _content(sentence)
+            if len(sw) >= 4 and len(sw & cited_words) / len(sw) < 0.6:
+                reasons.append("sentence_not_in_facts:" + sentence[:40])
+        for pattern, opposite in ((UP, DOWN), (DOWN, UP)):
+            if pattern.search(text) and not pattern.search(cited_text) and opposite.search(cited_text):
+                reasons.append("direction_contradicts_facts")
         for sentence in _sentences(text):
             tokens = re.findall(r"[A-Z][\w'’.-]*", sentence)
             first = sentence.split()[0].strip("\"'“(") if sentence.split() else ""
@@ -212,6 +235,12 @@ def check_draft(rec, draft):
         reasons.append("headline_number_not_in_evidence")
     if BANNED.search(headline):
         reasons.append("headline_banned_wording")
+    if any(w in TITLE_WORDS for w in headline.split()[1:]):
+        reasons.append("headline_title_case")
+    all_facts = " ".join(facts.values())
+    for pattern, opposite in ((UP, DOWN), (DOWN, UP)):
+        if pattern.search(headline) and not pattern.search(all_facts) and opposite.search(all_facts):
+            reasons.append("headline_direction_contradicts_facts")
     return sorted(set(reasons))
 
 

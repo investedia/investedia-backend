@@ -1,8 +1,8 @@
 {
  "packet": "v3-batch-0610.jsonl.gz",
- "packet_sha256": "ed7907cf7f0a812a9dffb0097565385b51f0e0577b8743b2dbec37e1a9292f25",
- "records": 73,
- "prompt_version": "historical-v3.6",
+ "packet_sha256": "47821b4c0be6ca2cabe804196a09c066602cd77b0f18ba026dd43877ace4e23c",
+ "records": 70,
+ "prompt_version": "historical-v3.7",
  "event_ids": [
   "sec-earnings-turnaround-1020859-2026-09-14",
   "sec-revenue-surge-2080126-2026-09-15",
@@ -28,10 +28,8 @@
   "sec-acquisition-1232582-2026-10-01",
   "fedreg-2026-20690",
   "sec-acquisition-1232582-2026-10-09",
-  "sec-bankruptcy-1058623-2026-10-16",
   "sec-revenue-surge-1616533-2026-10-20",
   "fedreg-2026-21599",
-  "sec-bankruptcy-1821806-2026-10-22",
   "sec-acquisition-1084869-2026-10-23",
   "fedreg-2026-21755",
   "sec-earnings-loss-1702744-2026-10-27",
@@ -46,7 +44,6 @@
   "sec-bankruptcy-1041859-2026-11-09",
   "fedreg-2026-22867",
   "fedreg-2026-22868",
-  "sec-bankruptcy-1333274-2026-11-10",
   "bis-cbpol-SE-2026-11-11",
   "bis-cbpol-RS-2026-11-12",
   "sec-revenue-surge-1493594-2026-11-12",
@@ -79,12 +76,12 @@
   "fedreg-2026-24559"
  ],
  "themes": {
-  "corporate": 22,
+  "corporate": 19,
   "monetary-policy": 9,
   "geopolitics": 42
  },
  "regions": {
-  "na": 26,
+  "na": 23,
   "me": 3,
   "eu": 9,
   "asia": 27,
@@ -92,22 +89,22 @@
   "af": 2
  },
  "years": {
-  "2026": 73
+  "2026": 70
  },
  "countries": 42,
  "all_eligible_after_dedupe": true,
  "review": "Backfill16 2016-2026, 8 Dec 2026: unified library final review + SEC original-filing rebuild + same-source fact split + duplicate re-check against frontend main (39,052 historical rows)",
  "estimate": {
-  "records": 73,
-  "expected_input_tokens": 62013,
-  "expected_output_tokens": 30660,
+  "records": 70,
+  "expected_input_tokens": 61869,
+  "expected_output_tokens": 29400,
   "gpt-4.1-nano": {
-   "expected_usd": 0.018465,
-   "ceiling_microusd": 51096
+   "expected_usd": 0.017947,
+   "ceiling_microusd": 49960
   },
   "gpt-4.1-mini": {
-   "expected_usd": 0.073861,
-   "ceiling_microusd": 204384
+   "expected_usd": 0.071788,
+   "ceiling_microusd": 199838
   }
  }
 }
