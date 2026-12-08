@@ -107,7 +107,7 @@ class EventsRollbackEndToEnd(unittest.TestCase):
 
     def test_legacy_state_is_caught(self):
         out = self._psql(self._db('legacy'), STUB, LEGACY, ROLLBACK_TEST)
-        self.assertIn('anon insert refused', out)
+        self.assertIn('member insert refused', out)  # return-visit blocked by the old type check
         self.assertIn('could TRUNCATE events', out)
 
     def test_rollback_leaves_no_rows(self):

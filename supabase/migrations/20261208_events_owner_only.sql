@@ -1,10 +1,11 @@
 -- public.events: first-party usage events (pageview, return-visit, watch) sent by assets/js/ui.js
 -- after analytics consent. Records the owner-only read policies applied in the dashboard on
 -- 2026-12-08 and closes the remaining gaps found by supabase/tests/events_rls_rollback_test.sql:
---   * the browser roles had no INSERT privilege, so collection could never work;
+--   * the browser roles could insert into every column except id/ts (member, detail, ref, ...);
 --   * the browser roles held UPDATE/DELETE/TRUNCATE (TRUNCATE ignores row-level security);
 --   * the insert policy accepted any value (no check), including back-dated timestamps;
---   * an older read policy matched the owner by token email instead of account id.
+--   * an older read policy matched the owner by token email instead of account id;
+--   * the type check did not allow 'return-visit', which ui.js sends for returning visitors.
 -- Safe to re-run.
 
 create table if not exists public.events (
@@ -14,6 +15,10 @@ create table if not exists public.events (
   path text, ref text, entry boolean, device text, tz text, lang text, member boolean, detail text
 );
 alter table public.events enable row level security;
+
+alter table public.events drop constraint if exists events_type_check;
+alter table public.events add constraint events_type_check
+  check (type = any (array['pageview', 'return-visit', 'watch', 'signup', 'login']));
 
 -- Privileges: browsers may only add the three columns ui.js sends; the owner reads through RLS.
 revoke all on public.events from anon, authenticated;
