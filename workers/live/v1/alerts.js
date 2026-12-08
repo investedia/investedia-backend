@@ -5,6 +5,7 @@
 // Off unless ALERTS_ENABLED="true" and Supabase + Brevo settings exist. At most one email per member per run; never the same item twice.
 import { sendPush } from './webpush.js';
 import { alertEmail, sendEmail } from './brevo.js';
+import { timingSafeEqual } from './news.js';
 export const FREE_SMART = 3;
 const SITE = 'https://investedia.com';
 const norm = s => String(s || '').toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/^the /, '').trim();
@@ -119,9 +120,12 @@ export async function runPriceAlerts(env, px, now = Date.now()) {
     for (const ch of channelsFor(a, m)) if (!sent.has([m.user_id, a.id, h.item, ch].join('|'))) g[ch].push({ key: a.id, item: h.item, title: h.title, line: h.line, url: h.url, why: h.why }); groups.set(m.user_id, g); }
   return deliver(env, [...groups.values()], now);
 }
-export async function unsubscribe(url, env) {
+// GET shows a confirm button; only POST unsubscribes. Mail scanners prefetch links with GET, and one-click
+// unsubscribe (RFC 8058, List-Unsubscribe-Post in brevo.js) uses POST.
+export async function unsubscribe(url, env, method = 'POST') {
   const u = url.searchParams.get('u'), t = url.searchParams.get('t');
   if (!/^[0-9a-f-]{36}$/i.test(u || '') || !/^[0-9a-f-]{36}$/i.test(t || '') || !env.SUPABASE_SERVICE_KEY) return { status: 400, html: page('This link is not valid.') };
+  if (method !== 'POST') return { status: 200, html: page(`Stop alert emails from Investedia?</p><form method="post" action="/v1/alerts/unsubscribe?u=${u}&amp;t=${t}"><button type="submit" style="font:inherit;font-weight:600;background:#ff7a1a;color:#0a0a0b;border:0;border-radius:8px;padding:10px 18px;cursor:pointer">Unsubscribe</button></form><p style="color:#a1a1aa">`) };
   const r = await sb(env, `alert_contacts?user_id=eq.${u}&unsubscribe_token=eq.${t}`, { method: 'PATCH', headers: { Prefer: 'return=representation' }, body: JSON.stringify({ unsubscribed_at: new Date().toISOString() }) });
   const rows = r.ok ? await r.json() : []; return rows.length ? { status: 200, html: page('You will not get alert emails from Investedia any more. You can turn them back on in the bell menu on investedia.com.') } : { status: 404, html: page('This link has expired.') };
 }
@@ -130,7 +134,7 @@ const page = msg => `<!doctype html><meta name="viewport" content="width=device-
 // Owner preview: send the three email layouts to one address. Protected by the ingest token (only GitHub Actions has it).
 export async function sendPreview(req, env) {
   const auth = req.headers.get('Authorization') || '';
-  if (!env.INGEST_TOKEN || auth !== 'Bearer ' + env.INGEST_TOKEN) return { status: 401, body: { error: 'unauthorized' } };
+  if (!env.INGEST_TOKEN || !timingSafeEqual(auth, 'Bearer ' + env.INGEST_TOKEN)) return { status: 401, body: { error: 'unauthorized' } };
   if (!env.BREVO_API_KEY || !env.BREVO_SENDER_EMAIL) return { status: 503, body: { error: 'email not configured' } };
   let b = {}; try { b = await req.json(); } catch {}
   const to = String(b.to || '').trim(); if (!/^[^@\s]{1,64}@[^@\s]{1,190}\.[a-z]{2,}$/i.test(to)) return { status: 422, body: { error: 'bad address' } };
