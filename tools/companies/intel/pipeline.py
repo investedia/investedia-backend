@@ -111,6 +111,17 @@ for _cc, _m in {"JP": {"愛知県 名古屋市東区": "Nagoya", "愛知県 名�
                 "IN": {"jegurupadu": "Rajahmundry"}, "ID": {"jakarta pusat": "Jakarta"},
                 "CN": {"peking": "Beijing", "浦东新区": "Shanghai"}}.items():
     DISTRICTS.setdefault(_cc, {}).update(_m)
+# Batch-6 review (8 Dec 2026): city-level names only; addresses that give just a state, region or an ambiguous ward stay in review.
+for _cc, _m in {"ID": {"jakarta selatan": "Jakarta"}, "KR": {"incheon metropolitan city": "Incheon", "daegu metropolitan city": "Daegu",
+                       "busan metropolitan city": "Busan", "ulsan metropolitan city": "Ulsan", "sejong special autonomous city": "Sejong"},
+                "LA": {"vientiane capital": "Vientiane"}, "IN": {"ranchi sadar": "Ranchi", "bhubneshwar": "Bhubaneswar", "bhubneswar": "Bhubaneswar"},
+                "BG": {"столична": "Sofia"}, "CZ": {"praha 9": "Prague", "praha 10": "Prague"},
+                "JP": {"koto ku": "Tokyo", "兵庫県 姫路市飾磨区": "Himeji", "静岡県 静岡市駿河区": "Shizuoka", "福岡県 福岡市博多区": "Fukuoka"},
+                "PH": {"taguig city": "Taguig"}, "KW": {"safat": "Kuwait City"}, "DK": {"aalborg øst": "Aalborg", "kobenhavn k": "Copenhagen",
+                       "københavn k": "Copenhagen", "københavn v": "Copenhagen", "nordhavn": "Copenhagen"},
+                "EG": {"6th october city": "6th of October City"}, "KZ": {"asthana": "Astana"}, "AT": {"st.pölten": "Sankt Pölten"},
+                "TW": {"taipei city": "Taipei"}, "TH": {"กรุงเทมหานคร": "Bangkok"}, "AU": {"barangaroo": "Sydney"}}.items():
+    DISTRICTS.setdefault(_cc, {}).update(_m)
 
 
 PARTIAL_OK_REGIONS = {"Africa", "Latin America", "Caribbean", "Middle East"}
