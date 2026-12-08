@@ -424,9 +424,22 @@
    "file": "data/historical/v3/backfill16/holds/duplicates-to-confirm.jsonl.gz",
    "events": 1504,
    "rule": "Same event already exists as a historical article (same SEC filing, Federal Register document, World Bank project or BIS decision date) or as a published news article (same entity and action). Kept, not deleted; each record names the matching article."
+  },
+  {
+   "name": "energy3",
+   "branch": "claude/intelligent-maxwell-olydby",
+   "file": "data/historical/v3/candidates/energy3-2000-2025.jsonl.gz",
+   "packets": {
+    "v3-batch-0704": 64,
+    "v3-batch-0705": 64,
+    "v3-batch-0706": 64,
+    "v3-batch-0707": 63
+   },
+   "note": "EIA public domain; non-high-income countries first (owner, 8 Dec: more underserved areas); high-income records stay unpacked; flagged unusual changes held",
+   "events": 255
   }
  ],
- "reserved_free_ranges": "0286-0289 and 0295-0299 unused; 0290-0294 reserved for energy2-markets; 0700 used (backfill16 restored); 0701 used (split from 0606); 0702 used (split from 0607); 0703 used (split from 0501); 0704+ unassigned. Record any new range here first.",
+ "reserved_free_ranges": "0286-0289 and 0295-0299 unused; 0290-0294 reserved for energy2-markets; 0700 used (backfill16 restored); 0701 used (split from 0606); 0702 used (split from 0607); 0703 used (split from 0501); 0704-0707 used (energy3); 0708+ unassigned. Record any new range here first.",
  "licence_holds": {
   "rule": "Licence holds are kept on every segment. Held events and articles are never deleted and never generated for publication until cleared.",
   "series": "tools/historical_v3_audit.py LICENCE_HOLD (IMF IFS/BoP/GFS/FSI, UN Tourism, Bloomberg, WFE)",
