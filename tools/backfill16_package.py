@@ -1,0 +1,222 @@
+"""Backfill 2016-2026: build the next publication-package CANDIDATE from ingested articles (8 Dec 2026).
+
+Owner instruction: prepare the reviewed articles for the next publication package as generation progresses, with
+final editorial, factual and archive-deduplication checks; enforce every duplicate and licence hold; never export
+the NCL Corp draft. Publication itself needs separate owner approval: this tool never writes the release ledger,
+the frontend or anything public. Every packaged article stays published=false, editorial_status
+awaiting_owner_approval.
+
+Input: data/historical/v3/articles/<packet>.jsonl.gz for backfill16 packets (written by
+historical_v3_produce.py ingest from committed drafts) and the evidence records in packets/<packet>.jsonl.gz.
+
+An article enters the candidate only if every gate passes:
+  holds       not in any backfill16/holds/*.jsonl.gz, not in EXPORT-EXCLUSIONS.json, record still status=eligible
+              in its packet, draft_id == event_id
+  licence     historical_v3_audit.licence_holds() empty and no LICENCE_HOLD series anywhere in the article
+  factual     historical_v3_audit.audit_record() gives no reason other than "editorial:rule-built (not reviewed)"
+              for a model-written draft (that one is answered by this review); deterministic fallbacks are out;
+              every number in the headline and body appears in the evidence facts; date and precision unchanged
+  editorial   wording rules (article, never story/stories; no "for beginners"), headline length, no unsupported
+              superlatives (record/first/highest...), attribution and source URLs present, ai_written set for
+              model-written text, company name in force at filing (no later name)
+  dedupe      historical_v3_dupcheck: news archive (current frontend main) and existing historical articles give
+              no 'duplicate' or 'possible'; no id already in the published bundle; same_event_groups finds no
+              second article of the same event inside the package
+Output (data/historical/v3/backfill16/package/): candidate.jsonl.gz, rejections.jsonl, editorial-review.jsonl
+(the verdict per article), manifest.json (counts, inputs, SHA-256). Deterministic and idempotent.
+
+usage: python3 tools/backfill16_package.py --frontend ../investedia-frontend
+"""
+from __future__ import annotations
+
+import argparse
+import gzip
+import hashlib
+import json
+import re
+import subprocess
+import sys
+from collections import Counter
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "tools"))
+import historical_v3_dupcheck as D  # noqa: E402
+from historical_v3_audit import LICENCE_HOLD, audit_record, licence_holds  # noqa: E402
+
+V3 = ROOT / "data/historical/v3"
+B16 = V3 / "backfill16"
+OUT = B16 / "package"
+NOT_REVIEWED = "editorial:rule-built (not reviewed)"
+BANNED = [(re.compile(r"\bstor(y|ies)\b", re.I), "wording:story"), (re.compile(r"for beginners", re.I), "wording:for beginners")]
+SUPERLATIVE = re.compile(r"\b(record|first|highest|lowest|biggest|largest|smallest|best|worst|unprecedented)\b", re.I)
+NUMBER = re.compile(r"(?<![\w.])\$?(\d{1,3}(?:,\d{3})+|\d+)(?:\.(\d+))?")
+
+
+def rows(path):
+    return [json.loads(x) for x in gzip.open(path, "rt")] if path.exists() else []
+
+
+def numbers(text):
+    """Numbers as (integer part, decimals) without thousands separators; years and day numbers included."""
+    return [(m.group(1).replace(",", ""), m.group(2) or "") for m in NUMBER.finditer(text)]
+
+
+def number_supported(num, facts_numbers):
+    """A number in the article is supported when the facts carry it exactly, or carry a more precise value that
+    rounds to it (an article may say 26% where the fact says 26.2%)."""
+    whole, dec = num
+    for fw, fd in facts_numbers:
+        if fw == whole and fd == dec:
+            return True
+        if fd and len(fd) > len(dec):
+            try:
+                if round(float(f"{fw}.{fd}"), len(dec)) == float(f"{whole}.{dec}" if dec else whole):
+                    return True
+            except ValueError:
+                pass
+    return False
+
+
+def editorial_and_factual(rec, art):
+    reasons = []
+    text = " ".join([art.get("headline", "")] + list(art.get("body", [])))
+    facts = " ".join(f["text"] for f in rec["facts"])
+    for rx, why in BANNED:
+        if rx.search(text):
+            reasons.append(why)
+    if len(art.get("headline", "")) > 120:
+        reasons.append("editorial:headline over 120 characters")
+    for word in {w.lower() for w in SUPERLATIVE.findall(text)}:
+        if not re.search(rf"\b{word}\b", facts, re.I):
+            reasons.append(f"editorial:unsupported '{word}'")
+    fnums = numbers(facts + " " + rec.get("date", ""))
+    missing = sorted({"".join((w, "." + d if d else "")) for w, d in numbers(text) if not number_supported((w, d), fnums)})
+    if missing:
+        reasons.append("factual:number not in evidence " + ",".join(missing[:5]))
+    if art.get("date") != rec.get("date") or art.get("date_precision") != rec.get("date_precision"):
+        reasons.append("factual:date changed")
+    if not art.get("attribution") or not art.get("sources") or any(not s.get("url") for s in art["sources"]):
+        reasons.append("attribution:missing")
+    if art.get("writer") != "deterministic" and art.get("ai_written") is not True:
+        reasons.append("disclosure:ai_written not set")
+    ent = rec.get("entity") or {}
+    at, now = ent.get("name_at_filing"), ent.get("name")
+    if at and now and at != now and now not in at and now in text:
+        reasons.append("factual:later company name used")
+    return reasons
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--frontend", default="/home/user/investedia-frontend")
+    args = ap.parse_args()
+    front = Path(args.frontend)
+    archive = D.Archive(front / "assets/globe/library-index")
+    hist = D.Historical(front / "data/historical-articles")
+    published = set()
+    hidx = front / "assets/history/index.json"
+    if hidx.exists():
+        idx = json.loads(hidx.read_text())
+        for f in idx.get("library", []):
+            published |= {r["id"] for r in json.loads((front / "assets/history" / f["file"]).read_text())}
+    queue = json.loads((V3 / "AZURE-QUEUE.json").read_text())
+    seg = next(s for s in queue["segments"] if s["name"] == "backfill16-2016-2026")
+    packets = sorted(seg["packets"])
+    held = {r["event_id"]: p.name for p in sorted((B16 / "holds").glob("*.jsonl.gz")) for r in rows(p)}
+    excl = json.loads((B16 / "EXPORT-EXCLUSIONS.json").read_text())
+    excluded = {e["event_id"]: e["reason"] for e in excl["events"]}
+
+    accepted, rejected, verdicts, stats = [], [], [], Counter()
+    for packet in packets:
+        recs = {r["id"]: r for r in rows(V3 / f"packets/{packet}.jsonl.gz")}
+        arts = rows(V3 / f"articles/{packet}.jsonl.gz")
+        if not arts:
+            stats["packets without ingested articles"] += 1
+            continue
+        stats["packets with articles"] += 1
+        for art in arts:
+            stats["articles seen"] += 1
+            eid = art.get("draft_id")
+            rec = recs.get(art.get("id"))
+            reasons = []
+            if eid in excluded:
+                reasons.append("hold:export exclusion (" + excluded[eid][:60] + ")")
+            if eid in held:
+                reasons.append("hold:" + held[eid])
+            if rec is None or rec["event_id"] != eid:
+                reasons.append("hold:no current evidence record")
+            elif rec.get("status") != "eligible":
+                reasons.append("hold:record not eligible")
+            if rec is not None and not reasons:
+                audit = audit_record(rec, art)
+                model_written = art.get("writer") not in (None, "deterministic")
+                reasons += [r for r in audit if not (r == NOT_REVIEWED and model_written)]
+                if not model_written:
+                    reasons.append("editorial:deterministic fallback")
+                if licence_holds(art) or any(s in json.dumps(art) for s in LICENCE_HOLD):
+                    reasons.append("licence:held series")
+                reasons += editorial_and_factual(rec, art)
+                hv, href = hist.check(rec)
+                av, aref = D.check(rec, archive)
+                if hv in ("duplicate", "possible"):
+                    reasons.append(f"dedupe:historical {hv} " + ",".join(x["id"] for x in href[:2]))
+                if av in ("duplicate", "possible"):
+                    reasons.append(f"dedupe:news {av} " + ",".join(str(x.get("id")) for x in aref.get(av, [])[:2]))
+                if art["id"] in published:
+                    reasons.append("dedupe:id already published")
+            if reasons:
+                rejected.append({"event_id": eid, "id": art.get("id"), "packet": packet, "reasons": reasons})
+                for r in reasons:
+                    stats["rejected:" + r.split(" ")[0].split("(")[0]] += 1
+            else:
+                accepted.append((packet, rec, art))
+            verdicts.append({"event_id": eid, "packet": packet, "verdict": "accept" if not reasons else "reject",
+                             "reasons": reasons, "reviewer": "unified-library session, automated final checks"})
+
+    # Same underlying event twice inside the package: keep the first by the parent rule, reject the others.
+    keep_ids = {a["id"] for _p, _r, a in accepted}
+    for strength, group in D.same_event_groups([r for _p, r, _a in accepted]):
+        if strength != "same":
+            continue
+        keep = max(group, key=lambda r: (D.parent_score(r), [-ord(c) for c in r["event_id"]]))
+        for r in group:
+            if r is not keep and r["id"] in keep_ids:
+                keep_ids.discard(r["id"])
+                rejected.append({"event_id": r["event_id"], "id": r["id"], "reasons": [f"dedupe:same event as {keep['event_id']}"]})
+                stats["rejected:dedupe:same event in package"] += 1
+    final = [dict(a, editorial_status="awaiting_owner_approval", published=False,
+                  package={"packet": p, "checks": "editorial, factual, licence, holds, archive dedupe: pass"})
+             for p, _r, a in accepted if a["id"] in keep_ids]
+    final.sort(key=lambda a: (a["date"], a["id"]))
+
+    OUT.mkdir(parents=True, exist_ok=True)
+    cand = OUT / "candidate.jsonl.gz"
+    with gzip.GzipFile(cand, "wb", mtime=0) as fh:
+        for a in final:
+            fh.write((json.dumps(a, sort_keys=True, ensure_ascii=False) + "\n").encode())
+    (OUT / "rejections.jsonl").write_text("".join(json.dumps(r, sort_keys=True) + "\n" for r in
+                                                  sorted(rejected, key=lambda r: (r.get("packet") or "", r["event_id"]))))
+    (OUT / "editorial-review.jsonl").write_text("".join(json.dumps(v, sort_keys=True) + "\n" for v in verdicts))
+    head = subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True, text=True).stdout.strip()
+    fhead = subprocess.run(["git", "rev-parse", "HEAD"], cwd=front, capture_output=True, text=True).stdout.strip()
+    manifest = {
+        "schema": "investedia.historical-package-candidate/v1",
+        "status": "CANDIDATE - not published; publication needs separate owner approval (release ledger)",
+        "inputs": {"backend_commit": head, "frontend_commit": fhead, "news_archive_rows": archive.rows,
+                   "historical_rows": hist.rows, "published_bundle_ids": len(published),
+                   "holds": len(held), "export_exclusions": sorted(excluded)},
+        "articles": len(final), "rejected": len(rejected),
+        "by_packet": dict(sorted(Counter(a["package"]["packet"] for a in final).items())),
+        "by_year": dict(sorted(Counter(a["date"][:4] for a in final).items())),
+        "by_source": dict(sorted(Counter(a["sources"][0]["name"].split(",")[0].split("(")[0].strip()
+                                         for a in final).items())),
+        "stats": dict(sorted(stats.items())),
+        "candidate_sha256": hashlib.sha256(cand.read_bytes()).hexdigest(),
+    }
+    (OUT / "manifest.json").write_text(json.dumps(manifest, indent=1, ensure_ascii=False) + "\n")
+    print(json.dumps({k: manifest[k] for k in ("articles", "rejected", "by_packet", "stats")}, indent=1))
+
+
+if __name__ == "__main__":
+    main()
