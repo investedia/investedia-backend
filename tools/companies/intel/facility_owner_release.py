@@ -62,7 +62,8 @@ def main(ci, cand_path, links_path, reg_path, out):
             json.dump(cache, open(cache_p, "w"), ensure_ascii=False)
     json.dump(cache, open(cache_p, "w"), ensure_ascii=False)
     wd = {}
-    for r in json.load(open(ci / "raw/companies-wd.json")) if isinstance(json.load(open(ci / "raw/companies-wd.json")), list) else []:
+    raw = json.load(open(ci / "raw/companies-wd.json"))
+    for r in raw["companies"] if isinstance(raw, dict) else raw:
         wd[r["q"]] = r
     wd_extra = json.load(open(ci / "work/wikidata-owner-labels.json"))
     rows, lanes = [], {}
