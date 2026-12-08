@@ -285,3 +285,28 @@ class ProvisionalAndSec(unittest.TestCase):
         from pathlib import Path
         L = json.load(open(Path(__file__).resolve().parents[1] / "data/company-intel/ids/links-corporate-events.json"))["links"]
         self.assertTrue(all(v["via"] in ("registry_id", "lei", "wikidata", "cik") for v in L.values()))
+
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+class Batch4OverwriteGuard(unittest.TestCase):
+    """Regression (8 Dec 2026): a rerun against an updated registry once overwrote batch 4 with 6 of 288 companies."""
+
+    def test_guard_refuses_to_drop_companies(self):
+        import tempfile, sys as _s
+        _s.path.insert(0, str(ROOT / "tools/companies/intel"))
+        from facility_owner_release import guard_overwrite
+        with tempfile.TemporaryDirectory() as d:
+            out = Path(d) / "b.json"
+            out.write_text(json.dumps({"companies": [{"id": "lei:A"}, {"id": "lei:B"}]}))
+            with self.assertRaises(SystemExit):
+                guard_overwrite(out, [{"id": "lei:A"}])
+            guard_overwrite(out, [{"id": "lei:A"}, {"id": "lei:B"}, {"id": "lei:C"}])  # growing is fine
+            guard_overwrite(out, [{"id": "lei:A"}], allow_shrink=True)
+
+    def test_batch4_in_registry_matches_batch_file(self):
+        b = json.load(open(ROOT / "data/company-intel/release/release-batch-4-facility-owners.json"))["companies"]
+        reg = json.load(open(ROOT / "data/company-intel/registry/entities.json"))["entities"]
+        self.assertEqual({c["id"] for c in b}, {e["id"] for e in reg if e.get("batch") == "release-batch-4-facility-owners"})
+        self.assertGreaterEqual(len(b), 288)

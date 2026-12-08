@@ -14,6 +14,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from common import Countries  # noqa
 from pipeline import Geo, classify  # noqa
 
+BATCH = "release-batch-4-facility-owners"
 H = {"Accept": "application/vnd.api+json", "User-Agent": "InvestediaCompanyIntel/1.0"}
 
 
@@ -41,12 +42,25 @@ def parent(lei, kind):
     return {"lei": a["lei"], "name": a["entity"]["legalName"]["name"], "country": a["entity"]["headquartersAddress"]["country"]}
 
 
+def guard_overwrite(out, rows, allow_shrink=False):
+    """Never shrink an existing batch file silently: a rerun that would drop companies stops unless allow_shrink."""
+    if Path(out).exists() and not allow_shrink:
+        prev = {c["id"] for c in json.load(open(out))["companies"]}
+        lost = prev - {r["id"] for r in rows}
+        if lost:
+            raise SystemExit(f"refusing to overwrite {out}: {len(lost)} companies would be dropped (e.g. {sorted(lost)[:3]}); "
+                             "rerun with --allow-shrink after review")
+
+
 def main(ci, cand_path, links_path, reg_path, out):
     ci = Path(ci)
     C, G = Countries(ci / "raw/wb-countries.json"), Geo(ci / "dl/cities1000.zip")
     cands = json.load(open(cand_path))["candidates"]
     links = json.load(open(links_path))["links"]
     reg = json.load(open(reg_path))["entities"]
+    # Regression guard (8 Dec 2026): companies that came from this batch are not "duplicates" of themselves, so a rerun against
+    # a registry that already contains batch 4 gives the same result as the first run.
+    reg = [e for e in reg if e.get("batch") != BATCH]
     have_lei = {e["ids"].get("lei") for e in reg if e["ids"].get("lei")}
     have_q = {e["ids"].get("wikidata") for e in reg if e["ids"].get("wikidata")}
     cache_p = ci / "work/gleif-batch4.json"
@@ -75,7 +89,7 @@ def main(ci, cand_path, links_path, reg_path, out):
         base = {"class": "commercial", "description": None, "duplicate": None, "links": {"events": [], "news": [], "projects": [],
                 "subsidiaries_in_directory": [], "parent_in_directory": None, "facilities": [f["id"] for f in fac["facilities"]]},
                 "listings": [], "logo": None, "industry": None, "sector": None, "sector_source": None, "relevance": 7, "private": False,
-                "website": None, "sec_status": None, "_batch": "release-batch-4-facility-owners"}
+                "website": None, "sec_status": None, "_batch": BATCH}
         if c["id"].startswith("lei:"):
             lei = c["id"][4:]
             v = cache.get(lei)
@@ -151,7 +165,8 @@ def main(ci, cand_path, links_path, reg_path, out):
                          "lifecycle": {"code": "active", "text": "Active (Wikidata, GEM Nov 2026 owner)"},
                          "rights": {"identity": "CC0 (Wikidata) + CC BY 4.0 (GEM)", "coordinates": "Wikidata (CC0)"},
                          "release": {"lane": "ready", "flags": [], "wikidata_checked": "snapshot"}})
-    json.dump({"schema": "investedia.release-batch/v1", "name": "release-batch-4-facility-owners", "count": len(rows), "companies": rows},
+    guard_overwrite(out, rows, "--allow-shrink" in sys.argv)
+    json.dump({"schema": "investedia.release-batch/v1", "name": BATCH, "count": len(rows), "companies": rows},
               open(out, "w"), ensure_ascii=False)
     import collections
     rep = collections.Counter(v.split(":")[0] for v in lanes.values())
