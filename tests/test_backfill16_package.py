@@ -231,3 +231,22 @@ class Rounding(unittest.TestCase):
         self.assertTrue(P.number_supported(("37", ""), facts))
         self.assertTrue(P.number_supported(("26", ""), facts))
         self.assertFalse(P.number_supported(("25", ""), facts))  # truncation, not rounding
+
+
+
+class FirstTimeSince(unittest.TestCase):
+    def rec(self, last):
+        return {"facts": [{"id": "F1", "text": "BIS data show that Estonia's consumer price inflation was 11.0% year on year in January 2008."},
+                          {"id": "F2", "text": last}], "date": "2008-01-31", "date_precision": "month",
+                "event_type": "inflation-threshold", "source_key": "bis", "event_id": "bis-cpi-EE-2008-01", "entity": {}}
+
+    def art(self):
+        return {"headline": "Estonia's inflation exceeds 10% in January 2008, first time since 1998", "body": [],
+                "date": "2008-01-31", "date_precision": "month", "attribution": "BIS", "sources": [{"url": "https://data.bis.org/"}],
+                "writer": "azure-openai", "ai_written": True}
+
+    def test_supported_by_last_year(self):
+        self.assertNotIn("editorial:unsupported 'first'", P.editorial_and_factual(self.rec("It was last above 10% in April 1998."), self.art()))
+
+    def test_unsupported_without_last_year(self):
+        self.assertIn("editorial:unsupported 'first'", P.editorial_and_factual(self.rec("Inflation was 9.6% in December 2007."), self.art()))

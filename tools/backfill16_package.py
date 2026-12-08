@@ -164,6 +164,10 @@ def editorial_and_factual(rec, art, check_names=False):
     for word in {w.lower() for w in SUPERLATIVE.findall(text)}:
         if word in ("largest", "biggest", "first") and re.search(r"\branked 1st\b", facts, re.I):
             continue
+        # "first time since 1998" is supported by a fact that the level was "last ... in (April) 1998".
+        if word == "first" and all(re.search(rf"\blast\b[^.]{{0,40}}\b{y}\b", facts, re.I)
+                                   for y in re.findall(r"\bfirst time since (\d{4})\b", text, re.I) or ["-"]):
+            continue
         if not re.search(rf"\b{word}\b", facts, re.I):
             reasons.append(f"editorial:unsupported '{word}'")
     fnums = numbers(facts + " " + rec.get("date", "") + (" 10" if ranks and min(ranks) <= 10 < max(ranks) and TOP10.search(text) else ""))
@@ -252,7 +256,7 @@ def editorial_and_factual(rec, art, check_names=False):
 
 
 PACKAGE_SEGMENTS = ("backfill16-2016-2026", "energy2-markets", "energy3", "codex-balanced", "wdi-xp2", "pinkannual-xp5",
-                    "bis-xp3", "fedreg-xp4")
+                    "bis-xp3", "fedreg-xp4", "bisfx-xp7")
 
 
 def article_run(packet):
