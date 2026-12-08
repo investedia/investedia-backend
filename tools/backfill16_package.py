@@ -16,7 +16,9 @@ An article enters the candidate only if every gate passes:
   factual     historical_v3_audit.audit_record() gives no reason other than "editorial:rule-built (not reviewed)"
               for a model-written draft (that one is answered by this review); deterministic fallbacks are out;
               every number in the headline and body appears in the evidence facts; date and precision unchanged
-  editorial   wording rules (article, never story/stories; no "for beginners"), headline length, no unsupported
+  editorial   wording rules (article, never story/stories; no "for beginners"), sentence-case headline, headline
+              length, direction of change consistent with the evidence, EDGAR name (legal form included) in force on
+              the filing date for renamed SEC filers, no unsupported
               superlatives (record/first/highest...), attribution and source URLs present, ai_written set for
               model-written text, company name in force at filing (no later name)
   dedupe      historical_v3_dupcheck: news archive (current frontend main) and existing historical articles give
@@ -78,7 +80,40 @@ def number_supported(num, facts_numbers):
     return False
 
 
-def editorial_and_factual(rec, art):
+UP = re.compile(r"\b(up|rose|rise|rises|risen|higher|increase\w*|jump\w*|surge\w*|grew|grow\w*|gain\w*|climb\w*|soar\w*)\b", re.I)
+DOWN = re.compile(r"\b(down|fell|fall|falls|lower|decrease\w*|drop\w*|declin\w*|slump\w*|shrank|shrink\w*|plung\w*|tumbl\w*)\b", re.I)
+TITLE_WORDS = {"reports", "revenue", "billion", "million", "net", "profit", "loss", "filing", "in", "of", "for", "to",
+               "and", "rises", "falls", "jumps", "drops", "reaches", "fiscal", "year", "quarter"}
+
+
+SMALL = {"the", "and", "for", "from", "with", "into", "its", "per", "via", "over", "after", "than", "plc", "inc", "llc"}
+STOP_T = {"the", "of", "and", "a", "an", "in", "on", "for", "to", "its", "it", "by", "with", "was", "were", "is", "at",
+          "as", "that", "this", "from", "had", "has", "be", "which", "same", "company"}
+
+
+def tokens(text):
+    return {t for t in re.findall(r"[a-z0-9]+", text.lower()) if t not in STOP_T}
+
+
+def direction(text):
+    return bool(UP.search(text)), bool(DOWN.search(text))
+
+
+def name_check(rec, used):
+    """EDGAR name in force on the filing date, legal form included (ILG, Inc. in March 2018, not ILG, LLC).
+    Only for records with former names; uses the cached EDGAR client of backfill16_name_at_filing."""
+    ent = rec.get("entity") or {}
+    if rec.get("source_key") != "sec" or not ent.get("former_names") or not ent.get("cik"):
+        return None
+    import backfill16_name_at_filing as N
+    dated, _former = N.name_on(int(ent["cik"]), rec["date"])
+    flat = lambda x: re.sub(r"[^a-z0-9]", "", (x or "").lower())
+    if dated and flat(dated) != flat(used):
+        return dated
+    return None
+
+
+def editorial_and_factual(rec, art, check_names=False):
     reasons = []
     text = " ".join([art.get("headline", "")] + list(art.get("body", [])))
     facts = " ".join(f["text"] for f in rec["facts"])
@@ -100,8 +135,41 @@ def editorial_and_factual(rec, art):
         reasons.append("attribution:missing")
     if art.get("writer") != "deterministic" and art.get("ai_written") is not True:
         reasons.append("disclosure:ai_written not set")
+    # Direction: a headline or paragraph must not say the opposite of the evidence (ILG revenue "down" when the
+    # filing says 31.7% higher).
+    fu, fd = direction(facts)
+    for part in [art.get("headline", "")] + list(art.get("body", [])):
+        pu, pd = direction(part)
+        if (pu and not pd and fd and not fu) or (pd and not pu and fu and not fd):
+            reasons.append("factual:direction contradicts evidence")
+            break
+    words = art.get("headline", "").split()
+    content = [w.strip(",.:;'\"()") for w in words[1:]]
+    content = [w for w in content if len(w) >= 3 and w.isalpha() and w.lower() not in SMALL]
+    if (sum(1 for w in words[1:] if w[:1].isupper() and w.lower().strip(",.") in TITLE_WORDS) >= 2
+            or (len(content) >= 3 and all(w[:1].isupper() for w in content))):
+        reasons.append("editorial:title-case headline (newsroom style is sentence case)")
+    # Every body sentence must come from the evidence: a sentence the model added (Breitburn "reported this
+    # revenue prior to its bankruptcy filing"; Clear Channel "reported this figure in the same filing") is not in
+    # any fact and may be false, even without numbers.
+    fact_tokens = [tokens(f["text"]) for f in rec["facts"]]
+    for para in art.get("body", []):
+        for sent in re.split(r"(?<=[.;])\s+(?=[A-Z])", para):
+            st = tokens(sent)
+            if len(st) >= 4 and max((len(st & ft) / len(st) for ft in fact_tokens), default=0) < 0.6:
+                reasons.append("editorial:sentence not in evidence: " + sent[:70])
+                break
+    # SEC 8-K Item 1.03 is filed when the registrant OR an affiliate enters bankruptcy (Clear Channel Outdoor's
+    # 8-K reported its parent iHeartMedia's case; FirstEnergy Corp's reported FirstEnergy Solutions'). The record
+    # cannot tell which, so bankruptcy articles wait until the debtor is verified from the filing text.
+    if rec.get("source_key") == "sec" and rec.get("event_type") == "bankruptcy" and not rec.get("debtor_verified"):
+        reasons.append("factual:bankruptcy debtor not verified (Item 1.03 may report an affiliate's case)")
     ent = rec.get("entity") or {}
     at, now = ent.get("name_at_filing"), ent.get("name")
+    if check_names:
+        dated = name_check(rec, at or now)
+        if dated:
+            reasons.append(f"factual:name at filing was {dated}")
     if at and now and at != now and now not in at and now in text:
         reasons.append("factual:later company name used")
     return reasons
@@ -156,7 +224,7 @@ def main():
                     reasons.append("editorial:deterministic fallback")
                 if licence_holds(art) or any(s in json.dumps(art) for s in LICENCE_HOLD):
                     reasons.append("licence:held series")
-                reasons += editorial_and_factual(rec, art)
+                reasons += editorial_and_factual(rec, art, check_names=True)
                 hv, href = hist.check(rec)
                 av, aref = D.check(rec, archive)
                 if hv in ("duplicate", "possible"):
