@@ -69,6 +69,25 @@ class Gates(unittest.TestCase):
         art = dict(self.art, headline="EXPAND ENERGY Corp revenue drops")
         self.assertIn("factual:later company name used", P.editorial_and_factual(rec, art))
 
+    def test_direction_contradiction_fails(self):
+        art = dict(self.art, headline=self.rec["entity"]["name"] + " revenue falls")
+        up = "higher" in " ".join(f["text"] for f in self.rec["facts"]) or "rose" in " ".join(f["text"] for f in self.rec["facts"])
+        if up:
+            self.assertIn("factual:direction contradicts evidence", P.editorial_and_factual(self.rec, art))
+
+    def test_title_case_headline_fails(self):
+        art = dict(self.art, headline="Breitburn Energy Partners LP Files for Chapter 11 Bankruptcy in 2018")
+        self.assertTrue(any("title-case" in r for r in P.editorial_and_factual(self.rec, art)))
+
+    def test_sentence_added_by_the_model_fails(self):
+        art = dict(self.art, body=self.art["body"] + ["The company reported this revenue prior to its bankruptcy filing."])
+        self.assertTrue(any(r.startswith("editorial:sentence not in evidence") for r in P.editorial_and_factual(self.rec, art)))
+
+    def test_bankruptcy_waits_for_debtor_verification(self):
+        rec = dict(self.rec, event_type="bankruptcy")
+        self.assertIn("factual:bankruptcy debtor not verified (Item 1.03 may report an affiliate's case)",
+                      P.editorial_and_factual(rec, self.art))
+
 
 if __name__ == "__main__":
     unittest.main()

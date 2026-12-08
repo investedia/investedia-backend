@@ -2,8 +2,8 @@
  "schema": "investedia.historical-package-candidate/v1",
  "status": "CANDIDATE - not published; publication needs separate owner approval (release ledger)",
  "inputs": {
-  "backend_commit": "88250c38fae939ccc577a77e56305f03f2ab90d7",
-  "frontend_commit": "95ff2ab26c49629c874442a5de12966000107e7d",
+  "backend_commit": "bfbac35900bdde99e18dbcbc81803f35bdaec5b1",
+  "frontend_commit": "c77665478944507a8019966a9443dfaebdf907c2",
   "news_archive_rows": 105065,
   "historical_rows": 36000,
   "published_bundle_ids": 36000,
@@ -12,13 +12,35 @@
    "sec-revenue-surge-1318742-2016-02-29"
   ]
  },
- "articles": 0,
- "rejected": 0,
- "by_packet": {},
- "by_year": {},
- "by_source": {},
- "stats": {
-  "packets without ingested articles": 81
+ "articles": 65,
+ "rejected": 42,
+ "by_packet": {
+  "v3-batch-0314": 47,
+  "v3-batch-0315": 18
  },
- "candidate_sha256": "8ec670d3d6312f61ee7e18e30f8c90458509a2465ca62992bfbdbd4f52805727"
+ "by_year": {
+  "2018": 65
+ },
+ "by_source": {
+  "Federal Register document 2018-04113": 1,
+  "Federal Register document 2018-05373": 1,
+  "Federal Register document 2018-06304": 1,
+  "Federal Register document 2018-07220": 1,
+  "Federal Register document 2018-10644": 1,
+  "SEC EDGAR": 60
+ },
+ "stats": {
+  "articles seen": 107,
+  "packets with articles": 2,
+  "packets without ingested articles": 79,
+  "rejected:editorial:deterministic": 22,
+  "rejected:editorial:rule-built": 22,
+  "rejected:editorial:sentence": 1,
+  "rejected:editorial:title-case": 17,
+  "rejected:factual:bankruptcy": 8,
+  "rejected:factual:direction": 1,
+  "rejected:factual:name": 1,
+  "rejected:machine": 22
+ },
+ "candidate_sha256": "6a0c23eecd24d86a0dd414bedcd4c378c16fad0cd832a999b0ecce1eedb35f17"
 }
