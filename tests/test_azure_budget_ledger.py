@@ -16,6 +16,14 @@ class AzureBudgetLedgerTests(unittest.TestCase):
         self.expiry = (datetime.now(timezone.utc) + timedelta(days=1)).isoformat()
         configure_credit(self.db, 59_400_000, 1_100_000, self.expiry, "fixture only")
 
+    def test_settlement_receipt_can_be_replayed_without_double_counting(self):
+        reserve(self.db, "first", "pilot", 100_000)
+        for _ in range(2):
+            settle(self.db, "first", 90_000, "receipt-1", 99_000)
+        with self.assertRaisesRegex(BudgetDenied, "settlement_conflicts"):
+            settle(self.db, "first", 0, "receipt-1", 0)
+        reserve(self.db, "second", "pilot", 910_000)
+
     def test_one_of_two_concurrent_bots_can_reserve(self):
         def attempt(run):
             try:

@@ -121,10 +121,16 @@ def settle(path, run, billed, evidence, billed_eur):
         raise BudgetDenied("billing_evidence_required")
     with transaction(path) as db:
         ensure_eur_columns(db)
-        updated = db.execute("UPDATE reservation SET billed=?, billed_microeur=?, evidence=? "
-                             "WHERE run=? AND billed IS NULL", (billed, billed_eur, evidence, run))
-        if updated.rowcount != 1:
+        prior = db.execute("SELECT billed, billed_microeur, evidence FROM reservation WHERE run=?",
+                           (run,)).fetchone()
+        if prior is None:
             raise BudgetDenied("no_open_reservation")
+        if prior[0] is not None:
+            if prior != (billed, billed_eur, evidence):
+                raise BudgetDenied("settlement_conflicts_with_recorded_receipt")
+            return
+        db.execute("UPDATE reservation SET billed=?, billed_microeur=?, evidence=? WHERE run=?",
+                   (billed, billed_eur, evidence, run))
 
 
 def status(path):
