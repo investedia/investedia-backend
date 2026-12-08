@@ -2,7 +2,7 @@
  "schema": "investedia.historical-package-candidate/v1",
  "status": "CANDIDATE - not published; publication needs separate owner approval (release ledger)",
  "inputs": {
-  "backend_commit": "26e31dd1b7ac600d73b187fcb489a8693bdaa438",
+  "backend_commit": "214b93dfd72aa9f263263832be8681996b353acf",
   "frontend_commit": "3fddd19996ae07f77ad52e39c709e0c14a06e91a",
   "news_archive_rows": 105065,
   "historical_rows": 36000,
@@ -12,8 +12,8 @@
    "sec-revenue-surge-1318742-2016-02-29"
   ]
  },
- "articles": 533,
- "rejected": 149,
+ "articles": 564,
+ "rejected": 152,
  "by_packet": {
   "v3-batch-0300": 59,
   "v3-batch-0301": 77,
@@ -23,6 +23,7 @@
   "v3-batch-0306": 45,
   "v3-batch-0307": 62,
   "v3-batch-0308": 38,
+  "v3-batch-0309": 31,
   "v3-batch-0314": 38,
   "v3-batch-0315": 14,
   "v3-batch-0316": 17,
@@ -32,12 +33,12 @@
  },
  "by_year": {
   "2016": 230,
-  "2017": 140,
+  "2017": 171,
   "2018": 105,
   "2019": 58
  },
  "by_source": {
-  "BIS central bank policy rates": 6,
+  "BIS central bank policy rates": 8,
   "Federal Register document 2016-00088": 1,
   "Federal Register document 2016-00437": 1,
   "Federal Register document 2016-00856": 1,
@@ -77,6 +78,19 @@
   "Federal Register document 2017-05441": 1,
   "Federal Register document 2017-06967": 1,
   "Federal Register document 2017-06968": 1,
+  "Federal Register document 2017-07913": 1,
+  "Federal Register document 2017-08499": 1,
+  "Federal Register document 2017-09161": 1,
+  "Federal Register document 2017-09328": 1,
+  "Federal Register document 2017-10079": 1,
+  "Federal Register document 2017-10444": 1,
+  "Federal Register document 2017-10603": 1,
+  "Federal Register document 2017-10756": 1,
+  "Federal Register document 2017-10757": 1,
+  "Federal Register document 2017-11323": 1,
+  "Federal Register document 2017-12557": 1,
+  "Federal Register document 2017-12729": 1,
+  "Federal Register document 2017-12819": 1,
   "Federal Register document 2018-04113": 1,
   "Federal Register document 2018-05373": 1,
   "Federal Register document 2018-06304": 1,
@@ -106,22 +120,22 @@
   "Federal Register document 2019-02656": 1,
   "Federal Register document 2019-02657": 1,
   "Federal Register document 2019-02783": 1,
-  "SEC EDGAR": 459
+  "SEC EDGAR": 475
  },
  "stats": {
-  "articles seen": 682,
-  "packets with articles": 14,
-  "packets without ingested articles": 68,
-  "rejected:editorial:EDGAR": 8,
-  "rejected:editorial:deterministic": 78,
-  "rejected:editorial:rule-built": 78,
+  "articles seen": 716,
+  "packets with articles": 15,
+  "packets without ingested articles": 67,
+  "rejected:editorial:EDGAR": 9,
+  "rejected:editorial:deterministic": 80,
+  "rejected:editorial:rule-built": 80,
   "rejected:editorial:sentence": 1,
   "rejected:editorial:title-case": 43,
   "rejected:factual:bankruptcy": 9,
   "rejected:factual:direction": 1,
   "rejected:factual:number": 1,
   "rejected:hold:name-at-filing-generated.jsonl.gz": 30,
-  "rejected:machine": 78
+  "rejected:machine": 80
  },
- "candidate_sha256": "6c0d3b351a75749b701c244a0c892e97b85de99b1608598300dd3fe562647ee6"
+ "candidate_sha256": "02e45e0520452a5e9038c3c81d5d2307d8d412fdcb92263606fe9b9c60cf3512"
 }
