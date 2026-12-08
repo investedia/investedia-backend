@@ -2687,6 +2687,30 @@
     "related_links": 0
    }
   },
+  "v3-batch-0304": {
+   "articles": 25,
+   "counts": {
+    "claude_accepted": 20,
+    "deterministic": 5
+   },
+   "editorial_review": null,
+   "fallback_reasons": {
+    "banned_wording": 1,
+    "headline_banned_wording": 1,
+    "headline_number_not_in_evidence": 2,
+    "name_not_in_evidence": 1,
+    "sentence_not_in_facts": 4
+   },
+   "ingested_at": "2026-12-08T11:48:11Z",
+   "screen": {
+    "at": "2026-12-08T11:48:11Z",
+    "duplicates": [],
+    "epoch": 1796730491.1747763,
+    "records": 25,
+    "registry_rows": 27468,
+    "related_links": 0
+   }
+  },
   "v3-batch-0314": {
    "articles": 68,
    "counts": {
@@ -2832,5 +2856,5 @@
    }
   }
  },
- "total_articles": 12049
+ "total_articles": 12074
 }
