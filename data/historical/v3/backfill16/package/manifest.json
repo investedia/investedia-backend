@@ -2,7 +2,7 @@
  "schema": "investedia.historical-package-candidate/v1",
  "status": "CANDIDATE - not published; publication needs separate owner approval (release ledger)",
  "inputs": {
-  "backend_commit": "b9cfe7428bc388319d6554d0c31637fb9c8da8b9",
+  "backend_commit": "5186e3d2639b5f01a1661740c0d3bf236c235310",
   "frontend_commit": "3fddd19996ae07f77ad52e39c709e0c14a06e91a",
   "news_archive_rows": 105065,
   "historical_rows": 36000,
@@ -12,8 +12,8 @@
    "sec-revenue-surge-1318742-2016-02-29"
   ]
  },
- "articles": 807,
- "rejected": 164,
+ "articles": 865,
+ "rejected": 166,
  "by_packet": {
   "v3-batch-0300": 59,
   "v3-batch-0301": 77,
@@ -34,13 +34,14 @@
   "v3-batch-0317": 10,
   "v3-batch-0318": 26,
   "v3-batch-0400": 58,
-  "v3-batch-0401": 70
+  "v3-batch-0401": 70,
+  "v3-batch-0402": 58
  },
  "by_year": {
   "2016": 230,
   "2017": 235,
   "2018": 214,
-  "2019": 128
+  "2019": 186
  },
  "by_source": {
   "BIS central bank policy rates": 9,
@@ -146,22 +147,28 @@
   "Federal Register document 2019-02656": 1,
   "Federal Register document 2019-02657": 1,
   "Federal Register document 2019-02783": 1,
-  "SEC EDGAR": 696
+  "Federal Register document 2019-03935": 1,
+  "Federal Register document 2019-04209": 1,
+  "Federal Register document 2019-04298": 1,
+  "Federal Register document 2019-04882": 1,
+  "Federal Register document 2019-05551": 1,
+  "Federal Register document 2019-05614": 1,
+  "SEC EDGAR": 748
  },
  "stats": {
-  "articles seen": 971,
-  "packets with articles": 20,
-  "packets without ingested articles": 62,
+  "articles seen": 1031,
+  "packets with articles": 21,
+  "packets without ingested articles": 61,
   "rejected:editorial:EDGAR": 11,
-  "rejected:editorial:deterministic": 90,
-  "rejected:editorial:rule-built": 90,
+  "rejected:editorial:deterministic": 92,
+  "rejected:editorial:rule-built": 92,
   "rejected:editorial:sentence": 1,
   "rejected:editorial:title-case": 45,
   "rejected:factual:bankruptcy": 9,
   "rejected:factual:direction": 1,
   "rejected:factual:number": 2,
   "rejected:hold:name-at-filing-generated.jsonl.gz": 30,
-  "rejected:machine": 90
+  "rejected:machine": 92
  },
- "candidate_sha256": "622666a47763d6cc71a76678162f597d73f7a372bcde609e73a700f75760fff7"
+ "candidate_sha256": "84f9203fce573fe6e12ea5ddb08eb5b1dc3ef6868a52e428c68619804c8877b3"
 }
