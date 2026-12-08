@@ -2,7 +2,7 @@
  "schema": "investedia.historical-package-candidate/v1",
  "status": "CANDIDATE - not published; publication needs separate owner approval (release ledger)",
  "inputs": {
-  "backend_commit": "df7f76a1774666456755113fc902f5e3b36a42a9",
+  "backend_commit": "83ee2befc2fde664018c1d10d1eb2af18f477567",
   "frontend_commit": "3fddd19996ae07f77ad52e39c709e0c14a06e91a",
   "news_archive_rows": 105065,
   "historical_rows": 36000,
@@ -12,8 +12,8 @@
    "sec-revenue-surge-1318742-2016-02-29"
   ]
  },
- "articles": 2210,
- "rejected": 240,
+ "articles": 2246,
+ "rejected": 245,
  "by_packet": {
   "v3-batch-0300": 59,
   "v3-batch-0301": 77,
@@ -65,7 +65,8 @@
   "v3-batch-0505": 57,
   "v3-batch-0506": 33,
   "v3-batch-0507": 27,
-  "v3-batch-0508": 35
+  "v3-batch-0508": 35,
+  "v3-batch-0509": 36
  },
  "by_year": {
   "2016": 230,
@@ -74,10 +75,11 @@
   "2019": 317,
   "2020": 282,
   "2021": 456,
-  "2022": 476
+  "2022": 508,
+  "2023": 4
  },
  "by_source": {
-  "BIS central bank policy rates": 27,
+  "BIS central bank policy rates": 32,
   "Federal Register document 2016-00088": 1,
   "Federal Register document 2016-00437": 1,
   "Federal Register document 2016-00856": 1,
@@ -391,22 +393,30 @@
   "Federal Register document 2022-23261": 1,
   "Federal Register document 2022-23433": 1,
   "Federal Register document 2022-23502": 1,
-  "SEC EDGAR": 1870
+  "Federal Register document 2022-25200": 1,
+  "Federal Register document 2022-25402": 1,
+  "Federal Register document 2022-26622": 1,
+  "Federal Register document 2022-27466": 1,
+  "Federal Register document 2022-27564": 1,
+  "Federal Register document 2022-27639": 1,
+  "Federal Register document 2022-27839": 1,
+  "Federal Register document 2023-02085": 1,
+  "SEC EDGAR": 1893
  },
  "stats": {
-  "articles seen": 2450,
-  "packets with articles": 51,
-  "packets without ingested articles": 31,
+  "articles seen": 2491,
+  "packets with articles": 52,
+  "packets without ingested articles": 30,
   "rejected:editorial:EDGAR": 11,
-  "rejected:editorial:deterministic": 166,
-  "rejected:editorial:rule-built": 166,
+  "rejected:editorial:deterministic": 171,
+  "rejected:editorial:rule-built": 171,
   "rejected:editorial:sentence": 1,
-  "rejected:editorial:title-case": 60,
+  "rejected:editorial:title-case": 61,
   "rejected:factual:bankruptcy": 9,
   "rejected:factual:direction": 1,
   "rejected:factual:number": 2,
   "rejected:hold:name-at-filing-generated.jsonl.gz": 30,
-  "rejected:machine": 166
+  "rejected:machine": 171
  },
- "candidate_sha256": "89c0eda6f744225aca6238b8e6d20dff1aa4f3fd07e5a6f7b39fe898bddf5127"
+ "candidate_sha256": "ed5639226b3e6bae00a2101dd603f54537f9c4823a243259331221ad8b7f6c35"
 }
