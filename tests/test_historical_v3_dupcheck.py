@@ -91,8 +91,11 @@ class QueueSplit(unittest.TestCase):
     def setUpClass(cls):
         cls.index = json.loads((V3 / "backfill16/holds/index.json").read_text())
         cls.ready = []
-        for p in sorted((V3 / "packets").glob("v3-batch-0[3-7][0-9][0-9].jsonl.gz")):
-            cls.ready += [json.loads(line) for line in gzip.open(p, "rt")]
+        # backfill16 packets only, as listed in AZURE-QUEUE (other segments, e.g. energy3 in 0704+, share the range)
+        queue = json.loads((V3 / "AZURE-QUEUE.json").read_text())
+        seg = next(s for s in queue["segments"] if s["name"] == "backfill16-2016-2026")
+        for name in sorted(seg["packets"]):
+            cls.ready += [json.loads(line) for line in gzip.open(V3 / f"packets/{name}.jsonl.gz", "rt")]
         cls.holds = {}
         for name in ("editorial-review", "licence-pending-worldbank", "duplicates-to-confirm"):
             cls.holds[name] = [json.loads(line) for line in gzip.open(V3 / f"backfill16/holds/{name}.jsonl.gz", "rt")]
