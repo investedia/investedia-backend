@@ -19,13 +19,17 @@ const TARIFF_MULTIPLIER = new Map([[NANO, 1], ['gpt-4.1-mini-2025-04-14', 4]]);
 const ALLOCATION_CAPS = new Map([['pilot', 100_000], ['historical-evidence-v1', 10_000]]);
 const SCALE = 1_000_000;
 const SNAPSHOT_MAX_AGE = 48 * 60 * 60 * 1000;
+// Automatic renewal only extends the expiry of an owner-attested snapshot; it never raises the balance. It is
+// refused beyond ROLL_MAX_AGE after the attestation and whenever the subscription spent more than the ledger knows.
+const ROLL_MAX_AGE = 14 * 24 * 60 * 60 * 1000;
+const ROLL_TOLERANCE_MICROEUR = 500_000;
 const encoder = new TextEncoder();
 const runPattern = /^[a-zA-Z0-9._:/-]{1,160}$/;
 const routes = new Set([
   'GET /health', 'POST /reserve', 'GET /admin/status',
   'POST /automatic/reserve', 'POST /automatic/complete', 'POST /admin/automation',
   'POST /admin/credit', 'POST /admin/settle', 'POST /complete', 'POST /admin/reconcile', 'POST /admin/authorize',
-  'POST /reconciler/day', 'POST /admin/resume', 'GET /version',
+  'POST /reconciler/day', 'POST /reconciler/roll', 'POST /admin/resume', 'GET /version',
 ]);
 
 function json(status, body) {
@@ -107,6 +111,9 @@ export class AzureBudgetLedger {
         id INTEGER PRIMARY KEY CHECK(id=1), balance_microeur INTEGER NOT NULL,
         max_eur_per_usd_micros INTEGER NOT NULL, billed_at_snapshot INTEGER NOT NULL,
         expires_at INTEGER NOT NULL, evidence TEXT NOT NULL
+      );
+      CREATE TABLE IF NOT EXISTS credit_origin (
+        id INTEGER PRIMARY KEY CHECK(id=1), attested_at INTEGER NOT NULL, attested_day TEXT NOT NULL
       );
       CREATE TABLE IF NOT EXISTS automation_policy (
         id INTEGER PRIMARY KEY CHECK(id=1), model TEXT NOT NULL, ceiling INTEGER NOT NULL,
@@ -212,6 +219,7 @@ export class AzureBudgetLedger {
         if (pending.length) return denied('another_run_is_unreconciled');
         this.sql.exec('INSERT OR REPLACE INTO credit_snapshot VALUES (1, ?, ?, ?, ?, ?)',
           balance_microeur, max_eur_per_usd_micros, totals.eur, expiry, evidence.trim());
+        this.sql.exec('INSERT OR REPLACE INTO credit_origin VALUES (1, ?, ?)', now, new Date(now).toISOString().slice(0, 10));
         return json(200, {credit_ready: this.configured});
       }
       case 'POST /admin/authorize': {
@@ -415,6 +423,39 @@ export class AzureBudgetLedger {
             `unattributed Azure cost of ${extraUsd} micro-USD on ${day}`, now);
         }
         return json(200, {settled: rows.length, billed_microusd, unattributed_microusd: extraUsd});
+      }
+      case 'POST /reconciler/roll': {
+        // Extend (never raise) the credit snapshot while the real subscription spend is fully explained by the
+        // ledger. `subscription_cost_microeur` is the whole subscription's actual cost from the attestation day
+        // through a final day, read-only from Azure Cost Management; spend the ledger does not know about means
+        // the attested balance may be wrong, so the snapshot is left to expire and the owner re-attests.
+        const {through_day, subscription_cost_microeur, evidence_sha256} = body;
+        if (body.probe === true) {
+          // Where the cost window must start: the day the owner last attested the balance.
+          const at = this.first('SELECT * FROM credit_origin WHERE id = 1')?.attested_day ??
+            (snapshot ? new Date(snapshot.expires_at - SNAPSHOT_MAX_AGE).toISOString().slice(0, 10) : null);
+          return json(200, {attested_day: at, credit_expires_at: snapshot ? new Date(snapshot.expires_at).toISOString() : null});
+        }
+        const through = typeof through_day === 'string' && dayPattern.test(through_day) ? Date.parse(through_day + 'T00:00:00Z') : NaN;
+        if (!snapshot || !integer(through, 0) || !integer(subscription_cost_microeur, 0, 1_000_000_000) ||
+            typeof evidence_sha256 !== 'string' || !digestPattern.test(evidence_sha256)) {
+          return denied('billing_evidence_required');
+        }
+        const origin = this.first('SELECT * FROM credit_origin WHERE id = 1')
+          ?? {attested_at: snapshot.expires_at - SNAPSHOT_MAX_AGE,
+              attested_day: new Date(snapshot.expires_at - SNAPSHOT_MAX_AGE).toISOString().slice(0, 10)};
+        if (now - origin.attested_at > ROLL_MAX_AGE) return denied('owner_reattestation_required');
+        if (through + 24 * 60 * 60 * 1000 + RECONCILE_MIN_AGE_MS > now) return denied('billing_day_not_final');
+        if (snapshot.expires_at <= now) return denied('snapshot_already_expired');
+        const known = totals.eur - snapshot.billed_at_snapshot;
+        if (subscription_cost_microeur > known + ROLL_TOLERANCE_MICROEUR) return denied('unexplained_subscription_spend');
+        const expiry = Math.min(now + SNAPSHOT_MAX_AGE, origin.attested_at + ROLL_MAX_AGE);
+        if (expiry > snapshot.expires_at) {
+          this.sql.exec('UPDATE credit_snapshot SET expires_at = ? WHERE id = 1', expiry);
+          this.sql.exec('INSERT OR REPLACE INTO credit_origin VALUES (1, ?, ?)', origin.attested_at, origin.attested_day);
+        }
+        return json(200, {credit_expires_at: new Date(Math.max(expiry, snapshot.expires_at)).toISOString(),
+          attested_day: origin.attested_day});
       }
       case 'POST /admin/resume': {
         const {evidence} = body;

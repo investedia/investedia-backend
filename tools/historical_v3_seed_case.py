@@ -1,4 +1,4 @@
-"""Sentence-case headline seeds and round-half-up percentages in unrun packets (Final Review, 8 Dec 2026).
+"""Sentence-case headline seeds and sentence case for unrun packets (Final Review, 8 Dec 2026).
 
 * fedreg-xp4: seeds copied official Federal Register titles in Title Case ("Imposing Additional Sanctions With
   Respect To North Korea"), which the newsroom gate rejects. A word keeps its capital only if it is an acronym, the
@@ -98,11 +98,9 @@ def half_up(x):
     return int(Decimal(str(abs(x))).quantize(Decimal("1"), rounding=ROUND_HALF_UP))
 
 
-def pink_seed(rec):
-    m = re.search(r"a change of ([+\-−]?\d+(?:\.\d+)?)%", " ".join(f["text"] for f in rec["facts"]))
-    if not m:
-        return rec["headline_seed"]
-    return re.sub(r"\b\d+%", f"{half_up(float(m.group(1).replace('−', '-')))}%", rec["headline_seed"], count=1)
+# pinkannual-xp5 seeds are NOT rewritten from the fact text. The generator rounds the UNROUNDED change
+# (f"{abs(chg) * 100:.0f}"); the fact shows it to one decimal. Rounding that displayed figure again would double-round
+# (an 18.46% change reads "18.5%" and its seed correctly says 18%; 8 Dec 2026 revert).
 
 
 def main(done):
@@ -110,7 +108,7 @@ def main(done):
     q = json.loads((V3 / "AZURE-QUEUE.json").read_text())
     stats = collections.Counter()
     for seg in q["segments"]:
-        fix = {"fedreg-xp4": lambda r: fedreg_seed(r, low, cap), "pinkannual-xp5": pink_seed}.get(seg["name"])
+        fix = {"fedreg-xp4": lambda r: fedreg_seed(r, low, cap)}.get(seg["name"])
         if not fix:
             continue
         for name in seg["packets"]:

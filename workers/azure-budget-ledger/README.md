@@ -157,10 +157,12 @@ Reserve with a unique run ID, `microusd`, the policy `model`, `evidence_sha256`,
    It must differ from the admin, pilot and automation tokens; the Worker refuses otherwise.
 3. **Set up read-only cost access:**
    1. Create an Entra app registration.
-   2. Add a federated credential: issuer `https://token.actions.githubusercontent.com`, subject `repo:investedia/investedia-backend:ref:refs/heads/claude/intelligent-maxwell-olydby`, audience `api://AzureADTokenExchange`.
-   3. Give it **Cost Management Reader**, scoped to the resource group of `investedia-openai-resource` only.
+   2. Add federated credentials (issuer `https://token.actions.githubusercontent.com`, audience `api://AzureADTokenExchange`) with subject `repo:investedia/investedia-backend:ref:refs/heads/main` (scheduled runs use the default branch) and, while testing, `repo:investedia/investedia-backend:ref:refs/heads/claude/intelligent-maxwell-olydby`.
+   3. Give it **Cost Management Reader** on the Azure subscription (read-only; it can see costs, change nothing). The subscription scope is needed so the credit renewal below can check that nothing else spends the credit.
    4. Set the repository variables `AZURE_COST_TENANT_ID`, `AZURE_COST_CLIENT_ID` and `AZURE_OPENAI_RESOURCE_ID` (the full resource ID). These are not secrets.
 4. **Check the cost read:** run `azure-billing-reconcile.yml` with `dry_run=true`. It only reads costs and prints them.
 5. **Release run 0726:** run `gdelt-backfill.yml` with `confirm=V3_RECOVER`, `dry_run=true`, `azure_model=gpt-4.1-nano` and `record_run=48084630425/1`. This completes the stuck run at its whole reservation. The reconciler later records its actual cost.
+
+**Automatic credit-snapshot renewal (`POST /reconciler/roll`):** after the day settlements, the reconciler reads the whole subscription's actual cost from the day the owner last attested the balance, and the ledger extends the snapshot expiry by up to 48 hours only if all of that spend is explained by the ledger (tolerance €0.50). It never raises the balance, never extends beyond 14 days after the owner's attestation, and never revives an expired snapshot. Unexplained spend, a missing cost read or day 14 leaves the snapshot to expire, so the owner re-attests (the one remaining manual step, at most every two weeks). Azure exposes no credit-balance API for this account type, so the balance itself cannot be refreshed automatically. Renewal does not need an empty ledger, unlike `/admin/credit`.
 
 The credit snapshot still needs a current balance from the owner, as before. Note that `/admin/credit` refuses a refresh while unbilled rows exist: with daily reconciliation, refresh it right after a reconciliation run.
