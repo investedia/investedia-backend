@@ -327,3 +327,19 @@ class Batch4ReviewRules(unittest.TestCase):
         for r in self.rows:
             self.assertIn(r["ownership_model"], ("asset_manager", "direct_owner"))
             self.assertEqual(r["facility_link_type"].split(":")[0], "managed_assets" if r["ownership_model"] == "asset_manager" else "direct_ownership")
+
+
+class Batch6GemOwners(unittest.TestCase):
+    """8 Dec 2026: only direct owners of record are ready; indirect holders and sovereign states never are."""
+    def test_ready_rows_are_direct_owners(self):
+        rows = json.load(open(ROOT / "data/company-intel/release/release-batch-6-gem-owners.json"))["companies"]
+        self.assertGreater(len(rows), 500)
+        for r in rows:
+            self.assertEqual(r["gem_role"], "direct")
+            self.assertTrue(r["links"]["gem_assets"])
+            self.assertNotRegex(r["name"], r"(?i)^(the )?(kingdom|republic|state|government) of\b")
+
+    def test_no_id_shared_with_batch4(self):
+        b4 = {r["id"] for r in json.load(open(ROOT / "data/company-intel/release/release-batch-4-facility-owners.json"))["companies"]}
+        b6 = {r["id"] for r in json.load(open(ROOT / "data/company-intel/release/release-batch-6-gem-owners.json"))["companies"]}
+        self.assertFalse(b4 & b6)

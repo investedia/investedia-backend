@@ -12,7 +12,7 @@ import json
 import re, sys, time, urllib.request
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from common import Countries  # noqa
+from common import Countries, norm_name  # noqa
 from pipeline import Geo, classify  # noqa
 
 BATCH = "release-batch-4-facility-owners"
@@ -222,6 +222,39 @@ def main(ci, cand_path, links_path, reg_path, out):
                          "rights": {"identity": "CC0 (Wikidata) + CC BY 4.0 (GEM)", "coordinates": "Wikidata (CC0)"},
                          "release": {"lane": "ready", "flags": [], "wikidata_checked": "snapshot"}})
     enrich(rows, ci)
+    for r in rows:  # batch 6: GEM ownership role. Indirect = only a parent/shareholder higher in the chain, never owner of record.
+        g = links[r["id"]].get("gem_role")
+        if g:
+            r["gem_role"] = g
+        if g == "indirect":
+            r["facility_link_type"] = "indirect_interest: holds shares in the companies that own these assets (GEM ownership chain)"
+            r["release"]["flags"].append("indirect_owner_only")
+    ASSET_SECTOR = {"coal_mine": "Mining & metals", "iron_mine": "Mining & metals", "steel_plant": "Mining & metals",
+                    "cement_plant": "Construction & cement", "chemical_plant": "Industrials & chemicals",
+                    "gas_pipeline": "Oil & gas", "oil_pipeline": "Oil & gas", "lng_terminal": "Oil & gas"}
+    for r in rows:
+        d = links[r["id"]].get("gem_assets_direct") or {}
+        secs = {ASSET_SECTOR[k] for k in d}
+        if not r.get("sector") and len(secs) == 1:  # fallback only when every directly owned asset type points to one sector
+            r["sector"], r["sector_source"] = secs.pop(), "GEM-tracked assets owned directly (" + ", ".join(sorted(d)).replace("_", " ") + "; CC BY 4.0)"
+    have_name = {(norm_name(x), e["iso2"]) for e in reg for x in (e.get("name"), e.get("legal_name")) if x}
+    SOV = re.compile(r"^(the )?(kingdom|republic|state|government|commonwealth|emirate|sultanate) of\b|\bministry of\b", re.I)
+    FIN = re.compile(r"\b(bank|banco|banque|banca|custod\w*|securities|trust (?:company|bank)|nominees?|vanguard|fmr|blackrock|state street|"
+                     r"insurance|assurance|life insurance|pension|capital management|asset management|investment management|advisors?|"
+                     r"paribas|agricole|citigroup|ubs|standard chartered|capital group|infrastructure management|finlease|financial holdings|"
+                     r"partners management)\b|アセットマネジメント|カストディ|銀行|银行|保险|証券|证券", re.I)
+    keep = []
+    for r in rows:
+        if r["ids"].get("wikidata") in have_q and r["ids"].get("wikidata"):
+            lanes[r["id"]] = "duplicate (same Wikidata item already in the registry)"; continue
+        if (norm_name(r["name"]), r["iso2"]) in have_name or (norm_name(r.get("legal_name") or ""), r["iso2"]) in have_name:
+            lanes[r["id"]] = "review: possible duplicate (same name and country as a registry company)"; continue
+        if SOV.search(r["name"]) or SOV.search(r.get("legal_name") or ""):
+            lanes[r["id"]] = "excluded: government (sovereign state named as owner)"; continue
+        if r.get("gem_role") == "indirect":  # name rules kept missing banks, insurers and sovereign funds: all indirect holders get a review
+            lanes[r["id"]] = "review: indirect holder only (no GEM asset owned directly)"; continue
+        keep.append(r)
+    rows = keep
     guard_overwrite(out, rows, "--allow-shrink" in sys.argv)
     json.dump({"schema": "investedia.release-batch/v1", "name": BATCH, "count": len(rows), "companies": rows},
               open(out, "w"), ensure_ascii=False)
