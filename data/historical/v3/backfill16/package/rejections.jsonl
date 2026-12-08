@@ -10,9 +10,9 @@
 {"event_id": "sec-bankruptcy-739708-2018-03-15", "id": "h70af20222f", "packet": "v3-batch-0314", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback", "factual:bankruptcy debtor not verified (Item 1.03 may report an affiliate's case)"]}
 {"event_id": "sec-earnings-loss-1179929-2018-03-01", "id": "hcdbcf01ef7", "packet": "v3-batch-0314", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
 {"event_id": "sec-earnings-loss-789460-2018-02-28", "id": "h6fc29b7d00", "packet": "v3-batch-0314", "reasons": ["hold:name-at-filing-generated.jsonl.gz"]}
-{"event_id": "sec-earnings-loss-818479-2018-03-15", "id": "ha9e93d3c87", "packet": "v3-batch-0314", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
+{"event_id": "sec-earnings-loss-818479-2018-03-15", "id": "ha9e93d3c87", "packet": "v3-batch-0314", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback", "editorial:EDGAR capitals in company name (DENTSPLY)"]}
 {"event_id": "sec-earnings-turnaround-1494319-2018-02-28", "id": "hae35b1cd29", "packet": "v3-batch-0314", "reasons": ["hold:name-at-filing-generated.jsonl.gz"]}
-{"event_id": "sec-earnings-turnaround-1585364-2018-03-01", "id": "h7035a2f82c", "packet": "v3-batch-0314", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
+{"event_id": "sec-earnings-turnaround-1585364-2018-03-01", "id": "h7035a2f82c", "packet": "v3-batch-0314", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback", "editorial:EDGAR capitals in company name (PERRIGO)"]}
 {"event_id": "sec-earnings-turnaround-945764-2018-02-28", "id": "h68c1281a73", "packet": "v3-batch-0314", "reasons": ["hold:name-at-filing-generated.jsonl.gz"]}
 {"event_id": "sec-revenue-surge-1049502-2018-02-28", "id": "h54e8cfec50", "packet": "v3-batch-0314", "reasons": ["hold:name-at-filing-generated.jsonl.gz"]}
 {"event_id": "sec-revenue-surge-1084048-2018-03-01", "id": "h385f3ba73d", "packet": "v3-batch-0314", "reasons": ["hold:name-at-filing-generated.jsonl.gz"]}
@@ -23,7 +23,7 @@
 {"event_id": "sec-revenue-surge-1434620-2018-03-01", "id": "h93d685df4b", "packet": "v3-batch-0314", "reasons": ["hold:name-at-filing-generated.jsonl.gz"]}
 {"event_id": "sec-revenue-surge-1694426-2018-03-01", "id": "h4c8332e1f7", "packet": "v3-batch-0314", "reasons": ["editorial:title-case headline (newsroom style is sentence case)"]}
 {"event_id": "sec-revenue-surge-317540-2018-02-28", "id": "hc4b00bb6bb", "packet": "v3-batch-0314", "reasons": ["hold:name-at-filing-generated.jsonl.gz"]}
-{"event_id": "sec-revenue-surge-712034-2018-02-28", "id": "h5a4cf295e4", "packet": "v3-batch-0314", "reasons": ["editorial:title-case headline (newsroom style is sentence case)"]}
+{"event_id": "sec-revenue-surge-712034-2018-02-28", "id": "h5a4cf295e4", "packet": "v3-batch-0314", "reasons": ["editorial:title-case headline (newsroom style is sentence case)", "editorial:EDGAR capitals in company name (ACCO)"]}
 {"event_id": "sec-revenue-surge-821483-2018-03-12", "id": "h7cf594a864", "packet": "v3-batch-0314", "reasons": ["editorial:title-case headline (newsroom style is sentence case)"]}
 {"event_id": "sec-revenue-surge-858339-2018-03-08", "id": "h3ee700e242", "packet": "v3-batch-0314", "reasons": ["hold:name-at-filing-generated.jsonl.gz"]}
 {"event_id": "sec-revenue-surge-858470-2018-03-01", "id": "h1797c9cd98", "packet": "v3-batch-0314", "reasons": ["hold:name-at-filing-generated.jsonl.gz"]}
@@ -48,7 +48,7 @@
 {"event_id": "sec-earnings-loss-1067428-2018-03-29", "id": "h72d5745ae6", "packet": "v3-batch-0315", "reasons": ["hold:name-at-filing-generated.jsonl.gz"]}
 {"event_id": "sec-ipo-1713683-2018-03-16", "id": "h5d05ead3e1", "packet": "v3-batch-0315", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
 {"event_id": "sec-revenue-slump-836658-2018-03-16", "id": "h8ee364e83c", "packet": "v3-batch-0315", "reasons": ["hold:name-at-filing-generated.jsonl.gz"]}
-{"event_id": "sec-revenue-surge-1003935-2018-03-30", "id": "h0f6fd95b0f", "packet": "v3-batch-0315", "reasons": ["editorial:title-case headline (newsroom style is sentence case)"]}
+{"event_id": "sec-revenue-surge-1003935-2018-03-30", "id": "h0f6fd95b0f", "packet": "v3-batch-0315", "reasons": ["editorial:title-case headline (newsroom style is sentence case)", "editorial:EDGAR capitals in company name (NICE)"]}
 {"event_id": "sec-revenue-surge-1094005-2018-04-26", "id": "hacded9a6cd", "packet": "v3-batch-0315", "reasons": ["editorial:title-case headline (newsroom style is sentence case)"]}
 {"event_id": "sec-revenue-surge-1474432-2018-03-26", "id": "ha745cf3621", "packet": "v3-batch-0315", "reasons": ["hold:name-at-filing-generated.jsonl.gz"]}
 {"event_id": "sec-revenue-surge-1620179-2018-03-16", "id": "hdf962aeb0f", "packet": "v3-batch-0315", "reasons": ["editorial:title-case headline (newsroom style is sentence case)"]}
@@ -65,7 +65,7 @@
 {"event_id": "fedreg-2018-15885", "id": "h2a7a075026", "packet": "v3-batch-0316", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
 {"event_id": "sec-acquisition-1368622-2018-07-03", "id": "h743625f1d2", "packet": "v3-batch-0316", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
 {"event_id": "sec-acquisition-1593195-2018-06-20", "id": "h9beb9c7eb4", "packet": "v3-batch-0316", "reasons": ["hold:name-at-filing-generated.jsonl.gz"]}
-{"event_id": "sec-acquisition-1603145-2018-06-29", "id": "hdb4294cf47", "packet": "v3-batch-0316", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
+{"event_id": "sec-acquisition-1603145-2018-06-29", "id": "hdb4294cf47", "packet": "v3-batch-0316", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback", "editorial:EDGAR capitals in company name (XPLR)"]}
 {"event_id": "sec-acquisition-26076-2018-06-01", "id": "h0d6b6cc917", "packet": "v3-batch-0316", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
 {"event_id": "sec-acquisition-700923-2018-07-03", "id": "hfd2fe9a27d", "packet": "v3-batch-0316", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
 {"event_id": "sec-acquisition-753308-2018-07-30", "id": "hbfc888c4aa", "packet": "v3-batch-0316", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
@@ -75,6 +75,7 @@
 {"event_id": "sec-earnings-turnaround-101830-2018-05-24", "id": "hb200b40656", "packet": "v3-batch-0316", "reasons": ["hold:name-at-filing-generated.jsonl.gz"]}
 {"event_id": "sec-earnings-turnaround-939930-2018-06-07", "id": "hced55ecb8c", "packet": "v3-batch-0316", "reasons": ["hold:name-at-filing-generated.jsonl.gz"]}
 {"event_id": "sec-revenue-surge-67347-2018-05-24", "id": "hc0c4324474", "packet": "v3-batch-0316", "reasons": ["hold:name-at-filing-generated.jsonl.gz"]}
+{"event_id": "sec-revenue-surge-819220-2018-05-30", "id": "hdda78d6edb", "packet": "v3-batch-0316", "reasons": ["editorial:EDGAR capitals in company name (COLOR)"]}
 {"event_id": "sec-revenue-surge-929351-2018-05-24", "id": "hc334afd569", "packet": "v3-batch-0316", "reasons": ["hold:name-at-filing-generated.jsonl.gz"]}
 {"event_id": "fedreg-2018-16919", "id": "he5debe2844", "packet": "v3-batch-0317", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback", "editorial:title-case headline (newsroom style is sentence case)"]}
 {"event_id": "fedreg-2018-17068", "id": "h54f0580864", "packet": "v3-batch-0317", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback", "editorial:title-case headline (newsroom style is sentence case)"]}
@@ -123,3 +124,4 @@
 {"event_id": "sec-revenue-surge-1137411-2018-11-26", "id": "hf946de3a2c", "packet": "v3-batch-0318", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
 {"event_id": "sec-revenue-surge-723125-2018-10-15", "id": "h4292908960", "packet": "v3-batch-0318", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
 {"event_id": "sec-earnings-turnaround-1599617-2019-02-14", "id": "h9f1127978e", "packet": "v3-batch-0400", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
+{"event_id": "sec-revenue-surge-860748-2019-02-20", "id": "h5d36805dc6", "packet": "v3-batch-0400", "reasons": ["editorial:EDGAR capitals in company name (KEMPER)"]}

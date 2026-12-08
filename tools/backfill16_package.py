@@ -99,6 +99,9 @@ def direction(text):
     return bool(UP.search(text)), bool(DOWN.search(text))
 
 
+BRAND_CAPS = {"YETI", "AECOM", "IDEX", "NACCO", "AMERCO", "NVIDIA", "USANA", "CSX", "HSBC"}
+
+
 def name_check(rec, used):
     """EDGAR name in force on the filing date, legal form included (ILG, Inc. in March 2018, not ILG, LLC).
     Only for records with former names; uses the cached EDGAR client of backfill16_name_at_filing."""
@@ -172,6 +175,12 @@ def editorial_and_factual(rec, art, check_names=False):
             reasons.append(f"factual:name at filing was {dated}")
     if at and now and at != now and now not in at and now in text:
         reasons.append("factual:later company name used")
+    # EDGAR stores many names in capitals ("MULTI COLOR Corp", "KEMPER Corp"); copied into a headline they are
+    # wrong casing, not a brand style. Brands that really are written in capitals are listed in BRAND_CAPS.
+    for word in sorted({w for n in (at, now) if n for w in re.findall(r"\b[A-Z]{4,}\b", n)}):
+        if word not in BRAND_CAPS and re.search(rf"\b{word}\b", text):
+            reasons.append(f"editorial:EDGAR capitals in company name ({word})")
+            break
     return reasons
 
 

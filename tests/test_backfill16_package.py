@@ -70,6 +70,15 @@ class Gates(unittest.TestCase):
         art = dict(self.art, headline="EXPAND ENERGY Corp revenue drops")
         self.assertIn("factual:later company name used", P.editorial_and_factual(rec, art))
 
+    def test_edgar_capitals_fail_but_real_brand_caps_pass(self):
+        rec = json.loads(json.dumps(self.rec))
+        rec["entity"].update(name_at_filing="MULTI COLOR Corp", name="MULTI COLOR Corp")
+        art = dict(self.art, headline="MULTI COLOR Corp reports 2018 revenue")
+        self.assertTrue(any(r.startswith("editorial:EDGAR capitals") for r in P.editorial_and_factual(rec, art)))
+        rec["entity"].update(name_at_filing="YETI Holdings, Inc.", name="YETI Holdings, Inc.")
+        art = dict(self.art, headline="YETI Holdings, Inc. files IPO prospectus")
+        self.assertFalse([r for r in P.editorial_and_factual(rec, art) if "capitals" in r])
+
     def test_direction_contradiction_fails(self):
         art = dict(self.art, headline=self.rec["entity"]["name"] + " revenue falls")
         up = "higher" in " ".join(f["text"] for f in self.rec["facts"]) or "rose" in " ".join(f["text"] for f in self.rec["facts"])

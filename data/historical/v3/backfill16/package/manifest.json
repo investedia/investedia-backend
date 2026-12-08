@@ -2,7 +2,7 @@
  "schema": "investedia.historical-package-candidate/v1",
  "status": "CANDIDATE - not published; publication needs separate owner approval (release ledger)",
  "inputs": {
-  "backend_commit": "3a52ae27a51445f48d223bfbe056658ca91ddc23",
+  "backend_commit": "f22ca1e096e38a3937ca282a04f0c4c6da273c7c",
   "frontend_commit": "3fddd19996ae07f77ad52e39c709e0c14a06e91a",
   "news_archive_rows": 105065,
   "historical_rows": 36000,
@@ -12,19 +12,19 @@
    "sec-revenue-surge-1318742-2016-02-29"
   ]
  },
- "articles": 165,
- "rejected": 125,
+ "articles": 163,
+ "rejected": 127,
  "by_packet": {
   "v3-batch-0314": 38,
   "v3-batch-0315": 14,
-  "v3-batch-0316": 18,
+  "v3-batch-0316": 17,
   "v3-batch-0317": 10,
   "v3-batch-0318": 26,
-  "v3-batch-0400": 59
+  "v3-batch-0400": 58
  },
  "by_year": {
-  "2018": 106,
-  "2019": 59
+  "2018": 105,
+  "2019": 58
  },
  "by_source": {
   "BIS central bank policy rates": 4,
@@ -57,12 +57,13 @@
   "Federal Register document 2019-02656": 1,
   "Federal Register document 2019-02657": 1,
   "Federal Register document 2019-02783": 1,
-  "SEC EDGAR": 132
+  "SEC EDGAR": 130
  },
  "stats": {
   "articles seen": 290,
   "packets with articles": 6,
   "packets without ingested articles": 76,
+  "rejected:editorial:EDGAR": 7,
   "rejected:editorial:deterministic": 59,
   "rejected:editorial:rule-built": 59,
   "rejected:editorial:sentence": 1,
@@ -72,5 +73,5 @@
   "rejected:hold:name-at-filing-generated.jsonl.gz": 30,
   "rejected:machine": 59
  },
- "candidate_sha256": "8b4fc136496cbd62486de9c12fcfe2e0d7d17e7fdf02040f619a6068e75f4a80"
+ "candidate_sha256": "7b7589f8aa127f1af55de64acc2641797de5165a75b58ae4919e94784f96f349"
 }
