@@ -66,3 +66,25 @@ test('alerts stay off without the switch and keys', () => {
   assert.ok(!alertsReady({})); assert.ok(!alertsReady({ ALERTS_ENABLED: 'true', SUPABASE_URL: 'x', SUPABASE_SERVICE_KEY: 'x' }));
   assert.ok(alertsReady({ ALERTS_ENABLED: 'true', SUPABASE_URL: 'x', SUPABASE_SERVICE_KEY: 'x', BREVO_API_KEY: 'k', BREVO_SENDER_EMAIL: 'a@b.c' }));
 });
+
+import { unsubscribe, sendPreview } from '../v1/alerts.js';
+test('unsubscribe: GET only shows a confirm button, POST unsubscribes', async () => {
+  const U = '11111111-1111-1111-1111-111111111111', T = '22222222-2222-2222-2222-222222222222';
+  const url = new URL(`https://api.investedia.com/v1/alerts/unsubscribe?u=${U}&t=${T}`);
+  const calls = []; const realFetch = globalThis.fetch;
+  globalThis.fetch = async (u, o) => { calls.push({ u: String(u), m: o?.method }); return new Response(JSON.stringify([{ user_id: U }]), { status: 200 }); };
+  try {
+    const env = { SUPABASE_URL: 'https://sb.test', SUPABASE_SERVICE_KEY: 'k' };
+    const g = await unsubscribe(url, env, 'GET');
+    assert.equal(g.status, 200); assert.match(g.html, /<form method="post"/); assert.equal(calls.length, 0);
+    const p = await unsubscribe(url, env, 'POST');
+    assert.equal(p.status, 200); assert.equal(calls.length, 1); assert.equal(calls[0].m, 'PATCH');
+    assert.equal((await unsubscribe(new URL('https://x/?u=bad&t=bad'), env, 'POST')).status, 400);
+  } finally { globalThis.fetch = realFetch; }
+});
+test('preview: wrong token is refused', async () => {
+  const req = t => new Request('https://x/v1/alerts/preview', { method: 'POST', headers: { Authorization: t } });
+  assert.equal((await sendPreview(req('Bearer nope'), { INGEST_TOKEN: 'secret-token' })).status, 401);
+  assert.equal((await sendPreview(req(''), { INGEST_TOKEN: 'secret-token' })).status, 401);
+  assert.equal((await sendPreview(req('Bearer secret-token'), { INGEST_TOKEN: 'secret-token' })).status, 503); // token ok, email not configured
+});
