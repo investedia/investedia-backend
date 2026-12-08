@@ -3,7 +3,7 @@
 -- 2026-12-08 and closes the remaining gaps found by supabase/tests/events_rls_rollback_test.sql:
 --   * the browser roles could insert into every column except id/ts (member, detail, ref, ...);
 --   * the browser roles held UPDATE/DELETE/TRUNCATE (TRUNCATE ignores row-level security);
---   * the insert policy accepted any value (no check), including back-dated timestamps;
+--   * the insert policy accepted any value (no check);
 --   * an older read policy matched the owner by token email instead of account id;
 --   * the type check did not allow 'return-visit', which ui.js sends for returning visitors.
 -- Safe to re-run.
