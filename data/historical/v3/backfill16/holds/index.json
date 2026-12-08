@@ -115,15 +115,15 @@
   "duplicate_to_confirm": 1504
  },
  "generation_ready": {
-  "events": 4357,
+  "events": 4332,
   "packets": [
    {
     "packet": "v3-batch-0300",
-    "events": 65
+    "events": 64
    },
    {
     "packet": "v3-batch-0301",
-    "events": 80
+    "events": 77
    },
    {
     "packet": "v3-batch-0302",
@@ -135,7 +135,7 @@
    },
    {
     "packet": "v3-batch-0304",
-    "events": 37
+    "events": 36
    },
    {
     "packet": "v3-batch-0305",
@@ -143,7 +143,7 @@
    },
    {
     "packet": "v3-batch-0306",
-    "events": 53
+    "events": 52
    },
    {
     "packet": "v3-batch-0307",
@@ -151,7 +151,7 @@
    },
    {
     "packet": "v3-batch-0308",
-    "events": 45
+    "events": 44
    },
    {
     "packet": "v3-batch-0309",
@@ -159,7 +159,7 @@
    },
    {
     "packet": "v3-batch-0310",
-    "events": 40
+    "events": 39
    },
    {
     "packet": "v3-batch-0311",
@@ -171,11 +171,11 @@
    },
    {
     "packet": "v3-batch-0313",
-    "events": 70
+    "events": 67
    },
    {
     "packet": "v3-batch-0314",
-    "events": 70
+    "events": 69
    },
    {
     "packet": "v3-batch-0315",
@@ -195,11 +195,11 @@
    },
    {
     "packet": "v3-batch-0400",
-    "events": 69
+    "events": 65
    },
    {
     "packet": "v3-batch-0401",
-    "events": 76
+    "events": 74
    },
    {
     "packet": "v3-batch-0402",
@@ -231,7 +231,7 @@
    },
    {
     "packet": "v3-batch-0409",
-    "events": 35
+    "events": 34
    },
    {
     "packet": "v3-batch-0410",
@@ -259,11 +259,11 @@
    },
    {
     "packet": "v3-batch-0416",
-    "events": 86
+    "events": 85
    },
    {
     "packet": "v3-batch-0417",
-    "events": 77
+    "events": 76
    },
    {
     "packet": "v3-batch-0418",
@@ -307,7 +307,7 @@
    },
    {
     "packet": "v3-batch-0504",
-    "events": 78
+    "events": 77
    },
    {
     "packet": "v3-batch-0505",
@@ -335,7 +335,7 @@
    },
    {
     "packet": "v3-batch-0511",
-    "events": 80
+    "events": 79
    },
    {
     "packet": "v3-batch-0512",
@@ -343,7 +343,7 @@
    },
    {
     "packet": "v3-batch-0513",
-    "events": 79
+    "events": 78
    },
    {
     "packet": "v3-batch-0514",
@@ -367,7 +367,7 @@
    },
    {
     "packet": "v3-batch-0519",
-    "events": 72
+    "events": 71
    },
    {
     "packet": "v3-batch-0520",
@@ -411,7 +411,7 @@
    },
    {
     "packet": "v3-batch-0606",
-    "events": 93
+    "events": 46
    },
    {
     "packet": "v3-batch-0607",
@@ -431,8 +431,11 @@
    },
    {
     "packet": "v3-batch-0700",
-    "events": 20,
-    "restored": true
+    "events": 20
+   },
+   {
+    "packet": "v3-batch-0701",
+    "events": 47
    }
   ],
   "emptied_packets": []
@@ -442,9 +445,9 @@
    "sec-original-not-qualifying": 253,
    "sec-original-review": 5,
    "single-fact": 9,
-   "duplicates-recheck": 9
+   "duplicates-recheck": 34
   },
-  "total": 276,
-  "note": "8 Dec 2026 (Azure backfill session): SEC annual results rebuilt from the original filing (253 no longer qualify, 5 change >= 100% or <= -60%); 9 Federal Register corrections/reprints/technical amendments; 9 same company + fiscal year already in batch-5-sec-corporate. Kept, never deleted; not for generation."
+  "total": 301,
+  "note": "8 Dec 2026 (Azure backfill session): SEC annual results rebuilt from the original filing (253 no longer qualify, 5 change >= 100% or <= -60%); 9 Federal Register corrections/reprints/technical amendments; 9 same company + fiscal year already in batch-5-sec-corporate. Kept, never deleted; not for generation. Plus 25 parent/subsidiary repeat filings (same date and figures; backfill16_parent_sub_dedupe.py)."
  }
 }
