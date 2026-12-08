@@ -131,6 +131,8 @@ class RecoveryIntegrationTests(unittest.TestCase):
  def test_offline_dry_run_writes_only_review_artifacts(self):
   import shutil
   original=copy.deepcopy(ARTICLE);original['impacts']=[]
+  # repairs only scan the last 30 days: keep the fixture recent so the test does not expire with the calendar
+  original['published_at']=(datetime.now(timezone.utc)-timedelta(days=2)).strftime('%Y-%m-%dT%H:%M:%SZ')
   with tempfile.TemporaryDirectory() as tmp:
    root=Path(tmp);assets=root/'assets/globe';assets.mkdir(parents=True);(root/'data').mkdir()
    for name in ['registry.json']:shutil.copyfile(ROOT/'data'/name,root/'data'/name)
