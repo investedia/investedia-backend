@@ -8,7 +8,8 @@ Lanes: ready (GLEIF ACTIVE + ISSUED/PENDING_TRANSFER/PENDING_ARCHIVAL, HQ geocod
 historical (GLEIF entity INACTIVE / RETIRED / MERGED), duplicate (already in the registry by LEI or Wikidata ID).
 Deterministic; GLEIF API at <= 1 request/second.
 """
-import json, sys, time, urllib.request
+import json
+import re, sys, time, urllib.request
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from common import Countries  # noqa
@@ -50,6 +51,41 @@ def guard_overwrite(out, rows, allow_shrink=False):
         if lost:
             raise SystemExit(f"refusing to overwrite {out}: {len(lost)} companies would be dropped (e.g. {sorted(lost)[:3]}); "
                              "rerun with --allow-shrink after review")
+
+
+ASSET_MGR = re.compile(r"asset management|investment management|private equity|capital partners|infrastructure (?:partners|investors)|"
+                       r"fund management|\bcarlyle\b|digitalbridge|\baberdeen\b|\bbrookfield\b|\bpartners group\b", re.I)
+
+
+def enrich(rows, ci):
+    """Sector from verified evidence (Wikidata P452, CC0) and the asset-manager flag (8 Dec 2026).
+    Asset managers stay in the registry; their GEM facility links are labelled managed assets, not direct ownership."""
+    from enrich import sector_of
+    lei_q = json.load(open(ci / "work/wd-lei-match.json"))
+    ind = json.load(open(ci / "work/wd-industry-batch4.json"))["industry"]
+    for r in rows:
+        q = r["ids"]["wikidata"] or (lei_q.get(r["ids"]["lei"] or "") or [None])[0]
+        labels = ind.get(q, []) if q else []
+        if q and not r["ids"]["wikidata"]:
+            r["ids"]["wikidata"] = q
+        if labels:
+            sec, why = sector_of(labels)
+            if not sec:  # Wikidata labels the keyword rules do not cover
+                extra = {"heavy industry": "Industrials & chemicals", "finance": "Banking & fintech", "sōgō shōsha": "Consumer goods & retail",
+                         "trade": "Consumer goods & retail", "waste management": "Renewables & utilities"}
+                lab = next((x for x in labels if x in extra), None)
+                sec, why = (extra[lab], f"industry: {lab}") if lab else (None, None)
+            r["industry"] = labels[0]
+            if sec:
+                r["sector"], r["sector_source"] = sec, f"Wikidata P452 {why} (CC0, retrieved 2026-12-08)"
+        am = bool(ASSET_MGR.search(r["name"]) or any(ASSET_MGR.search(x) for x in labels))
+        r["ownership_model"] = "asset_manager" if am else "direct_owner"
+        r["facility_link_type"] = ("managed_assets: stakes held through funds or investment vehicles, as reported by GEM" if am
+                                   else "direct_ownership: owner of record in GEM")
+        if am:
+            r["sector"], r["sector_source"] = "Banking & fintech", "asset manager (Wikidata P452 or legal name)"
+            r["release"]["flags"].append("asset_manager_managed_assets")
+    return rows
 
 
 def main(ci, cand_path, links_path, reg_path, out):
@@ -165,6 +201,7 @@ def main(ci, cand_path, links_path, reg_path, out):
                          "lifecycle": {"code": "active", "text": "Active (Wikidata, GEM Nov 2026 owner)"},
                          "rights": {"identity": "CC0 (Wikidata) + CC BY 4.0 (GEM)", "coordinates": "Wikidata (CC0)"},
                          "release": {"lane": "ready", "flags": [], "wikidata_checked": "snapshot"}})
+    enrich(rows, ci)
     guard_overwrite(out, rows, "--allow-shrink" in sys.argv)
     json.dump({"schema": "investedia.release-batch/v1", "name": BATCH, "count": len(rows), "companies": rows},
               open(out, "w"), ensure_ascii=False)
