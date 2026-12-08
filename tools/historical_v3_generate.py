@@ -32,7 +32,7 @@ from pathlib import Path
 from historical_v3_common import MONTHS, numbers_in, read_jsonl, render_deterministic, to_article, write_jsonl
 
 ROOT = Path(__file__).resolve().parents[1]
-PROMPT_VERSION = "historical-v3.3"
+PROMPT_VERSION = "historical-v3.4"
 MIN_WORDS, MAX_WORDS = 110, 380
 MIN_FACT_SHARE = 0.7
 BANNED = re.compile(
@@ -41,6 +41,8 @@ BANNED = re.compile(
     r"likely|unlikely|probably|perhaps|expected to|may have|might|could have|appears to|seems|"
     r"investors should|buy|sell(?:ing)? opportunity|bullish|bearish|soar\w*|plung\w*|skyrocket\w*|"
     r"crash\w*|stunning|dramatic\w*|historic|unprecedented|massive|story|stories|"
+    r"mark(?:s|ed|ing)? (?:a|an|the)|signal\w*|highlight\w*|underscor\w*|significant\w*|strateg\w*|"
+    r"demonstrat\w*|illustrat\w*|aligns?|signif(?:y|ies|ied)|notabl\w*|key|major|ongoing efforts|purpose|"
     r"analysts|experts|observers|critics)\b", re.IGNORECASE)
 SENTENCE_WORDS = {"the", "this", "that", "it", "in", "at", "by", "on", "for", "over", "after", "before",
                   "during", "across", "a", "an", "with", "from", "while", "since", "its", "their", "both",
@@ -60,14 +62,20 @@ Write one historical article using ONLY the numbered facts below. Rules:
 - Each paragraph lists in "facts" the IDs of every fact it uses. Paragraph 1 must use F1.
   Never write fact IDs (F1, F2...) or the word "Facts" in the article text.
 - Use at least 70% of the facts. Lead with what happened, then the context.
+- Every sentence must restate a fact. Never add a sentence that summarises, interprets or comments
+  (no "this marks", "this reflects", "highlights", "significant", "strategy", "the move", "the purpose").
+  If the facts run out, stop: a short article is correct, filler is wrong.
+- A paragraph's "facts" list must include every fact whose number, date or year appears in that
+  paragraph. Do not repeat a date or year from another fact unless you also list that fact.
 - Copy every number, date, month and name exactly as written in the facts. Do not round,
   convert, add, subtract or compute anything new. Do not add facts, names, places or dates.
   Name an organisation or source (for example the World Bank) only if that exact name is in the facts.
 - Do not explain causes or motives, speculate, predict, or give investment views.
   Avoid words such as because, due to, amid, likely, expected, analysts, soared, plunged.
 - Keep source attributions (for example "World Bank data show") where the facts have them.
-- Plain, precise sentences. No "story". Headline: 40 to 110 characters, includes the year,
-  states the main fact; it may only use numbers that appear in the facts.
+- Plain, precise sentences. No "story". Headline: 40 to 110 characters, states the main fact of F1
+  and includes one year written in F1 (for annual results, the fiscal year; never add "in <year>"
+  on top of it). It may only use numbers and names that appear in the facts.
 
 Event date: {date} ({precision} precision). Country: {country}. Theme: {theme}.
 Facts:
@@ -81,7 +89,7 @@ def word_bounds(rec):
 
 
 def paragraph_bounds(rec):
-    return min(3, max(2, len(rec["facts"]))), 5
+    return 2, 5
 
 
 def prompt_for(rec):
@@ -176,7 +184,8 @@ def check_draft(rec, draft):
     headline = draft["headline"].strip()
     if not 20 <= len(headline) <= 120:
         reasons.append("headline_length")
-    if rec["date"][:4] not in headline:
+    years = set(re.findall(r"\b(?:19|20)\d\d\b", rec["facts"][0]["text"])) | {rec["date"][:4]}
+    if not any(y in headline for y in years):
         reasons.append("headline_without_year")
     if _norm_numbers(headline) - _norm_numbers(evidence):
         reasons.append("headline_number_not_in_evidence")
