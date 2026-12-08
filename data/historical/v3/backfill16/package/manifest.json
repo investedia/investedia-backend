@@ -2,7 +2,7 @@
  "schema": "investedia.historical-package-candidate/v1",
  "status": "CANDIDATE - not published; publication needs separate owner approval (release ledger)",
  "inputs": {
-  "backend_commit": "2680d5df8a48450dd25c606e599a1c59550b8c78",
+  "backend_commit": "f736223563cb42f2efcaaba9d5e14fb50fdaf879",
   "frontend_commit": "02b07d6bec0d7a99ec360890f4388448126a0ce5",
   "news_archive_rows": 105097,
   "historical_rows": 38675,
@@ -12,15 +12,16 @@
    "sec-revenue-surge-1318742-2016-02-29"
   ]
  },
- "articles": 338,
- "rejected": 3034,
+ "articles": 389,
+ "rejected": 3046,
  "by_packet": {
   "v3-batch-0292": 66,
   "v3-batch-0293": 70,
   "v3-batch-0294": 64,
   "v3-batch-0704": 40,
   "v3-batch-0705": 43,
-  "v3-batch-0706": 55
+  "v3-batch-0706": 55,
+  "v3-batch-0707": 51
  },
  "by_year": {
   "2000": 5,
@@ -44,34 +45,34 @@
   "2018": 20,
   "2019": 25,
   "2020": 28,
-  "2021": 34,
-  "2022": 12,
-  "2023": 12,
-  "2024": 8,
-  "2025": 9
+  "2021": 35,
+  "2022": 24,
+  "2023": 27,
+  "2024": 21,
+  "2025": 19
  },
  "by_source": {
-  "EIA International Energy Statistics": 229,
+  "EIA International Energy Statistics": 280,
   "World Bank": 109
  },
  "stats": {
-  "articles seen": 3372,
-  "packets with articles": 64,
-  "packets without ingested articles": 27,
+  "articles seen": 3435,
+  "packets with articles": 65,
+  "packets without ingested articles": 26,
   "rejected:dedupe:historical": 577,
   "rejected:dedupe:id": 2675,
   "rejected:dedupe:news": 1,
   "rejected:editorial:EDGAR": 11,
-  "rejected:editorial:deterministic": 280,
-  "rejected:editorial:rule-built": 280,
+  "rejected:editorial:deterministic": 291,
+  "rejected:editorial:rule-built": 291,
   "rejected:editorial:sentence": 2,
   "rejected:editorial:title-case": 61,
   "rejected:factual:bankruptcy": 9,
-  "rejected:factual:direction": 1,
+  "rejected:factual:direction": 2,
   "rejected:factual:number": 2,
   "rejected:hold:name-at-filing-generated.jsonl.gz": 30,
-  "rejected:machine": 280,
+  "rejected:machine": 291,
   "rejected:percent:imprecise": 4
  },
- "candidate_sha256": "925602faabddb49c63053bae9f6e94341c1970e3c9096ab631289374aef7da63"
+ "candidate_sha256": "4b4fdd5c386cee16fb4aff46a3349080b910ba808b72fa642ad7f5a73c4588ad"
 }
