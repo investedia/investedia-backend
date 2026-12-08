@@ -81,6 +81,12 @@ def number_supported(num, facts_numbers):
                 q = Decimal(1).scaleb(-len(dec))
                 if Decimal(f"{fw}.{fd}").quantize(q, rounding=ROUND_HALF_UP) == Decimal(f"{whole}.{dec}" if dec else whole):
                     return True
+                # The fact itself is rounded: 23.5% printed for a true 23.46%. A coarser figure is supported when
+                # some value that prints as the fact also rounds to it (23% and 24% both, for a printed 23.5%).
+                f_val, half = Decimal(f"{fw}.{fd}"), Decimal(5).scaleb(-len(fd) - 1)
+                target = Decimal(f"{whole}.{dec}" if dec else whole)
+                if abs(target - f_val) <= Decimal(5).scaleb(-len(dec) - 1) + half:
+                    return True
             except ValueError:
                 pass
     return False

@@ -230,7 +230,10 @@ class Rounding(unittest.TestCase):
         self.assertTrue(P.number_supported(("19", ""), facts))
         self.assertTrue(P.number_supported(("37", ""), facts))
         self.assertTrue(P.number_supported(("26", ""), facts))
-        self.assertFalse(P.number_supported(("25", ""), facts))  # truncation, not rounding
+        # printed 25.5% may be a true 25.46%: 25% is a correct rounding of the unrounded value (no double rounding)
+        self.assertTrue(P.number_supported(("25", ""), facts))
+        self.assertFalse(P.number_supported(("24", ""), facts))
+        self.assertFalse(P.number_supported(("27", ""), facts))
 
 
 
