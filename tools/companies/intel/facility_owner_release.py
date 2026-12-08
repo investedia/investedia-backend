@@ -76,16 +76,28 @@ def translit(x):
     return "".join(_CYR.get(ch, ch) for ch in (x or "").lower())
 
 
-def gem_identity_ok(fac, e, iso2):
+def gem_identity_ok(fac, e, iso2, lei=None):
     """Lapsed-LEI corroboration without Wikidata (owner rule, 8 Dec 2026): GLEIF entity status ACTIVE (checked by the caller's lane order),
     the GEM entity that carries this LEI has the same name (normalised, or 75% of name tokens) and the same headquarters country,
     and GEM's Nov 2026 tracker lists it as a current owner (it has holdings)."""
     if not fac.get("gem_name") or e.get("status") != "ACTIVE" or not fac.get("gem_iso2") \
             or fac["gem_iso2"] not in (iso2, (e.get("legalAddress") or {}).get("country")):  # GEM sometimes gives the registration country
         return False
-    a = norm_name(fac["gem_name"])
     names = [e["legalName"]["name"]] + [o["name"] for o in e.get("otherNames") or []]
+    # GEM's own full, local-script, other and former names for the entity (sheet All Entities), so a company GEM lists as
+    # "China Huadian" matches GLEIF's 中国华电集团有限公司 through GEM's Name Local column; "[former]" marks a renamed company.
+    gem_names = [fac["gem_name"]] + [re.sub(r"\s*\[[^\]]*\]\s*$", "", x) for x in GEM_NAMES.get(lei or "", [])]
+    return any(_same_entity(norm_name(g), names, g) for g in gem_names if g)
+
+
+_CJK = re.compile(r"[\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af]")
+
+
+def _same_entity(a, names, raw=None):
     core = lambda x: {t for t in x.split() if t not in LEGAL_TOKENS}
+    if raw and _CJK.search(raw):  # Chinese, Japanese, Korean: exact match only (norm_name drops 集团 and 股份, so a group and its
+        bare = lambda x: re.sub(r"[\W_]", "", x).replace("（", "").replace("）", "")  # listed subsidiary would otherwise collide)
+        return any(bare(raw) == bare(n) for n in names)
     for n in names:
         b = norm_name(n)
         if a and a == b:
@@ -103,6 +115,7 @@ def gem_identity_ok(fac, e, iso2):
 
 
 REG_IDS = set()
+GEM_NAMES = {k: v["names"] for k, v in json.load(open(Path(__file__).resolve().parents[3] / "data/company-intel/release/evidence/gem-entity-names.json"))["by_lei"].items()}
 ROLE_TEXT = {"direct_owner": "Direct owner: owner of record of the assets (GEM)",
              "parent_company": "Parent company: controls owning companies (at least 50% through the GEM ownership chain)",
              "indirect_shareholder": "Indirect shareholder: holds shares in the companies that own the assets",
@@ -280,7 +293,7 @@ def main(ci, cand_path, links_path, reg_path, out):
                 lane = f"excluded: {cls} ({why})"
             elif ent_status != "ACTIVE":
                 lane = "historical"
-            elif geo and (reg_status in ("ISSUED", "PENDING_TRANSFER", "PENDING_ARCHIVAL") or (reg_status == "LAPSED" and (lei in lapsed_ok or gem_identity_ok(fac, e, iso2)))):
+            elif geo and (reg_status in ("ISSUED", "PENDING_TRANSFER", "PENDING_ARCHIVAL") or (reg_status == "LAPSED" and (lei in lapsed_ok or gem_identity_ok(fac, e, iso2, lei)))):
                 lane = "ready"
             else:
                 lane = "review"
@@ -384,6 +397,7 @@ def main(ci, cand_path, links_path, reg_path, out):
             if x:
                 have_name.setdefault((norm_name(x), e_["iso2"]), e_)
     merges = {}
+    PUBLIC_FUND = re.compile(r"social security|seguridad social|^anses$|สำนักงานประกันสังคม", re.I)
     SOV = re.compile(r"^(the )?(kingdom|republic|state|government|commonwealth|emirate|sultanate) of\b|\bministry of\b", re.I)
     FIN = re.compile(r"\b(bank|banco|banque|banca|custod\w*|securities|trust (?:company|bank)|nominees?|vanguard|fmr|blackrock|state street|"
                      r"insurance|assurance|life insurance|pension|capital management|asset management|investment management|advisors?|"
@@ -404,6 +418,8 @@ def main(ci, cand_path, links_path, reg_path, out):
                 lanes[r["id"]] = "review: possible duplicate (same name and country as a registry company)"; continue
         if SOV.search(r["name"]) or SOV.search(r.get("legal_name") or ""):
             lanes[r["id"]] = "excluded: government (sovereign state named as owner)"; continue
+        if PUBLIC_FUND.search(r["name"]) or PUBLIC_FUND.search(r.get("legal_name") or "") or PUBLIC_FUND.search(r.get("gem_name") or ""):
+            lanes[r["id"]] = "excluded: government (state social security or pension administration)"; continue
         if r.get("gem_role") == "indirect" and not r.get("gem_holdings", {}).get("indirect"):
             lanes[r["id"]] = "review: indirect holder without an ownership path in GEM"; continue
         if r.get("gem_role") == "indirect":

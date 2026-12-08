@@ -94,7 +94,7 @@ DISTRICTS = {
     "MU": {"grand bay": "Grand Baie", "trianon": "Quatre Bornes"},
     "CL": {"las condes": "Santiago", "vitacura": "Santiago", "huechuraba": "Santiago", "santaigo de chile": "Santiago",
            "comuna de pudahuel": "Santiago", "pudahuel": "Santiago"},
-    "AR": {"ciudad autonoma buenos aires": "Buenos Aires", "caba": "Buenos Aires", "vicente lopez": "Vicente López"},
+    "AR": {"ciudad autonoma buenos aires": "Buenos Aires", "caba": "Buenos Aires", "vicente lopez": "Olivos"},
     "CO": {"bogota d.c.": "Bogotá", "bogotá d.c.": "Bogotá"}, "PE": {"surquillo": "Lima"},
     "BB": {"saint michael": "Bridgetown", "atlantic shores": "Oistins", "warrens": "Bridgetown", "christ church": "Oistins",
            "saint thomas": "Bridgetown"},
@@ -121,6 +121,24 @@ for _cc, _m in {"ID": {"jakarta selatan": "Jakarta"}, "KR": {"incheon metropolit
                        "københavn k": "Copenhagen", "københavn v": "Copenhagen", "nordhavn": "Copenhagen"},
                 "EG": {"6th october city": "6th of October City"}, "KZ": {"asthana": "Astana"}, "AT": {"st.pölten": "Sankt Pölten"},
                 "TW": {"taipei city": "Taipei"}, "TH": {"กรุงเทมหานคร": "Bangkok"}, "AU": {"barangaroo": "Sydney"}, "BH": {"الواجهة البحرية": "Manama"}, "AE": {"جزيرة ابوظبي": "Abu Dhabi"}}.items():
+    DISTRICTS.setdefault(_cc, {}).update(_m)
+# Batch-6 review round 2 (8 Dec 2026): GLEIF locality, suburb or misspelt town names mapped to the containing or adjacent
+# municipality in GeoNames cities1000 (within about 15 km).
+# Region- or state-only values (Kerala, East Java, Berkshire, Gyeonggi-do ...) are deliberately absent and stay in review.
+for _cc, _m in {"AE": {"al maria island": "Abu Dhabi", "الفجير": "Fujairah"}, "AR": {"autonomous city of buenos aires": "Buenos Aires",
+                       "rio grance": "Río Grande"},
+                "AU": {"kwinana beach": "Kwinana"}, "BH": {"awali": "Riffa"}, "CA": {"saint-john": "Saint John"},
+                "CH": {"le lignon": "Vernier"}, "CN": {"滨海新区": "Tianjin"}, "DE": {"ludwigsfelde ot genshagen": "Ludwigsfelde"},
+                "DK": {"klampenborg": "Charlottenlund", "søborg": "Copenhagen"}, "ES": {"lemoa": "Bilbao", "valle de trápaga-trapagaran": "Bilbao"},
+                "FR": {"oudalle": "Le Havre", "rives de l'yon": "La Roche-sur-Yon"}, "GR": {"lykobrysi": "Lykovrysi"},
+                "ID": {"jakarta timur": "Jakarta", "kota jakarta pusat": "Jakarta", "tanjung enim": "Muara Enim"},
+                "IL": {"hertzliya": "Herzliya"}, "IN": {"rangareddi": "Hyderabad", "rajnandgaon": "Rāj Nāndgaon", "umiam": "Shillong"},
+                "IT": {"peschiera borromeo": "Milan"}, "JO": {"fuhaise": "Al Fuḩayş"},
+                "JP": {"chuo ku": "Tokyo", "tokyo chiyoda-ku": "Tokyo"}, "KR": {"mapo-gu": "Seoul"},
+                "KZ": {"rudniy": "Rudnyy"}, "MT": {"mriehel": "Birkirkara", "portomaso business tower, st julians": "San Ġiljan"},
+                "NG": {"maitama": "Abuja"}, "NO": {"avaldsnes": "Kopervik", "paradis": "Bergen"},
+                "PL": {"chorula": "Gogolin"}, "US": {"wall": "Belmar"}, "ZA": {"illovo": "Sandton", "lonehill": "Sandton", "melrose north": "Johannesburg"}
+                }.items():
     DISTRICTS.setdefault(_cc, {}).update(_m)
 
 

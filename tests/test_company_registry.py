@@ -1,5 +1,6 @@
 """Tests for release verification, release batches, the hierarchical registry and ID-based links (tools/companies/intel).
 Offline and deterministic."""
+import re
 import json
 import sys
 import tempfile
@@ -379,3 +380,27 @@ class OwnershipRolesEverywhere(unittest.TestCase):
                     for v in a.get("via_in_investedia") or []:
                         self.assertIn(v, reg)
                         self.assertNotEqual(v, r["id"])
+
+
+class Batch6ReviewRound2(unittest.TestCase):
+    """8 Dec 2026: GEM local-script names corroborate lapsed LEIs; CJK names match exactly; state pension bodies excluded."""
+    @classmethod
+    def setUpClass(cls):
+        import sys
+        sys.path.insert(0, str(ROOT / "tools/companies/intel"))
+        import facility_owner_release as F
+        cls.F = F
+        cls.rows = json.load(open(ROOT / "data/company-intel/release/release-batch-6-gem-owners.json"))["companies"]
+
+    def test_cjk_group_and_listed_company_do_not_collide(self):
+        self.assertFalse(self.F._same_entity("x", ["新余钢铁股份有限公司"], "新余钢铁集团有限公司"))
+        self.assertTrue(self.F._same_entity("x", ["中国华电集团有限公司"], "中国华电集团有限公司"))
+
+    def test_no_social_security_bodies(self):
+        bad = [r["id"] for r in self.rows if re.search(r"social security|^anses$|ประกันสังคม", r["name"], re.I)]
+        self.assertEqual(bad, [])
+
+    def test_lapsed_rows_keep_active_entity_and_flag(self):
+        for r in self.rows:
+            if any(f.startswith("lei_lapsed") for f in r["release"]["flags"]):
+                self.assertEqual(r["lifecycle"]["code"], "active_legal_entity", r["id"])
