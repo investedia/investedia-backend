@@ -127,7 +127,15 @@ def ingest(packet, drafts_path=None, review_path=None, writer="claude", model="c
         write_jsonl(V3 / "drafts" / f"{packet}.review.jsonl.gz", sorted(review.values(), key=lambda r: r["event_id"]))
     articles, reasons_all = [], Counter()
     counts = Counter()
+    excl_path = V3 / "backfill16/EXPORT-EXCLUSIONS.json"   # owner exclusions (Unified Library, 8 Dec 2026)
+    excluded = set()
+    if excl_path.exists():
+        data = json.loads(excl_path.read_text())
+        excluded = {e["event_id"] if isinstance(e, dict) else e for e in data.get("events", data.get("exclusions", []))}
     for rec in read_jsonl(V3 / "packets" / f"{packet}.jsonl.gz"):
+        if rec["event_id"] in excluded:
+            counts["excluded_by_owner"] += 1
+            continue
         if rec["event_id"] in scr["duplicates"]:
             counts["skipped_duplicate"] += 1
             continue
