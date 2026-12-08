@@ -16,6 +16,12 @@ from common import Countries  # noqa
 from pipeline import Geo, classify  # noqa
 
 BATCH = "release-batch-4-facility-owners"
+# Batch 6 (8 Dec 2026) reuses this builder for owners of other GEM-tracked assets: --batch NAME --cache FILE.
+# Their links carry gem_assets {type: [GEM asset IDs]} instead of map facilities.
+for _i, _a in enumerate(sys.argv):
+    if _a == "--batch":
+        BATCH = sys.argv[_i + 1]
+CACHE = next((sys.argv[_i + 1] for _i, _a in enumerate(sys.argv) if _a == "--cache"), None)
 H = {"Accept": "application/vnd.api+json", "User-Agent": "InvestediaCompanyIntel/1.0"}
 
 
@@ -102,7 +108,7 @@ def main(ci, cand_path, links_path, reg_path, out):
     reg = [e for e in reg if e.get("batch") != BATCH]
     have_lei = {e["ids"].get("lei") for e in reg if e["ids"].get("lei")}
     have_q = {e["ids"].get("wikidata") for e in reg if e["ids"].get("wikidata")}
-    cache_p = ci / "work/gleif-batch4.json"
+    cache_p = Path(CACHE) if CACHE else ci / "work/gleif-batch4.json"
     cache = json.load(open(cache_p)) if cache_p.exists() else {}
     leis = [c["id"][4:] for c in cands if c["id"].startswith("lei:") and c["id"][4:] not in cache]
     for i in range(0, len(leis), 100):
@@ -131,8 +137,12 @@ def main(ci, cand_path, links_path, reg_path, out):
         evid_gem = {"counts": True, "id": c["id"], "policy": "GEM", "source": "GEM Global Energy Ownership Tracker, Nov 2026 (CC BY 4.0): entity -> " +
                     ("LEI" if c["id"].startswith("lei:") else "Wikidata ID"), "retrieved": "2026-12-03",
                     "facilities": len(fac["facilities"]), "total_mw": fac["total_mw"]}
+        if fac.get("gem_assets"):
+            evid_gem["source"] = "GEM Global Energy Ownership Tracker, Nov 2026 (CC BY 4.0): entity -> LEI; owner of GEM-tracked assets"
+            evid_gem["gem_assets"] = {k: len(v) for k, v in fac["gem_assets"].items()}
         base = {"class": "commercial", "description": None, "duplicate": None, "links": {"events": [], "news": [], "projects": [],
-                "subsidiaries_in_directory": [], "parent_in_directory": None, "facilities": [f["id"] for f in fac["facilities"]]},
+                "subsidiaries_in_directory": [], "parent_in_directory": None, "facilities": [f["id"] for f in fac["facilities"]],
+                          **({"gem_assets": fac["gem_assets"]} if fac.get("gem_assets") else {})},
                 "listings": [], "logo": None, "industry": None, "sector": None, "sector_source": None, "relevance": 7, "private": False,
                 "website": None, "sec_status": None, "_batch": BATCH}
         if c["id"].startswith("lei:"):
@@ -217,9 +227,9 @@ def main(ci, cand_path, links_path, reg_path, out):
               open(out, "w"), ensure_ascii=False)
     import collections
     rep = collections.Counter(v.split(":")[0] for v in lanes.values())
-    json.dump({"lanes": dict(rep), "by_id": lanes}, open(Path(out).with_name("release-batch-4-report.json"), "w"), ensure_ascii=False, indent=1)
+    json.dump({"lanes": dict(rep), "by_id": lanes}, open(Path(out).with_name(BATCH.replace("-facility-owners", "").replace("-gem-owners", "") + "-report.json"), "w"), ensure_ascii=False, indent=1)
     print(len(rows), dict(rep))
 
 
 if __name__ == "__main__":
-    main(*sys.argv[1:6])
+    main(*[a for i, a in enumerate(sys.argv[1:], 1) if not a.startswith("--") and sys.argv[i - 1] not in ("--batch", "--cache")][:5])
