@@ -616,6 +616,11 @@ class ClaudeEditor:
 # only the HTTP call differs. Prices: $ per million input / output tokens, Azure standard (global) list price.
 AZURE_PRICES = {'gpt-4o-mini': (0.15, 0.60), 'gpt-4.1-mini': (0.40, 1.60), 'gpt-4.1-nano': (0.10, 0.40), 'gpt-5-mini': (0.25, 2.00), 'gpt-5-nano': (0.05, 0.40)}
 AZURE_API_VERSION = '2024-10-21'
+# Transient Azure failures (rate limit, server errors) are retried with backoff; each failed attempt is charged at its
+# pre-call worst case. Timeouts and lost connections are never retried (they may have been processed).
+AZURE_ATTEMPTS = 3
+AZURE_RETRY_STATUS = {429, 500, 502, 503, 504}
+AZURE_MAX_BOUNDED_CALLS = 5     # the ledger accepts at most 5 unknown-usage calls per run
 
 
 class RejectAzureRedirect(urllib.request.HTTPRedirectHandler):
@@ -637,6 +642,7 @@ class AzureEditor(ClaudeEditor):
         self.opener = opener or urllib.request.build_opener(RejectAzureRedirect()).open
         self.expected_model = os.environ.get('AZURE_PILOT_EXPECTED_RESPONSE_MODEL')
         self.response_format = response_format
+        self.sleep = time.sleep
         self.max_output_tokens = AZURE_MAX_TOKENS if max_output_tokens is None else max_output_tokens
         if type(self.max_output_tokens) is not int or not 1 <= self.max_output_tokens <= AZURE_MAX_TOKENS:
             raise ValueError('invalid_azure_output_limit')
@@ -653,31 +659,44 @@ class AzureEditor(ClaudeEditor):
         if self.spent + worst > self.max_usd: b.stop_reason = 'dollar_cap_reached'; raise BudgetExceeded(b.stop_reason)
         if b.stop_reason:
             raise BudgetExceeded(b.stop_reason)
-        b.calls += 1
-        call = {'call': b.calls, 'model': self.model, **b.context, 'reserved_usd': worst}
-        b.call_log.append(call)
         msg = {'messages': [{'role': 'user', 'content': prompt}]}
         if self.model.startswith('gpt-5'): msg.update(max_completion_tokens=self.max_output_tokens, reasoning_effort='minimal')
         else: msg.update(max_tokens=self.max_output_tokens, temperature=0.2)
         if self.response_format is not None:
             msg['response_format'] = self.response_format
-        req = urllib.request.Request(self.url, data=json.dumps(msg).encode(), method='POST',
-                                     headers={'Content-Type': 'application/json', 'api-key': self.key})
-        try:
-            with self.opener(req, timeout=180) as resp:
-                r = json.loads(resp.read().decode())
-        except urllib.error.HTTPError as error:
-            b.failed[self.model] = 'http_%d' % error.code
-            self.stop_on_unknown_usage(call, worst)
-        except (OSError, ValueError, http.client.HTTPException) as error:
-            b.failed[self.model] = type(error).__name__
-            self.stop_on_unknown_usage(call, worst)
+        r = None
+        for attempt in range(AZURE_ATTEMPTS):
+            if attempt and self.spent + worst > self.max_usd: b.stop_reason = 'dollar_cap_reached'; raise BudgetExceeded(b.stop_reason)
+            if attempt and b.calls >= b.limit: b.stop_reason = 'fixed_model_call_budget_exhausted'; raise BudgetExceeded(b.stop_reason)
+            b.calls += 1
+            call = {'call': b.calls, 'model': self.model, **b.context, 'reserved_usd': worst, 'attempt': attempt + 1}
+            b.call_log.append(call)
+            req = urllib.request.Request(self.url, data=json.dumps(msg).encode(), method='POST',
+                                         headers={'Content-Type': 'application/json', 'api-key': self.key})
+            try:
+                with self.opener(req, timeout=180) as resp:
+                    r = json.loads(resp.read().decode())
+                break
+            except urllib.error.HTTPError as error:
+                b.failed[self.model] = 'http_%d' % error.code
+                self.bound_unknown_usage(call, worst)
+                if error.code not in AZURE_RETRY_STATUS or attempt + 1 == AZURE_ATTEMPTS:
+                    return []
+                retry_after = (error.headers or {}).get('retry-after') if hasattr(error, 'headers') else None
+                try: delay = min(30.0, float(retry_after)) if retry_after else 2.0 * 2 ** attempt
+                except ValueError: delay = 2.0 * 2 ** attempt
+                self.sleep(delay)
+            except (OSError, ValueError, http.client.HTTPException) as error:
+                # Timeouts and lost connections may still have been processed: never retried, charged at the bound.
+                b.failed[self.model] = type(error).__name__
+                self.bound_unknown_usage(call, worst)
+                return []
         usage = r.get('usage') if isinstance(r, dict) else None
-        if not isinstance(usage, dict):
-            self.stop_on_unknown_usage(call, worst)
-        t_in, t_out = usage.get('prompt_tokens'), usage.get('completion_tokens')
+        t_in = usage.get('prompt_tokens') if isinstance(usage, dict) else None
+        t_out = usage.get('completion_tokens') if isinstance(usage, dict) else None
         if type(t_in) is not int or t_in <= 0 or type(t_out) is not int or t_out < 0:
-            self.stop_on_unknown_usage(call, worst)
+            self.bound_unknown_usage(call, worst)
+            return []
         b.usage['input_tokens'] += t_in
         b.usage['output_tokens'] += t_out
         b.usage_known_calls += 1
@@ -696,6 +715,18 @@ class AzureEditor(ClaudeEditor):
         text = ((choice.get('message') or {}).get('content') or '')
         try: return json.loads(re.sub(r'^```(json)?|```$', '', text.strip()))
         except ValueError: self.unusable['invalid_json'] += 1; return []
+
+    def bound_unknown_usage(self, call, reservation):
+        """A call whose usage is unknown is charged at its pre-call worst case (an upper bound, never less), so the
+        run can still complete with exact upper-bound accounting. Too many such calls stop the run."""
+        b = self.budget
+        b.bounded_calls = getattr(b, 'bounded_calls', 0) + 1
+        b.bounded_usd = getattr(b, 'bounded_usd', 0.0) + reservation
+        self.spent += reservation
+        call.update(usage_bounded=True, bounded_usd=reservation)
+        if b.bounded_calls >= AZURE_MAX_BOUNDED_CALLS:
+            b.stop_reason = 'too_many_failed_model_calls'
+            raise BudgetExceeded(b.stop_reason)
 
     def stop_on_unknown_usage(self, call, reservation):
         self.budget.stop_reason = 'azure_usage_unconfirmed'

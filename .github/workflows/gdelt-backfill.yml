@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
     inputs:
       confirm:
-        description: 'Type BACKFILL to generate, or PREFLIGHT for a no-spend pilot binding check'
+        description: 'Type BACKFILL to generate, or PREFLIGHT for a no-spend pilot binding check (V3_AUTO, V3_COMPARE, V3_RECORD, V3_RECOVER for historical v3)'
         required: true
       dry_run:
         description: 'Only build the review artifact (no ingestion, no saved producer state)'
@@ -71,7 +71,7 @@ on:
         description: 'Historical v3 only: packet name under data/historical/v3/packets (e.g. v3-compare-001, v3-batch-0001)'
         default: ''
       record_run:
-        description: 'V3_RECORD only: GitHub run ID of a finished V3 comparison whose confirmed token usage the ledger did not record'
+        description: 'V3_RECORD: run ID of a finished V3 comparison whose usage the ledger did not record; V3_RECOVER: RUN_ID/ATTEMPT of a stuck V3_AUTO run'
         required: false
         default: ''
       chain:
@@ -231,6 +231,36 @@ jobs:
           curl --fail-with-body --silent --show-error --user-agent 'Investedia-Historical-V3/1.0' --max-time 30 --proto '=https' \
             --header "Authorization: Bearer $PILOT_TOKEN" --header 'Content-Type: application/json' --data-binary "$completion" "${LEDGER_URL%/}/complete" \
             | tee -a "$GITHUB_STEP_SUMMARY"
+  historical-v3-recover:
+    # V3_RECOVER: a V3_AUTO run that stopped without a usage report (e.g. an Azure HTTP 500 under the old runner)
+    # keeps the ledger blocked. Complete it at its FULL reservation, the most it could have spent; daily billing
+    # reconciliation later records the actual debit. No model call, no reservation, no generation.
+    if: inputs.confirm == 'V3_RECOVER' && inputs.dry_run && github.ref == 'refs/heads/claude/intelligent-maxwell-olydby'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    concurrency:
+      group: historical-v3
+      cancel-in-progress: false
+    steps:
+      - name: Complete the stuck run at its reservation
+        env:
+          RECORD_RUN: ${{ inputs.record_run }}
+          MODEL: ${{ inputs.azure_model }}
+          LEDGER_URL: ${{ vars.AZURE_BUDGET_LEDGER_URL }}
+          AUTOMATION_TOKEN: ${{ secrets.AZURE_LEDGER_AUTOMATION }}
+        run: |
+          set -euo pipefail
+          [[ "$RECORD_RUN" =~ ^[0-9]{6,20}/[0-9]{1,3}$ ]] || { echo "::error::record_run must be RUN_ID/ATTEMPT"; exit 1; }
+          [[ "${LEDGER_URL%/}" == https://investedia-azure-budget-ledger.adonaykabeya10.workers.dev ]]
+          case "$MODEL" in gpt-4.1-nano) ledger_model=gpt-4.1-nano-2025-04-14 ;; gpt-4.1-mini) ledger_model=gpt-4.1-mini-2025-04-14 ;; *) exit 1 ;; esac
+          payload="$(jq -cn --arg run "$GITHUB_REPOSITORY/$RECORD_RUN" --arg m "$ledger_model" \
+            '{run:$run,model:$m,known_calls:0,input_tokens:0,output_tokens:0,unknown_calls:1,bound_at_reservation:true}')"
+          curl --fail-with-body --silent --show-error --user-agent 'Investedia-Historical-V3/1.0' --max-time 30 --proto '=https' \
+            --header "Authorization: Bearer $AUTOMATION_TOKEN" --header 'Content-Type: application/json' \
+            --data-binary "$payload" "${LEDGER_URL%/}/automatic/complete" | tee -a "$GITHUB_STEP_SUMMARY"
+
   historical-v3:
     # Azure-written historical articles from reviewed evidence packets (Claude, 3 Dec 2026).
     # Review artifact only: no ingestion, no publication. Every run reserves its ceiling on the
@@ -301,6 +331,14 @@ jobs:
           report="$HISTORICAL_V3_OUTPUT/report.json"
           if [[ -f "$report" ]] && jq -e '.usage_confirmed == true' "$report" >/dev/null; then
             completion="$(jq -c --arg run "$run" --arg m "$ledger_model" '{run:$run,model:$m,known_calls:.calls,input_tokens:.usage.input_tokens,output_tokens:.usage.output_tokens}' "$report")"
+            curl --fail-with-body --silent --show-error --user-agent 'Investedia-Historical-V3/1.0' --max-time 30 --proto '=https' \
+              --header "Authorization: Bearer $token" --header 'Content-Type: application/json' --data-binary "$completion" "${LEDGER_URL%/}/$done_route"
+          elif [[ -f "$report" && "$done_route" == automatic/complete ]] && jq -e '.usage_bounded == true and .unknown_calls > 0' "$report" >/dev/null \
+              && curl --fail --silent --max-time 15 --proto '=https' "${LEDGER_URL%/}/version" | jq -e '.bounded_usage == true' >/dev/null; then
+            # Some calls failed: confirmed usage plus each failed call's pre-call worst case, an upper bound. The run
+            # completes instead of holding the ledger; daily billing reconciliation records the actual debit.
+            completion="$(jq -c --arg run "$run" --arg m "$ledger_model" '{run:$run,model:$m,known_calls:(.calls-.unknown_calls),input_tokens:.usage.input_tokens,output_tokens:.usage.output_tokens,unknown_calls,unknown_reserved_microusd}' "$report")"
+            echo "::warning::$(jq -r '.unknown_calls' "$report") model call(s) failed; usage recorded at its upper bound."
             curl --fail-with-body --silent --show-error --user-agent 'Investedia-Historical-V3/1.0' --max-time 30 --proto '=https' \
               --header "Authorization: Bearer $token" --header 'Content-Type: application/json' --data-binary "$completion" "${LEDGER_URL%/}/$done_route"
           else

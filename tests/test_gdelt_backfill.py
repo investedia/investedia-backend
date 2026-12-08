@@ -590,7 +590,9 @@ class AzureEditorTests(unittest.TestCase):
         for args in (('http://x', 'k', 'd'), ('https://x', '', 'd'), ('https://x', 'k', 'bad name/')):
             with self.assertRaises(ValueError): m.AzureEditor(*args, self.B(), 1)
 
-    def test_unknown_usage_stops_without_another_request(self):
+    def test_unknown_usage_is_charged_at_its_bound(self):
+        # 8 Dec 2026: a call with no usable usage figure is charged at its pre-call worst case and the run goes on
+        # (it used to stop and hold the ledger). The record gets no draft; nothing is retried.
         for payload in ({'usage': {}}, {'usage': {'prompt_tokens': True, 'completion_tokens': 1}}):
             with self.subTest(payload=payload):
                 sink = []
@@ -598,11 +600,12 @@ class AzureEditorTests(unittest.TestCase):
                 editor = m.AzureEditor('https://x.openai.azure.com', 'k', 'nano', budget, 1,
                                        opener=self.opener(payload, sink))
                 for _ in range(2):
-                    with self.assertRaisesRegex(m.BudgetExceeded, 'azure_usage_unconfirmed'):
-                        editor('hello')
-                self.assertEqual(len(sink), 1)
+                    self.assertEqual(editor('hello'), [])
+                self.assertEqual(len(sink), 2)
                 self.assertEqual(budget.usage_known_calls, 0)
-                self.assertGreater(budget.call_log[0]['unreconciled_usd'], 0)
+                self.assertEqual(budget.bounded_calls, 2)
+                self.assertGreater(budget.call_log[0]['bounded_usd'], 0)
+                self.assertAlmostEqual(editor.spent, budget.bounded_usd)
 
     def test_timeout_is_not_retried(self):
         def timeout(req, timeout):
@@ -612,9 +615,9 @@ class AzureEditorTests(unittest.TestCase):
         attempts = []
         budget = self.B()
         editor = m.AzureEditor('https://x.openai.azure.com', 'k', 'nano', budget, 1, opener=timeout)
-        with self.assertRaisesRegex(m.BudgetExceeded, 'azure_usage_unconfirmed'):
-            editor('hello')
+        self.assertEqual(editor('hello'), [])
         self.assertEqual(len(attempts), 1)
+        self.assertEqual(budget.bounded_calls, 1)
         self.assertEqual(budget.failed, {'gpt-4o-mini': 'TimeoutError'})
 
     def test_dollar_cap(self):

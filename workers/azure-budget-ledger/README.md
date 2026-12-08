@@ -119,3 +119,48 @@ Set a new, distinct Worker secret `AZURE_LEDGER_AUTOMATION` and give that token 
 One-time operator policy `POST /admin/automation` requires `enabled: true`, the selected pinned `model`, a per-batch `microusd` ceiling of at most 250,000, the `nano_run` and `mini_run` IDs of a settled comparison, nonzero `accepted_articles`, and the digest `comparison_review_sha256` of the reviewed result. The operator verifies the review. The Worker verifies the two settled, confirmed run identities and matching model grants. Disable any time with `{"enabled":false}`; disabling never clears existing holds.
 
 Reserve with a unique run ID, `microusd`, the policy `model`, `evidence_sha256`, and `packet_review_sha256`. Supply only reviewed, archive-screened evidence. The evidence digest is a one-time reservation key across automatic runs. The runner must verify the packet review before dispatch. The ledger records the digest and prevents replay. It also checks the $5.50 cumulative cap, EUR reserve, current snapshot, outstanding holds, and unknown or conflicting usage. Confirm usage with the same model and token counts on `/automatic/complete`. Periodic admin billing still applies.
+
+## Automatic recovery and daily billing reconciliation (8 Dec 2026)
+
+**Why:** an Azure HTTP 500 on one call (run 48084630425, batch 0726) made the runner report "usage unknown". The ledger then refused every new run (`another_run_is_unreconciled`) until an operator settled it by hand. Full-ceiling holds also used up the $5.50 cap unless billing was reconciled by hand. This revision removes both manual steps. No limit is raised and no safeguard is removed.
+
+**What changes:**
+- **Runner** (`tools/gdelt-backfill.py`):
+  - HTTP 429 and 5xx errors are retried up to 3 attempts, with backoff.
+  - Timeouts and lost connections are never retried.
+  - Every failed attempt is charged at its pre-call worst case, which is an upper bound, never less.
+  - After 5 such calls the run stops.
+  - The report carries `unknown_calls` and `unknown_reserved_microusd`.
+- **Ledger, `/automatic/complete`:**
+  - Accepts that bounded usage: provisional = confirmed-token estimate + the worst case of each unknown call, never above the reservation.
+  - Identical replays are accepted; different figures flag a conflict, as before.
+  - `bound_at_reservation: true` completes a stuck run at its **whole** reservation. The `V3_RECOVER` workflow mode uses it.
+- **Ledger, `POST /reconciler/day`** (new token `AZURE_LEDGER_RECONCILER`, which can call only this route):
+  - Takes the actual Azure debit for one UTC day and settles that day's completed automatic runs, pro rata to their estimates and never above them.
+  - Any excess is recorded as `unattributed:<day>`, so totals stay exact. More than $0.25 unattributed in one day pauses automatic reservations until `POST /admin/resume`.
+  - A day is settled once: a replay is accepted, but different figures for that day are refused, so nothing is charged twice. Days younger than 3 full days, and days with an open run, are refused.
+- **Reconciler** (`tools/azure_billing_reconcile.py`, daily workflow `azure-billing-reconcile.yml`):
+  - Reads Azure Cost Management (ActualCost, daily, the dedicated OpenAI resource only) read-only, through GitHub OIDC. No Azure secret is stored.
+  - Fails closed on any currency other than EUR, on negative rows and on unexpected shapes.
+  - Never records a day without cost rows as zero.
+- **Unchanged:** the $0.06 per-batch ceiling (runner input), the $5.50 cumulative cap, the €5 reserve, the credit-snapshot rules and the automation policy.
+
+**Operator steps (once):**
+1. **Deploy this revision** to the same Worker (`npx --yes wrangler@4.170.0 deploy`). The schema migrates in place.
+2. **Create the reconciler token:**
+   ```bash
+   set +x
+   reconciler_token=$(openssl rand -hex 32)
+   printf '%s' "$reconciler_token" | npx --yes wrangler@4.170.0 secret put AZURE_LEDGER_RECONCILER
+   printf '%s' "$reconciler_token" | gh secret set AZURE_LEDGER_RECONCILER -R investedia/investedia-backend
+   ```
+   It must differ from the admin, pilot and automation tokens; the Worker refuses otherwise.
+3. **Set up read-only cost access:**
+   1. Create an Entra app registration.
+   2. Add a federated credential: issuer `https://token.actions.githubusercontent.com`, subject `repo:investedia/investedia-backend:ref:refs/heads/claude/intelligent-maxwell-olydby`, audience `api://AzureADTokenExchange`.
+   3. Give it **Cost Management Reader**, scoped to the resource group of `investedia-openai-resource` only.
+   4. Set the repository variables `AZURE_COST_TENANT_ID`, `AZURE_COST_CLIENT_ID` and `AZURE_OPENAI_RESOURCE_ID` (the full resource ID). These are not secrets.
+4. **Check the cost read:** run `azure-billing-reconcile.yml` with `dry_run=true`. It only reads costs and prints them.
+5. **Release run 0726:** run `gdelt-backfill.yml` with `confirm=V3_RECOVER`, `dry_run=true`, `azure_model=gpt-4.1-nano` and `record_run=48084630425/1`. This completes the stuck run at its whole reservation. The reconciler later records its actual cost.
+
+The credit snapshot still needs a current balance from the owner, as before. Note that `/admin/credit` refuses a refresh while unbilled rows exist: with daily reconciliation, refresh it right after a reconciliation run.

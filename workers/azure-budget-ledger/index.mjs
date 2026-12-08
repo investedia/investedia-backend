@@ -3,6 +3,16 @@ const CUMULATIVE_CAP = 5_500_000;
 const AUTOMATIC_BATCH_CAP = 250_000;
 // One model call per article; a reviewed packet holds at most 100 articles.
 const MAX_KNOWN_CALLS = 100;
+// A call that failed (HTTP 429/5xx, timeout, lost connection) has unknown usage. It is charged at the worst-case
+// amount the runner reserved before sending it, so the run completes at an upper bound instead of blocking the
+// ledger; billing reconciliation later records the actual debit.
+const MAX_UNKNOWN_CALLS = 5;
+// Automatic billing reconciliation: a UTC day is settled once, only after Azure cost data for it is final.
+const RECONCILE_MIN_AGE_MS = 3 * 24 * 60 * 60 * 1000;
+// Billed cost beyond the runs' provisional upper estimates on one day is recorded as unattributed; above this it
+// pauses automatic reservations until an operator looks (a likely pricing or attribution fault).
+const UNATTRIBUTED_PAUSE_MICROUSD = 250_000;
+const dayPattern = /^\d{4}-\d{2}-\d{2}$/;
 const digestPattern = /^[a-f0-9]{64}$/;
 const NANO = 'gpt-4.1-nano-2025-04-14';
 const TARIFF_MULTIPLIER = new Map([[NANO, 1], ['gpt-4.1-mini-2025-04-14', 4]]);
@@ -15,6 +25,7 @@ const routes = new Set([
   'GET /health', 'POST /reserve', 'GET /admin/status',
   'POST /automatic/reserve', 'POST /automatic/complete', 'POST /admin/automation',
   'POST /admin/credit', 'POST /admin/settle', 'POST /complete', 'POST /admin/reconcile', 'POST /admin/authorize',
+  'POST /reconciler/day', 'POST /admin/resume', 'GET /version',
 ]);
 
 function json(status, body) {
@@ -63,13 +74,17 @@ export default {
     const path = new URL(request.url).pathname;
     const route = request.method + ' ' + path;
     if (!routes.has(route)) return json(404, {error: 'not_found'});
+    // Public, no state: lets the runner send bounded-usage completions only to a ledger that understands them.
+    if (route === 'GET /version') return json(200, {bounded_usage: true, reconciler: true});
     const admin = path.startsWith('/admin/');
     const automatic = path.startsWith('/automatic/');
-    const token = automatic ? env.AZURE_LEDGER_AUTOMATION
+    const reconciler = path.startsWith('/reconciler/');
+    const token = automatic ? env.AZURE_LEDGER_AUTOMATION : reconciler ? env.AZURE_LEDGER_RECONCILER
       : admin ? env.AZURE_LEDGER_ADMIN : env.AZURE_LEDGER_PILOT;
     if (path !== '/health' || request.headers.has('authorization')) {
-      if (env.AZURE_LEDGER_ADMIN === env.AZURE_LEDGER_PILOT || (automatic &&
-          (token === env.AZURE_LEDGER_ADMIN || token === env.AZURE_LEDGER_PILOT))) {
+      const others = [env.AZURE_LEDGER_ADMIN, env.AZURE_LEDGER_PILOT,
+        ...(reconciler ? [env.AZURE_LEDGER_AUTOMATION] : [])];
+      if (env.AZURE_LEDGER_ADMIN === env.AZURE_LEDGER_PILOT || ((automatic || reconciler) && others.includes(token))) {
         return json(503, {error: 'distinct_tokens_required'});
       }
       if (!await authorized(request, token)) {
@@ -112,9 +127,18 @@ export class AzureBudgetLedger {
     if (!columns.has('automatic_model')) this.sql.exec('ALTER TABLE reservation ADD COLUMN automatic_model TEXT');
     if (!columns.has('packet_review_sha256')) this.sql.exec('ALTER TABLE reservation ADD COLUMN packet_review_sha256 TEXT');
     this.sql.exec('CREATE UNIQUE INDEX IF NOT EXISTS unique_reservation_allocation ON reservation(allocation)');
-    for (const column of ['provisional_microusd', 'input_tokens', 'output_tokens', 'completed_at', 'usage_conflict']) {
+    for (const column of ['provisional_microusd', 'input_tokens', 'output_tokens', 'completed_at', 'usage_conflict',
+                          'unknown_calls', 'unknown_reserved_microusd']) {
       if (!columns.has(column)) this.sql.exec(`ALTER TABLE reservation ADD COLUMN ${column} INTEGER`);
     }
+    this.sql.exec(`
+      CREATE TABLE IF NOT EXISTS reconciled_day (
+        day TEXT PRIMARY KEY, billed_microusd INTEGER NOT NULL, billed_microeur INTEGER NOT NULL,
+        evidence_sha256 TEXT NOT NULL, runs INTEGER NOT NULL, unattributed_microusd INTEGER NOT NULL,
+        reconciled_at INTEGER NOT NULL
+      );
+      CREATE TABLE IF NOT EXISTS automation_pause (id INTEGER PRIMARY KEY CHECK(id=1), reason TEXT NOT NULL, at INTEGER NOT NULL);
+    `);
   }
 
   first(query, ...values) {
@@ -169,6 +193,11 @@ export class AzureBudgetLedger {
           automation_enabled: Boolean(this.first('SELECT 1 FROM automation_policy WHERE id = 1')),
           pilot_claimed: Boolean(this.first("SELECT 1 FROM reservation WHERE allocation = 'pilot'")),
           evidence_test_claimed: Boolean(this.first("SELECT 1 FROM reservation WHERE allocation = 'historical-evidence-v1'")),
+          bounded_runs: pending.filter(row => row.unknown_calls > 0).map(row => ({
+            run: row.run, unknown_calls: row.unknown_calls, unknown_reserved_microusd: row.unknown_reserved_microusd,
+          })),
+          automation_paused: this.first('SELECT reason FROM automation_pause WHERE id = 1')?.reason ?? null,
+          last_reconciled_day: this.first('SELECT MAX(day) AS day FROM reconciled_day')?.day ?? null,
         });
       case 'POST /admin/credit': {
         const {balance_microeur, max_eur_per_usd_micros, expires_at, evidence} = body;
@@ -230,6 +259,8 @@ export class AzureBudgetLedger {
         if (automatic) {
           const {model, evidence_sha256, packet_review_sha256} = body;
           policy = this.first('SELECT * FROM automation_policy WHERE id = 1');
+          const pause = this.first('SELECT reason FROM automation_pause WHERE id = 1');
+          if (pause) return denied('automation_paused: ' + pause.reason);
           if (!policy || model !== policy.model ||
               ![evidence_sha256, packet_review_sha256].every(digest => typeof digest === 'string' && digestPattern.test(digest))) {
             return denied('reviewed_automatic_allocation_required');
@@ -266,27 +297,45 @@ export class AzureBudgetLedger {
       case 'POST /automatic/complete':
       case 'POST /complete': {
         const {run, model, input_tokens, output_tokens, known_calls} = body;
+        const unknownCalls = body.unknown_calls ?? 0;
+
         const row = pending.find(entry => entry.run === run);
         if (!row || row.allocation === 'pilot' || Boolean(row.automatic_model) !== (route === 'POST /automatic/complete')) return denied('no_completion_eligible_run');
         if (row.usage_conflict !== null) return denied('completion_usage_conflicts');
+        // Recovery of a run that stopped without a usage report: charge the whole reservation (the largest
+        // amount the run could have spent), so nothing is ever under-counted.
+        const atReservation = body.bound_at_reservation === true;
+        if (atReservation && (unknownCalls < 1 || known_calls !== 0 || input_tokens !== 0 || output_tokens !== 0)) {
+          return denied('verified_usage_required');
+        }
+        const unknownReserved = atReservation ? row.ceiling : (body.unknown_reserved_microusd ?? 0);
         const expected = row.automatic_model ?? (row.allocation === 'historical-evidence-v1' ? NANO : this.first(
           'SELECT model FROM allocation_authorization WHERE name = ?', row.allocation
         )?.model);
-        if (model !== expected || !TARIFF_MULTIPLIER.has(model) || !integer(known_calls, 1, MAX_KNOWN_CALLS) ||
-            !integer(input_tokens, 1, 1_000_000) || !integer(output_tokens, 0, 1_000_000)) {
+        const bounded = unknownCalls > 0;
+        if (model !== expected || !TARIFF_MULTIPLIER.has(model) ||
+            !integer(known_calls, bounded ? 0 : 1, MAX_KNOWN_CALLS) ||
+            !integer(unknownCalls, 0, MAX_UNKNOWN_CALLS) || !integer(unknownReserved, bounded ? 1 : 0, row.ceiling) ||
+            (!bounded && unknownReserved !== 0) ||
+            (route === 'POST /complete' && bounded) ||
+            !integer(input_tokens, known_calls ? 1 : 0, 1_000_000) || !integer(output_tokens, 0, 1_000_000) ||
+            (!known_calls && (input_tokens || output_tokens))) {
           return denied('verified_usage_required');
         }
-        // Uncached upper estimate, in micro-USD. The authorized hold remains untouched.
-        const provisional = Math.ceil(TARIFF_MULTIPLIER.get(model) * (input_tokens + 4 * output_tokens) / 10);
+        // Uncached upper estimate for the confirmed calls, plus the pre-call worst case of every call whose usage
+        // is unknown, in micro-USD. The authorized hold remains untouched until billing reconciliation.
+        const provisional = Math.ceil(TARIFF_MULTIPLIER.get(model) * (input_tokens + 4 * output_tokens) / 10) + unknownReserved;
         if (provisional > row.ceiling) return denied('usage_exceeds_reservation');
         if (row.completed_at !== null) {
-          if (row.input_tokens !== input_tokens || row.output_tokens !== output_tokens) {
+          if (row.input_tokens !== input_tokens || row.output_tokens !== output_tokens ||
+              (row.unknown_calls ?? 0) !== unknownCalls || (row.unknown_reserved_microusd ?? 0) !== unknownReserved) {
             this.sql.exec('UPDATE reservation SET usage_conflict = ? WHERE run = ?', now, run);
             return denied('completion_usage_conflicts');
           }
         } else {
           this.sql.exec(`UPDATE reservation SET provisional_microusd=?, input_tokens=?,
-            output_tokens=?, completed_at=? WHERE run=?`, provisional, input_tokens, output_tokens, now, run);
+            output_tokens=?, completed_at=?, unknown_calls=?, unknown_reserved_microusd=? WHERE run=?`,
+          provisional, input_tokens, output_tokens, now, unknownCalls, unknownReserved, run);
         }
         return json(200, {completed: true, provisional_microusd: provisional, reserved_microusd: row.ceiling});
       }
@@ -311,6 +360,67 @@ export class AzureBudgetLedger {
             row.billed_microusd, row.billed_microeur, evidence.trim(), row.run);
         }
         return json(200, route === 'POST /admin/settle' ? {settled: true} : {settled: rows.length});
+      }
+      case 'POST /reconciler/day': {
+        // Actual Azure debit for one UTC usage day, read by the reconciler from Azure Cost Management (read-only
+        // access) for the dedicated OpenAI resource. Settles every completed automatic run of that day exactly once.
+        const {day, billed_microusd, billed_microeur, evidence_sha256} = body;
+        const start = typeof day === 'string' && dayPattern.test(day) ? Date.parse(day + 'T00:00:00Z') : NaN;
+        if (!integer(start, 0) || new Date(start).toISOString().slice(0, 10) !== day ||
+            !integer(billed_microusd, 0, 100_000_000) || !integer(billed_microeur, 0, 100_000_000) ||
+            typeof evidence_sha256 !== 'string' || !digestPattern.test(evidence_sha256)) {
+          return denied('billing_evidence_required');
+        }
+        const end = start + 24 * 60 * 60 * 1000;
+        if (end + RECONCILE_MIN_AGE_MS > now) return denied('billing_day_not_final');
+        const prior = this.first('SELECT * FROM reconciled_day WHERE day = ?', day);
+        if (prior) {
+          // Idempotent replay; a different amount for a settled day is never applied twice.
+          return prior.billed_microusd === billed_microusd && prior.billed_microeur === billed_microeur &&
+            prior.evidence_sha256 === evidence_sha256
+            ? json(200, {settled: prior.runs, replay: true}) : denied('day_already_reconciled');
+        }
+        // Runs still open (reserved but not completed) on that day would be missed: wait for them.
+        if (pending.some(row => row.completed_at === null && row.automatic_model)) return denied('run_still_open');
+        const rows = pending.filter(row => row.automatic_model && row.completed_at !== null &&
+          row.usage_conflict === null && row.completed_at >= start && row.completed_at < end);
+        const estimate = rows.reduce((total, row) => total + row.provisional_microusd, 0);
+        // Pro-rata split of the day's debit by provisional estimate; no run is billed above its own estimate,
+        // any excess is kept on an unattributed row so the totals stay exact.
+        const attributedUsd = Math.min(billed_microusd, estimate);
+        const share = (amount, total) => {
+          const parts = rows.map(row => total ? Math.floor(amount * row.provisional_microusd / total) : 0);
+          let rest = amount - parts.reduce((a, b) => a + b, 0);
+          for (let i = 0; rest > 0 && rows.length; i = (i + 1) % rows.length, rest--) parts[i] += 1;
+          return parts;
+        };
+        const usd = share(attributedUsd, estimate);
+        const attributedEur = billed_microusd ? Math.ceil(billed_microeur * attributedUsd / billed_microusd) : 0;
+        const eur = share(Math.min(attributedEur, billed_microeur), estimate);
+        const evidence = 'azure-cost-management:' + day + ':' + evidence_sha256.slice(0, 16);
+        rows.forEach((row, i) => this.sql.exec(
+          'UPDATE reservation SET billed = ?, billed_microeur = ?, evidence = ? WHERE run = ?',
+          usd[i], eur[i], evidence, row.run));
+        const extraUsd = billed_microusd - attributedUsd;
+        const extraEur = billed_microeur - eur.reduce((a, b) => a + b, 0);
+        if (extraUsd > 0 || extraEur > 0) {
+          this.sql.exec(`INSERT INTO reservation (run, ceiling, reserved_microeur, billed, billed_microeur, evidence,
+            allocation) VALUES (?, ?, ?, ?, ?, ?, ?)`, 'unattributed:' + day, extraUsd, extraEur, extraUsd, extraEur,
+          evidence, 'unattributed:' + day);
+        }
+        this.sql.exec('INSERT INTO reconciled_day VALUES (?, ?, ?, ?, ?, ?, ?)', day, billed_microusd,
+          billed_microeur, evidence_sha256, rows.length, extraUsd, now);
+        if (extraUsd > UNATTRIBUTED_PAUSE_MICROUSD) {
+          this.sql.exec('INSERT OR REPLACE INTO automation_pause VALUES (1, ?, ?)',
+            `unattributed Azure cost of ${extraUsd} micro-USD on ${day}`, now);
+        }
+        return json(200, {settled: rows.length, billed_microusd, unattributed_microusd: extraUsd});
+      }
+      case 'POST /admin/resume': {
+        const {evidence} = body;
+        if (typeof evidence !== 'string' || !evidence.trim() || evidence.length > 200) return denied('evidence_required');
+        this.sql.exec('DELETE FROM automation_pause WHERE id = 1');
+        return json(200, {resumed: true});
       }
       default:
         return json(404, {error: 'not_found'});

@@ -1,0 +1,48 @@
+{
+ "packet": "v3-batch-0989.jsonl.gz",
+ "packet_sha256": "53a76119ee78f184fe388713ccde610996e2e2a25f97b0557146a2a60e8d6cda",
+ "records": 11,
+ "prompt_version": "historical-v3.8",
+ "event_ids": [
+  "sec-acquisition-1056288-2008-12-02",
+  "sec-acquisition-106535-2008-08-08",
+  "sec-acquisition-1073431-2008-11-28",
+  "sec-acquisition-1090012-2008-06-04",
+  "sec-acquisition-12659-2008-05-06",
+  "sec-acquisition-73309-2008-03-03",
+  "sec-acquisition-868809-2008-07-18",
+  "sec-acquisition-1289592-2009-03-02",
+  "bis-cbpol-CH-2009-03-12",
+  "bis-cbpol-AU-2009-04-15",
+  "sec-acquisition-884629-2009-12-02"
+ ],
+ "themes": {
+  "corporate": 9,
+  "monetary-policy": 2
+ },
+ "regions": {
+  "na": 9,
+  "eu": 1,
+  "oc": 1
+ },
+ "years": {
+  "2008": 7,
+  "2009": 4
+ },
+ "countries": 4,
+ "all_eligible_after_dedupe": true,
+ "review": "Central-bank (BIS WS_CBPOL, Fed), SEC EDGAR corporate events 2000-2015. Bankruptcy petition-date rule, event-level dedupe, joint 8-K, 75% holds applied. 19 near-duplicates, 10 Paris Club licence-uncertain, 103 CVM (ODbL) held for owner licence decision.",
+ "estimate": {
+  "records": 11,
+  "expected_input_tokens": 9354,
+  "expected_output_tokens": 4620,
+  "gpt-4.1-nano": {
+   "expected_usd": 0.002783,
+   "ceiling_microusd": 7704
+  },
+  "gpt-4.1-mini": {
+   "expected_usd": 0.011134,
+   "ceiling_microusd": 30814
+  }
+ }
+}
