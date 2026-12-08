@@ -199,7 +199,7 @@ def editorial_and_factual(rec, art, check_names=False):
     return reasons
 
 
-PACKAGE_SEGMENTS = ("backfill16-2016-2026", "energy2-markets", "energy3")
+PACKAGE_SEGMENTS = ("backfill16-2016-2026", "energy2-markets", "energy3", "codex-balanced")
 
 
 def article_run(packet):

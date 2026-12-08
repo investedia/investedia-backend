@@ -2,7 +2,7 @@
  "schema": "investedia.historical-package-candidate/v1",
  "status": "CANDIDATE - not published; publication needs separate owner approval (release ledger)",
  "inputs": {
-  "backend_commit": "f736223563cb42f2efcaaba9d5e14fb50fdaf879",
+  "backend_commit": "6377f86f06c751d7d00a4d2434bbdcb5bf8a579f",
   "frontend_commit": "02b07d6bec0d7a99ec360890f4388448126a0ce5",
   "news_archive_rows": 105097,
   "historical_rows": 38675,
@@ -12,7 +12,7 @@
    "sec-revenue-surge-1318742-2016-02-29"
   ]
  },
- "articles": 389,
+ "articles": 459,
  "rejected": 3046,
  "by_packet": {
   "v3-batch-0292": 66,
@@ -21,12 +21,13 @@
   "v3-batch-0704": 40,
   "v3-batch-0705": 43,
   "v3-batch-0706": 55,
-  "v3-batch-0707": 51
+  "v3-batch-0707": 51,
+  "v3-batch-0708": 70
  },
  "by_year": {
   "2000": 5,
   "2001": 6,
-  "2002": 3,
+  "2002": 43,
   "2003": 2,
   "2004": 5,
   "2005": 2,
@@ -37,8 +38,8 @@
   "2010": 23,
   "2011": 23,
   "2012": 8,
-  "2013": 15,
-  "2014": 21,
+  "2013": 18,
+  "2014": 48,
   "2015": 15,
   "2016": 14,
   "2017": 20,
@@ -52,13 +53,14 @@
   "2025": 19
  },
  "by_source": {
+  "Bank for International Settlements": 70,
   "EIA International Energy Statistics": 280,
   "World Bank": 109
  },
  "stats": {
-  "articles seen": 3435,
-  "packets with articles": 65,
-  "packets without ingested articles": 26,
+  "articles seen": 3505,
+  "packets with articles": 66,
+  "packets without ingested articles": 240,
   "rejected:dedupe:historical": 577,
   "rejected:dedupe:id": 2675,
   "rejected:dedupe:news": 1,
@@ -74,5 +76,5 @@
   "rejected:machine": 291,
   "rejected:percent:imprecise": 4
  },
- "candidate_sha256": "4b4fdd5c386cee16fb4aff46a3349080b910ba808b72fa642ad7f5a73c4588ad"
+ "candidate_sha256": "257577c640a8d9d719898b8246868fb2abb90fde55fad2a1bcb95e9d8dd59c2f"
 }
