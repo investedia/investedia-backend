@@ -13,7 +13,85 @@
   }
  ],
  "superseded_runs": [
-  {"packet": "v3-batch-0300", "run": "investedia/investedia-backend/48040069775", "reason": "generated before the name-at-filing fix; superseded by run 48045508118"},
-  {"packet": "v3-batch-0301", "run": "investedia/investedia-backend/48041319661", "reason": "generated before the name-at-filing fix; superseded by run 48045883952"}
+  {
+   "packet": "v3-batch-0300",
+   "run": "investedia/investedia-backend/48040069775",
+   "reason": "generated before the name-at-filing fix; superseded by run 48045508118"
+  },
+  {
+   "packet": "v3-batch-0301",
+   "run": "investedia/investedia-backend/48041319661",
+   "reason": "generated before the name-at-filing fix; superseded by run 48045883952"
+  },
+  {
+   "packet": "v3-batch-0300",
+   "run": "investedia/investedia-backend/48045508118",
+   "reason": "superseded by the owner-approved re-run of 0300-0313 on corrected records and the current prompt (8 Dec 2026)"
+  },
+  {
+   "packet": "v3-batch-0301",
+   "run": "investedia/investedia-backend/48045883952",
+   "reason": "superseded by the owner-approved re-run of 0300-0313 on corrected records and the current prompt (8 Dec 2026)"
+  },
+  {
+   "packet": "v3-batch-0302",
+   "run": "investedia/investedia-backend/48044184346",
+   "reason": "superseded by the owner-approved re-run of 0300-0313 on corrected records and the current prompt (8 Dec 2026)"
+  },
+  {
+   "packet": "v3-batch-0303",
+   "run": "investedia/investedia-backend/48046311186",
+   "reason": "superseded by the owner-approved re-run of 0300-0313 on corrected records and the current prompt (8 Dec 2026)"
+  },
+  {
+   "packet": "v3-batch-0304",
+   "run": "investedia/investedia-backend/48046616589",
+   "reason": "superseded by the owner-approved re-run of 0300-0313 on corrected records and the current prompt (8 Dec 2026)"
+  },
+  {
+   "packet": "v3-batch-0305",
+   "run": "investedia/investedia-backend/48046816065",
+   "reason": "superseded by the owner-approved re-run of 0300-0313 on corrected records and the current prompt (8 Dec 2026)"
+  },
+  {
+   "packet": "v3-batch-0306",
+   "run": "investedia/investedia-backend/48047059906",
+   "reason": "superseded by the owner-approved re-run of 0300-0313 on corrected records and the current prompt (8 Dec 2026)"
+  },
+  {
+   "packet": "v3-batch-0307",
+   "run": "investedia/investedia-backend/48047349302",
+   "reason": "superseded by the owner-approved re-run of 0300-0313 on corrected records and the current prompt (8 Dec 2026)"
+  },
+  {
+   "packet": "v3-batch-0308",
+   "run": "investedia/investedia-backend/48047673189",
+   "reason": "superseded by the owner-approved re-run of 0300-0313 on corrected records and the current prompt (8 Dec 2026)"
+  },
+  {
+   "packet": "v3-batch-0309",
+   "run": "investedia/investedia-backend/48048008990",
+   "reason": "superseded by the owner-approved re-run of 0300-0313 on corrected records and the current prompt (8 Dec 2026)"
+  },
+  {
+   "packet": "v3-batch-0310",
+   "run": "investedia/investedia-backend/48048249917",
+   "reason": "superseded by the owner-approved re-run of 0300-0313 on corrected records and the current prompt (8 Dec 2026)"
+  },
+  {
+   "packet": "v3-batch-0311",
+   "run": "investedia/investedia-backend/48048487349",
+   "reason": "superseded by the owner-approved re-run of 0300-0313 on corrected records and the current prompt (8 Dec 2026)"
+  },
+  {
+   "packet": "v3-batch-0312",
+   "run": "investedia/investedia-backend/48048789152",
+   "reason": "superseded by the owner-approved re-run of 0300-0313 on corrected records and the current prompt (8 Dec 2026)"
+  },
+  {
+   "packet": "v3-batch-0313",
+   "run": "investedia/investedia-backend/48049172363",
+   "reason": "superseded by the owner-approved re-run of 0300-0313 on corrected records and the current prompt (8 Dec 2026)"
+  }
  ]
 }
