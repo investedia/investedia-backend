@@ -1,8 +1,8 @@
 {
  "packet": "v3-batch-0301.jsonl.gz",
- "packet_sha256": "61267853dabae173ddd0eda6c61ba3ba8d176c8c1e2d9aa949a9e54d5876c15c",
+ "packet_sha256": "aad17c9aef08dd5a03068e964352a30916cd752a99cd931bec293a3a6ac7350c",
  "records": 77,
- "prompt_version": "historical-v3.4",
+ "prompt_version": "historical-v3.7",
  "event_ids": [
   "sec-revenue-slump-1121484-2016-02-22",
   "sec-revenue-slump-1584952-2016-02-22",
@@ -96,18 +96,18 @@
  },
  "countries": 6,
  "all_eligible_after_dedupe": true,
- "review": "Backfill16 2016-2026, 8 Dec 2026: unified library final review + SEC original-filing rebuild + same-source fact split + duplicate re-check against frontend main (39,052 historical rows) Regenerated 8 Dec 2026 on name-at-filing data (v3.4).",
+ "review": "Backfill16 2016-2026, 8 Dec 2026: unified library final review + SEC original-filing rebuild + same-source fact split + duplicate re-check against frontend main (39,052 historical rows) Regenerated 8 Dec 2026 on name-at-filing data (v3.4). Re-run 8 Dec 2026 (owner) on corrected records and prompt historical-v3.7.",
  "estimate": {
   "records": 77,
-  "expected_input_tokens": 56861,
+  "expected_input_tokens": 66455,
   "expected_output_tokens": 32340,
   "gpt-4.1-nano": {
-   "expected_usd": 0.018622,
-   "ceiling_microusd": 50475
+   "expected_usd": 0.019582,
+   "ceiling_microusd": 54315
   },
   "gpt-4.1-mini": {
-   "expected_usd": 0.074488,
-   "ceiling_microusd": 201900
+   "expected_usd": 0.078326,
+   "ceiling_microusd": 217258
   }
  }
 }

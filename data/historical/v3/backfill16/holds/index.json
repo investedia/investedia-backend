@@ -115,11 +115,11 @@
   "duplicate_to_confirm": 1504
  },
  "generation_ready": {
-  "events": 4196,
+  "events": 4158,
   "packets": [
    {
     "packet": "v3-batch-0300",
-    "events": 64
+    "events": 62
    },
    {
     "packet": "v3-batch-0301",
@@ -131,19 +131,19 @@
    },
    {
     "packet": "v3-batch-0303",
-    "events": 42
+    "events": 38
    },
    {
     "packet": "v3-batch-0304",
-    "events": 33
+    "events": 25
    },
    {
     "packet": "v3-batch-0305",
-    "events": 43
+    "events": 39
    },
    {
     "packet": "v3-batch-0306",
-    "events": 51
+    "events": 49
    },
    {
     "packet": "v3-batch-0307",
@@ -151,15 +151,15 @@
    },
    {
     "packet": "v3-batch-0308",
-    "events": 43
+    "events": 40
    },
    {
     "packet": "v3-batch-0309",
-    "events": 39
+    "events": 34
    },
    {
     "packet": "v3-batch-0310",
-    "events": 38
+    "events": 33
    },
    {
     "packet": "v3-batch-0311",
@@ -167,7 +167,7 @@
    },
    {
     "packet": "v3-batch-0312",
-    "events": 46
+    "events": 41
    },
    {
     "packet": "v3-batch-0313",
@@ -455,9 +455,9 @@
    "single-fact": 9,
    "duplicates-recheck": 34,
    "parent-subsidiary-duplicates": 45,
-   "bankruptcy-debtor-unverified": 101
+   "bankruptcy-debtor-unverified": 139
   },
-  "total": 447,
+  "total": 485,
   "note": "8 Dec 2026 (Azure backfill session): SEC annual results rebuilt from the original filing (253 no longer qualify, 5 change >= 100% or <= -60%); 9 Federal Register corrections/reprints/technical amendments; 9 same company + fiscal year already in batch-5-sec-corporate. Kept, never deleted; not for generation. Plus 25 parent/subsidiary repeat filings (same date and figures; backfill16_parent_sub_dedupe.py).",
   "parent_subsidiary_note": "8 Dec 2026 (owner approval): parent/subsidiary filings of the same underlying event (tools/backfill16_parent_subsidiary.py). One record per event stays; the others are held in parent-subsidiary-duplicates (same event), kept, never deleted. Possible pairs (one rounded figure in common, names unrelated) are only listed in backfill16/parent-subsidiary-report.json for an editor; nothing moved.",
   "bankruptcy_note": "8 Dec 2026: SEC Item 1.03 records whose 8-K does not confirm the filer as debtor, or that re-report an earlier petition (record date is not the petition date). tools/backfill16_bankruptcy_debtor.py; kept, never deleted."

@@ -30,7 +30,8 @@ class Exclusions(unittest.TestCase):
 
     def test_superseded_runs_listed(self):
         excl = json.loads((V3 / "backfill16/EXPORT-EXCLUSIONS.json").read_text())
-        self.assertEqual({s["packet"] for s in excl["superseded_runs"]}, {"v3-batch-0300", "v3-batch-0301"})
+        # 0300-0313 re-run on corrected records (owner, 8 Dec 2026): every earlier run is superseded
+        self.assertEqual({s["packet"] for s in excl["superseded_runs"]}, {f"v3-batch-{n:04d}" for n in range(300, 314)})
 
 
 class Gates(unittest.TestCase):
