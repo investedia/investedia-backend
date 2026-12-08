@@ -1,8 +1,8 @@
 {
  "packet": "v3-batch-0413.jsonl.gz",
- "packet_sha256": "b0331f1dea84cb61d5bae357d54a009f0d640663f0d39c5ecd3ace790dbaa537",
+ "packet_sha256": "45e3858d727c3f33a26cfdf0b70c00aca5e2c3f2219902ecc68d5d357803058e",
  "records": 42,
- "prompt_version": "historical-v3.3",
+ "prompt_version": "historical-v3.4",
  "event_ids": [
   "sec-revenue-surge-1639825-2020-09-11",
   "sec-bankruptcy-1281774-2020-09-14",
@@ -65,15 +65,15 @@
  "review": "Backfill16 2016-2026, 8 Dec 2026: unified library final review + SEC original-filing rebuild + same-source fact split + duplicate re-check against frontend main (39,052 historical rows)",
  "estimate": {
   "records": 42,
-  "expected_input_tokens": 24980,
+  "expected_input_tokens": 31044,
   "expected_output_tokens": 17640,
   "gpt-4.1-nano": {
-   "expected_usd": 0.009554,
-   "ceiling_microusd": 25119
+   "expected_usd": 0.01016,
+   "ceiling_microusd": 27545
   },
   "gpt-4.1-mini": {
-   "expected_usd": 0.038216,
-   "ceiling_microusd": 100473
+   "expected_usd": 0.040642,
+   "ceiling_microusd": 110177
   }
  }
 }

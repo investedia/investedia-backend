@@ -1,8 +1,8 @@
 {
  "packet": "v3-batch-0416.jsonl.gz",
- "packet_sha256": "b95bb1fb027217cd8bd3cd5be2d30fe4475cd89807bbd03350e5ab8c851d043c",
+ "packet_sha256": "eea11a18ba9ee409c5105e573bcdc363b121a0abc6e5e8af9ffe623c2c5b7519",
  "records": 86,
- "prompt_version": "historical-v3.3",
+ "prompt_version": "historical-v3.4",
  "event_ids": [
   "sec-earnings-loss-1171825-2021-02-19",
   "sec-earnings-loss-1609711-2021-02-19",
@@ -106,15 +106,15 @@
  "review": "Backfill16 2016-2026, 8 Dec 2026: unified library final review + SEC original-filing rebuild + same-source fact split + duplicate re-check against frontend main (39,052 historical rows)",
  "estimate": {
   "records": 86,
-  "expected_input_tokens": 51015,
+  "expected_input_tokens": 63457,
   "expected_output_tokens": 36120,
   "gpt-4.1-nano": {
-   "expected_usd": 0.01955,
-   "ceiling_microusd": 51379
+   "expected_usd": 0.020794,
+   "ceiling_microusd": 56357
   },
   "gpt-4.1-mini": {
-   "expected_usd": 0.078198,
-   "ceiling_microusd": 205514
+   "expected_usd": 0.083175,
+   "ceiling_microusd": 225426
   }
  }
 }

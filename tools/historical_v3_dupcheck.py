@@ -160,19 +160,38 @@ RESULTS_KW = r"\b(results?|earnings|profit\w*|revenue\w*|sales|quarter\w*|q[1-4]
 MARKET_WRAP = r"\b(stock market news|closing bell|movers|markets? wrap|stocks? (rise|fall|slide)|wall street)\b"
 
 
-def company_names(rec):
+def known_names(rec):
+    """Name in force at filing and current name (8 Dec 2026). Older EDGAR former names are not used:
+    names from decades earlier ("International Recovery Corp" for World Fuel Services) matched unrelated news."""
     ent = rec.get("entity") or {}
-    words = [w for w in norm(ent.get("name", ""))]
+    out = []
+    for n in [ent.get("name_at_filing"), ent.get("name")]:
+        if n and n not in out:
+            out.append(n)
+    return out or [""]
+
+
+def company_names(rec, name=None):
+    ent = rec.get("entity") or {}
+    words = [w for w in norm(ent.get("name", "") if name is None else name)]
     full = [w for w in words if w not in LEGAL]
     core = [w for w in full if w not in GENERIC]
     tickers = {t for t in ent.get("tickers") or [] if t and re.fullmatch(r"[A-Z]{2,5}", t)}
     return full, core, tickers
 
 
+SEVERITY = {"distinct": 0, "related": 1, "possible": 2, "duplicate": 3}
+
+
 def corp_verdict(rec, head):
+    """Most severe verdict over every known company name."""
+    return max((_corp_verdict(rec, head, n) for n in known_names(rec)), key=SEVERITY.__getitem__)
+
+
+def _corp_verdict(rec, head, name):
     words = norm(head)
     text = " ".join(words)
-    full, core, tickers = company_names(rec)
+    full, core, tickers = company_names(rec, name)
     if not full:
         return "distinct"
     single_common = len(full) == 1 and (full[0] in COMMON or full[0] in GENERIC or len(full[0]) < 4)
