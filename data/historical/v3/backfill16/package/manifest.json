@@ -2,7 +2,7 @@
  "schema": "investedia.historical-package-candidate/v1",
  "status": "CANDIDATE - not published; publication needs separate owner approval (release ledger)",
  "inputs": {
-  "backend_commit": "721fa8da48110f15dbe8441bbc1aaba348879720",
+  "backend_commit": "2b46920d30152590b4868f08e279574ae4830684",
   "frontend_commit": "3fddd19996ae07f77ad52e39c709e0c14a06e91a",
   "news_archive_rows": 105065,
   "historical_rows": 36000,
@@ -12,8 +12,8 @@
    "sec-revenue-surge-1318742-2016-02-29"
   ]
  },
- "articles": 674,
- "rejected": 161,
+ "articles": 737,
+ "rejected": 162,
  "by_packet": {
   "v3-batch-0300": 59,
   "v3-batch-0301": 77,
@@ -27,6 +27,7 @@
   "v3-batch-0310": 30,
   "v3-batch-0311": 39,
   "v3-batch-0312": 41,
+  "v3-batch-0313": 63,
   "v3-batch-0314": 38,
   "v3-batch-0315": 14,
   "v3-batch-0316": 17,
@@ -37,7 +38,7 @@
  "by_year": {
   "2016": 230,
   "2017": 235,
-  "2018": 151,
+  "2018": 214,
   "2019": 58
  },
  "by_source": {
@@ -114,6 +115,7 @@
   "Federal Register document 2018-01592": 1,
   "Federal Register document 2018-01604": 1,
   "Federal Register document 2018-02045": 1,
+  "Federal Register document 2018-03962": 1,
   "Federal Register document 2018-04113": 1,
   "Federal Register document 2018-05373": 1,
   "Federal Register document 2018-06304": 1,
@@ -143,13 +145,13 @@
   "Federal Register document 2019-02656": 1,
   "Federal Register document 2019-02657": 1,
   "Federal Register document 2019-02783": 1,
-  "SEC EDGAR": 564
+  "SEC EDGAR": 626
  },
  "stats": {
-  "articles seen": 835,
-  "packets with articles": 18,
-  "packets without ingested articles": 64,
-  "rejected:editorial:EDGAR": 10,
+  "articles seen": 899,
+  "packets with articles": 19,
+  "packets without ingested articles": 63,
+  "rejected:editorial:EDGAR": 11,
   "rejected:editorial:deterministic": 88,
   "rejected:editorial:rule-built": 88,
   "rejected:editorial:sentence": 1,
@@ -160,5 +162,5 @@
   "rejected:hold:name-at-filing-generated.jsonl.gz": 30,
   "rejected:machine": 88
  },
- "candidate_sha256": "568dcbd27a45ae8818c4398d2e19e8ae43fcdd4ba4f01883daa2a25c563d6787"
+ "candidate_sha256": "0a4e7e65d337a207e6f60110dfa85f117aadb17704faf83e6312c467d389199e"
 }
