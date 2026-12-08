@@ -2,28 +2,28 @@
  "schema": "investedia.historical-package-candidate/v1",
  "status": "CANDIDATE - not published; publication needs separate owner approval (release ledger)",
  "inputs": {
-  "backend_commit": "a0eb11aae2bfda0593a2aaf8536fd590c90463fc",
+  "backend_commit": "3a52ae27a51445f48d223bfbe056658ca91ddc23",
   "frontend_commit": "3fddd19996ae07f77ad52e39c709e0c14a06e91a",
   "news_archive_rows": 105065,
   "historical_rows": 36000,
   "published_bundle_ids": 36000,
-  "holds": 3630,
+  "holds": 3660,
   "export_exclusions": [
    "sec-revenue-surge-1318742-2016-02-29"
   ]
  },
- "articles": 187,
- "rejected": 103,
+ "articles": 165,
+ "rejected": 125,
  "by_packet": {
-  "v3-batch-0314": 47,
-  "v3-batch-0315": 18,
-  "v3-batch-0316": 21,
-  "v3-batch-0317": 14,
-  "v3-batch-0318": 28,
+  "v3-batch-0314": 38,
+  "v3-batch-0315": 14,
+  "v3-batch-0316": 18,
+  "v3-batch-0317": 10,
+  "v3-batch-0318": 26,
   "v3-batch-0400": 59
  },
  "by_year": {
-  "2018": 128,
+  "2018": 106,
   "2019": 59
  },
  "by_source": {
@@ -57,20 +57,20 @@
   "Federal Register document 2019-02656": 1,
   "Federal Register document 2019-02657": 1,
   "Federal Register document 2019-02783": 1,
-  "SEC EDGAR": 154
+  "SEC EDGAR": 132
  },
  "stats": {
   "articles seen": 290,
   "packets with articles": 6,
   "packets without ingested articles": 76,
-  "rejected:editorial:deterministic": 64,
-  "rejected:editorial:rule-built": 64,
+  "rejected:editorial:deterministic": 59,
+  "rejected:editorial:rule-built": 59,
   "rejected:editorial:sentence": 1,
   "rejected:editorial:title-case": 38,
-  "rejected:factual:bankruptcy": 11,
-  "rejected:factual:direction": 2,
-  "rejected:factual:name": 3,
-  "rejected:machine": 64
+  "rejected:factual:bankruptcy": 9,
+  "rejected:factual:direction": 1,
+  "rejected:hold:name-at-filing-generated.jsonl.gz": 30,
+  "rejected:machine": 59
  },
- "candidate_sha256": "4ac4d5dce8c1254600de0f5b9f7f0e20c1dae0ce12ace8f102bfc4d8080878c0"
+ "candidate_sha256": "8b4fc136496cbd62486de9c12fcfe2e0d7d17e7fdf02040f619a6068e75f4a80"
 }
