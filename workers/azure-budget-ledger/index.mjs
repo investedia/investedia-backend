@@ -13,7 +13,7 @@ const encoder = new TextEncoder();
 const runPattern = /^[a-zA-Z0-9._:/-]{1,160}$/;
 const routes = new Set([
   'GET /health', 'POST /reserve', 'GET /admin/status',
-  'POST /automatic/reserve', 'POST /automatic/complete', 'POST /admin/automation',
+  'POST /automatic/reserve', 'POST /automatic/complete', 'POST /automatic/hold', 'POST /admin/automation',
   'POST /admin/credit', 'POST /admin/settle', 'POST /complete', 'POST /admin/reconcile', 'POST /admin/authorize',
 ]);
 
@@ -115,6 +115,7 @@ export class AzureBudgetLedger {
     for (const column of ['provisional_microusd', 'input_tokens', 'output_tokens', 'completed_at', 'usage_conflict', 'known_calls']) {
       if (!columns.has(column)) this.sql.exec(`ALTER TABLE reservation ADD COLUMN ${column} INTEGER`);
     }
+    if (!columns.has('hold_evidence')) this.sql.exec('ALTER TABLE reservation ADD COLUMN hold_evidence TEXT');
   }
 
   first(query, ...values) {
@@ -138,7 +139,7 @@ export class AzureBudgetLedger {
     const denied = error => json(409, {error});
     const snapshot = this.first('SELECT * FROM credit_snapshot WHERE id = 1');
     const pending = this.sql.exec('SELECT * FROM reservation WHERE billed IS NULL ORDER BY run').toArray();
-    const open = pending.find(row => row.completed_at === null || row.usage_conflict !== null);
+    const open = pending.find(row => row.usage_conflict !== null || (row.completed_at === null && !row.hold_evidence));
     const totals = this.first(`SELECT COALESCE(SUM(billed), 0) AS usd,
       COALESCE(SUM(billed_microeur), 0) AS eur FROM reservation`);
     const reserveUsd = pending.reduce((total, row) => total + row.ceiling, 0);
@@ -164,6 +165,10 @@ export class AzureBudgetLedger {
           pending_billing: pending.filter(row => row.completed_at !== null).map(row => ({
             run: row.run, provisional_microusd: row.provisional_microusd,
             reserved_microusd: row.ceiling, reserved_microeur: row.reserved_microeur,
+          })),
+          held_unknown_usage: pending.filter(row => row.hold_evidence).map(row => ({
+            run: row.run, reserved_microusd: row.ceiling, reserved_microeur: row.reserved_microeur,
+            evidence_sha256: row.hold_evidence,
           })),
           exposure_overrun: Boolean(overrun),
           automation_enabled: Boolean(this.first('SELECT 1 FROM automation_policy WHERE id = 1')),
@@ -262,6 +267,18 @@ export class AzureBudgetLedger {
           VALUES (?, ?, ?, ?, ?, ?)`, run, microusd, reserved, allocation,
           policy?.model ?? null, automatic ? body.packet_review_sha256 : null);
         return json(201, {run, reserved_microusd: microusd, reserved_microeur: reserved});
+      }
+      case 'POST /automatic/hold': {
+        const {run, evidence_sha256, http_status} = body;
+        const row = typeof run === 'string' && runPattern.test(run)
+          ? this.first('SELECT * FROM reservation WHERE run = ?', run) : null;
+        if (!row?.automatic_model || row.billed !== null || row.completed_at !== null || row.usage_conflict !== null ||
+            typeof evidence_sha256 !== 'string' || !digestPattern.test(evidence_sha256) ||
+            ![408, 429, 500, 502, 503, 504].includes(http_status)) return denied('unconfirmed_transient_receipt_required');
+        if (row.hold_evidence && row.hold_evidence !== evidence_sha256) return denied('hold_evidence_conflicts');
+        // Full USD and EUR ceilings remain included in exposure until attributable settlement.
+        this.sql.exec('UPDATE reservation SET hold_evidence = ? WHERE run = ?', evidence_sha256, run);
+        return json(200, {held: true, reserved_microusd: row.ceiling, reserved_microeur: row.reserved_microeur});
       }
       case 'POST /automatic/complete':
       case 'POST /complete': {

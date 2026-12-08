@@ -306,6 +306,17 @@ jobs:
             curl --fail-with-body --silent --show-error --retry 3 --retry-max-time 90 --user-agent 'Investedia-Historical-V3/1.0' --max-time 30 --proto '=https' \
               --header "Authorization: Bearer $token" --header 'Content-Type: application/json' --data-binary "$completion" "${LEDGER_URL%/}/$done_route"
           else
+            if [[ "$MODE" == V3_AUTO && -f "$report" ]] &&
+                jq -e '(.usage_receipts[-1].http_status | IN(408,429,500,502,503,504)) and
+                  ([.usage_receipts[] | select(.model_mismatch == true)] | length == 0)' "$report" >/dev/null; then
+              hold="$(jq -cn --arg run "$run" --arg digest "$(sha256sum "$report" | cut -d' ' -f1)" \
+                --argjson status "$(jq '.usage_receipts[-1].http_status' "$report")" \
+                '{run:$run,evidence_sha256:$digest,http_status:$status}')"
+              printf '%s\n' "$hold" > "$HISTORICAL_V3_OUTPUT/hold.json"
+              curl --fail-with-body --silent --show-error --retry 3 --max-time 30 --proto '=https' \
+                --header "Authorization: Bearer $token" --header 'Content-Type: application/json' \
+                --data-binary "$hold" "${LEDGER_URL%/}/automatic/hold"
+            fi
             echo "::error::Usage not confirmed: the reservation stays held for billing reconciliation."
             generation_status=1
           fi
