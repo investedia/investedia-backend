@@ -99,7 +99,14 @@ def direction(text):
     return bool(UP.search(text)), bool(DOWN.search(text))
 
 
-BRAND_CAPS = {"YETI", "AECOM", "IDEX", "NACCO", "AMERCO", "NVIDIA", "USANA", "CSX", "HSBC"}
+# Brands really written in capitals: the Azure session's keep-list (backfill16_name_case.KEEP, used to fix record
+# casing) plus its hyphenated parts (JELD-WEN), and a few more.
+try:
+    from backfill16_name_case import KEEP as _KEEP
+except ImportError:
+    _KEEP = set()
+BRAND_CAPS = {"YETI", "AECOM", "IDEX", "NACCO", "AMERCO", "NVIDIA", "USANA", "HSBC"} | set(_KEEP) | {
+    p for k in _KEEP for p in re.split(r"[-&]", k) if len(p) >= 4}
 
 
 def name_check(rec, used):

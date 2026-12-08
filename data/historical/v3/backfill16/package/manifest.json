@@ -2,7 +2,7 @@
  "schema": "investedia.historical-package-candidate/v1",
  "status": "CANDIDATE - not published; publication needs separate owner approval (release ledger)",
  "inputs": {
-  "backend_commit": "f22ca1e096e38a3937ca282a04f0c4c6da273c7c",
+  "backend_commit": "7705830ec7b33e7cabffd80903c4d0f16b43b669",
   "frontend_commit": "3fddd19996ae07f77ad52e39c709e0c14a06e91a",
   "news_archive_rows": 105065,
   "historical_rows": 36000,
@@ -63,7 +63,7 @@
   "articles seen": 290,
   "packets with articles": 6,
   "packets without ingested articles": 76,
-  "rejected:editorial:EDGAR": 7,
+  "rejected:editorial:EDGAR": 5,
   "rejected:editorial:deterministic": 59,
   "rejected:editorial:rule-built": 59,
   "rejected:editorial:sentence": 1,
