@@ -2,7 +2,7 @@
  "schema": "investedia.historical-package-candidate/v1",
  "status": "CANDIDATE - not published; publication needs separate owner approval (release ledger)",
  "inputs": {
-  "backend_commit": "2b46920d30152590b4868f08e279574ae4830684",
+  "backend_commit": "b9cfe7428bc388319d6554d0c31637fb9c8da8b9",
   "frontend_commit": "3fddd19996ae07f77ad52e39c709e0c14a06e91a",
   "news_archive_rows": 105065,
   "historical_rows": 36000,
@@ -12,8 +12,8 @@
    "sec-revenue-surge-1318742-2016-02-29"
   ]
  },
- "articles": 737,
- "rejected": 162,
+ "articles": 807,
+ "rejected": 164,
  "by_packet": {
   "v3-batch-0300": 59,
   "v3-batch-0301": 77,
@@ -33,13 +33,14 @@
   "v3-batch-0316": 17,
   "v3-batch-0317": 10,
   "v3-batch-0318": 26,
-  "v3-batch-0400": 58
+  "v3-batch-0400": 58,
+  "v3-batch-0401": 70
  },
  "by_year": {
   "2016": 230,
   "2017": 235,
   "2018": 214,
-  "2019": 58
+  "2019": 128
  },
  "by_source": {
   "BIS central bank policy rates": 9,
@@ -145,22 +146,22 @@
   "Federal Register document 2019-02656": 1,
   "Federal Register document 2019-02657": 1,
   "Federal Register document 2019-02783": 1,
-  "SEC EDGAR": 626
+  "SEC EDGAR": 696
  },
  "stats": {
-  "articles seen": 899,
-  "packets with articles": 19,
-  "packets without ingested articles": 63,
+  "articles seen": 971,
+  "packets with articles": 20,
+  "packets without ingested articles": 62,
   "rejected:editorial:EDGAR": 11,
-  "rejected:editorial:deterministic": 88,
-  "rejected:editorial:rule-built": 88,
+  "rejected:editorial:deterministic": 90,
+  "rejected:editorial:rule-built": 90,
   "rejected:editorial:sentence": 1,
   "rejected:editorial:title-case": 45,
   "rejected:factual:bankruptcy": 9,
   "rejected:factual:direction": 1,
-  "rejected:factual:number": 1,
+  "rejected:factual:number": 2,
   "rejected:hold:name-at-filing-generated.jsonl.gz": 30,
-  "rejected:machine": 88
+  "rejected:machine": 90
  },
- "candidate_sha256": "0a4e7e65d337a207e6f60110dfa85f117aadb17704faf83e6312c467d389199e"
+ "candidate_sha256": "622666a47763d6cc71a76678162f597d73f7a372bcde609e73a700f75760fff7"
 }
