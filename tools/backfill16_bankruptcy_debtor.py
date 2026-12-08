@@ -23,6 +23,7 @@ import html
 import json
 import re
 import sys
+from datetime import date
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -56,6 +57,43 @@ FILING = re.compile(r"\b(?:filed|file|commenced|commence)\b[^.;]{0,80}?(?:volunt
                     r"chapter (?:11|7|15)|cases? under|petitions? for relief|involuntary petition)", re.I)
 
 
+MONTHS = {m: i for i, m in enumerate(("january february march april may june july august september october november "
+                                     "december").split(), 1)}
+RE_DAY = re.compile(r"\b(" + "|".join(MONTHS) + r")\s+(\d{1,2}),\s+(\d{4})", re.I)
+INTENT = re.compile(r"\b(?:expects?|expected|intends?|intended|anticipates?|plans? to|will file|may file|"
+                    r"would file|to be filed|contemplat\w+)\b", re.I)
+BAR_DATE = re.compile(r"\bbar date\b|proofs? of claim|deadline to file", re.I)
+PETITION_DAYS = 7
+
+
+def petition_dated(window, record_date):
+    """Final Review, 8 Dec 2026: the evidence must show the petition filed within 7 days of the record date
+    (Perfumania's 8-K of 13 Oct 2017 re-reported an August petition; PG&E's of 14 Jan 2019 only expected to file;
+    Unit Corp's was a bar-date notice). Returns (ok, reason)."""
+    d0 = common_date(record_date)
+    if BAR_DATE.search(window):
+        return False, "bar-date or claims notice, not the petition"
+    m = FILING.search(window)
+    pre = window[max(0, (m.start() if m else len(window)) - 200):(m.end() if m else len(window))]
+    if INTENT.search(pre):
+        return False, "states an intention to file, not a filed petition"
+    days = []
+    for mon, day, year in RE_DAY.findall(window):
+        try:
+            days.append(abs((date(int(year), MONTHS[mon.lower()], int(day)) - d0).days))
+        except ValueError:
+            pass
+    if not days:
+        return False, "no petition date in the evidence"
+    if min(days) > PETITION_DAYS:
+        return False, f"petition date is {min(days)} days from the record date (later re-report)"
+    return True, ""
+
+
+def common_date(text):
+    return date.fromisoformat(text[:10])
+
+
 def verify(rec):
     """The debtor list is the passage before the first 'filed voluntary petitions' in Item 1.03 (sentence
     splitting fails on 'Inc.'). Verified only if it names the filer ("the Company" or its name) and does not
@@ -80,7 +118,8 @@ def verify(rec):
     if re.search(r"\bpreviously (?:reported|disclosed|announced)\b", wl):
         return False, ["earlier filing reported again (the record date is not the petition date): " + window[-400:]]
     if names_filer and not affiliate:
-        return True, [window[-450:]]
+        ok, why = petition_dated(window, rec["date"])
+        return (True, [window[-450:]]) if ok else (False, [why + ": " + window[-400:]])
     return False, [window[-450:]]
 
 
@@ -95,7 +134,7 @@ def main(done):
         rows = [json.loads(x) for x in gzip.open(path, "rt")]
         keep = []
         for r in rows:
-            if r.get("source_key") == "sec" and r["event_type"] == "bankruptcy" and not r.get("debtor_verified"):
+            if r.get("source_key") == "sec" and r["event_type"] == "bankruptcy":   # re-checked: v2 adds the petition-date rule
                 ok, evidence = verify(r)
                 if ok:
                     r = dict(r, debtor_verified=True, debtor_evidence=evidence[0])
