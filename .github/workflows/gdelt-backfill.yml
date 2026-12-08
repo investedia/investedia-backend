@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
     inputs:
       confirm:
-        description: 'Type BACKFILL for this bounded GDELT/publisher/model operation'
+        description: 'Type BACKFILL to generate, or PREFLIGHT for a no-spend pilot binding check'
         required: true
       dry_run:
         description: 'Only build the review artifact (no ingestion, no saved producer state)'
@@ -71,8 +71,225 @@ permissions:
   contents: read
   actions: read
 jobs:
+  record-stage-one-usage:
+    if: inputs.confirm == 'RECORD_USAGE' && inputs.dry_run && github.ref == 'refs/heads/codex/historical-intelligence-pilot'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: historical-evidence-review
+          run-id: 46729185573
+          github-token: ${{ github.token }}
+          path: stage-one
+      - name: Record confirmed Stage 1 token usage without making model calls
+        env:
+          LEDGER_URL: ${{ vars.AZURE_BUDGET_LEDGER_URL }}
+          LEDGER_TOKEN: ${{ secrets.AZURE_LEDGER_PILOT }}
+        run: |
+          set -euo pipefail
+          [[ "${LEDGER_URL%/}" == https://investedia-azure-budget-ledger.adonaykabeya10.workers.dev && -n "$LEDGER_TOKEN" ]]
+          payload="$(python3 - <<'PYTHON'
+          import json
+          from pathlib import Path
+
+          report = json.loads(Path("stage-one/report.json").read_text())
+          calls = report["calls_detail"]
+          usage = report["usage"]
+          run = "investedia/investedia-backend/46729185573/1"
+          if (report["run"] != run or report["allocation"] != "historical-evidence-v1"
+              or report["stop_reason"] or report["calls"] != 1 or len(calls) != 1
+              or calls[0]["model"] != "gpt-4.1-nano" or calls[0].get("usage_unconfirmed")
+              or any(type(usage.get(key)) is not int or usage[key] != calls[0].get(key)
+                     for key in ("input_tokens", "output_tokens"))):
+              raise SystemExit("Confirmed Stage 1 usage required")
+          print(json.dumps({"run": run, "model": "gpt-4.1-nano-2025-04-14",
+                            "known_calls": 1, **usage}))
+          PYTHON
+          )"
+          curl --fail-with-body --silent --show-error --user-agent 'Investedia-Azure-Pilot/1.0' --max-time 30 --proto '=https' --header "Authorization: Bearer $LEDGER_TOKEN" --header 'Content-Type: application/json' --data-binary "$payload" "${LEDGER_URL%/}/complete"
+  evidence-test:
+    if: inputs.dry_run && inputs.writer == 'azure-openai' && inputs.azure_model == inputs.azure_deployment && github.ref == 'refs/heads/codex/historical-intelligence-pilot' && ((inputs.confirm == 'EVIDENCE' && inputs.azure_model == 'gpt-4.1-nano' && inputs.max_usd == '0.01') || (inputs.confirm == 'COMPARE' && ((inputs.azure_model == 'gpt-4.1-nano' && inputs.max_usd == '0.005') || (inputs.azure_model == 'gpt-4.1-mini' && inputs.max_usd == '0.01'))))
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Reserve a named historical allocation and generate review drafts
+        env:
+          MODE: ${{ inputs.confirm }}
+          MODEL: ${{ inputs.azure_model }}
+          LEDGER_URL: ${{ vars.AZURE_BUDGET_LEDGER_URL }}
+          LEDGER_TOKEN: ${{ secrets.AZURE_LEDGER_PILOT }}
+          AZURE_OPENAI_ENDPOINT: ${{ secrets.AZURE_OPENAI_ENDPOINT }}
+          AZURE_OPENAI_API_KEY: ${{ secrets.AZURE_OPENAI_API_KEY }}
+        run: |
+          set -euo pipefail
+          [[ "${LEDGER_URL%/}" == https://investedia-azure-budget-ledger.adonaykabeya10.workers.dev ]]
+          [[ "${AZURE_OPENAI_ENDPOINT%/}" == https://investedia-openai-resource.openai.azure.com ]]
+          [[ -n "$AZURE_OPENAI_API_KEY" && -n "$LEDGER_TOKEN" ]]
+          case "$MODE/$MODEL" in
+            EVIDENCE/gpt-4.1-nano) export EVIDENCE_ALLOCATION=historical-evidence-v1; ceiling=10000 ;;
+            COMPARE/gpt-4.1-nano) export EVIDENCE_ALLOCATION=historical-comparison-nano-v2; ceiling=5000 ;;
+            COMPARE/gpt-4.1-mini) export EVIDENCE_ALLOCATION=historical-comparison-mini-v2; ceiling=10000 ;;
+            *) exit 1 ;;
+          esac
+          export EVIDENCE_RESERVATION="$(mktemp)"
+          export EVIDENCE_OUTPUT="$RUNNER_TEMP/historical-evidence-review"
+          trap 'rm -f "$EVIDENCE_RESERVATION"' EXIT
+          run="$GITHUB_REPOSITORY/$GITHUB_RUN_ID/$GITHUB_RUN_ATTEMPT"
+          payload="$(jq -cn --arg run "$run" --arg allocation "$EVIDENCE_ALLOCATION" --argjson ceiling "$ceiling" '{run:$run,microusd:$ceiling,allocation:$allocation}')"
+          status="$(curl --silent --show-error --user-agent 'Investedia-Azure-Pilot/1.0' --max-time 30 --proto '=https' \
+              --output "$EVIDENCE_RESERVATION" --write-out '%{http_code}' \
+              --header "Authorization: Bearer $LEDGER_TOKEN" --header 'Content-Type: application/json' \
+              --data-binary "$payload" "${LEDGER_URL%/}/reserve")"
+          if [[ "$status" != 201 ]]; then
+              echo "::error::Evidence allocation denied (HTTP $status). Check the ledger."
+              exit 1
+          fi
+          generation_status=0
+          python tools/generate_historical_evidence.py || generation_status=$?
+          report="$EVIDENCE_OUTPUT/report.json"
+          if [[ -f "$report" ]] && jq -e '.usage_confirmed == true' "$report" >/dev/null; then
+              completion="$(jq -c '{run,model,known_calls:.calls,input_tokens:.usage.input_tokens,output_tokens:.usage.output_tokens}' "$report")"
+              curl --fail-with-body --silent --show-error --user-agent 'Investedia-Azure-Pilot/1.0' --max-time 30 --proto '=https' --header "Authorization: Bearer $LEDGER_TOKEN" --header 'Content-Type: application/json' --data-binary "$completion" "${LEDGER_URL%/}/complete"
+          fi
+          exit "$generation_status"
+      - name: Attach bounded evidence results to the private check
+        if: always()
+        run: |
+          python - <<'PYTHON'
+          import json, os
+          from pathlib import Path
+
+          directory = Path(os.environ["RUNNER_TEMP"]) / "historical-evidence-review"
+          for name in ("report", "drafts"):
+              path = directory / (name + ".json")
+              if path.is_file() and path.stat().st_size <= 12000:
+                  value = json.dumps(json.loads(path.read_text()), ensure_ascii=True)
+                  print(f'::notice::evidence-{name}={value.replace("%", "%25")}')
+          PYTHON
+      - name: Upload review artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: historical-evidence-review
+          path: ${{ runner.temp }}/historical-evidence-review/
+          retention-days: 14
+  pilot-preflight:
+    if: inputs.confirm == 'PREFLIGHT' && inputs.dry_run && github.ref == 'refs/heads/codex/historical-intelligence-pilot'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    env:
+      LEDGER_URL: ${{ vars.AZURE_BUDGET_LEDGER_URL }}
+      LEDGER_TOKEN: ${{ secrets.AZURE_LEDGER_PILOT }}
+      AZURE_ENDPOINT: ${{ secrets.AZURE_OPENAI_ENDPOINT }}
+      AZURE_KEY: ${{ secrets.AZURE_OPENAI_API_KEY }}
+      ORIGINAL_HOST: ${{ vars.AZURE_ORIGINAL_OPENAI_HOST }}
+      VERIFIED_DEPLOYMENT: ${{ vars.AZURE_VERIFIED_NANO_DEPLOYMENT }}
+      VERIFIED_PRICING: ${{ vars.AZURE_VERIFIED_NANO_USD_PER_MILLION }}
+      VERIFIED_MODEL_VERSION: ${{ vars.AZURE_VERIFIED_NANO_MODEL_VERSION }}
+      VERIFIED_REGION: ${{ vars.AZURE_VERIFIED_ORIGINAL_REGION }}
+      VERIFIED_SKU: ${{ vars.AZURE_VERIFIED_NANO_SKU }}
+      ELIGIBILITY_EVIDENCE: ${{ vars.AZURE_PILOT_ELIGIBILITY_EVIDENCE }}
+    steps:
+      - name: Check names, original Azure binding and ledger health
+        run: |
+          python3 - <<'PYTHON'
+          import os
+          import urllib.error
+          import urllib.request
+          from urllib.parse import urlsplit
+
+          class RejectRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self, *args, **kwargs):
+                  return None
+
+          def fail(message):
+              print('::error::' + message)
+              raise SystemExit(1)
+
+          exact = {
+              'ORIGINAL_HOST': 'investedia-openai-resource.openai.azure.com',
+              'VERIFIED_DEPLOYMENT': 'gpt-4.1-nano',
+              'VERIFIED_PRICING': '0.10/0.40',
+              'VERIFIED_MODEL_VERSION': '2025-04-14',
+              'VERIFIED_REGION': 'germanywestcentral',
+              'VERIFIED_SKU': 'GlobalStandard',
+          }
+          missing = [key for key, value in exact.items() if os.environ.get(key) != value]
+          missing += [key for key in ('LEDGER_URL', 'LEDGER_TOKEN', 'AZURE_ENDPOINT', 'AZURE_KEY',
+                                      'ELIGIBILITY_EVIDENCE') if not os.environ.get(key, '').strip()]
+          endpoint = os.environ.get('AZURE_ENDPOINT', '').strip().rstrip('/')
+          ledger = os.environ.get('LEDGER_URL', '').strip().rstrip('/')
+          probes = []
+          failures = []
+          if endpoint == 'https://' + exact['ORIGINAL_HOST'] and os.environ.get('AZURE_KEY', '').strip():
+              probes.append(('Azure model metadata', urllib.request.Request(
+                  endpoint + '/openai/models?api-version=2024-10-21',
+                  headers={'api-key': os.environ['AZURE_KEY']}), 200))
+          elif endpoint:
+              failures.append('Original Azure endpoint or key binding is inconsistent')
+          expected_ledger = 'https://investedia-azure-budget-ledger.adonaykabeya10.workers.dev'
+          if ledger == expected_ledger:
+              probes.append(('Ledger public health', urllib.request.Request(ledger + '/health',
+                  headers={'User-Agent': 'Investedia-Azure-Pilot/1.0'}), 204))
+              if os.environ.get('LEDGER_TOKEN', '').strip():
+                  probes.append(('Ledger authenticated health', urllib.request.Request(ledger + '/health',
+                      headers={'Authorization': 'Bearer ' + os.environ['LEDGER_TOKEN'],
+                               'User-Agent': 'Investedia-Azure-Pilot/1.0'}), 204))
+          elif ledger:
+              failures.append('AZURE_BUDGET_LEDGER_URL does not match the deployed Worker base URL')
+          opener = urllib.request.build_opener(RejectRedirect())
+          for name, request, expected in probes:
+              try:
+                  with opener.open(request, timeout=10) as response:
+                      status = response.status
+              except urllib.error.HTTPError as error:
+                  status = error.code
+                  if name.startswith('Ledger'):
+                      import json
+                      try:
+                          payload = error.read(2048)
+                          detail = json.loads(payload).get('error')
+                      except (ValueError, AttributeError):
+                          detail = None
+                      if detail in {'unauthorized', 'distinct_tokens_required', 'not_found'}:
+                          failures.append(f'{name} Worker response: {detail}')
+                      elif error.headers.get('cf-mitigated') == 'challenge':
+                          failures.append(f'{name} received a Cloudflare challenge')
+                      else:
+                          flags = []
+                          if error.headers.get('cf-ray'):
+                              flags.append('Cloudflare Ray header present')
+                          if 'cloudflare' in error.headers.get('server', '').lower():
+                              flags.append('Cloudflare server header')
+                          text = payload.decode('utf-8', 'replace').lower()
+                          for marker in ('network policy', 'allowlist', 'access denied', 'error 1010',
+                                         'error 1020', 'cloudflare access', 'blocked by', 'proxy'):
+                              if marker in text:
+                                  flags.append(marker)
+                          failures.append(f'{name} outside Worker error contract (' + ', '.join(flags or ['no known edge markers']) + ')')
+              except (OSError, ValueError):
+                  failures.append(name + ' unavailable')
+                  continue
+              if status != expected:
+                  failures.append(f'{name} failed (HTTP {status})')
+              else:
+                  print(f'::notice::{name}: HTTP {status}')
+          if missing:
+              failures.append('Missing or inconsistent preflight bindings: ' + ', '.join(missing))
+          if failures:
+              for message in failures[:-1]:
+                  print('::error::' + message)
+              fail(failures[-1])
+          PYTHON
   generate:
-    if: inputs.confirm == 'BACKFILL' && (github.ref == 'refs/heads/main' || (inputs.dry_run && startsWith(github.ref, 'refs/heads/claude/')))
+    if: inputs.confirm == 'BACKFILL' && (github.ref == 'refs/heads/main' || (inputs.dry_run && (startsWith(github.ref, 'refs/heads/claude/') || github.ref == 'refs/heads/codex/historical-intelligence-pilot')))
     runs-on: ubuntu-latest
     timeout-minutes: 185
     concurrency:
@@ -147,6 +364,89 @@ jobs:
       - name: Install the official Anthropic SDK (Claude writer only)
         if: startsWith(inputs.writer, 'claude')
         run: python -m pip install --disable-pip-version-check -q 'anthropic==2.8.0'
+      - name: Reserve Azure budget before generation
+        if: inputs.writer == 'azure-openai' || github.ref == 'refs/heads/codex/historical-intelligence-pilot'
+        env:
+          URL: ${{ vars.AZURE_BUDGET_LEDGER_URL }}
+          TOKEN: ${{ github.ref == 'refs/heads/codex/historical-intelligence-pilot' && secrets.AZURE_LEDGER_PILOT || secrets.AZURE_LEDGER_BACKFILL }}
+          PILOT_TOKEN: ${{ github.ref == 'refs/heads/codex/historical-intelligence-pilot' && secrets.AZURE_LEDGER_PILOT || '' }}
+          MAX_USD: ${{ inputs.max_usd }}
+          WRITER: ${{ inputs.writer }}
+          MODEL: ${{ inputs.azure_model }}
+          DEPLOYMENT: ${{ inputs.azure_deployment }}
+          VERIFIED_DEPLOYMENT: ${{ vars.AZURE_VERIFIED_NANO_DEPLOYMENT }}
+          VERIFIED_PRICING: ${{ vars.AZURE_VERIFIED_NANO_USD_PER_MILLION }}
+          VERIFIED_MODEL_VERSION: ${{ vars.AZURE_VERIFIED_NANO_MODEL_VERSION }}
+          VERIFIED_REGION: ${{ vars.AZURE_VERIFIED_ORIGINAL_REGION }}
+          VERIFIED_SKU: ${{ vars.AZURE_VERIFIED_NANO_SKU }}
+          ELIGIBILITY_EVIDENCE: ${{ vars.AZURE_PILOT_ELIGIBILITY_EVIDENCE }}
+          ORIGINAL_HOST: ${{ vars.AZURE_ORIGINAL_OPENAI_HOST }}
+          AZURE_ENDPOINT: ${{ secrets.AZURE_OPENAI_ENDPOINT }}
+          AZURE_KEY: ${{ secrets.AZURE_OPENAI_API_KEY }}
+          CALLS: ${{ inputs.gemini_calls }}
+          DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          set -euo pipefail
+          if [[ "$URL" != https://* || -z "$TOKEN" || -z "$AZURE_ENDPOINT" || -z "$AZURE_KEY" ]]; then
+            echo '::error::Configure the HTTPS ledger and Azure bindings before reserving.'
+            exit 1
+          fi
+          if [[ "$GITHUB_REF" == refs/heads/codex/historical-intelligence-pilot ]]; then
+            [[ "${URL%/}" == https://investedia-azure-budget-ledger.adonaykabeya10.workers.dev ]]
+            [[ "$DRY_RUN" == true && "$WRITER" == azure-openai && "$MODEL" == gpt-4.1-nano ]]
+            [[ -n "$PILOT_TOKEN" && "$DEPLOYMENT" == gpt-4.1-nano && "$DEPLOYMENT" == "$VERIFIED_DEPLOYMENT" ]]
+            [[ "$VERIFIED_PRICING" == 0.10/0.40 && "$VERIFIED_MODEL_VERSION" == 2025-04-14 ]]
+            [[ "$VERIFIED_SKU" == GlobalStandard && -n "$VERIFIED_REGION" && -n "$ELIGIBILITY_EVIDENCE" ]]
+          fi
+          payload="$(python - <<'PYTHON'
+          import json, os
+          from decimal import Decimal
+          from urllib.parse import urlsplit
+          amount = Decimal(os.environ["MAX_USD"]) * 1_000_000
+          if amount != amount.to_integral_value() or amount <= 0:
+              raise SystemExit("Invalid reservation amount")
+          if os.environ["GITHUB_REF"] == "refs/heads/codex/historical-intelligence-pilot":
+              if amount > 100_000 or not 1 <= int(os.environ["CALLS"]) <= 4:
+                  raise SystemExit("Pilot ceiling: $0.10 and four model calls")
+              endpoint = urlsplit(os.environ["AZURE_ENDPOINT"].strip())
+              host = os.environ["ORIGINAL_HOST"].strip().lower()
+              if (not host.endswith(".openai.azure.com") or endpoint.scheme != "https"
+                      or endpoint.netloc.lower() != host or endpoint.path not in ("", "/")
+                      or endpoint.query or endpoint.fragment):
+                  raise SystemExit("Configure the HTTPS endpoint root of the verified original resource")
+          run = "/".join(os.environ[key] for key in ("GITHUB_REPOSITORY", "GITHUB_RUN_ID", "GITHUB_RUN_ATTEMPT"))
+          print(json.dumps({"run": run, "microusd": int(amount)}))
+          PYTHON
+          )"
+          if [[ "$GITHUB_REF" == refs/heads/codex/historical-intelligence-pilot ]]; then
+            health="$(curl --silent --show-error --user-agent 'Investedia-Azure-Pilot/1.0' --max-time 10 --proto '=https' \
+              --output /dev/null --write-out '%{http_code}' "${URL%/}/health")"
+            if [[ "$health" != 204 ]]; then
+              echo "::error::Azure ledger is not ready (HTTP $health). Check the EUR credit snapshot."
+              exit 1
+            fi
+          fi
+          response="$(mktemp)"
+          trap 'rm -f "$response"' EXIT
+          status="$(curl --silent --show-error --user-agent 'Investedia-Azure-Pilot/1.0' --max-time 30 --proto '=https' \
+            --output "$response" --write-out '%{http_code}' \
+            --header "Authorization: Bearer $TOKEN" --header 'Content-Type: application/json' \
+            --data-binary "$payload" "${URL%/}/reserve")"
+          if [[ "$status" != 201 ]]; then
+            echo "::error::Azure reservation denied (HTTP $status). Check the shared ledger."
+            exit 1
+          fi
+          python - "$response" "$payload" <<'PYTHON'
+          import json, sys
+          with open(sys.argv[1]) as response:
+              reservation = json.load(response)
+          request = json.loads(sys.argv[2])
+          if (reservation.get("run") != request["run"]
+              or reservation.get("reserved_microusd") != request["microusd"]
+              or type(reservation.get("reserved_microeur")) is not int
+              or reservation["reserved_microeur"] <= 0):
+              raise SystemExit("Shared ledger did not confirm both currencies")
+          PYTHON
       - name: Discover and generate (review artifact only)
         working-directory: backend
         env:
@@ -168,6 +468,7 @@ jobs:
           AZURE_OPENAI_ENDPOINT: ${{ inputs.writer == 'azure-openai' && secrets.AZURE_OPENAI_ENDPOINT || '' }}
           AZURE_OPENAI_API_KEY: ${{ inputs.writer == 'azure-openai' && secrets.AZURE_OPENAI_API_KEY || '' }}
           AZURE_OPENAI_DEPLOYMENT: ${{ inputs.writer == 'azure-openai' && (inputs.azure_deployment || secrets.AZURE_OPENAI_DEPLOYMENT || 'gpt-4.1-mini') || '' }}
+          AZURE_PILOT_EXPECTED_RESPONSE_MODEL: ${{ github.ref == 'refs/heads/codex/historical-intelligence-pilot' && 'gpt-4.1-nano-2025-04-14' || '' }}
           AZURE_OPENAI_MODEL: ${{ inputs.writer == 'azure-openai' && inputs.azure_model != 'auto' && inputs.azure_model || '' }}
           WORKER_URL: ${{ secrets.WORKER_URL }}
           PIXABAY_KEY: ''

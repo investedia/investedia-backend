@@ -19,6 +19,12 @@ SECTORS = ['AI & software', 'Semiconductors', 'Banking & fintech', 'Insurance', 
            'Real estate', 'Oil & gas', 'Renewables & utilities', 'Mining & metals', 'Agriculture & food', 'Healthcare & pharma', 'Construction & cement',
            'Transport & logistics', 'Automotive & EVs', 'Media & entertainment', 'Consumer goods & retail', 'Industrials & chemicals']
 PRICES = {'gpt-4.1-mini': (0.40, 1.60), 'gpt-4.1-nano': (0.10, 0.40), 'gpt-4.1': (2.00, 8.00)}
+# Keep institutional records out of the commercial company directory.
+EXCLUDED_TYPES = ('Q3918', 'Q66344', 'Q327333', 'Q2659904')
+EXCLUDE_INSTITUTIONS = (
+    "FILTER NOT EXISTS { ?co wdt:P31/wdt:P279* ?excluded. VALUES ?excluded { "
+    + " ".join("wd:" + qid for qid in EXCLUDED_TYPES) + " } }"
+)
 REGION = {'Africa': 'Q15', 'Asia': 'Q48', 'Europe': 'Q46', 'North America': 'Q49', 'South America': 'Q18', 'Oceania': 'Q538'}
 
 
@@ -54,6 +60,7 @@ def discover(country_q, limit):
       ?co wdt:P31/wdt:P279* wd:Q4830453; wdt:P17 wd:{country_q}; wdt:P159 ?city; wikibase:sitelinks ?links.
       ?city wdt:P625 ?coord.
       FILTER NOT EXISTS {{ ?co wdt:P576 ?dissolved }}
+      {EXCLUDE_INSTITUTIONS}
       OPTIONAL {{ ?co wdt:P856 ?site }} OPTIONAL {{ ?co wdt:P154 ?logo }} OPTIONAL {{ ?co wdt:P452 ?ind }}
       OPTIONAL {{ ?co schema:description ?desc FILTER(lang(?desc)="en") }}
       SERVICE wikibase:label {{ bd:serviceParam wikibase:language "en". }} }} ORDER BY DESC(?links) LIMIT {limit * 3}'''
@@ -81,6 +88,23 @@ def logo(qid, fname, outdir):
     except Exception: return False
 
 
+def verified_companies(qids):
+    """Return positively classified businesses. Missing lookup results stay out of generation."""
+    if any(not re.fullmatch(r'Q[1-9]\d*', qid) for qid in qids):
+        raise ValueError('Invalid Wikidata ID in company registry')
+    for start in range(0, len(qids), 40):
+        ids = " ".join("wd:" + qid for qid in qids[start:start + 40])
+        rows = sparql(f"""
+            SELECT DISTINCT ?co WHERE {{
+              VALUES ?co {{ {ids} }}
+              ?co wdt:P31/wdt:P279* wd:Q4830453.
+              {EXCLUDE_INSTITUTIONS}
+              FILTER NOT EXISTS {{ ?co wdt:P576 ?dissolved }}
+            }}""")
+        found = {row['co']['value'].rsplit('/', 1)[-1] for row in rows}
+        yield from (qid for qid in qids[start:start + 40] if qid in found)
+
+
 def intros(qids):
     """English Wikipedia intro for each qid (via sitelinks), max 1,200 characters."""
     out = {}
@@ -90,7 +114,7 @@ def intros(qids):
             t = ((e.get('sitelinks') or {}).get('enwiki') or {}).get('title')
             if not t: continue
             s = http('https://en.wikipedia.org/api/rest_v1/page/summary/' + urllib.parse.quote(t.replace(' ', '_')))
-            if s and s.get('type') == 'standard' and s.get('extract'): out[q] = {'title': s['title'], 'extract': s['extract'][:1200]}
+            if s and s.get('type') == 'standard' and s.get('wikibase_item') == q and s.get('extract'): out[q] = {'title': s['title'], 'extract': s['extract'][:1200]}
             time.sleep(.05)
     return out
 
@@ -108,9 +132,14 @@ class Azure:
         if s.usd > s.max - 0.05: raise RuntimeError('budget_reached')
         body = json.dumps({'messages': [{'role': 'system', 'content': sysm}, {'role': 'user', 'content': user}], 'max_tokens': 4000, 'temperature': 0.1,
                            'response_format': {'type': 'json_object'}}).encode()
-        res = http(s.url, data=body, headers={'Content-Type': 'application/json', 'api-key': s.key}, tries=5)
-        if not res: return {}
-        u = res.get('usage') or {}; s.tin += u.get('prompt_tokens', 0); s.tout += u.get('completion_tokens', 0)
+        res = http(s.url, data=body, headers={'Content-Type': 'application/json', 'api-key': s.key}, tries=1)
+        usage = (res or {}).get('usage') or {}
+        prompt_tokens = usage.get('prompt_tokens')
+        completion_tokens = usage.get('completion_tokens')
+        if any(type(tokens) is not int or tokens < 0 for tokens in (prompt_tokens, completion_tokens)):
+            raise RuntimeError('usage_unconfirmed')
+        s.tin += prompt_tokens
+        s.tout += completion_tokens
         try: return json.loads(res['choices'][0]['message']['content'])
         except Exception: return {}
 
@@ -127,9 +156,27 @@ def main():
     ap.add_argument('--countries', default='', help='comma-separated ISO2 codes (default: all)')
     ap.add_argument('--stages', default='discover,logos,summaries'); ap.add_argument('--max-usd', type=float, default=5)
     ap.add_argument('--model', default='gpt-4.1-mini'); ap.add_argument('--existing-logos', type=int, default=3000)
-    a = ap.parse_args(); st = set(a.stages.split(',')); os.makedirs(os.path.join(a.out, 'logos'), exist_ok=True)
+    ap.add_argument('--previous-summaries', action='append', default=[],
+                    help='Prior extracted summaries.json; repeat for each earlier batch')
+    ap.add_argument('--generation-state', help='SQLite database on the shared persistent generation host')
+    a = ap.parse_args()
+    st = set(a.stages.split(','))
+    use_azure = 'summaries' in st and bool(os.environ.get('AZURE_OPENAI_ENDPOINT'))
+    if use_azure and not a.generation_state:
+        ap.error('Summary generation requires a shared persistent --generation-state database.')
+    if use_azure and not a.previous_summaries:
+        ap.error('Summary generation requires previous review artifacts. Run discovery and logos separately.')
+    previous = set()
+    for path in a.previous_summaries:
+        with open(path, encoding='utf-8') as file:
+            rows = json.load(file)
+        if not isinstance(rows, dict) or any(not re.fullmatch(r'Q[1-9]\d*', qid) for qid in rows):
+            ap.error(f'Expected a summary object keyed by Wikidata ID in {path}')
+        previous.update(rows)
+    os.makedirs(os.path.join(a.out, 'logos'), exist_ok=True)
     have = http(SRC) or {'companies': []}; known = {c['q'] for c in have['companies']}
     rep = {'existing': len(known), 'by_country': {}, 'new': 0, 'logos_new': 0, 'logos_existing': 0, 'summaries': 0, 'usd': 0}
+    existing_ids = known.copy()
     new = []
     if 'discover' in st:
         C = countries(); pick = [x.strip().lower() for x in a.countries.split(',') if x.strip()] or sorted(C)
@@ -147,20 +194,47 @@ def main():
         for x in [c for c in have['companies'] if c.get('lg')][:a.existing_logos]:
             if logo(x['q'], x['lg'], ld): rep['logos_existing'] += 1
     summ = {}
-    if 'summaries' in st and os.environ.get('AZURE_OPENAI_ENDPOINT'):
+    if use_azure:
+        from generation_state import GenerationState, source_hash
+
+        state = GenerationState(a.generation_state)
         az = Azure(a.model, a.max_usd)
         want = [x for x in new] + [c for c in have['companies'] if not c.get('d') or re.fullmatch(r'(\w+ )?(company|business|enterprise)', (c.get('d') or '').lower())]
-        names = {x['q']: x for x in want}; ints = intros(list(names))
-        batch = [q for q in names if q in ints]
+        # Existing profiles take precedence in review and generation.
+        names = {x['q']: x for x in want if x['q'] not in previous}
+        names = dict(sorted(names.items(), key=lambda item: item[0] not in existing_ids))
+        eligible = list(verified_companies(list(names)))
+        ints = intros(eligible)
+        batch = [q for q in eligible if q in ints]
+        rep['already_processed'] = len({x['q'] for x in want} & previous)
+        rep['classification_unconfirmed'] = len(names) - len(eligible)
+        rep['source_identity_unconfirmed'] = len(eligible) - len(batch)
+        rep['duplicate_evidence_skipped'] = 0
+        sources = {q: 'https://en.wikipedia.org/wiki/' + urllib.parse.quote(ints[q]['title'].replace(' ', '_'))
+                   for q in batch}
+        hashes = {q: source_hash(sources[q], ints[q]['extract']) for q in batch}
+        completed = []
         try:
             for i in range(0, len(batch), 15):
-                part = batch[i:i + 15]
+                proposed = batch[i:i + 15]
+                if az.usd > az.max - 0.05:
+                    raise RuntimeError('budget_reached')
+                part = state.claim((q, hashes[q]) for q in proposed)
+                rep['duplicate_evidence_skipped'] += len(proposed) - len(part)
+                if not part:
+                    continue
                 user = json.dumps([{'q': q, 'name': names[q]['n'], 'country': names[q].get('c'), 'intro': ints[q]['extract']} for q in part], ensure_ascii=False)
                 for it in (az.ask(SYS, user).get('items') or []):
-                    if it.get('q') in names and (it.get('d') or it.get('s')):
-                        summ[it['q']] = {'d': it.get('d'), 's': it.get('s') if it.get('s') in SECTORS else None, 'source': 'https://en.wikipedia.org/wiki/' + ints[it['q']]['title'].replace(' ', '_')}
+                    if it.get('q') in part and (it.get('d') or it.get('s')):
+                        summ[it['q']] = {'d': it.get('d'), 's': it.get('s') if it.get('s') in SECTORS else None, 'source': sources[it['q']],
+                                         'source_hash': hashes[it['q']]}
+                completed.extend((q, hashes[q]) for q in part)
                 print(f'summaries {len(summ)} · ${az.usd:.2f}', flush=True)
-        except RuntimeError as e: print('stopped:', e)
+        except RuntimeError as error:
+            rep['stop_reason'] = str(error)
+            print('stopped:', error)
+        rep['prompt_tokens'] = az.tin
+        rep['completion_tokens'] = az.tout
         rep['usd'] = round(az.usd, 3)
     for x in new:
         s = summ.get(x['q']) or {}
@@ -168,7 +242,10 @@ def main():
         x['s'] = s.get('s')
     rep['summaries'] = len(summ)
     json.dump({'companies': new}, open(os.path.join(a.out, 'companies-new.json'), 'w'), ensure_ascii=False, indent=0)
-    json.dump(summ, open(os.path.join(a.out, 'summaries.json'), 'w'), ensure_ascii=False, indent=0)
+    with open(os.path.join(a.out, 'summaries.json'), 'w', encoding='utf-8') as file:
+        json.dump(summ, file, ensure_ascii=False, indent=0)
+    if use_azure:
+        state.complete(completed)
     json.dump(rep, open(os.path.join(a.out, 'report.json'), 'w'), indent=1); print(json.dumps(rep)[:2000])
 
 
