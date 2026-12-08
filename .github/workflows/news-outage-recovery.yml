@@ -157,6 +157,19 @@ jobs:
           START_DATE: ${{ inputs.day }}
           END_DATE: ${{ inputs.day }}
         run: python tools/gdelt-backfill.py --outage dec-2026 --phase rescue --confirm BACKFILL --start "$START_DATE" --end "$END_DATE"
+      - name: Print yield diagnostics (counts only; artifacts are not downloadable from review sessions)
+        if: ${{ always() }}
+        working-directory: backend
+        run: |
+          python - <<'PY'
+          import json, pathlib
+          p = pathlib.Path('.local/gdelt-backfill/report.json')
+          r = json.loads(p.read_text()) if p.exists() else {}
+          keys = ('state', 'failure', 'gdelt_files_planned', 'gdelt', 'dedupe_sources', 'discovered', 'discovered_by_region',
+                  'after_dedupe', 'after_dedupe_by_region', 'pages_fetched', 'sent_to_model', 'not_selected_by_existing_robot',
+                  'new_articles', 'by_day', 'rejections', 'impact_rejections', 'model_budget_stop', 'models_failed', 'model_retries')
+          print(json.dumps({k: r.get(k) for k in keys}, indent=1, sort_keys=True))
+          PY
       - name: Save GDELT discovery cache (discovery results only, no secrets)
         if: ${{ !cancelled() && hashFiles('backend/.local/gdelt-cache/*.json') != '' }}
         uses: actions/cache/save@v4
