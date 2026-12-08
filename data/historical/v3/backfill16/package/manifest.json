@@ -2,7 +2,7 @@
  "schema": "investedia.historical-package-candidate/v1",
  "status": "CANDIDATE - not published; publication needs separate owner approval (release ledger)",
  "inputs": {
-  "backend_commit": "f72d10507306c751991e2e4b416f38abf66f15d8",
+  "backend_commit": "ff52c9e7b33cb7d502c6ba06f60db54a493f7408",
   "frontend_commit": "3fddd19996ae07f77ad52e39c709e0c14a06e91a",
   "news_archive_rows": 105065,
   "historical_rows": 36000,
@@ -12,8 +12,8 @@
    "sec-revenue-surge-1318742-2016-02-29"
   ]
  },
- "articles": 1367,
- "rejected": 204,
+ "articles": 1450,
+ "rejected": 205,
  "by_packet": {
   "v3-batch-0300": 59,
   "v3-batch-0301": 77,
@@ -48,7 +48,8 @@
   "v3-batch-0412": 28,
   "v3-batch-0413": 34,
   "v3-batch-0414": 33,
-  "v3-batch-0415": 68
+  "v3-batch-0415": 68,
+  "v3-batch-0416": 83
  },
  "by_year": {
   "2016": 230,
@@ -56,7 +57,7 @@
   "2018": 214,
   "2019": 317,
   "2020": 282,
-  "2021": 89
+  "2021": 172
  },
  "by_source": {
   "BIS central bank policy rates": 15,
@@ -277,22 +278,22 @@
   "Federal Register document 2021-03139": 1,
   "Federal Register document 2021-03150": 1,
   "Federal Register document 2021-03151": 1,
-  "SEC EDGAR": 1135
+  "SEC EDGAR": 1218
  },
  "stats": {
-  "articles seen": 1571,
-  "packets with articles": 34,
-  "packets without ingested articles": 48,
+  "articles seen": 1655,
+  "packets with articles": 35,
+  "packets without ingested articles": 47,
   "rejected:editorial:EDGAR": 11,
-  "rejected:editorial:deterministic": 130,
-  "rejected:editorial:rule-built": 130,
+  "rejected:editorial:deterministic": 131,
+  "rejected:editorial:rule-built": 131,
   "rejected:editorial:sentence": 1,
   "rejected:editorial:title-case": 54,
   "rejected:factual:bankruptcy": 9,
   "rejected:factual:direction": 1,
   "rejected:factual:number": 2,
   "rejected:hold:name-at-filing-generated.jsonl.gz": 30,
-  "rejected:machine": 130
+  "rejected:machine": 131
  },
- "candidate_sha256": "ee5fb6c43e4d78080a196d4a3c87f57d1b22326787597e6eacab2ce681bd7462"
+ "candidate_sha256": "ac4a26fab08d62ef465697717f08b0c1d33f26e1be97d64389444ec166932c8d"
 }
