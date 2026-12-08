@@ -110,12 +110,12 @@
   }
  },
  "holds": {
-  "editorial_review": 1380,
+  "editorial_review": 1370,
   "licence_pending": 271,
   "duplicate_to_confirm": 1504
  },
  "generation_ready": {
-  "events": 4357,
+  "events": 4317,
   "packets": [
    {
     "packet": "v3-batch-0300",
@@ -442,9 +442,11 @@
    "sec-original-not-qualifying": 253,
    "sec-original-review": 5,
    "single-fact": 9,
-   "duplicates-recheck": 9
+   "duplicates-recheck": 9,
+   "parent-subsidiary-duplicates": 50
   },
-  "total": 276,
-  "note": "8 Dec 2026 (Azure backfill session): SEC annual results rebuilt from the original filing (253 no longer qualify, 5 change >= 100% or <= -60%); 9 Federal Register corrections/reprints/technical amendments; 9 same company + fiscal year already in batch-5-sec-corporate. Kept, never deleted; not for generation."
+  "total": 326,
+  "note": "8 Dec 2026 (Azure backfill session): SEC annual results rebuilt from the original filing (253 no longer qualify, 5 change >= 100% or <= -60%); 9 Federal Register corrections/reprints/technical amendments; 9 same company + fiscal year already in batch-5-sec-corporate. Kept, never deleted; not for generation.",
+  "parent_subsidiary_note": "8 Dec 2026 (owner approval): parent/subsidiary filings of the same underlying event (tools/backfill16_parent_subsidiary.py). One record per event stays; the others are held in parent-subsidiary-duplicates (same event), kept, never deleted. Possible pairs (one rounded figure in common, names unrelated) are only listed in backfill16/parent-subsidiary-report.json for an editor; nothing moved."
  }
 }

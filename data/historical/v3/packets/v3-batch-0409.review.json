@@ -1,7 +1,7 @@
 {
  "packet": "v3-batch-0409.jsonl.gz",
- "packet_sha256": "cb03ca9c48c77390dd737b1689dd3693c6e5ae5a24a174e40f21d2ab1bdd2b4e",
- "records": 35,
+ "packet_sha256": "031b6185c0a3b8e46a218d0291bfadbd5546c4c985849d8d9cb51ebc3588d1a8",
+ "records": 34,
  "prompt_version": "historical-v3.4",
  "event_ids": [
   "sec-revenue-surge-837465-2020-03-02",
@@ -36,37 +36,36 @@
   "sec-revenue-surge-81362-2020-03-20",
   "fedreg-2020-06041",
   "sec-earnings-turnaround-1058057-2020-03-23",
-  "sec-revenue-slump-1555082-2020-03-25",
   "sec-revenue-slump-1584952-2020-03-25",
   "sec-revenue-surge-1353283-2020-03-26"
  ],
  "themes": {
-  "corporate": 30,
+  "corporate": 29,
   "geopolitics": 5
  },
  "regions": {
-  "na": 31,
+  "na": 30,
   "latam": 2,
   "asia": 1,
   "af": 1
  },
  "years": {
-  "2020": 35
+  "2020": 34
  },
  "countries": 8,
  "all_eligible_after_dedupe": true,
  "review": "Backfill16 2016-2026, 8 Dec 2026: unified library final review + SEC original-filing rebuild + same-source fact split + duplicate re-check against frontend main (39,052 historical rows)",
  "estimate": {
-  "records": 35,
-  "expected_input_tokens": 25749,
-  "expected_output_tokens": 14700,
+  "records": 34,
+  "expected_input_tokens": 25010,
+  "expected_output_tokens": 14280,
   "gpt-4.1-nano": {
-   "expected_usd": 0.008455,
-   "ceiling_microusd": 22905
+   "expected_usd": 0.008213,
+   "ceiling_microusd": 22249
   },
   "gpt-4.1-mini": {
-   "expected_usd": 0.03382,
-   "ceiling_microusd": 91619
+   "expected_usd": 0.032852,
+   "ceiling_microusd": 88996
   }
  }
 }

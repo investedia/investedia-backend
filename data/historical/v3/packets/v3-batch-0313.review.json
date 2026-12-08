@@ -1,7 +1,7 @@
 {
  "packet": "v3-batch-0313.jsonl.gz",
- "packet_sha256": "53b0114588e00e44aaf943325bafee26495e807e270d89e803bf4fbd275938e0",
- "records": 70,
+ "packet_sha256": "09b42f240c13230e179bee9169702cf6e4a9b02891159eadc9a8c80f6bd240e9",
+ "records": 67,
  "prompt_version": "historical-v3.4",
  "event_ids": [
   "sec-revenue-surge-916457-2018-02-16",
@@ -18,7 +18,6 @@
   "sec-revenue-slump-1451505-2018-02-21",
   "sec-revenue-surge-1179060-2018-02-21",
   "sec-revenue-surge-1262823-2018-02-21",
-  "sec-revenue-surge-1592000-2018-02-21",
   "sec-revenue-surge-48039-2018-02-21",
   "sec-revenue-surge-732834-2018-02-21",
   "sec-earnings-loss-1669812-2018-02-22",
@@ -48,7 +47,6 @@
   "sec-revenue-surge-1336920-2018-02-23",
   "sec-revenue-surge-1403528-2018-02-23",
   "sec-revenue-surge-1701605-2018-02-23",
-  "sec-revenue-surge-808362-2018-02-23",
   "sec-earnings-loss-1525773-2018-02-26",
   "sec-earnings-loss-877422-2018-02-26",
   "sec-earnings-loss-894315-2018-02-26",
@@ -68,7 +66,6 @@
   "sec-revenue-surge-1512673-2018-02-27",
   "sec-revenue-surge-15615-2018-02-27",
   "sec-revenue-surge-1580670-2018-02-27",
-  "sec-revenue-surge-1581990-2018-02-27",
   "sec-revenue-surge-1590895-2018-02-27",
   "sec-revenue-surge-1609253-2018-02-27",
   "sec-acquisition-215466-2018-02-28",
@@ -76,31 +73,31 @@
   "sec-earnings-loss-1437107-2018-02-28"
  ],
  "themes": {
-  "corporate": 69,
+  "corporate": 66,
   "geopolitics": 1
  },
  "regions": {
-  "na": 66,
+  "na": 63,
   "eu": 3,
   "latam": 1
  },
  "years": {
-  "2018": 70
+  "2018": 67
  },
  "countries": 6,
  "all_eligible_after_dedupe": true,
  "review": "Backfill16 2016-2026, 8 Dec 2026: unified library final review + SEC original-filing rebuild + same-source fact split + duplicate re-check against frontend main (39,052 historical rows)",
  "estimate": {
-  "records": 70,
-  "expected_input_tokens": 51678,
-  "expected_output_tokens": 29400,
+  "records": 67,
+  "expected_input_tokens": 49448,
+  "expected_output_tokens": 28140,
   "gpt-4.1-nano": {
-   "expected_usd": 0.016928,
-   "ceiling_microusd": 45883
+   "expected_usd": 0.016201,
+   "ceiling_microusd": 43910
   },
   "gpt-4.1-mini": {
-   "expected_usd": 0.067711,
-   "ceiling_microusd": 183530
+   "expected_usd": 0.064803,
+   "ceiling_microusd": 175640
   }
  }
 }

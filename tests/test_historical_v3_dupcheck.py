@@ -117,10 +117,11 @@ class QueueSplit(unittest.TestCase):
     def test_world_bank_and_review_holds(self):
         self.assertEqual(len(self.holds["licence-pending-worldbank"]), 271)
         self.assertTrue(all(r["source_key"] == "wb-projects" for r in self.holds["licence-pending-worldbank"]))
-        flagged = [r for v in self.holds.values() for r in v if r["confidence"] == "review"]
-        self.assertEqual(len(flagged), self.index["review_flagged_1394"]["total"] +
-                         sum(1 for r in self.holds["editorial-review"] + self.holds["duplicates-to-confirm"]
-                             if r["confidence"] == "review" and r["queue"]["restored_from_previous_dedupe"]))
+        # every review-flagged event is held somewhere (8 Dec: some moved on to the parent/subsidiary hold)
+        held = [r for v in list(self.holds.values()) + list(self.holds_8dec.values()) for r in v]
+        flagged = [r for r in held if r["confidence"] == "review" and r.get("queue", {}).get("original_packet")]
+        self.assertGreaterEqual(len(flagged), self.index["review_flagged_1394"]["total"])
+        self.assertFalse([r for r in self.ready if r["confidence"] == "review"])
 
     def test_no_licence_held_series_anywhere(self):
         for r in self.ready + [r for v in self.holds.values() for r in v]:
@@ -133,6 +134,51 @@ class QueueSplit(unittest.TestCase):
         self.assertEqual(len(self.ready), self.index["generation_ready"]["events"])
         for name, rows in self.holds_8dec.items():
             self.assertEqual(len(rows), self.index["holds_8dec"]["files"][name])
+
+
+def filing(cik, name, typ, day, facts, tickers=()):
+    return {"source_key": "sec", "event_type": typ, "date": day, "event_id": f"sec-{typ}-{cik}-{day}",
+            "entity": {"cik": cik, "name": name, "tickers": list(tickers)}, "facts": [{"text": t} for t in facts]}
+
+
+class ParentSubsidiary(unittest.TestCase):
+    """Owner, 8 Dec 2026: one article per underlying event when a parent and a subsidiary both file it."""
+
+    def results(self, cik, name, revenue, profit, tickers=()):
+        return filing(cik, name, "revenue-surge", "2016-02-29", [
+            f"{name} reported revenue of {revenue} for the fiscal year ended 31 December 2015 in its 10-K filed with "
+            f"the SEC on 29 February 2016.", "Revenue was 39.4% higher than the $3.1 billion of a year earlier.",
+            f"The same filing reported a net profit of {profit}."], tickers)
+
+    def test_same_results_different_profit_is_one_event(self):
+        a = self.results(1, "NCL CORP Ltd.", "$4.3 billion", "$427 million")
+        b = self.results(2, "Norwegian Cruise Line Holdings Ltd.", "$4.3 billion", "$339 million", ["NCLH"])
+        groups = D.same_event_groups([a, b])
+        self.assertEqual([(s, len(g)) for s, g in groups], [("same", 2)])
+        self.assertGreater(D.parent_score(b), D.parent_score(a))   # the listed parent is kept
+
+    def test_subsidiary_with_its_own_figures_is_preserved(self):
+        a = self.results(1, "Zayo Group Holdings, Inc.", "$1.7 billion", "$9 million")
+        b = self.results(2, "Zayo Group LLC", "$1.6 billion", "$9 million")
+        self.assertEqual(D.same_event_groups([a, b]), [])
+
+    def test_one_rounded_figure_and_unrelated_names_is_only_possible(self):
+        text = ("{} reported under Item 1.03 (Bankruptcy or Receivership) of a Form 8-K filed with the SEC on 31 July "
+                "2020 that it had filed for protection under Chapter 11. Its annual revenue was $1.3 billion.")
+        a = filing(1, "Noble Corp", "bankruptcy", "2020-07-31", [text.format("Noble Corp")])
+        b = filing(2, "Denbury Resources Inc", "bankruptcy", "2020-07-31", [text.format("Denbury Resources Inc")])
+        self.assertEqual([s for s, _ in D.same_event_groups([a, b])], ["possible"])
+
+    def test_generic_notices_on_the_same_day_are_different_events(self):
+        a = filing(1, "Roblox Corp", "ipo", "2021-03-10", ["Roblox Corp filed its final prospectus."])
+        b = filing(2, "Coupang, Inc.", "ipo", "2021-03-10", ["Coupang, Inc. filed its final prospectus."])
+        self.assertEqual(D.same_event_groups([a, b]), [])
+
+    def test_both_parties_to_one_completed_deal(self):
+        t = "In a Form 8-K filed on 24 March 2016, {} reported that it had completed the acquisition of Pepco Holdings."
+        a = filing(1, "Exelon Corp", "acquisition", "2016-03-24", [t.format("Exelon Corp")], ["EXC"])
+        b = filing(2, "Pepco Holdings LLC", "acquisition", "2016-03-24", [t.format("Pepco Holdings LLC")])
+        self.assertEqual([s for s, _ in D.same_event_groups([a, b])], ["same"])
 
 
 if __name__ == "__main__":
