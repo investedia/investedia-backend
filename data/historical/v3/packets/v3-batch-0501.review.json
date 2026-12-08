@@ -1,7 +1,7 @@
 {
  "packet": "v3-batch-0501.jsonl.gz",
- "packet_sha256": "3fb03e2be01d9d7f81bee56c7e61eb60ef4b73ceb71108ec65134bc9cf8da3a0",
- "records": 87,
+ "packet_sha256": "565c71029b667f0227730b846eb450588ad11f54f4287de035f5443d718dffc4",
+ "records": 43,
  "prompt_version": "historical-v3.6",
  "event_ids": [
   "sec-revenue-surge-88121-2022-02-15",
@@ -46,77 +46,33 @@
   "sec-revenue-surge-723612-2022-02-17",
   "sec-revenue-surge-851205-2022-02-17",
   "sec-revenue-surge-913353-2022-02-17",
-  "sec-earnings-loss-1070985-2022-02-18",
-  "sec-earnings-loss-922224-2022-02-18",
-  "sec-earnings-turnaround-1467623-2022-02-18",
-  "sec-revenue-surge-100517-2022-02-18",
-  "sec-revenue-surge-1023128-2022-02-18",
-  "sec-revenue-surge-106535-2022-02-18",
-  "sec-revenue-surge-1096343-2022-02-18",
-  "sec-revenue-surge-1110803-2022-02-18",
-  "sec-revenue-surge-1276187-2022-02-18",
-  "sec-revenue-surge-1296435-2022-02-18",
-  "sec-revenue-surge-1309402-2022-02-18",
-  "sec-revenue-surge-1338065-2022-02-18",
-  "sec-revenue-surge-1428439-2022-02-18",
-  "sec-revenue-surge-1534701-2022-02-18",
-  "sec-revenue-surge-1552275-2022-02-18",
-  "sec-revenue-surge-1597033-2022-02-18",
-  "sec-revenue-surge-1617406-2022-02-18",
-  "sec-revenue-surge-1673985-2022-02-18",
-  "sec-revenue-surge-29002-2022-02-18",
-  "sec-revenue-surge-49196-2022-02-18",
-  "sec-revenue-surge-720672-2022-02-18",
-  "sec-revenue-surge-853816-2022-02-18",
-  "sec-revenue-surge-939767-2022-02-18",
-  "sec-earnings-loss-746838-2022-02-22",
-  "sec-earnings-turnaround-1130310-2022-02-22",
-  "sec-earnings-turnaround-6769-2022-02-22",
-  "sec-earnings-turnaround-7431-2022-02-22",
-  "sec-revenue-slump-1535929-2022-02-22",
-  "sec-revenue-surge-105770-2022-02-22",
-  "sec-revenue-surge-1122976-2022-02-22",
-  "sec-revenue-surge-1127703-2022-02-22",
-  "sec-revenue-surge-1206264-2022-02-22",
-  "sec-revenue-surge-1301787-2022-02-22",
-  "sec-revenue-surge-1328581-2022-02-22",
-  "sec-revenue-surge-1397911-2022-02-22",
-  "sec-revenue-surge-1420800-2022-02-22",
-  "sec-revenue-surge-1447669-2022-02-22",
-  "sec-revenue-surge-1474735-2022-02-22",
-  "sec-revenue-surge-1517175-2022-02-22",
-  "sec-revenue-surge-1517302-2022-02-22",
-  "sec-revenue-surge-1530804-2022-02-22",
-  "sec-revenue-surge-1633931-2022-02-22",
-  "sec-revenue-surge-1790982-2022-02-22",
-  "sec-revenue-surge-1810806-2022-02-22",
-  "sec-revenue-surge-315852-2022-02-22"
+  "sec-earnings-loss-1070985-2022-02-18"
  ],
  "themes": {
-  "corporate": 85,
+  "corporate": 41,
   "geopolitics": 2
  },
  "regions": {
-  "na": 86,
+  "na": 42,
   "asia": 1
  },
  "years": {
-  "2022": 87
+  "2022": 43
  },
  "countries": 4,
  "all_eligible_after_dedupe": true,
  "review": "Backfill16 2016-2026, 8 Dec 2026: unified library final review + SEC original-filing rebuild + same-source fact split + duplicate re-check against frontend main (39,052 historical rows)",
  "estimate": {
-  "records": 87,
-  "expected_input_tokens": 72425,
-  "expected_output_tokens": 36540,
+  "records": 43,
+  "expected_input_tokens": 35821,
+  "expected_output_tokens": 18060,
   "gpt-4.1-nano": {
-   "expected_usd": 0.021858,
-   "ceiling_microusd": 60303
+   "expected_usd": 0.010806,
+   "ceiling_microusd": 29815
   },
   "gpt-4.1-mini": {
-   "expected_usd": 0.087434,
-   "ceiling_microusd": 241210
+   "expected_usd": 0.043224,
+   "ceiling_microusd": 119257
   }
  }
 }

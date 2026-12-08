@@ -1,14 +1,14 @@
 {
  "as_of": "2026-12-08",
  "queued": 20073,
- "eligible": 19794,
+ "eligible": 19604,
  "eligible_by_segment": {
-  "backfill16-2016-2026": 4297,
+  "backfill16-2016-2026": 4107,
   "azure-codex-rewrites": 13,
   "azure-codex-15000": 15000,
   "energy2-markets": 484
  },
- "eligible_2016_2026": 10426,
+ "eligible_2016_2026": 10236,
  "eligible_by_year": {
   "2000": 771,
   "2001": 583,
@@ -28,7 +28,7 @@
   "2015": 541,
   "2016": 853,
   "2017": 793,
-  "2018": 874,
+  "2018": 684,
   "2019": 794,
   "2020": 1170,
   "2021": 1362,
@@ -40,7 +40,8 @@
  },
  "excluded": {
   "azure-codex-rewrites | excluded: already verified (queue list)": 110,
-  "azure-codex-rewrites | licence hold": 169
+  "azure-codex-rewrites | licence hold": 169,
+  "backfill16-2016-2026 | already a verified article": 190
  },
  "licence_held_series_in_queue": {
   "FP.CPI.TOTL.ZG": 9,
@@ -232,10 +233,6 @@
   "v3-batch-0311": 45,
   "v3-batch-0312": 46,
   "v3-batch-0313": 64,
-  "v3-batch-0314": 68,
-  "v3-batch-0315": 39,
-  "v3-batch-0316": 41,
-  "v3-batch-0317": 42,
   "v3-batch-0318": 40,
   "v3-batch-0400": 61,
   "v3-batch-0401": 72,
@@ -262,7 +259,7 @@
   "v3-batch-0422": 49,
   "v3-batch-0423": 6,
   "v3-batch-0500": 66,
-  "v3-batch-0501": 87,
+  "v3-batch-0501": 43,
   "v3-batch-0502": 77,
   "v3-batch-0503": 70,
   "v3-batch-0504": 76,
@@ -298,6 +295,7 @@
   "v3-batch-0610": 73,
   "v3-batch-0700": 20,
   "v3-batch-0701": 47,
-  "v3-batch-0702": 45
+  "v3-batch-0702": 45,
+  "v3-batch-0703": 44
  }
 }
