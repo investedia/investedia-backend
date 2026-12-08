@@ -79,6 +79,14 @@ class Gates(unittest.TestCase):
         art = dict(self.art, headline="YETI Holdings, Inc. files IPO prospectus")
         self.assertFalse([r for r in P.editorial_and_factual(rec, art) if "capitals" in r])
 
+    def test_lowercase_headline_start_fails_except_lowercase_brands(self):
+        art = dict(self.art, headline="salesforce com inc reports 2017 revenue of $8.4 billion")
+        self.assertIn("editorial:headline starts lowercase", P.editorial_and_factual(self.rec, art))
+        art = dict(self.art, headline="hhgregg files for Chapter 11 protection in 2017")
+        self.assertNotIn("editorial:headline starts lowercase", P.editorial_and_factual(self.rec, art))
+        art = dict(self.art, headline="Smart Global Holdings files for ipo in 2017")
+        self.assertIn("editorial:lowercase acronym in headline", P.editorial_and_factual(self.rec, art))
+
     def test_direction_contradiction_fails(self):
         art = dict(self.art, headline=self.rec["entity"]["name"] + " revenue falls")
         up = "higher" in " ".join(f["text"] for f in self.rec["facts"]) or "rose" in " ".join(f["text"] for f in self.rec["facts"])

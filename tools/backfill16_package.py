@@ -108,6 +108,7 @@ try:
     from backfill16_name_case import KEEP as _KEEP
 except ImportError:
     _KEEP = set()
+LOWER_BRANDS = {"hhgregg", "ebay", "iphone", "irobot", "ishares", "e.on"}
 BRAND_CAPS = {"YETI", "AECOM", "IDEX", "NACCO", "AMERCO", "NVIDIA", "USANA", "HSBC"} | set(_KEEP) | {
     p for k in _KEEP for p in re.split(r"[-&]", k) if len(p) >= 4}
 
@@ -161,6 +162,13 @@ def editorial_and_factual(rec, art, check_names=False):
         if (pu and not pd and fd and not fu) or (pd and not pu and fu and not fd):
             reasons.append("factual:direction contradicts evidence")
             break
+    # Headlines start with a capital (31 published 8 Dec started lowercase: "salesforce com inc ...",
+    # "presidential document on ..."); brands written in lower case are listed in LOWER_BRANDS.
+    hl = art.get("headline", "")
+    if hl[:1].islower() and hl.split()[0].strip(",.:;").lower() not in LOWER_BRANDS:
+        reasons.append("editorial:headline starts lowercase")
+    if re.search(r"\b(ipo|sec|gdp|us|uk|eu)\b", hl):
+        reasons.append("editorial:lowercase acronym in headline")
     words = art.get("headline", "").split()
     content = [w.strip(",.:;'\"()") for w in words[1:]]
     content = [w for w in content if len(w) >= 3 and w.isalpha() and w.lower() not in SMALL]
