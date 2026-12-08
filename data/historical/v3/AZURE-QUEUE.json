@@ -298,8 +298,14 @@
    "name": "energy2-markets",
    "branch": "claude/intelligent-maxwell-olydby",
    "file": "data/historical/v3/candidates/energy2-markets-for-azure-2000-2025.jsonl.gz",
-   "events": 484,
-   "packets": "unpacked; range 0290-0294 reserved (verified free on both branches 4 Dec); Azure packs after branch merge and re-dedupe"
+   "events": 381,
+   "packets": {
+    "v3-batch-0290": 77,
+    "v3-batch-0291": 77,
+    "v3-batch-0292": 77,
+    "v3-batch-0293": 77,
+    "v3-batch-0294": 73
+   }
   },
   {
    "name": "backfill16-2016-2026",
