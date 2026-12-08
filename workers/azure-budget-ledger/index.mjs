@@ -232,7 +232,9 @@ export class AzureBudgetLedger {
             typeof evidence !== 'string' || !evidence.trim() || evidence.length > 200) {
           return denied('current_credit_and_rate_evidence_required');
         }
-        if (pending.length) return denied('another_run_is_unreconciled');
+        // Completed-but-unbilled runs stay fully reserved and are billed after the snapshot, so they are counted
+        // against the new balance (conservative). Only a run still in flight blocks the refresh.
+        if (open) return denied('another_run_is_unreconciled');
         this.sql.exec('INSERT OR REPLACE INTO credit_snapshot VALUES (1, ?, ?, ?, ?, ?)',
           balance_microeur, max_eur_per_usd_micros, totals.eur, expiry, evidence.trim());
         this.sql.exec('INSERT OR REPLACE INTO credit_origin VALUES (1, ?, ?)', now, new Date(now).toISOString().slice(0, 10));

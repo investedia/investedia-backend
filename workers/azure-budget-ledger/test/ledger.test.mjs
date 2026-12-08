@@ -193,3 +193,18 @@ test('a run with conflicting usage is never settled at a bound', async () => {
   await call('GET /admin/status', {}, t0 + 2 * 60 * 60 * 1000);
   assert.equal(db.prepare("SELECT billed FROM reservation WHERE run = 'run-1'").get().billed, null);
 });
+
+test('credit refresh is allowed with completed unbilled runs, which stay counted, but not during a run', async () => {
+  const t0 = Date.UTC(2026, 11, 1, 10);
+  const {call} = await ready(t0);
+  const credit = now => call('POST /admin/credit', {balance_microeur: 20_000_000, max_eur_per_usd_micros: 1_000_000,
+    expires_at: new Date(now + DAY).toISOString(), evidence: 'refresh'}, now);
+  await reserve(call, 'run-1', t0);
+  assert.equal((await credit(t0 + 500)).body.error, 'another_run_is_unreconciled');
+  await call('POST /automatic/complete', {run: 'run-1', model: NANO, known_calls: 10, input_tokens: 7755,
+    output_tokens: 1162}, t0 + 1000);
+  assert.equal((await credit(t0 + 2000)).status, 200);
+  const s = await call('GET /admin/status', {}, t0 + 3000);
+  // the unbilled run's whole EUR hold is still deducted from the refreshed balance
+  assert.equal(s.body.available_above_reserve_microeur, 20_000_000 - 5_000_000 - 50_000);
+});
