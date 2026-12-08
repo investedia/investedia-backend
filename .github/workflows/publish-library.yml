@@ -76,11 +76,29 @@ jobs:
         run: |
           extra=''; [ -f ../extra/new-articles.json ] && extra='--extra ../extra/new-articles.json'
           python tools/publish_library.py --frontend ../frontend $extra | tee -a "$GITHUB_STEP_SUMMARY"
+      # Globe history archive (owner 8 Dec 2026): the Globe page's 2000-to-now timeline reads assets/globe/archive. The builder is deterministic
+      # and writes only the month files whose content changed, so a robot run adds about 100-400 KB, not a whole year. It never blocks the library:
+      # if it fails, the archive files are left as they were and the library is still published.
+      - name: Rebuild the Globe history archive (only files that changed)
+        id: archive
+        continue-on-error: true
+        working-directory: frontend
+        run: |
+          if [ ! -f tools/globe-news/build_globe_archive.py ]; then echo 'Archive builder not on the website yet; skipped.' | tee -a "$GITHUB_STEP_SUMMARY"; exit 0; fi
+          python3 tools/globe-news/build_globe_archive.py | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Commit and push to the website
         working-directory: frontend
+        env:
+          ARCHIVE_OUTCOME: ${{ steps.archive.outcome }}
         run: |
           git config user.name 'Investedia news robot'
           git config user.email 'robot@investedia.com'
+          if [ "$ARCHIVE_OUTCOME" = success ]; then
+            git add -A assets/globe/archive docs/assets/globe/archive 2>/dev/null || true
+          else
+            echo 'Archive step did not succeed; archive files left unchanged.' >> "$GITHUB_STEP_SUMMARY"
+            git checkout -- assets/globe/archive docs/assets/globe/archive 2>/dev/null || true; git clean -fdq assets/globe/archive docs/assets/globe/archive 2>/dev/null || true
+          fi
           git add -A assets/globe/library assets/globe/library-days assets/globe/library-index assets/globe/site-stats.json docs/assets/globe 2>/dev/null || true
           if git diff --cached --quiet; then echo 'No new articles.' >> "$GITHUB_STEP_SUMMARY"; exit 0; fi
           git commit -q -m "Article library: add new articles from the news robot"
