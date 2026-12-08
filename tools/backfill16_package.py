@@ -191,6 +191,14 @@ def editorial_and_factual(rec, art, check_names=False):
     return reasons
 
 
+def article_run(packet):
+    """Workflow run id named by the commit that last wrote articles/<packet>.jsonl.gz ("... (run 48052117391) ...")."""
+    msg = subprocess.run(["git", "log", "-1", "--format=%B", "--", f"data/historical/v3/articles/{packet}.jsonl.gz"],
+                         cwd=ROOT, capture_output=True, text=True).stdout
+    m = re.search(r"\brun (\d{8,})", msg)
+    return m.group(1) if m else None
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--frontend", default="/home/user/investedia-frontend")
@@ -210,6 +218,11 @@ def main():
     held = {r["event_id"]: p.name for p in sorted((B16 / "holds").glob("*.jsonl.gz")) for r in rows(p)}
     excl = json.loads((B16 / "EXPORT-EXCLUSIONS.json").read_text())
     excluded = {e["event_id"]: e["reason"] for e in excl["events"]}
+    # Runs the owner superseded (0300-0313 re-run, 8 Dec 2026): a packet's articles count only if the commit that
+    # last wrote them names a different run.
+    superseded = {}
+    for s_ in excl.get("superseded_runs", []):
+        superseded.setdefault(s_["packet"], set()).add(str(s_["run"]).rsplit("/", 1)[-1])
 
     accepted, rejected, verdicts, stats = [], [], [], Counter()
     for packet in packets:
@@ -218,6 +231,11 @@ def main():
         if not arts:
             stats["packets without ingested articles"] += 1
             continue
+        if packet in superseded:
+            run = article_run(packet)
+            if run is None or run in superseded[packet]:
+                stats["packets skipped: articles from a superseded run"] += 1
+                continue
         stats["packets with articles"] += 1
         for art in arts:
             stats["articles seen"] += 1

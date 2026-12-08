@@ -101,3 +101,12 @@ class Gates(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class SupersededRuns(unittest.TestCase):
+    def test_package_never_uses_articles_from_a_superseded_run(self):
+        excl = json.loads((V3 / "backfill16/EXPORT-EXCLUSIONS.json").read_text())
+        for s in excl["superseded_runs"]:
+            if (V3 / f"articles/{s['packet']}.jsonl.gz").exists():
+                run = P.article_run(s["packet"])
+                self.assertNotEqual(run, str(s["run"]).rsplit("/", 1)[-1], s["packet"])
