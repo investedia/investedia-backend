@@ -138,6 +138,15 @@ RECENT_DAYS = 3  # owner request 12 Nov 2026 (item 1): the same thin-region disc
 # From the last published pre-suspension article (2026-12-04T10:42:46Z) to the first restored robot run (2026-12-08T09:06Z).
 OUTAGES = {'dec-2026': ('2026-12-04T10:42:46Z', '2026-12-08T09:06:00Z')}
 OUTAGE = None  # set by --outage; None = normal behaviour, unchanged
+OUTAGE_MODEL_RETRIES = 4   # outage mode only: retry a batch the model refused as busy (Gemini 503 on 8 Dec)
+OUTAGE_RETRY_WAIT = 90     # seconds between those retries
+OUTAGE_SLEEP = time.sleep
+
+
+def in_outage(t):
+    if not OUTAGE: return False
+    lo, hi = (stamp(x) for x in OUTAGES[OUTAGE])
+    return lo <= t < hi
 
 
 def window(start, end, today=None):
@@ -763,10 +772,19 @@ def generate(rows, start, end, now, ref, budget, fetcher, batch_size=MODEL_BATCH
                 def capture(prompt):
                     result = writer(prompt); picks.append(result); return result
                 robot.gemini = capture
-                try: got = robot.pick_stories(part, box, by_iso, sym, set(by_iso), len(part), preserve_source=True, feed_only=True, backfill=True)
-                except BudgetExceeded: break
-                finally: robot.gemini = writer
-                if not robot.status.get('gemini_ok'): break
+                tries = OUTAGE_MODEL_RETRIES if OUTAGE else 0  # outage recovery: a busy model (503) must not end the whole day
+                while True:
+                    try: got = robot.pick_stories(part, box, by_iso, sym, set(by_iso), len(part), preserve_source=True, feed_only=True, backfill=True)
+                    except BudgetExceeded: got = None
+                    finally: robot.gemini = writer
+                    if got is None or robot.status.get('gemini_ok') or tries <= 0 or budget.calls >= budget.limit: break
+                    if deadline is not None and time.monotonic() + OUTAGE_RETRY_WAIT >= deadline: break
+                    busy = {k for k, v in budget.failed.items() if re.match(r'(http_(429|5\d\d)|TimeoutError)', str(v))}
+                    if not busy: break  # a real model error, not overload: stop as before
+                    for k in busy: budget.failed.pop(k)
+                    tries -= 1; rejected['model_busy_batch_retried'] += 1; OUTAGE_SLEEP(OUTAGE_RETRY_WAIT)
+                    picks.clear(); robot.status['gemini_ok'] = False; robot.gemini = capture
+                if got is None or not robot.status.get('gemini_ok'): break
                 lookup = {sid(c['url']): c for c in part}
                 topics = {}
                 for p in (picks[-1] if picks and isinstance(picks[-1], list) else []):
@@ -900,7 +918,7 @@ def valid_backfilled(s, now):
     p = s.get('backfill_provenance') or {}
     t = stamp(s['published_at'])
     return (s.get('backfilled') is True and p.get('version') == VERSION and p.get('original_published_at') == s['published_at']
-            and (day(ALLOWED_START) <= t < day(ALLOWED_END) + timedelta(days=1) or now - timedelta(days=RECENT_DAYS + 1) <= t) and t <= now
+            and (day(ALLOWED_START) <= t < day(ALLOWED_END) + timedelta(days=1) or now - timedelta(days=RECENT_DAYS + 1) <= t or in_outage(t)) and t <= now
             and urlsplit((s.get('source') or {}).get('url', '')).scheme == 'https' and (s.get('source') or {}).get('name')
             and not any(i.get('scorable') is True for i in s.get('impacts') or [])
             and (not s.get('image') or (s['image'].get('kind') == 'topic' and s['image'].get('source') == 'Pixabay')))
