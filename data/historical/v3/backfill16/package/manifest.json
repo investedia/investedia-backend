@@ -1,0 +1,24 @@
+{
+ "schema": "investedia.historical-package-candidate/v1",
+ "status": "CANDIDATE - not published; publication needs separate owner approval (release ledger)",
+ "inputs": {
+  "backend_commit": "88250c38fae939ccc577a77e56305f03f2ab90d7",
+  "frontend_commit": "95ff2ab26c49629c874442a5de12966000107e7d",
+  "news_archive_rows": 105065,
+  "historical_rows": 36000,
+  "published_bundle_ids": 36000,
+  "holds": 3491,
+  "export_exclusions": [
+   "sec-revenue-surge-1318742-2016-02-29"
+  ]
+ },
+ "articles": 0,
+ "rejected": 0,
+ "by_packet": {},
+ "by_year": {},
+ "by_source": {},
+ "stats": {
+  "packets without ingested articles": 81
+ },
+ "candidate_sha256": "8ec670d3d6312f61ee7e18e30f8c90458509a2465ca62992bfbdbd4f52805727"
+}

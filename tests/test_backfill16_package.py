@@ -1,0 +1,74 @@
+"""Publication-package gates (tools/backfill16_package.py) and the owner's export exclusion (8 Dec 2026)."""
+import gzip
+import json
+import sys
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "tools"))
+import backfill16_package as P  # noqa: E402
+from historical_v3_common import to_article  # noqa: E402
+
+V3 = ROOT / "data/historical/v3"
+
+
+def first_sec_results(packet="v3-batch-0304"):
+    for line in gzip.open(V3 / f"packets/{packet}.jsonl.gz", "rt"):
+        r = json.loads(line)
+        if r["event_type"] in ("revenue-surge", "revenue-slump") and len(r["facts"]) >= 2:
+            return r
+    raise AssertionError("no SEC results record")
+
+
+class Exclusions(unittest.TestCase):
+    def test_ncl_corp_draft_is_excluded_by_name(self):
+        excl = json.loads((V3 / "backfill16/EXPORT-EXCLUSIONS.json").read_text())
+        ids = {e["event_id"]: e for e in excl["events"]}
+        self.assertIn("sec-revenue-surge-1318742-2016-02-29", ids)
+        self.assertEqual(ids["sec-revenue-surge-1318742-2016-02-29"]["kept"], "sec-revenue-surge-1513761-2016-02-29")
+
+    def test_superseded_runs_listed(self):
+        excl = json.loads((V3 / "backfill16/EXPORT-EXCLUSIONS.json").read_text())
+        self.assertEqual({s["packet"] for s in excl["superseded_runs"]}, {"v3-batch-0300", "v3-batch-0301"})
+
+
+class Gates(unittest.TestCase):
+    def setUp(self):
+        self.rec = first_sec_results()
+        body = [f["text"] for f in self.rec["facts"]]
+        self.art = to_article(self.rec, self.rec["headline_seed"], body, writer="azure-openai", model="gpt-4.1-nano",
+                              fact_citations=[[f["id"]] for f in self.rec["facts"]])
+
+    def test_faithful_article_passes(self):
+        self.assertEqual(P.editorial_and_factual(self.rec, self.art), [])
+
+    def test_invented_number_fails(self):
+        art = dict(self.art, body=self.art["body"] + ["Analysts had expected 12,345,678 units."])
+        self.assertTrue(any(r.startswith("factual:number") for r in P.editorial_and_factual(self.rec, art)))
+
+    def test_rounded_number_is_supported(self):
+        self.assertTrue(P.number_supported(("26", ""), [("26", "2")]))
+        self.assertFalse(P.number_supported(("27", ""), [("26", "2")]))
+
+    def test_unsupported_superlative_and_wording(self):
+        art = dict(self.art, headline=self.art["headline"] + " in record story")
+        reasons = P.editorial_and_factual(self.rec, art)
+        self.assertIn("wording:story", reasons)
+        self.assertTrue(any("unsupported 'record'" in r for r in reasons))
+
+    def test_changed_date_and_missing_disclosure_fail(self):
+        art = dict(self.art, date="1999-01-01", ai_written=False)
+        reasons = P.editorial_and_factual(self.rec, art)
+        self.assertIn("factual:date changed", reasons)
+        self.assertIn("disclosure:ai_written not set", reasons)
+
+    def test_later_company_name_fails(self):
+        rec = json.loads(json.dumps(self.rec))
+        rec["entity"].update(name_at_filing="Chesapeake Energy Corp", name="EXPAND ENERGY Corp")
+        art = dict(self.art, headline="EXPAND ENERGY Corp revenue drops")
+        self.assertIn("factual:later company name used", P.editorial_and_factual(rec, art))
+
+
+if __name__ == "__main__":
+    unittest.main()
