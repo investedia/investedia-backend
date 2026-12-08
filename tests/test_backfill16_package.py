@@ -221,3 +221,13 @@ class StatisticalBreaks(unittest.TestCase):
     def test_share_worded_as_generation(self):
         self.assertIn("editorial:share described as generation (say 'share of electricity')",
                       P.editorial_and_factual(self.rec(), self.art("Morocco's coal electricity generation increased to 56.8% in 2014")))
+
+
+
+class Rounding(unittest.TestCase):
+    def test_half_up(self):
+        facts = P.numbers("a change of +18.5% and +36.5%, and -25.5%")
+        self.assertTrue(P.number_supported(("19", ""), facts))
+        self.assertTrue(P.number_supported(("37", ""), facts))
+        self.assertTrue(P.number_supported(("26", ""), facts))
+        self.assertFalse(P.number_supported(("25", ""), facts))  # truncation, not rounding

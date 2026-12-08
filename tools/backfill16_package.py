@@ -76,7 +76,10 @@ def number_supported(num, facts_numbers):
             return True
         if fd and len(fd) > len(dec):
             try:
-                if round(float(f"{fw}.{fd}"), len(dec)) == float(f"{whole}.{dec}" if dec else whole):
+                # Round half up, as a reader would (18.5% -> 19%); Python's round() rounds halves to even.
+                from decimal import Decimal, ROUND_HALF_UP
+                q = Decimal(1).scaleb(-len(dec))
+                if Decimal(f"{fw}.{fd}").quantize(q, rounding=ROUND_HALF_UP) == Decimal(f"{whole}.{dec}" if dec else whole):
                     return True
             except ValueError:
                 pass
@@ -248,7 +251,8 @@ def editorial_and_factual(rec, art, check_names=False):
     return reasons
 
 
-PACKAGE_SEGMENTS = ("backfill16-2016-2026", "energy2-markets", "energy3", "codex-balanced")
+PACKAGE_SEGMENTS = ("backfill16-2016-2026", "energy2-markets", "energy3", "codex-balanced", "wdi-xp2", "pinkannual-xp5",
+                    "bis-xp3", "fedreg-xp4")
 
 
 def article_run(packet):
