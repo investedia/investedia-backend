@@ -32,7 +32,7 @@ from pathlib import Path
 from historical_v3_common import MONTHS, numbers_in, read_jsonl, render_deterministic, to_article, write_jsonl
 
 ROOT = Path(__file__).resolve().parents[1]
-PROMPT_VERSION = "historical-v3.4"
+PROMPT_VERSION = "historical-v3.5"
 MIN_WORDS, MAX_WORDS = 110, 380
 MIN_FACT_SHARE = 0.7
 BANNED = re.compile(
@@ -43,6 +43,7 @@ BANNED = re.compile(
     r"crash\w*|stunning|dramatic\w*|historic|unprecedented|massive|story|stories|"
     r"mark(?:s|ed|ing)? (?:a|an|the)|signal\w*|highlight\w*|underscor\w*|significant\w*|strateg\w*|"
     r"demonstrat\w*|illustrat\w*|aligns?|signif(?:y|ies|ied)|notabl\w*|key|major|ongoing efforts|purpose|"
+    r"announc\w*|same date|the theme|event date|country involved|"
     r"analysts|experts|observers|critics)\b", re.IGNORECASE)
 SENTENCE_WORDS = {"the", "this", "that", "it", "in", "at", "by", "on", "for", "over", "after", "before",
                   "during", "across", "a", "an", "with", "from", "while", "since", "its", "their", "both",
@@ -65,6 +66,9 @@ Write one historical article using ONLY the numbered facts below. Rules:
 - Every sentence must restate a fact. Never add a sentence that summarises, interprets or comments
   (no "this marks", "this reflects", "highlights", "significant", "strategy", "the move", "the purpose").
   If the facts run out, stop: a short article is correct, filler is wrong.
+- Use each fact once. Never restate in a later paragraph what an earlier paragraph already said.
+- A filing date is when a document was filed, not when something was announced or happened:
+  never write "announced" unless the facts say so.
 - A paragraph's "facts" list must include every fact whose number, date or year appears in that
   paragraph. Do not repeat a date or year from another fact unless you also list that fact.
 - Copy every number, date, month and name exactly as written in the facts. Do not round,
@@ -77,7 +81,7 @@ Write one historical article using ONLY the numbered facts below. Rules:
   and includes one year written in F1 (for annual results, the fiscal year; never add "in <year>"
   on top of it). It may only use numbers and names that appear in the facts.
 
-Event date: {date} ({precision} precision). Country: {country}. Theme: {theme}.
+Company names may use ordinary capitalisation (for example "Synaptics" for "SYNAPTICS").
 Facts:
 {facts}"""
 
@@ -140,7 +144,10 @@ def check_draft(rec, draft):
     first, last = paragraph_bounds(rec)
     if not first <= len(paragraphs) <= last:
         reasons.append("paragraph_count")
-    used, words = set(), 0
+    used, words, seen_figures = set(), 0, set()
+    entity = rec.get("entity") or {}
+    entity_words = {w.lower() for n in (entity.get("name"), entity.get("name_at_filing")) if n
+                    for w in re.findall(r"[\w&'.-]+", n)}
     for index, paragraph in enumerate(paragraphs):
         if not isinstance(paragraph, dict) or not isinstance(paragraph.get("text"), str):
             reasons.append("malformed")
@@ -152,6 +159,13 @@ def check_draft(rec, draft):
             continue
         if index == 0 and "F1" not in cited:
             reasons.append("lead_without_event_fact")
+        if index > 0 and set(cited) <= used:
+            reasons.append("paragraph_repeats_earlier_facts")
+        # dollar amounts only: a rate can legitimately recur ("from 4% to 3%" after an earlier move to 4%)
+        figures = set(re.findall(r"\$[\d.,]+(?: (?:billion|million|trillion))?", text))
+        if figures & seen_figures:
+            reasons.append("figure_repeated:" + ",".join(sorted(figures & seen_figures))[:40])
+        seen_figures |= figures
         used.update(cited)
         cited_text = " ".join(facts[c] for c in cited)
         stray = _norm_numbers(text) - _norm_numbers(cited_text)
@@ -174,7 +188,7 @@ def check_draft(rec, draft):
                     continue
                 if token == first and (clean.lower() in SENTENCE_WORDS or clean.lower() in evidence_lower):
                     continue
-                if clean not in evidence:
+                if clean not in evidence and clean.lower().rstrip(",.") not in entity_words:
                     reasons.append("name_not_in_evidence:" + clean[:30])
     low, high = word_bounds(rec)
     if not low <= words <= high:

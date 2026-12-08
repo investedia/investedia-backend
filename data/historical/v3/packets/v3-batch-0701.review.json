@@ -2,7 +2,7 @@
  "packet": "v3-batch-0701.jsonl.gz",
  "packet_sha256": "d76ab0fd5d890544b0c4dc86ef932436c19734b9b9df19b39d3b813348444849",
  "records": 47,
- "prompt_version": "historical-v3.4",
+ "prompt_version": "historical-v3.5",
  "event_ids": [
   "sec-revenue-surge-33213-2026-02-18",
   "sec-earnings-turnaround-1108109-2026-02-19",
@@ -71,15 +71,15 @@
  "review": "Backfill16 2016-2026, 8 Dec 2026: unified library final review + SEC original-filing rebuild + same-source fact split + duplicate re-check against frontend main (39,052 historical rows) (split from v3-batch-0606 on 8 Dec 2026 to stay under the $0.06 ceiling)",
  "estimate": {
   "records": 47,
-  "expected_input_tokens": 34734,
+  "expected_input_tokens": 37639,
   "expected_output_tokens": 19740,
   "gpt-4.1-nano": {
-   "expected_usd": 0.011369,
-   "ceiling_microusd": 30821
+   "expected_usd": 0.01166,
+   "ceiling_microusd": 31982
   },
   "gpt-4.1-mini": {
-   "expected_usd": 0.045478,
-   "ceiling_microusd": 123282
+   "expected_usd": 0.04664,
+   "ceiling_microusd": 127928
   }
  }
 }

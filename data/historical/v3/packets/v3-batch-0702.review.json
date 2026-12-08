@@ -1,0 +1,82 @@
+{
+ "packet": "v3-batch-0702.jsonl.gz",
+ "packet_sha256": "8265d2b6b2ba74ce88bee9d3a74e3882e3d5565ddac056d1c9be50e4d7d19dca",
+ "records": 45,
+ "prompt_version": "historical-v3.5",
+ "event_ids": [
+  "sec-revenue-surge-102752-2026-02-27",
+  "sec-revenue-surge-1030894-2026-02-27",
+  "sec-revenue-surge-1206264-2026-02-27",
+  "sec-revenue-surge-1273813-2026-02-27",
+  "sec-revenue-surge-1280452-2026-02-27",
+  "sec-revenue-surge-1562088-2026-02-27",
+  "sec-revenue-surge-1590364-2026-02-27",
+  "sec-revenue-surge-1604821-2026-02-27",
+  "sec-revenue-surge-1794669-2026-02-27",
+  "sec-revenue-surge-1801170-2026-02-27",
+  "sec-revenue-surge-1832466-2026-02-27",
+  "sec-revenue-surge-1865782-2026-02-27",
+  "sec-revenue-surge-1888447-2026-02-27",
+  "sec-revenue-surge-2001184-2026-02-27",
+  "sec-revenue-surge-2042694-2026-02-27",
+  "sec-revenue-surge-51434-2026-02-27",
+  "sec-revenue-surge-733076-2026-02-27",
+  "sec-revenue-surge-776867-2026-02-27",
+  "sec-revenue-surge-858470-2026-02-27",
+  "sec-earnings-loss-1185348-2026-03-02",
+  "sec-earnings-loss-1509991-2026-03-02",
+  "sec-earnings-loss-1524358-2026-03-02",
+  "sec-earnings-loss-873303-2026-03-02",
+  "sec-revenue-surge-1094831-2026-03-02",
+  "sec-revenue-surge-1341766-2026-03-02",
+  "sec-revenue-surge-1883085-2026-03-02",
+  "sec-revenue-surge-1886428-2026-03-02",
+  "sec-revenue-surge-2020795-2026-03-02",
+  "sec-earnings-loss-1173514-2026-03-03",
+  "fedreg-2026-04223",
+  "sec-acquisition-894315-2026-03-04",
+  "sec-revenue-surge-1862461-2026-03-04",
+  "bis-cbpol-PL-2026-03-05",
+  "sec-bankruptcy-1058623-2026-03-05",
+  "sec-acquisition-915913-2026-03-06",
+  "sec-earnings-loss-1438472-2026-03-06",
+  "sec-earnings-turnaround-1174169-2026-03-06",
+  "sec-earnings-turnaround-1838406-2026-03-06",
+  "sec-revenue-slump-1574197-2026-03-06",
+  "sec-revenue-slump-777917-2026-03-06",
+  "sec-revenue-surge-1795586-2026-03-06",
+  "sec-revenue-surge-1811935-2026-03-06",
+  "sec-earnings-loss-1257640-2026-03-09",
+  "sec-revenue-surge-1876042-2026-03-09",
+  "sec-acquisition-1232582-2026-03-10"
+ ],
+ "themes": {
+  "corporate": 43,
+  "geopolitics": 1,
+  "monetary-policy": 1
+ },
+ "regions": {
+  "na": 43,
+  "asia": 1,
+  "eu": 1
+ },
+ "years": {
+  "2026": 45
+ },
+ "countries": 5,
+ "all_eligible_after_dedupe": true,
+ "review": "Backfill16 2016-2026, 8 Dec 2026: unified library final review + SEC original-filing rebuild + same-source fact split + duplicate re-check against frontend main (39,052 historical rows) (split from v3-batch-0607 on 8 Dec 2026 to stay under the $0.06 ceiling)",
+ "estimate": {
+  "records": 45,
+  "expected_input_tokens": 36054,
+  "expected_output_tokens": 18900,
+  "gpt-4.1-nano": {
+   "expected_usd": 0.011165,
+   "ceiling_microusd": 30629
+  },
+  "gpt-4.1-mini": {
+   "expected_usd": 0.044662,
+   "ceiling_microusd": 122516
+  }
+ }
+}
