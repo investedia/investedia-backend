@@ -103,6 +103,14 @@ DISTRICTS = {
     "KW": {"sharq": "Kuwait City"}, "BH": {"السيف": "Manama"}, "TN": {"ضفاف البحيرة": "Tunis", "المرسى": "La Marsa"},
     "EG": {"sharkiya": "Zagazig"}, "SC": {"providence": "Victoria"}, "DO": {"bavaro": "Punta Cana"},
 }
+# Batch-4 review (8 Dec 2026): GLEIF headquarters strings the city index does not resolve (prefecture + ward, district names).
+for _cc, _m in {"JP": {"愛知県 名古屋市東区": "Nagoya", "愛知県 名古屋市熱田区": "Nagoya", "chiyoda ku": "Tokyo", "東京都": "Tokyo",
+                       "神奈川県 横浜市西区": "Yokohama", "大阪府 大阪市住之江区": "Osaka", "広島県 安芸郡府中町": "Hiroshima",
+                       "周南市": "Shunan", "宇部市": "Ube"},
+                "CZ": {"praha 4": "Prague"}, "HK": {"central and western district": "Hong Kong"},
+                "IN": {"jegurupadu": "Rajahmundry"}, "ID": {"jakarta pusat": "Jakarta"},
+                "CN": {"peking": "Beijing", "浦东新区": "Shanghai"}}.items():
+    DISTRICTS.setdefault(_cc, {}).update(_m)
 
 
 PARTIAL_OK_REGIONS = {"Africa", "Latin America", "Caribbean", "Middle East"}

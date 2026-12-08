@@ -310,3 +310,20 @@ class Batch4OverwriteGuard(unittest.TestCase):
         reg = json.load(open(ROOT / "data/company-intel/registry/entities.json"))["entities"]
         self.assertEqual({c["id"] for c in b}, {e["id"] for e in reg if e.get("batch") == "release-batch-4-facility-owners"})
         self.assertGreaterEqual(len(b), 288)
+
+
+class Batch4ReviewRules(unittest.TestCase):
+    """8 Dec 2026: lapsed LEIs accepted only with a flag; asset managers keep managed-asset facility links."""
+    def setUp(self):
+        self.rows = json.load(open(ROOT / "data/company-intel/release/release-batch-4-facility-owners.json"))["companies"]
+
+    def test_lapsed_lei_is_flagged(self):
+        lapsed = [r for r in self.rows if any(f.startswith("lei_lapsed") for f in r["release"]["flags"])]
+        self.assertTrue(lapsed)
+        for r in lapsed:
+            self.assertTrue(r["ids"]["lei"])
+
+    def test_asset_managers_label_managed_assets(self):
+        for r in self.rows:
+            self.assertIn(r["ownership_model"], ("asset_manager", "direct_owner"))
+            self.assertEqual(r["facility_link_type"].split(":")[0], "managed_assets" if r["ownership_model"] == "asset_manager" else "direct_ownership")

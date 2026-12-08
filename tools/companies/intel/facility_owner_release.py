@@ -64,7 +64,8 @@ def enrich(rows, ci):
     lei_q = json.load(open(ci / "work/wd-lei-match.json"))
     ind = json.load(open(ci / "work/wd-industry-batch4.json"))["industry"]
     for r in rows:
-        q = r["ids"]["wikidata"] or (lei_q.get(r["ids"]["lei"] or "") or [None])[0]
+        m = lei_q.get(r["ids"]["lei"] or "") or []
+        q = r["ids"]["wikidata"] or (m[0] if len(m) == 1 else None)  # an LEI on two Wikidata items is ambiguous: no link
         labels = ind.get(q, []) if q else []
         if q and not r["ids"]["wikidata"]:
             r["ids"]["wikidata"] = q
@@ -78,7 +79,9 @@ def enrich(rows, ci):
             r["industry"] = labels[0]
             if sec:
                 r["sector"], r["sector_source"] = sec, f"Wikidata P452 {why} (CC0, retrieved 2026-12-08)"
-        am = bool(ASSET_MGR.search(r["name"]) or any(ASSET_MGR.search(x) for x in labels))
+        fin = re.compile(r"asset management|investment management|private equity|financial services|investment|finance", re.I)
+        # By industry only when every Wikidata industry is financial (En+ lists asset management next to mining and metals).
+        am = bool(ASSET_MGR.search(r["name"]) or (labels and any(ASSET_MGR.search(x) for x in labels) and all(fin.search(x) for x in labels)))
         r["ownership_model"] = "asset_manager" if am else "direct_owner"
         r["facility_link_type"] = ("managed_assets: stakes held through funds or investment vehicles, as reported by GEM" if am
                                    else "direct_ownership: owner of record in GEM")
@@ -115,7 +118,13 @@ def main(ci, cand_path, links_path, reg_path, out):
     raw = json.load(open(ci / "raw/companies-wd.json"))
     for r in raw["companies"] if isinstance(raw, dict) else raw:
         wd[r["q"]] = r
+    for r in json.load(open(Path(__file__).resolve().parents[3] / "data/company-intel/release/evidence/wd-extra-hq.json"))["companies"]:  # SPARQL P159 for owners missing from the snapshot
+        wd.setdefault(r["q"], r)
     wd_extra = json.load(open(ci / "work/wikidata-owner-labels.json"))
+    # Lapsed LEI = renewal fee unpaid, not a closed company. Accepted only when GLEIF still says ACTIVE and the Wikidata item
+    # linked by this LEI (P1278) records no dissolution (P576) and no successor (P1366). Checked 8 Dec 2026.
+    lapsed_ok = {k for k, v in json.load(open(Path(__file__).resolve().parents[3] / "data/company-intel/release/evidence/wd-lapsed-check.json"))["by_lei"].items()
+                 if not v.get("dissolved") and not v.get("replaced_by")}
     rows, lanes = [], {}
     for c in cands:
         fac = links[c["id"]]
@@ -145,7 +154,7 @@ def main(ci, cand_path, links_path, reg_path, out):
                 lane = f"excluded: {cls} ({why})"
             elif ent_status != "ACTIVE":
                 lane = "historical"
-            elif reg_status in ("ISSUED", "PENDING_TRANSFER", "PENDING_ARCHIVAL") and geo:
+            elif geo and (reg_status in ("ISSUED", "PENDING_TRANSFER", "PENDING_ARCHIVAL") or (reg_status == "LAPSED" and lei in lapsed_ok)):
                 lane = "ready"
             else:
                 lane = "review"
@@ -170,7 +179,8 @@ def main(ci, cand_path, links_path, reg_path, out):
                          "status": "publication_ready", "tier": "F: GEM ownership ID + GLEIF",
                          "lifecycle": {"code": "active_legal_entity", "text": "Legal entity active (GLEIF)", "gleif_entity_status": ent_status},
                          "rights": {"identity": "CC0 (GLEIF) + CC BY 4.0 (GEM)", "coordinates": "GeoNames cities1000 (CC BY 4.0)"},
-                         "release": {"lane": "ready", "flags": [], "gleif_checked": "2026-12-08 API"}})
+                         "release": {"lane": "ready", "gleif_checked": "2026-12-08 API",
+                                     "flags": ["lei_lapsed: entity active in GLEIF, Wikidata item has no dissolution or successor"] if reg_status == "LAPSED" else []}})
         else:
             q = c["id"][2:]
             w = wd.get(q)
