@@ -23,6 +23,7 @@ from __future__ import annotations
 
 import importlib.util
 import json
+import math
 import os
 import re
 import time
@@ -327,6 +328,13 @@ def main():
                       usage_confirmed=bool(editor) and editor.budget.calls == editor.budget.usage_known_calls
                       and not any(c.get("usage_unconfirmed") for c in editor.budget.call_log),
                       calls=editor.budget.calls if editor else 0,
+                      # Calls with unknown usage (failed or no usage figure), charged at their pre-call worst case.
+                      unknown_calls=getattr(editor.budget, "bounded_calls", 0) if editor else 0,
+                      unknown_reserved_microusd=math.ceil(getattr(editor.budget, "bounded_usd", 0.0) * 1_000_000)
+                      if editor else 0,
+                      usage_bounded=bool(editor) and editor.budget.calls == editor.budget.usage_known_calls
+                      + getattr(editor.budget, "bounded_calls", 0)
+                      and not any(c.get("usage_unconfirmed") for c in editor.budget.call_log),
                       stop=[r for r in results if "stopped" in r])
         (output / "report.json").write_text(json.dumps(report, indent=2) + "\n")
         write_jsonl(output / "results.jsonl.gz", done)

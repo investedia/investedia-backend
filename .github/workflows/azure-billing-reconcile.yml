@@ -1,0 +1,52 @@
+name: Azure billing reconciliation
+
+# Daily, automatic: actual Azure cost per usage day (read-only, via OIDC) settles the budget ledger's completed
+# automatic runs exactly once. Skips cleanly until the owner has configured the read-only access below.
+on:
+  schedule:
+    - cron: '17 6 * * *'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Read costs only; post nothing to the ledger'
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: azure-billing-reconcile
+  cancel-in-progress: false
+
+jobs:
+  reconcile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Reconcile final billing days
+        env:
+          AZURE_COST_TENANT_ID: ${{ vars.AZURE_COST_TENANT_ID }}
+          AZURE_COST_CLIENT_ID: ${{ vars.AZURE_COST_CLIENT_ID }}
+          AZURE_OPENAI_RESOURCE_ID: ${{ vars.AZURE_OPENAI_RESOURCE_ID }}
+          AZURE_LEDGER_RECONCILER: ${{ secrets.AZURE_LEDGER_RECONCILER }}
+          DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run }}
+        run: |
+          set -euo pipefail
+          if [[ -z "$AZURE_COST_TENANT_ID" || -z "$AZURE_COST_CLIENT_ID" || -z "$AZURE_OPENAI_RESOURCE_ID" ]]; then
+            echo "::notice::Read-only Azure cost access is not configured yet; nothing reconciled."
+            exit 0
+          fi
+          if [[ "$DRY_RUN" == true ]]; then
+            python tools/azure_billing_reconcile.py --days 14 --dry-run
+          else
+            [[ -n "$AZURE_LEDGER_RECONCILER" ]] || { echo "::error::AZURE_LEDGER_RECONCILER secret missing"; exit 1; }
+            python tools/azure_billing_reconcile.py --days 14
+          fi
