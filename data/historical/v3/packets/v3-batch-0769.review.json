@@ -1,12 +1,11 @@
 {
  "packet": "v3-batch-0769.jsonl.gz",
- "packet_sha256": "c0604f93661c88f83d317adbef3f566a04f7a423133e268709a30155583daee3",
- "records": 70,
+ "packet_sha256": "49537a205df80ad75adf3f4daa667c7ec7132eb7144c829b3d45608449a05940",
+ "records": 67,
  "prompt_version": "historical-v3.8",
  "event_ids": [
   "faostat-production-44-MX-2014",
   "faostat-production-122-KE-2015",
-  "faostat-trade-export-volume-15-MD-2000",
   "faostat-trade-import-volume-236-IT-2001",
   "faostat-forestry-production-1865-VE-2002",
   "wdi-nominal-gdp-AT-2003",
@@ -22,7 +21,6 @@
   "faostat-production-157-IR-2014",
   "faostat-production-156-PE-2015",
   "wdi-deflator-growth-UZ-2000",
-  "faostat-trade-import-volume-867-GR-2001",
   "faostat-production-236-CA-2002",
   "wdi-nominal-income-SK-2003",
   "ember-mix-DK-2004",
@@ -44,7 +42,6 @@
   "faostat-production-116-KR-2005",
   "bis-property-prices-IS-2006-03",
   "bis-property-prices-LT-2007-12",
-  "faostat-production-328-BF-2008",
   "faostat-production-515-AM-2010",
   "faostat-trade-export-volume-826-ZW-2011",
   "wdi-services-growth-MZ-2012",
@@ -76,29 +73,29 @@
   "wdi-investment-share-MD-2007"
  ],
  "themes": {
-  "commodities": 34,
+  "commodities": 31,
   "markets": 32,
   "monetary-policy": 1,
   "infrastructure": 3
  },
  "regions": {
   "latam": 9,
-  "af": 18,
-  "eu": 28,
+  "af": 17,
+  "eu": 26,
   "me": 9,
   "asia": 4,
   "na": 2
  },
  "years": {
-  "2000": 5,
-  "2001": 5,
+  "2000": 4,
+  "2001": 4,
   "2002": 5,
   "2003": 5,
   "2004": 5,
   "2005": 5,
   "2006": 5,
   "2007": 5,
-  "2008": 4,
+  "2008": 3,
   "2010": 4,
   "2011": 4,
   "2012": 4,
@@ -106,20 +103,20 @@
   "2014": 5,
   "2015": 5
  },
- "countries": 59,
+ "countries": 57,
  "all_eligible_after_dedupe": true,
  "review": "The 15,000 azure-codex-15000 records (codex/azure-historical-expansion @174554a, packets 0128-0285) re-packed on 8 Dec 2026 per owner approval: 2000-2015 first, thinnest year (library + scheduled) first, then 2016-2025. Licences per record: FAOSTAT/WDI/Ember CC BY 4.0, BIS terms of permitted use; 0 LICENCE_HOLD series; 0 overlap by event id or dedup key with articles, packets or holds. Re-ordered 8 Dec (owner): within the thinnest year, the country with the fewest articles first.",
  "estimate": {
-  "records": 70,
-  "expected_input_tokens": 58163,
-  "expected_output_tokens": 29400,
+  "records": 67,
+  "expected_input_tokens": 55653,
+  "expected_output_tokens": 28140,
   "gpt-4.1-nano": {
-   "expected_usd": 0.017576,
-   "ceiling_microusd": 48477
+   "expected_usd": 0.016821,
+   "ceiling_microusd": 46393
   },
   "gpt-4.1-mini": {
-   "expected_usd": 0.070305,
-   "ceiling_microusd": 193908
+   "expected_usd": 0.067285,
+   "ceiling_microusd": 185570
   }
  }
 }

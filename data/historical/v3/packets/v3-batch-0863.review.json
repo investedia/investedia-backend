@@ -1,7 +1,7 @@
 {
  "packet": "v3-batch-0863.jsonl.gz",
- "packet_sha256": "f74910a35b9e2b945b1d6e95f1a6ad17ae04a62dc43db64f25216b9b3e3f0fc8",
- "records": 70,
+ "packet_sha256": "545034a981756ef93f169b9dfbd9a908172efa9dfc5de3dfbe8e5ec5c5469971",
+ "records": 63,
  "prompt_version": "historical-v3.8",
  "event_ids": [
   "bis-consumer-prices-TH-2023-05",
@@ -23,10 +23,8 @@
   "faostat-production-236-NG-2016",
   "faostat-production-44-US-2017",
   "faostat-production-122-BJ-2018",
-  "faostat-production-236-KP-2019",
   "bis-corporate-credit-AR-2023-12",
   "faostat-production-242-BF-2016",
-  "faostat-production-44-UY-2017",
   "faostat-production-122-EG-2018",
   "faostat-production-236-MW-2019",
   "bis-corporate-credit-BE-2023-12",
@@ -45,13 +43,11 @@
   "faostat-production-122-US-2018",
   "faostat-production-242-BJ-2019",
   "bis-corporate-credit-ES-2023-03",
-  "faostat-production-242-SD-2016",
   "faostat-production-489-UG-2017",
   "faostat-production-122-ZW-2018",
   "faostat-production-242-IN-2019",
   "bis-corporate-credit-GB-2023-06",
   "faostat-production-242-ZA-2016",
-  "faostat-production-490-EC-2017",
   "faostat-production-125-MZ-2018",
   "faostat-production-242-MW-2019",
   "bis-corporate-credit-HK-2023-06",
@@ -61,54 +57,51 @@
   "faostat-production-242-SS-2019",
   "bis-corporate-credit-HU-2023-09",
   "faostat-production-267-BR-2016",
-  "faostat-production-515-AM-2017",
   "faostat-production-15-FI-2018",
   "faostat-production-242-UG-2019",
   "bis-corporate-credit-IE-2023-09",
   "faostat-production-267-KZ-2016",
-  "faostat-production-515-AT-2017",
   "faostat-production-15-LV-2018",
   "faostat-production-242-ZA-2019",
   "bis-corporate-credit-LU-2023-09",
   "faostat-production-267-PK-2016",
   "faostat-production-515-BE-2017",
-  "faostat-production-15-MN-2018",
   "faostat-production-249-SV-2019"
  ],
  "themes": {
   "monetary-policy": 4,
-  "commodities": 56,
+  "commodities": 49,
   "economic-crisis": 10
  },
  "regions": {
-  "asia": 9,
+  "asia": 7,
   "me": 4,
-  "eu": 20,
-  "latam": 13,
-  "af": 22,
+  "eu": 18,
+  "latam": 11,
+  "af": 21,
   "na": 2
  },
  "years": {
-  "2016": 14,
-  "2017": 14,
-  "2018": 14,
-  "2019": 14,
+  "2016": 13,
+  "2017": 10,
+  "2018": 13,
+  "2019": 13,
   "2023": 14
  },
- "countries": 49,
+ "countries": 44,
  "all_eligible_after_dedupe": true,
  "review": "The 15,000 azure-codex-15000 records (codex/azure-historical-expansion @174554a, packets 0128-0285) re-packed on 8 Dec 2026 per owner approval: 2000-2015 first, thinnest year (library + scheduled) first, then 2016-2025. Licences per record: FAOSTAT/WDI/Ember CC BY 4.0, BIS terms of permitted use; 0 LICENCE_HOLD series; 0 overlap by event id or dedup key with articles, packets or holds.",
  "estimate": {
-  "records": 70,
-  "expected_input_tokens": 58495,
-  "expected_output_tokens": 29400,
+  "records": 63,
+  "expected_input_tokens": 52685,
+  "expected_output_tokens": 26460,
   "gpt-4.1-nano": {
-   "expected_usd": 0.01761,
-   "ceiling_microusd": 48608
+   "expected_usd": 0.015852,
+   "ceiling_microusd": 43763
   },
   "gpt-4.1-mini": {
-   "expected_usd": 0.070438,
-   "ceiling_microusd": 194431
+   "expected_usd": 0.06341,
+   "ceiling_microusd": 175052
   }
  }
 }

@@ -1,7 +1,7 @@
 {
  "packet": "v3-batch-0969.jsonl.gz",
- "packet_sha256": "fdf5d2cafb801f09d3e13a90e69e9e513c3d65ba56519dee24b1b41b1d4aa93a",
- "records": 70,
+ "packet_sha256": "1760f8d7eba938bd3af50e8600bc70ecbd4e80269f15beaf88d338d1b5f24c95",
+ "records": 65,
  "prompt_version": "historical-v3.8",
  "event_ids": [
   "bis-xp3-consolidated-bank-claims-RO-2002-12",
@@ -18,7 +18,6 @@
   "bis-xp3-intl-debt-securities-government-GR-2012-06",
   "bis-xp3-intl-debt-securities-nonfinancial-GR-2002-12",
   "bis-xp3-intl-debt-securities-RS-2012-12",
-  "bis-xp3-intl-debt-securities-government-RS-2012-12",
   "bis-xp3-credit-gap-IT-2005-12",
   "bis-xp3-intl-debt-securities-IT-2003-03",
   "bis-xp3-intl-debt-securities-financial-IT-2001-03",
@@ -56,8 +55,6 @@
   "bis-xp3-intl-debt-securities-nonfinancial-PH-2002-06",
   "bis-xp3-intl-debt-securities-financial-MX-2012-12",
   "bis-xp3-intl-debt-securities-nonfinancial-MX-2012-12",
-  "bis-xp3-intl-debt-securities-EG-2005-09",
-  "bis-xp3-intl-debt-securities-government-EG-2005-09",
   "bis-xp3-intl-debt-securities-government-ZA-2001-09",
   "bis-xp3-intl-debt-securities-government-ZA-2003-09",
   "bis-xp3-intl-debt-securities-milestone-ZA-2003-12",
@@ -69,44 +66,42 @@
   "bis-xp3-intl-debt-securities-financial-CA-2002-09",
   "bis-xp3-intl-debt-securities-financial-CA-2003-09",
   "bis-xp3-intl-debt-securities-financial-ES-2001-12",
-  "bis-xp3-intl-debt-securities-financial-ES-2002-12",
   "bis-xp3-intl-debt-securities-financial-ES-2005-12",
   "bis-xp3-intl-debt-securities-milestone-CA-2003-06",
-  "bis-xp3-intl-debt-securities-milestone-ES-2001-09",
-  "bis-xp3-intl-debt-securities-nonfinancial-ES-2002-06"
+  "bis-xp3-intl-debt-securities-milestone-ES-2001-09"
  ],
  "themes": {
-  "economic-crisis": 70
+  "economic-crisis": 65
  },
  "regions": {
-  "eu": 45,
+  "eu": 42,
   "me": 8,
   "asia": 6,
   "latam": 3,
-  "af": 5,
+  "af": 3,
   "na": 3
  },
  "years": {
   "2001": 7,
-  "2002": 15,
+  "2002": 13,
   "2003": 21,
-  "2005": 14,
-  "2012": 13
+  "2005": 12,
+  "2012": 12
  },
- "countries": 17,
+ "countries": 16,
  "all_eligible_after_dedupe": true,
  "review": "BIS banking, debt-securities and credit events 2000-2015 (BIS terms of permitted use). 277 near-duplicates held; records with changes of 100% or more held for series-break review in candidates/bis-xp3-2000-2015-review.jsonl.gz.",
  "estimate": {
-  "records": 70,
-  "expected_input_tokens": 58849,
-  "expected_output_tokens": 29400,
+  "records": 65,
+  "expected_input_tokens": 54648,
+  "expected_output_tokens": 27300,
   "gpt-4.1-nano": {
-   "expected_usd": 0.017645,
-   "ceiling_microusd": 48752
+   "expected_usd": 0.016385,
+   "ceiling_microusd": 45270
   },
   "gpt-4.1-mini": {
-   "expected_usd": 0.07058,
-   "ceiling_microusd": 195005
+   "expected_usd": 0.065539,
+   "ceiling_microusd": 181080
   }
  }
 }

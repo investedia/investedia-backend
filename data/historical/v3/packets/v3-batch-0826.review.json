@@ -1,7 +1,7 @@
 {
  "packet": "v3-batch-0826.jsonl.gz",
- "packet_sha256": "88843268e48b3236721ef727953ee88b6c803a434c429b682b71c570a89e3d9d",
- "records": 70,
+ "packet_sha256": "ac4c9c188dc517d151055032b8074c1fb482cb191b3979f4ac3c2beee25f6ce2",
+ "records": 69,
  "prompt_version": "historical-v3.8",
  "event_ids": [
   "ember-demand-OM-2009",
@@ -12,7 +12,6 @@
   "faostat-production-44-NL-2010",
   "wdi-manufacturing-share-SG-2000",
   "faostat-production-157-PL-2008",
-  "faostat-trade-export-volume-515-MD-2009",
   "faostat-trade-import-volume-836-NL-2010",
   "wdi-savings-share-ID-2000",
   "bis-household-credit-DK-2008-03",
@@ -78,13 +77,13 @@
  "themes": {
   "infrastructure": 4,
   "economic-crisis": 3,
-  "commodities": 34,
+  "commodities": 33,
   "markets": 28,
   "monetary-policy": 1
  },
  "regions": {
   "me": 8,
-  "eu": 22,
+  "eu": 21,
   "latam": 15,
   "af": 9,
   "asia": 16
@@ -92,23 +91,23 @@
  "years": {
   "2000": 17,
   "2008": 17,
-  "2009": 18,
+  "2009": 17,
   "2010": 18
  },
  "countries": 26,
  "all_eligible_after_dedupe": true,
  "review": "The 15,000 azure-codex-15000 records (codex/azure-historical-expansion @174554a, packets 0128-0285) re-packed on 8 Dec 2026 per owner approval: 2000-2015 first, thinnest year (library + scheduled) first, then 2016-2025. Licences per record: FAOSTAT/WDI/Ember CC BY 4.0, BIS terms of permitted use; 0 LICENCE_HOLD series; 0 overlap by event id or dedup key with articles, packets or holds. Re-ordered 8 Dec (owner): within the thinnest year, the country with the fewest articles first.",
  "estimate": {
-  "records": 70,
-  "expected_input_tokens": 58240,
-  "expected_output_tokens": 29400,
+  "records": 69,
+  "expected_input_tokens": 57410,
+  "expected_output_tokens": 28980,
   "gpt-4.1-nano": {
-   "expected_usd": 0.017584,
-   "ceiling_microusd": 48507
+   "expected_usd": 0.017333,
+   "ceiling_microusd": 47815
   },
   "gpt-4.1-mini": {
-   "expected_usd": 0.070336,
-   "ceiling_microusd": 194028
+   "expected_usd": 0.069332,
+   "ceiling_microusd": 191260
   }
  }
 }

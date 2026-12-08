@@ -1,12 +1,11 @@
 {
  "packet": "v3-batch-0861.jsonl.gz",
- "packet_sha256": "6765b4c8ce7ed68b875dbc8424945d66dd38289979cc8ea635fcc5c6b67b0c1f",
- "records": 70,
+ "packet_sha256": "6c00261e0e93f663eeb504067e2f10e2ca5bf11ee87fb22bdd720dcacc39f264",
+ "records": 65,
  "prompt_version": "historical-v3.8",
  "event_ids": [
   "bis-consumer-prices-BE-2023-10",
   "faostat-production-156-BZ-2016",
-  "faostat-production-260-PT-2017",
   "faostat-forestry-import-volume-1865-CZ-2018",
   "faostat-production-116-AF-2019",
   "bis-consumer-prices-BG-2023-04",
@@ -38,7 +37,6 @@
   "faostat-production-157-AT-2016",
   "faostat-production-270-DK-2017",
   "faostat-forestry-import-volume-1872-SK-2018",
-  "faostat-production-122-BI-2019",
   "bis-consumer-prices-ES-2023-03",
   "faostat-production-157-AZ-2016",
   "faostat-production-270-EE-2017",
@@ -56,7 +54,6 @@
   "faostat-production-122-ZW-2019",
   "bis-consumer-prices-HU-2023-09",
   "faostat-production-157-CN-2016",
-  "faostat-production-270-UA-2017",
   "faostat-forestry-production-1630-BA-2018",
   "faostat-production-125-NE-2019",
   "bis-consumer-prices-HU-2023-12",
@@ -68,47 +65,45 @@
   "faostat-production-157-HR-2016",
   "faostat-production-328-AF-2017",
   "faostat-forestry-production-1693-BY-2018",
-  "faostat-production-137-CU-2019",
   "bis-consumer-prices-IT-2023-10",
-  "faostat-production-157-KZ-2016",
   "faostat-production-328-AU-2017",
   "faostat-forestry-production-1693-LT-2018",
   "faostat-production-15-JP-2019"
  ],
  "themes": {
   "monetary-policy": 14,
-  "commodities": 56
+  "commodities": 51
  },
  "regions": {
-  "eu": 42,
-  "latam": 5,
+  "eu": 39,
+  "latam": 4,
   "me": 3,
   "oc": 2,
   "asia": 9,
-  "af": 8,
+  "af": 7,
   "na": 1
  },
  "years": {
-  "2016": 14,
-  "2017": 14,
+  "2016": 13,
+  "2017": 12,
   "2018": 14,
-  "2019": 14,
+  "2019": 12,
   "2023": 14
  },
- "countries": 48,
+ "countries": 44,
  "all_eligible_after_dedupe": true,
  "review": "The 15,000 azure-codex-15000 records (codex/azure-historical-expansion @174554a, packets 0128-0285) re-packed on 8 Dec 2026 per owner approval: 2000-2015 first, thinnest year (library + scheduled) first, then 2016-2025. Licences per record: FAOSTAT/WDI/Ember CC BY 4.0, BIS terms of permitted use; 0 LICENCE_HOLD series; 0 overlap by event id or dedup key with articles, packets or holds.",
  "estimate": {
-  "records": 70,
-  "expected_input_tokens": 58449,
-  "expected_output_tokens": 29400,
+  "records": 65,
+  "expected_input_tokens": 54299,
+  "expected_output_tokens": 27300,
   "gpt-4.1-nano": {
-   "expected_usd": 0.017605,
-   "ceiling_microusd": 48591
+   "expected_usd": 0.01635,
+   "ceiling_microusd": 45130
   },
   "gpt-4.1-mini": {
-   "expected_usd": 0.07042,
-   "ceiling_microusd": 194362
+   "expected_usd": 0.0654,
+   "ceiling_microusd": 180518
   }
  }
 }

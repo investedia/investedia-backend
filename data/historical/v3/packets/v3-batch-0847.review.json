@@ -1,7 +1,7 @@
 {
  "packet": "v3-batch-0847.jsonl.gz",
- "packet_sha256": "238a103fa7f49329f8a650f519c1fb88ed11a08747e2c41f18dfc0b17a5a6a90",
- "records": 70,
+ "packet_sha256": "ff71eaeaa11610f8db4fd663fe2a61d1d0a8ac3cf034670c3ba4c6d83cc1d2e9",
+ "records": 67,
  "prompt_version": "historical-v3.8",
  "event_ids": [
   "bis-property-prices-NZ-2017-06",
@@ -29,10 +29,8 @@
   "faostat-trade-export-volume-56-VN-2024",
   "bis-bilateral-fx-MN-2016-08",
   "ember-demand-HU-2017-12",
-  "faostat-trade-export-volume-560-UZ-2024",
   "bis-bilateral-fx-MX-2016-01",
   "ember-demand-KE-2017",
-  "faostat-trade-export-volume-571-ID-2024",
   "bis-bilateral-fx-MX-2016-05",
   "ember-demand-LB-2017",
   "faostat-trade-export-volume-661-TG-2024",
@@ -65,7 +63,6 @@
   "ember-mix-AO-2017",
   "bis-bilateral-fx-CL-2018-08",
   "bis-bilateral-fx-CO-2019-12",
-  "faostat-trade-export-volume-882-IE-2024",
   "bis-bilateral-fx-NZ-2016-01",
   "ember-mix-AT-2017-02",
   "bis-bilateral-fx-CO-2018-08",
@@ -77,14 +74,14 @@
  ],
  "themes": {
   "markets": 37,
-  "commodities": 18,
+  "commodities": 15,
   "infrastructure": 15
  },
  "regions": {
   "oc": 4,
   "af": 18,
-  "asia": 8,
-  "eu": 25,
+  "asia": 7,
+  "eu": 23,
   "latam": 14,
   "me": 1
  },
@@ -93,22 +90,22 @@
   "2017": 19,
   "2018": 8,
   "2019": 7,
-  "2024": 18
+  "2024": 15
  },
- "countries": 47,
+ "countries": 44,
  "all_eligible_after_dedupe": true,
  "review": "The 15,000 azure-codex-15000 records (codex/azure-historical-expansion @174554a, packets 0128-0285) re-packed on 8 Dec 2026 per owner approval: 2000-2015 first, thinnest year (library + scheduled) first, then 2016-2025. Licences per record: FAOSTAT/WDI/Ember CC BY 4.0, BIS terms of permitted use; 0 LICENCE_HOLD series; 0 overlap by event id or dedup key with articles, packets or holds.",
  "estimate": {
-  "records": 70,
-  "expected_input_tokens": 57803,
-  "expected_output_tokens": 29400,
+  "records": 67,
+  "expected_input_tokens": 55288,
+  "expected_output_tokens": 28140,
   "gpt-4.1-nano": {
-   "expected_usd": 0.01754,
-   "ceiling_microusd": 48331
+   "expected_usd": 0.016785,
+   "ceiling_microusd": 46244
   },
   "gpt-4.1-mini": {
-   "expected_usd": 0.070161,
-   "ceiling_microusd": 193321
+   "expected_usd": 0.067139,
+   "ceiling_microusd": 184975
   }
  }
 }

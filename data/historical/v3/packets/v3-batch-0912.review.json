@@ -1,7 +1,7 @@
 {
  "packet": "v3-batch-0912.jsonl.gz",
- "packet_sha256": "3bbea2c5ad78c4e32063dcdfb74d0b8825e1823b992f3a449e3fb6dd57c9756c",
- "records": 70,
+ "packet_sha256": "9813de755ca484426e35d8db3dc407aaa53fa80d73fad729e9c32a8678e86539",
+ "records": 64,
  "prompt_version": "historical-v3.8",
  "event_ids": [
   "wdi-export-share-BY-2021",
@@ -9,9 +9,7 @@
   "faostat-production-56-ID-2020",
   "wdi-export-share-BZ-2021",
   "faostat-trade-import-volume-44-CY-2022",
-  "faostat-production-56-PL-2020",
   "wdi-export-share-CG-2021",
-  "faostat-trade-import-volume-44-TH-2022",
   "faostat-production-56-VE-2020",
   "wdi-export-share-CU-2021",
   "faostat-trade-import-volume-486-UA-2022",
@@ -35,7 +33,6 @@
   "faostat-trade-import-volume-56-IE-2022",
   "faostat-production-572-ID-2020",
   "wdi-export-share-HR-2021",
-  "faostat-trade-import-volume-56-LT-2022",
   "faostat-production-572-US-2020",
   "wdi-export-share-KH-2021",
   "faostat-trade-import-volume-56-SA-2022",
@@ -47,11 +44,8 @@
   "faostat-trade-import-volume-656-NL-2022",
   "faostat-production-656-HN-2020",
   "wdi-export-share-ME-2021",
-  "faostat-trade-import-volume-661-BR-2022",
   "faostat-production-661-CO-2020",
   "wdi-export-share-MH-2021",
-  "faostat-trade-import-volume-661-UA-2022",
-  "faostat-production-667-MZ-2020",
   "wdi-export-share-MT-2021",
   "faostat-trade-import-volume-667-MA-2022",
   "faostat-production-71-BY-2020",
@@ -77,36 +71,36 @@
  ],
  "themes": {
   "markets": 27,
-  "commodities": 43
+  "commodities": 37
  },
  "regions": {
-  "eu": 29,
+  "eu": 26,
   "me": 6,
-  "asia": 11,
-  "latam": 10,
-  "af": 8,
+  "asia": 10,
+  "latam": 9,
+  "af": 7,
   "na": 3,
   "oc": 3
  },
  "years": {
-  "2020": 23,
+  "2020": 21,
   "2021": 24,
-  "2022": 23
+  "2022": 19
  },
- "countries": 57,
+ "countries": 52,
  "all_eligible_after_dedupe": true,
  "review": "The 15,000 azure-codex-15000 records (codex/azure-historical-expansion @174554a, packets 0128-0285) re-packed on 8 Dec 2026 per owner approval: 2000-2015 first, thinnest year (library + scheduled) first, then 2016-2025. Licences per record: FAOSTAT/WDI/Ember CC BY 4.0, BIS terms of permitted use; 0 LICENCE_HOLD series; 0 overlap by event id or dedup key with articles, packets or holds.",
  "estimate": {
-  "records": 70,
-  "expected_input_tokens": 58195,
-  "expected_output_tokens": 29400,
+  "records": 64,
+  "expected_input_tokens": 53208,
+  "expected_output_tokens": 26880,
   "gpt-4.1-nano": {
-   "expected_usd": 0.01758,
-   "ceiling_microusd": 48490
+   "expected_usd": 0.016073,
+   "ceiling_microusd": 44334
   },
   "gpt-4.1-mini": {
-   "expected_usd": 0.070318,
-   "ceiling_microusd": 193958
+   "expected_usd": 0.064291,
+   "ceiling_microusd": 177335
   }
  }
 }

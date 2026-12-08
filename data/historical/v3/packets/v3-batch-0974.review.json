@@ -1,7 +1,7 @@
 {
  "packet": "v3-batch-0974.jsonl.gz",
- "packet_sha256": "a4c4fed334aa84ffc23d83376dbc5390867ebf55f8249dcff689172cc7f2f18e",
- "records": 70,
+ "packet_sha256": "a5a85701783d79fe85675ea21ac8d53376ec1373739d46598399413ee8fa8bca",
+ "records": 63,
  "prompt_version": "historical-v3.8",
  "event_ids": [
   "bis-xp3-intl-debt-securities-QA-2010-09",
@@ -19,7 +19,6 @@
   "bis-xp3-usd-credit-nonbanks-ID-2010-12",
   "bis-xp3-government-credit-AR-2010-12",
   "bis-xp3-government-credit-FR-2010-06",
-  "bis-xp3-intl-debt-securities-government-FR-2010-03",
   "bis-xp3-government-credit-DE-2010-12",
   "bis-xp3-intl-debt-securities-nonfinancial-AU-2010-12",
   "bis-xp3-private-credit-AU-2010-12",
@@ -28,7 +27,6 @@
   "bis-xp3-government-credit-US-2010-12",
   "bis-xp3-private-credit-US-2010-09",
   "bis-xp3-consolidated-bank-claims-IM-2008-03",
-  "bis-xp3-cross-border-claims-PF-2008-06",
   "bis-xp3-intl-debt-securities-milestone-BM-2008-09",
   "bis-xp3-intl-debt-securities-nonfinancial-BM-2008-06",
   "bis-xp3-intl-debt-securities-milestone-BS-2008-03",
@@ -44,16 +42,12 @@
   "bis-xp3-intl-debt-securities-nonfinancial-NZ-2008-12",
   "bis-xp3-cross-border-claims-CU-2008-12",
   "bis-xp3-consolidated-bank-claims-DO-2008-03",
-  "bis-xp3-consolidated-bank-claims-GT-2008-03",
   "bis-xp3-consolidated-bank-claims-PY-2008-03",
   "bis-xp3-cross-border-claims-CR-2008-03",
   "bis-xp3-cross-border-claims-SV-2008-12",
   "bis-xp3-intl-debt-securities-government-FI-2008-09",
   "bis-xp3-government-credit-IL-2008-03",
   "bis-xp3-intl-debt-securities-nonfinancial-IL-2008-06",
-  "bis-xp3-cross-border-liabilities-LA-2008-12",
-  "bis-xp3-intl-debt-securities-CZ-2008-06",
-  "bis-xp3-intl-debt-securities-government-CZ-2008-06",
   "bis-xp3-cross-border-liabilities-CM-2008-09",
   "bis-xp3-intl-debt-securities-milestone-LU-2008-06",
   "bis-xp3-intl-debt-securities-nonfinancial-LU-2008-06",
@@ -72,39 +66,38 @@
   "bis-xp3-cross-border-claims-SK-2008-09",
   "bis-xp3-intl-debt-securities-SK-2008-03",
   "bis-xp3-cross-border-liabilities-EC-2008-09",
-  "bis-xp3-cross-border-liabilities-LT-2008-03",
   "bis-xp3-intl-debt-securities-government-DK-2008-12"
  ],
  "themes": {
-  "economic-crisis": 70
+  "economic-crisis": 63
  },
  "regions": {
   "me": 3,
-  "latam": 16,
+  "latam": 15,
   "af": 4,
   "na": 5,
-  "eu": 28,
-  "asia": 8,
-  "oc": 6
+  "eu": 24,
+  "asia": 7,
+  "oc": 5
  },
  "years": {
-  "2008": 47,
-  "2010": 23
+  "2008": 41,
+  "2010": 22
  },
- "countries": 49,
+ "countries": 44,
  "all_eligible_after_dedupe": true,
  "review": "BIS banking, debt-securities and credit events 2000-2015 (BIS terms of permitted use). 277 near-duplicates held; records with changes of 100% or more held for series-break review in candidates/bis-xp3-2000-2015-review.jsonl.gz.",
  "estimate": {
-  "records": 70,
-  "expected_input_tokens": 58595,
-  "expected_output_tokens": 29400,
+  "records": 63,
+  "expected_input_tokens": 52738,
+  "expected_output_tokens": 26460,
   "gpt-4.1-nano": {
-   "expected_usd": 0.01762,
-   "ceiling_microusd": 48651
+   "expected_usd": 0.015858,
+   "ceiling_microusd": 43787
   },
   "gpt-4.1-mini": {
-   "expected_usd": 0.070478,
-   "ceiling_microusd": 194602
+   "expected_usd": 0.063431,
+   "ceiling_microusd": 175145
   }
  }
 }

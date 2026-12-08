@@ -1,11 +1,9 @@
 {
  "packet": "v3-batch-0908.jsonl.gz",
- "packet_sha256": "2b6b5e57f71dfdd50843bfeff6fd15c32cc157af3c81c16c17657a4aa749dcd3",
- "records": 70,
+ "packet_sha256": "c730b624074fa9076a5dcf828eeb0a94b40390c5ea50d7c2d4da0d27b03d686d",
+ "records": 64,
  "prompt_version": "historical-v3.8",
  "event_ids": [
-  "faostat-production-122-ML-2020",
-  "faostat-trade-import-volume-44-SA-2021",
   "faostat-production-560-MA-2022",
   "faostat-production-125-CF-2020",
   "faostat-trade-import-volume-489-SA-2021",
@@ -13,7 +11,6 @@
   "faostat-production-125-CU-2020",
   "faostat-trade-import-volume-515-BR-2021",
   "faostat-production-571-EG-2022",
-  "faostat-production-125-SL-2020",
   "faostat-trade-import-volume-515-FR-2021",
   "faostat-production-571-ML-2022",
   "faostat-production-137-ML-2020",
@@ -42,7 +39,6 @@
   "faostat-production-75-SE-2022",
   "faostat-production-156-MA-2020",
   "faostat-trade-import-volume-661-US-2021",
-  "faostat-production-75-UZ-2022",
   "faostat-production-156-MU-2020",
   "faostat-trade-import-volume-667-SA-2021",
   "faostat-production-79-ML-2022",
@@ -56,7 +52,6 @@
   "faostat-trade-import-volume-826-CN-2021",
   "faostat-production-83-FR-2022",
   "faostat-production-156-TH-2020",
-  "faostat-trade-import-volume-83-CN-2021",
   "faostat-production-83-ML-2022",
   "faostat-production-156-VN-2020",
   "faostat-trade-import-volume-836-BE-2021",
@@ -72,40 +67,39 @@
   "faostat-production-867-EC-2022",
   "faostat-production-176-CA-2020",
   "faostat-trade-import-volume-882-IT-2021",
-  "faostat-production-977-MN-2022",
-  "faostat-production-176-CO-2020"
+  "faostat-production-977-MN-2022"
  ],
  "themes": {
-  "commodities": 70
+  "commodities": 64
  },
  "regions": {
-  "af": 17,
-  "me": 7,
+  "af": 15,
+  "me": 6,
   "oc": 4,
-  "latam": 11,
-  "eu": 16,
-  "asia": 12,
+  "latam": 10,
+  "eu": 15,
+  "asia": 11,
   "na": 3
  },
  "years": {
-  "2020": 24,
-  "2021": 23,
-  "2022": 23
+  "2020": 21,
+  "2021": 21,
+  "2022": 22
  },
- "countries": 44,
+ "countries": 41,
  "all_eligible_after_dedupe": true,
  "review": "The 15,000 azure-codex-15000 records (codex/azure-historical-expansion @174554a, packets 0128-0285) re-packed on 8 Dec 2026 per owner approval: 2000-2015 first, thinnest year (library + scheduled) first, then 2016-2025. Licences per record: FAOSTAT/WDI/Ember CC BY 4.0, BIS terms of permitted use; 0 LICENCE_HOLD series; 0 overlap by event id or dedup key with articles, packets or holds.",
  "estimate": {
-  "records": 70,
-  "expected_input_tokens": 58303,
-  "expected_output_tokens": 29400,
+  "records": 64,
+  "expected_input_tokens": 53316,
+  "expected_output_tokens": 26880,
   "gpt-4.1-nano": {
-   "expected_usd": 0.01759,
-   "ceiling_microusd": 48533
+   "expected_usd": 0.016084,
+   "ceiling_microusd": 44377
   },
   "gpt-4.1-mini": {
-   "expected_usd": 0.070361,
-   "ceiling_microusd": 194129
+   "expected_usd": 0.064334,
+   "ceiling_microusd": 177505
   }
  }
 }

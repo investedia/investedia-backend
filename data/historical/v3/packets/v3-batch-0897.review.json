@@ -1,7 +1,7 @@
 {
  "packet": "v3-batch-0897.jsonl.gz",
- "packet_sha256": "bd9c26e16411d6187471bc937999fe96eb38985099902d41c735c2614ded246a",
- "records": 70,
+ "packet_sha256": "f83152c6ebd0cc48345fa2d4876439314e210d7b2c6a1457f91f83f6e0d365e1",
+ "records": 68,
  "prompt_version": "historical-v3.8",
  "event_ids": [
   "ember-mix-FR-2022-08",
@@ -47,7 +47,6 @@
   "ember-mix-HU-2022-02",
   "wdi-investment-share-LY-2023",
   "ember-demand-ES-2020-05",
-  "faostat-forestry-production-1872-HN-2021",
   "ember-mix-IE-2022-11",
   "wdi-investment-share-MD-2023",
   "ember-demand-FI-2020-01",
@@ -67,7 +66,6 @@
   "ember-mix-IR-2022-12",
   "wdi-investment-share-MZ-2023",
   "ember-demand-GB-2020-05",
-  "faostat-forestry-production-1872-PE-2021",
   "ember-mix-LK-2022-08",
   "wdi-investment-share-NA-2023",
   "ember-demand-GE-2020-08",
@@ -78,36 +76,36 @@
  "themes": {
   "infrastructure": 35,
   "markets": 18,
-  "commodities": 17
+  "commodities": 15
  },
  "regions": {
   "eu": 34,
   "af": 13,
-  "latam": 14,
+  "latam": 12,
   "oc": 1,
   "me": 4,
   "asia": 4
  },
  "years": {
   "2020": 17,
-  "2021": 17,
+  "2021": 15,
   "2022": 18,
   "2023": 18
  },
- "countries": 46,
+ "countries": 45,
  "all_eligible_after_dedupe": true,
  "review": "The 15,000 azure-codex-15000 records (codex/azure-historical-expansion @174554a, packets 0128-0285) re-packed on 8 Dec 2026 per owner approval: 2000-2015 first, thinnest year (library + scheduled) first, then 2016-2025. Licences per record: FAOSTAT/WDI/Ember CC BY 4.0, BIS terms of permitted use; 0 LICENCE_HOLD series; 0 overlap by event id or dedup key with articles, packets or holds.",
  "estimate": {
-  "records": 70,
-  "expected_input_tokens": 57866,
-  "expected_output_tokens": 29400,
+  "records": 68,
+  "expected_input_tokens": 56211,
+  "expected_output_tokens": 28560,
   "gpt-4.1-nano": {
-   "expected_usd": 0.017547,
-   "ceiling_microusd": 48358
+   "expected_usd": 0.017045,
+   "ceiling_microusd": 46976
   },
   "gpt-4.1-mini": {
-   "expected_usd": 0.070186,
-   "ceiling_microusd": 193430
+   "expected_usd": 0.06818,
+   "ceiling_microusd": 187901
   }
  }
 }

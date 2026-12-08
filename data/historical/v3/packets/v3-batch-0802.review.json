@@ -1,13 +1,12 @@
 {
  "packet": "v3-batch-0802.jsonl.gz",
- "packet_sha256": "bc72b741aec94a566dd19f3c7e4f92ef0cfa0cf592525b0d3760ec5cec2577f0",
- "records": 70,
+ "packet_sha256": "c4e581996ab83f483f0a80caa2f3dae1a971122149793c89f1106db19ac64446",
+ "records": 62,
  "prompt_version": "historical-v3.8",
  "event_ids": [
   "faostat-trade-export-volume-44-GB-2002",
   "faostat-trade-import-volume-1058-MX-2003",
   "wdi-nominal-gdp-AO-2004",
-  "faostat-trade-export-volume-83-CN-2005",
   "faostat-trade-export-volume-403-EG-2006",
   "wdi-fixed-investment-growth-RO-2007",
   "faostat-trade-import-volume-176-CU-2008",
@@ -15,10 +14,8 @@
   "ember-mix-BY-2010",
   "faostat-production-572-ID-2011",
   "wdi-savings-share-SY-2012",
-  "faostat-trade-import-volume-201-VE-2015",
   "faostat-trade-import-volume-826-PL-2000",
   "faostat-production-270-IN-2001",
-  "faostat-trade-export-volume-977-GB-2002",
   "faostat-trade-export-volume-191-IR-2003",
   "faostat-production-515-MA-2004",
   "faostat-trade-import-volume-15-CN-2005",
@@ -37,14 +34,11 @@
   "wdi-consumption-growth-KZ-2004",
   "faostat-trade-import-volume-270-CN-2005",
   "faostat-trade-import-volume-656-MY-2006",
-  "faostat-trade-export-volume-836-BE-2007",
   "wdi-deflator-growth-SC-2008",
   "wdi-export-share-LU-2009",
   "faostat-trade-import-volume-656-CO-2010",
   "faostat-production-486-AO-2011",
-  "faostat-trade-import-volume-882-ES-2012",
   "bis-bilateral-fx-RU-2015-03",
-  "faostat-trade-export-volume-267-BG-2000",
   "faostat-production-826-IN-2001",
   "wdi-agriculture-growth-GB-2002",
   "faostat-production-1058-IQ-2003",
@@ -58,7 +52,6 @@
   "wdi-agriculture-growth-SY-2011",
   "faostat-production-388-VE-2012",
   "wdi-savings-share-IR-2015",
-  "faostat-trade-import-volume-44-DK-2000",
   "wdi-fixed-investment-growth-IN-2001",
   "faostat-production-176-US-2002",
   "faostat-trade-export-volume-236-CA-2003",
@@ -69,56 +62,55 @@
   "bis-property-prices-MK-2008-06",
   "wdi-investment-share-TM-2009",
   "wdi-nominal-income-PE-2010",
-  "faostat-production-267-ZA-2011",
   "wdi-services-growth-KZ-2012",
   "bis-bilateral-fx-RU-2015-06",
   "bis-bilateral-fx-BY-2000-04",
   "wdi-rural-electricity-access-IN-2001"
  ],
  "themes": {
-  "commodities": 38,
+  "commodities": 30,
   "markets": 27,
   "infrastructure": 4,
   "monetary-policy": 1
  },
  "regions": {
-  "eu": 22,
-  "latam": 9,
-  "af": 11,
-  "asia": 16,
+  "eu": 17,
+  "latam": 8,
+  "af": 10,
+  "asia": 15,
   "me": 9,
   "na": 3
  },
  "years": {
-  "2000": 5,
+  "2000": 3,
   "2001": 5,
-  "2002": 5,
+  "2002": 4,
   "2003": 5,
   "2004": 5,
-  "2005": 5,
+  "2005": 4,
   "2006": 5,
-  "2007": 5,
+  "2007": 4,
   "2008": 5,
   "2009": 5,
   "2010": 5,
-  "2011": 5,
-  "2012": 5,
-  "2015": 5
+  "2011": 4,
+  "2012": 4,
+  "2015": 4
  },
- "countries": 43,
+ "countries": 39,
  "all_eligible_after_dedupe": true,
  "review": "The 15,000 azure-codex-15000 records (codex/azure-historical-expansion @174554a, packets 0128-0285) re-packed on 8 Dec 2026 per owner approval: 2000-2015 first, thinnest year (library + scheduled) first, then 2016-2025. Licences per record: FAOSTAT/WDI/Ember CC BY 4.0, BIS terms of permitted use; 0 LICENCE_HOLD series; 0 overlap by event id or dedup key with articles, packets or holds. Re-ordered 8 Dec (owner): within the thinnest year, the country with the fewest articles first.",
  "estimate": {
-  "records": 70,
-  "expected_input_tokens": 58234,
-  "expected_output_tokens": 29400,
+  "records": 62,
+  "expected_input_tokens": 51549,
+  "expected_output_tokens": 26040,
   "gpt-4.1-nano": {
-   "expected_usd": 0.017583,
-   "ceiling_microusd": 48504
+   "expected_usd": 0.015571,
+   "ceiling_microusd": 42949
   },
   "gpt-4.1-mini": {
-   "expected_usd": 0.070334,
-   "ceiling_microusd": 194015
+   "expected_usd": 0.062284,
+   "ceiling_microusd": 171793
   }
  }
 }

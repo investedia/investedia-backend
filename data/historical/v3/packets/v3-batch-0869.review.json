@@ -1,7 +1,7 @@
 {
  "packet": "v3-batch-0869.jsonl.gz",
- "packet_sha256": "b27c73c6e2a6ca7b767296eb4553163bda5158207fffb2f0d1cd7e0e8349e4ab",
- "records": 70,
+ "packet_sha256": "5313d07adf5df44e70fcd9f4fa7abc46284e9e8e329a25a8e966fbb40b4d3eab",
+ "records": 66,
  "prompt_version": "historical-v3.8",
  "event_ids": [
   "ember-demand-KE-2023-02",
@@ -27,11 +27,9 @@
   "ember-demand-LK-2023-01",
   "faostat-production-79-KE-2016",
   "faostat-trade-import-volume-1058-BE-2017",
-  "faostat-production-515-RO-2018",
   "faostat-production-867-CM-2019",
   "ember-demand-LS-2023",
   "faostat-production-826-ID-2016",
-  "faostat-trade-import-volume-116-RU-2017",
   "faostat-production-515-SY-2018",
   "faostat-production-867-KE-2019",
   "ember-demand-LT-2023-10",
@@ -58,7 +56,6 @@
   "faostat-production-867-EC-2016",
   "faostat-trade-import-volume-15-NZ-2017",
   "faostat-production-56-HR-2018",
-  "faostat-trade-export-volume-1058-IR-2019",
   "ember-demand-ML-2023",
   "faostat-production-867-KE-2016",
   "faostat-trade-import-volume-15-QA-2017",
@@ -68,7 +65,6 @@
   "faostat-production-867-NG-2016",
   "faostat-trade-import-volume-15-SE-2017",
   "faostat-production-56-SV-2018",
-  "faostat-trade-export-volume-15-LT-2019",
   "ember-demand-MR-2023",
   "faostat-production-882-CU-2016",
   "faostat-trade-import-volume-15-TH-2017",
@@ -77,38 +73,38 @@
  ],
  "themes": {
   "infrastructure": 14,
-  "commodities": 56
+  "commodities": 52
  },
  "regions": {
   "af": 20,
-  "eu": 25,
+  "eu": 22,
   "asia": 10,
-  "me": 6,
+  "me": 5,
   "latam": 6,
   "na": 1,
   "oc": 2
  },
  "years": {
   "2016": 14,
-  "2017": 14,
-  "2018": 14,
-  "2019": 14,
+  "2017": 13,
+  "2018": 13,
+  "2019": 12,
   "2023": 14
  },
- "countries": 53,
+ "countries": 51,
  "all_eligible_after_dedupe": true,
  "review": "The 15,000 azure-codex-15000 records (codex/azure-historical-expansion @174554a, packets 0128-0285) re-packed on 8 Dec 2026 per owner approval: 2000-2015 first, thinnest year (library + scheduled) first, then 2016-2025. Licences per record: FAOSTAT/WDI/Ember CC BY 4.0, BIS terms of permitted use; 0 LICENCE_HOLD series; 0 overlap by event id or dedup key with articles, packets or holds.",
  "estimate": {
-  "records": 70,
-  "expected_input_tokens": 58012,
-  "expected_output_tokens": 29400,
+  "records": 66,
+  "expected_input_tokens": 54677,
+  "expected_output_tokens": 27720,
   "gpt-4.1-nano": {
-   "expected_usd": 0.017561,
-   "ceiling_microusd": 48416
+   "expected_usd": 0.016556,
+   "ceiling_microusd": 45642
   },
   "gpt-4.1-mini": {
-   "expected_usd": 0.070245,
-   "ceiling_microusd": 193664
+   "expected_usd": 0.066223,
+   "ceiling_microusd": 182566
   }
  }
 }

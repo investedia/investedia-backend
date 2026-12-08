@@ -1,7 +1,7 @@
 {
  "packet": "v3-batch-0914.jsonl.gz",
- "packet_sha256": "f396a2af42b719fa815d510224f271113f1ed12f6a08c0c153dd8a51d64a353c",
- "records": 70,
+ "packet_sha256": "9d627f7f7f45a0bb9e9b059694647c836b3019c531861dcf070efd03595b70ff",
+ "records": 65,
  "prompt_version": "historical-v3.8",
  "event_ids": [
   "faostat-trade-export-volume-201-CA-2020",
@@ -13,7 +13,6 @@
   "faostat-trade-export-volume-242-MM-2020",
   "wdi-fixed-investment-growth-SG-2021",
   "wdi-deflator-growth-AR-2022",
-  "faostat-trade-export-volume-242-SN-2020",
   "wdi-fixed-investment-growth-SN-2021",
   "wdi-deflator-growth-AZ-2022",
   "faostat-trade-export-volume-270-CA-2020",
@@ -31,12 +30,9 @@
   "faostat-trade-export-volume-44-DK-2020",
   "wdi-government-consumption-growth-BZ-2021",
   "wdi-deflator-growth-IR-2022",
-  "faostat-trade-export-volume-44-HU-2020",
   "wdi-government-consumption-growth-CL-2021",
   "wdi-deflator-growth-LK-2022",
-  "faostat-trade-export-volume-44-SE-2020",
   "wdi-government-consumption-growth-CU-2021",
-  "wdi-deflator-growth-LY-2022",
   "faostat-trade-export-volume-56-FR-2020",
   "wdi-government-consumption-growth-GB-2021",
   "wdi-deflator-growth-NO-2022",
@@ -67,7 +63,6 @@
   "faostat-trade-import-volume-1058-CN-2020",
   "wdi-investment-share-BN-2021",
   "wdi-export-share-BS-2022",
-  "faostat-trade-import-volume-1058-PH-2020",
   "wdi-investment-share-CD-2021",
   "wdi-export-share-CG-2022",
   "faostat-trade-import-volume-1062-CA-2020",
@@ -76,39 +71,39 @@
   "faostat-trade-import-volume-116-GB-2020"
  ],
  "themes": {
-  "commodities": 24,
+  "commodities": 20,
   "infrastructure": 7,
   "markets": 24,
-  "monetary-policy": 15
+  "monetary-policy": 14
  },
  "regions": {
   "na": 4,
   "latam": 16,
-  "eu": 20,
-  "asia": 8,
-  "af": 12,
+  "eu": 18,
+  "asia": 7,
+  "af": 10,
   "me": 7,
   "oc": 3
  },
  "years": {
-  "2020": 24,
+  "2020": 20,
   "2021": 23,
-  "2022": 23
+  "2022": 22
  },
- "countries": 55,
+ "countries": 51,
  "all_eligible_after_dedupe": true,
  "review": "The 15,000 azure-codex-15000 records (codex/azure-historical-expansion @174554a, packets 0128-0285) re-packed on 8 Dec 2026 per owner approval: 2000-2015 first, thinnest year (library + scheduled) first, then 2016-2025. Licences per record: FAOSTAT/WDI/Ember CC BY 4.0, BIS terms of permitted use; 0 LICENCE_HOLD series; 0 overlap by event id or dedup key with articles, packets or holds.",
  "estimate": {
-  "records": 70,
-  "expected_input_tokens": 57997,
-  "expected_output_tokens": 29400,
+  "records": 65,
+  "expected_input_tokens": 53835,
+  "expected_output_tokens": 27300,
   "gpt-4.1-nano": {
-   "expected_usd": 0.01756,
-   "ceiling_microusd": 48410
+   "expected_usd": 0.016304,
+   "ceiling_microusd": 44945
   },
   "gpt-4.1-mini": {
-   "expected_usd": 0.070239,
-   "ceiling_microusd": 193640
+   "expected_usd": 0.065214,
+   "ceiling_microusd": 179777
   }
  }
 }

@@ -1,7 +1,7 @@
 {
  "packet": "v3-batch-0733.jsonl.gz",
- "packet_sha256": "f5c418785773c70026158187e2a459dc4d623e50e97e1acb95d138e0015ab518",
- "records": 70,
+ "packet_sha256": "405d310c3b4be9ef0da2254089feabd6f23e91802995047f787c168b4079be3f",
+ "records": 66,
  "prompt_version": "historical-v3.8",
  "event_ids": [
   "wdi-nominal-income-GY-2004",
@@ -49,10 +49,8 @@
   "faostat-production-328-BF-2007",
   "wdi-agriculture-growth-TC-2010",
   "faostat-production-27-ML-2011",
-  "faostat-production-571-NP-2012",
   "faostat-forestry-production-1875-HR-2013",
   "faostat-forestry-import-volume-1693-EE-2014",
-  "wdi-services-growth-SS-2015",
   "wdi-services-share-HT-2000",
   "wdi-manufacturing-share-MT-2001",
   "faostat-forestry-import-volume-1875-JO-2002",
@@ -63,36 +61,34 @@
   "wdi-agriculture-growth-CV-2007",
   "wdi-rural-electricity-access-SO-2010",
   "faostat-production-79-GM-2011",
-  "faostat-trade-import-volume-83-NZ-2012",
   "faostat-production-270-AT-2013",
   "faostat-forestry-import-volume-1872-HU-2014",
   "wdi-services-share-TM-2015",
   "faostat-forestry-production-1865-GY-2000",
   "faostat-production-116-CZ-2001",
-  "faostat-production-574-PY-2002",
   "wdi-nominal-income-CY-2003",
   "bis-bilateral-fx-LS-2004-01",
   "faostat-production-489-CM-2005",
   "bis-corporate-credit-LU-2006-12"
  ],
  "themes": {
-  "markets": 30,
-  "commodities": 33,
+  "markets": 29,
+  "commodities": 30,
   "infrastructure": 5,
   "economic-crisis": 2
  },
  "regions": {
-  "latam": 16,
-  "af": 23,
-  "oc": 5,
+  "latam": 15,
+  "af": 22,
+  "oc": 4,
   "me": 4,
   "eu": 18,
-  "asia": 4
+  "asia": 3
  },
  "years": {
   "2000": 5,
   "2001": 5,
-  "2002": 5,
+  "2002": 4,
   "2003": 5,
   "2004": 6,
   "2005": 6,
@@ -100,25 +96,25 @@
   "2007": 5,
   "2010": 2,
   "2011": 5,
-  "2012": 5,
+  "2012": 3,
   "2013": 5,
   "2014": 5,
-  "2015": 5
+  "2015": 4
  },
- "countries": 63,
+ "countries": 60,
  "all_eligible_after_dedupe": true,
  "review": "The 15,000 azure-codex-15000 records (codex/azure-historical-expansion @174554a, packets 0128-0285) re-packed on 8 Dec 2026 per owner approval: 2000-2015 first, thinnest year (library + scheduled) first, then 2016-2025. Licences per record: FAOSTAT/WDI/Ember CC BY 4.0, BIS terms of permitted use; 0 LICENCE_HOLD series; 0 overlap by event id or dedup key with articles, packets or holds. Re-ordered 8 Dec (owner): within the thinnest year, the country with the fewest articles first.",
  "estimate": {
-  "records": 70,
-  "expected_input_tokens": 58189,
-  "expected_output_tokens": 29400,
+  "records": 66,
+  "expected_input_tokens": 54853,
+  "expected_output_tokens": 27720,
   "gpt-4.1-nano": {
-   "expected_usd": 0.017579,
-   "ceiling_microusd": 48486
+   "expected_usd": 0.016573,
+   "ceiling_microusd": 45711
   },
   "gpt-4.1-mini": {
-   "expected_usd": 0.070316,
-   "ceiling_microusd": 193941
+   "expected_usd": 0.066293,
+   "ceiling_microusd": 182842
   }
  }
 }

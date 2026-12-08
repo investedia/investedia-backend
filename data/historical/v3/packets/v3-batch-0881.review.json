@@ -1,7 +1,7 @@
 {
  "packet": "v3-batch-0881.jsonl.gz",
- "packet_sha256": "f8bfcd32946dd06229d90238607232e19564978284638357e5f5b44c030fb0cc",
- "records": 70,
+ "packet_sha256": "83ff955d1eda204a6dd0ae4494cc5c74cdd2d0b9428a4094e3d047d7b7b42505",
+ "records": 69,
  "prompt_version": "historical-v3.8",
  "event_ids": [
   "wdi-nominal-gdp-SV-2018",
@@ -61,7 +61,6 @@
   "faostat-forestry-import-volume-1872-EE-2023",
   "wdi-rural-electricity-access-NP-2018",
   "bis-consumer-prices-AR-2021-05",
-  "faostat-forestry-import-volume-1872-FI-2023",
   "wdi-rural-electricity-access-PK-2018",
   "bis-consumer-prices-AU-2021-04",
   "faostat-forestry-import-volume-1872-LT-2023",
@@ -77,14 +76,14 @@
  ],
  "themes": {
   "markets": 28,
-  "commodities": 23,
+  "commodities": 22,
   "infrastructure": 13,
   "monetary-policy": 6
  },
  "regions": {
   "latam": 9,
   "af": 15,
-  "eu": 29,
+  "eu": 28,
   "asia": 10,
   "oc": 4,
   "me": 3
@@ -93,22 +92,22 @@
   "2016": 1,
   "2018": 23,
   "2021": 23,
-  "2023": 23
+  "2023": 22
  },
- "countries": 56,
+ "countries": 55,
  "all_eligible_after_dedupe": true,
  "review": "The 15,000 azure-codex-15000 records (codex/azure-historical-expansion @174554a, packets 0128-0285) re-packed on 8 Dec 2026 per owner approval: 2000-2015 first, thinnest year (library + scheduled) first, then 2016-2025. Licences per record: FAOSTAT/WDI/Ember CC BY 4.0, BIS terms of permitted use; 0 LICENCE_HOLD series; 0 overlap by event id or dedup key with articles, packets or holds.",
  "estimate": {
-  "records": 70,
-  "expected_input_tokens": 58404,
-  "expected_output_tokens": 29400,
+  "records": 69,
+  "expected_input_tokens": 57573,
+  "expected_output_tokens": 28980,
   "gpt-4.1-nano": {
-   "expected_usd": 0.0176,
-   "ceiling_microusd": 48573
+   "expected_usd": 0.017349,
+   "ceiling_microusd": 47881
   },
   "gpt-4.1-mini": {
-   "expected_usd": 0.070402,
-   "ceiling_microusd": 194290
+   "expected_usd": 0.069397,
+   "ceiling_microusd": 191521
   }
  }
 }

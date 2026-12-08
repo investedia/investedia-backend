@@ -1,7 +1,7 @@
 {
  "packet": "v3-batch-0932.jsonl.gz",
- "packet_sha256": "b2d2386619abf4ec5471ad4cb95a22cb7a561dd86517c7864a4ded2e01f08dec",
- "records": 70,
+ "packet_sha256": "fb80dcd953ab6aedf5e91e024a36982a331c34525f24f005c3913f55fb9e7fc1",
+ "records": 69,
  "prompt_version": "historical-v3.8",
  "event_ids": [
   "wdixp2-farm-jobs-milestone-LR-2000",
@@ -18,7 +18,6 @@
   "wdixp2-household-consumption-share-shift-ST-2015",
   "wdixp2-farm-jobs-milestone-NA-2000",
   "wdixp2-birth-rate-milestone-NP-2001",
-  "wdixp2-fish-catch-shift-CY-2002",
   "wdixp2-food-production-shift-MZ-2003",
   "wdixp2-birth-rate-milestone-AL-2004",
   "wdixp2-youth-unemployment-shift-EE-2005",
@@ -78,13 +77,13 @@
  "themes": {
   "economic-crisis": 12,
   "markets": 40,
-  "commodities": 17,
+  "commodities": 16,
   "infrastructure": 1
  },
  "regions": {
   "af": 21,
   "me": 3,
-  "eu": 19,
+  "eu": 18,
   "asia": 10,
   "latam": 13,
   "oc": 4
@@ -92,7 +91,7 @@
  "years": {
   "2000": 6,
   "2001": 6,
-  "2002": 6,
+  "2002": 5,
   "2003": 6,
   "2004": 6,
   "2005": 6,
@@ -107,16 +106,16 @@
  "all_eligible_after_dedupe": true,
  "review": "New WDI families, 2000-2015 (owner, 8 Dec: 3,000/year, even country spread). CC BY 4.0 checked per series at build time, no LICENCE_HOLD series; 77 near-duplicates and 108 licence-uncertain (OECD DAC) records held. Thinnest year then least-covered country first.",
  "estimate": {
-  "records": 70,
-  "expected_input_tokens": 57841,
-  "expected_output_tokens": 29400,
+  "records": 69,
+  "expected_input_tokens": 57012,
+  "expected_output_tokens": 28980,
   "gpt-4.1-nano": {
-   "expected_usd": 0.017544,
-   "ceiling_microusd": 48347
+   "expected_usd": 0.017293,
+   "ceiling_microusd": 47655
   },
   "gpt-4.1-mini": {
-   "expected_usd": 0.070176,
-   "ceiling_microusd": 193387
+   "expected_usd": 0.069173,
+   "ceiling_microusd": 190620
   }
  }
 }

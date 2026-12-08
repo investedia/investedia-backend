@@ -1,7 +1,7 @@
 {
  "packet": "v3-batch-0848.jsonl.gz",
- "packet_sha256": "a3f982b0732dc512d484d3ad5fbb6afc1bdcfa8e9086e29989ef6097bfd9c688",
- "records": 70,
+ "packet_sha256": "6fde338415a20c64c52f940dbd003421867bdcfeee1a851812eb8fa1c264bbbd",
+ "records": 69,
  "prompt_version": "historical-v3.8",
  "event_ids": [
   "bis-bilateral-fx-HT-2019-04",
@@ -25,7 +25,6 @@
   "ember-mix-BG-2017-05",
   "bis-bilateral-fx-LR-2018-02",
   "bis-bilateral-fx-LS-2019-02",
-  "faostat-trade-import-volume-15-DK-2024",
   "bis-bilateral-fx-SE-2016-03",
   "ember-mix-CH-2017-01",
   "bis-bilateral-fx-LR-2018-05",
@@ -77,12 +76,12 @@
  ],
  "themes": {
   "markets": 42,
-  "commodities": 14,
+  "commodities": 13,
   "infrastructure": 14
  },
  "regions": {
   "latam": 15,
-  "eu": 30,
+  "eu": 29,
   "asia": 4,
   "af": 20,
   "me": 1
@@ -92,22 +91,22 @@
   "2017": 14,
   "2018": 14,
   "2019": 14,
-  "2024": 14
+  "2024": 13
  },
  "countries": 39,
  "all_eligible_after_dedupe": true,
  "review": "The 15,000 azure-codex-15000 records (codex/azure-historical-expansion @174554a, packets 0128-0285) re-packed on 8 Dec 2026 per owner approval: 2000-2015 first, thinnest year (library + scheduled) first, then 2016-2025. Licences per record: FAOSTAT/WDI/Ember CC BY 4.0, BIS terms of permitted use; 0 LICENCE_HOLD series; 0 overlap by event id or dedup key with articles, packets or holds.",
  "estimate": {
-  "records": 70,
-  "expected_input_tokens": 57898,
-  "expected_output_tokens": 29400,
+  "records": 69,
+  "expected_input_tokens": 57069,
+  "expected_output_tokens": 28980,
   "gpt-4.1-nano": {
-   "expected_usd": 0.01755,
-   "ceiling_microusd": 48370
+   "expected_usd": 0.017299,
+   "ceiling_microusd": 47678
   },
   "gpt-4.1-mini": {
-   "expected_usd": 0.070199,
-   "ceiling_microusd": 193478
+   "expected_usd": 0.069196,
+   "ceiling_microusd": 190710
   }
  }
 }

@@ -1,7 +1,7 @@
 {
  "packet": "v3-batch-0742.jsonl.gz",
- "packet_sha256": "ebdfb345cf00b52d0a1008a84da5a96f1de58f3439a725b659e449dd28b6365c",
- "records": 70,
+ "packet_sha256": "aca22cd2833fca0d58eb6c0a3ea8d1dc210ca70439fbb9b1afffd15355719942",
+ "records": 67,
  "prompt_version": "historical-v3.8",
  "event_ids": [
   "wdi-investment-share-ME-2007",
@@ -35,7 +35,6 @@
   "wdi-investment-share-PA-2007",
   "wdi-fixed-investment-growth-NE-2010",
   "wdi-government-consumption-growth-UG-2011",
-  "faostat-production-71-EE-2012",
   "faostat-production-270-DK-2013",
   "faostat-forestry-production-1669-LT-2014",
   "faostat-production-388-DO-2015",
@@ -57,12 +56,10 @@
   "faostat-production-176-ET-2001",
   "faostat-trade-import-volume-15-EC-2002",
   "bis-bilateral-fx-TD-2003-05",
-  "faostat-production-270-SE-2004",
   "wdi-savings-share-BH-2005",
   "wdi-services-growth-MV-2006",
   "faostat-production-15-AF-2007",
   "faostat-production-176-NI-2010",
-  "faostat-production-125-KH-2011",
   "wdi-nominal-gdp-BO-2012",
   "wdi-consumption-growth-SL-2013",
   "wdi-agriculture-growth-CI-2014",
@@ -78,11 +75,11 @@
  "themes": {
   "markets": 30,
   "infrastructure": 7,
-  "commodities": 33
+  "commodities": 30
  },
  "regions": {
-  "eu": 21,
-  "asia": 8,
+  "eu": 19,
+  "asia": 7,
   "af": 20,
   "latam": 11,
   "me": 6,
@@ -93,31 +90,31 @@
   "2001": 5,
   "2002": 5,
   "2003": 5,
-  "2004": 5,
+  "2004": 4,
   "2005": 5,
   "2006": 5,
   "2007": 5,
   "2010": 5,
-  "2011": 5,
-  "2012": 5,
+  "2011": 4,
+  "2012": 4,
   "2013": 5,
   "2014": 5,
   "2015": 5
  },
- "countries": 65,
+ "countries": 62,
  "all_eligible_after_dedupe": true,
  "review": "The 15,000 azure-codex-15000 records (codex/azure-historical-expansion @174554a, packets 0128-0285) re-packed on 8 Dec 2026 per owner approval: 2000-2015 first, thinnest year (library + scheduled) first, then 2016-2025. Licences per record: FAOSTAT/WDI/Ember CC BY 4.0, BIS terms of permitted use; 0 LICENCE_HOLD series; 0 overlap by event id or dedup key with articles, packets or holds. Re-ordered 8 Dec (owner): within the thinnest year, the country with the fewest articles first.",
  "estimate": {
-  "records": 70,
-  "expected_input_tokens": 58168,
-  "expected_output_tokens": 29400,
+  "records": 67,
+  "expected_input_tokens": 55683,
+  "expected_output_tokens": 28140,
   "gpt-4.1-nano": {
-   "expected_usd": 0.017577,
-   "ceiling_microusd": 48478
+   "expected_usd": 0.016824,
+   "ceiling_microusd": 46404
   },
   "gpt-4.1-mini": {
-   "expected_usd": 0.070307,
-   "ceiling_microusd": 193911
+   "expected_usd": 0.067297,
+   "ceiling_microusd": 185614
   }
  }
 }

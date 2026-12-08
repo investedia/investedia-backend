@@ -1,17 +1,15 @@
 {
  "packet": "v3-batch-0862.jsonl.gz",
- "packet_sha256": "6acd061396589c48d562272577b3bc52752a8f1efe2fa65eca967cbfa6d64a76",
- "records": 70,
+ "packet_sha256": "485430d8d7ba640b85c8c256ea8066f82f09a1b987ec4d05a8f1d4b0b47598d0",
+ "records": 68,
  "prompt_version": "historical-v3.8",
  "event_ids": [
   "bis-consumer-prices-LT-2023-03",
   "faostat-production-157-LT-2016",
   "faostat-production-328-CO-2017",
   "faostat-forestry-production-1865-CZ-2018",
-  "faostat-production-15-PY-2019",
   "bis-consumer-prices-LT-2023-06",
   "faostat-production-157-PL-2016",
-  "faostat-production-328-EG-2017",
   "faostat-forestry-production-1865-SR-2018",
   "faostat-production-156-CU-2019",
   "bis-consumer-prices-LT-2023-09",
@@ -77,36 +75,36 @@
  ],
  "themes": {
   "monetary-policy": 14,
-  "commodities": 56
+  "commodities": 54
  },
  "regions": {
   "eu": 28,
-  "latam": 16,
-  "af": 14,
+  "latam": 15,
   "asia": 8,
+  "af": 13,
   "me": 4
  },
  "years": {
   "2016": 14,
-  "2017": 14,
+  "2017": 13,
   "2018": 14,
-  "2019": 14,
+  "2019": 13,
   "2023": 14
  },
- "countries": 48,
+ "countries": 46,
  "all_eligible_after_dedupe": true,
  "review": "The 15,000 azure-codex-15000 records (codex/azure-historical-expansion @174554a, packets 0128-0285) re-packed on 8 Dec 2026 per owner approval: 2000-2015 first, thinnest year (library + scheduled) first, then 2016-2025. Licences per record: FAOSTAT/WDI/Ember CC BY 4.0, BIS terms of permitted use; 0 LICENCE_HOLD series; 0 overlap by event id or dedup key with articles, packets or holds.",
  "estimate": {
-  "records": 70,
-  "expected_input_tokens": 58451,
-  "expected_output_tokens": 29400,
+  "records": 68,
+  "expected_input_tokens": 56792,
+  "expected_output_tokens": 28560,
   "gpt-4.1-nano": {
-   "expected_usd": 0.017605,
-   "ceiling_microusd": 48591
+   "expected_usd": 0.017103,
+   "ceiling_microusd": 47207
   },
   "gpt-4.1-mini": {
-   "expected_usd": 0.07042,
-   "ceiling_microusd": 194363
+   "expected_usd": 0.068413,
+   "ceiling_microusd": 188828
   }
  }
 }

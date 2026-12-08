@@ -1,7 +1,7 @@
 {
  "packet": "v3-batch-0777.jsonl.gz",
- "packet_sha256": "31ba5b32ce1a06e0982e15032db6d65721574ea6b36c692e844645643f6531ff",
- "records": 70,
+ "packet_sha256": "89e331f2e34d3b9a2723dac8ad3d5c06095360afdc2b692f29c62ee7c80f622f",
+ "records": 68,
  "prompt_version": "historical-v3.8",
  "event_ids": [
   "faostat-production-403-CO-2003",
@@ -19,7 +19,6 @@
   "wdi-services-share-TJ-2000",
   "faostat-production-515-MX-2001",
   "faostat-trade-import-volume-661-ES-2002",
-  "faostat-trade-export-volume-15-PK-2003",
   "bis-consumer-prices-DZ-2004-06",
   "wdi-export-share-AZ-2005",
   "wdi-government-consumption-growth-TL-2006",
@@ -30,7 +29,6 @@
   "wdi-agriculture-growth-MN-2012",
   "faostat-production-574-AO-2013",
   "faostat-trade-import-volume-83-JP-2014",
-  "faostat-forestry-import-volume-1872-RO-2015",
   "faostat-production-403-MM-2000",
   "faostat-forestry-export-volume-1865-MY-2001",
   "faostat-production-515-CA-2002",
@@ -76,7 +74,7 @@
   "faostat-trade-import-volume-1062-FR-2013"
  ],
  "themes": {
-  "commodities": 39,
+  "commodities": 37,
   "markets": 25,
   "monetary-policy": 2,
   "infrastructure": 3,
@@ -84,9 +82,9 @@
  },
  "regions": {
   "latam": 14,
-  "eu": 25,
+  "eu": 24,
   "af": 14,
-  "me": 7,
+  "me": 6,
   "asia": 9,
   "na": 1
  },
@@ -94,7 +92,7 @@
   "2000": 4,
   "2001": 4,
   "2002": 4,
-  "2003": 5,
+  "2003": 4,
   "2004": 5,
   "2005": 5,
   "2006": 5,
@@ -105,22 +103,22 @@
   "2012": 5,
   "2013": 5,
   "2014": 4,
-  "2015": 4
+  "2015": 3
  },
- "countries": 55,
+ "countries": 54,
  "all_eligible_after_dedupe": true,
  "review": "The 15,000 azure-codex-15000 records (codex/azure-historical-expansion @174554a, packets 0128-0285) re-packed on 8 Dec 2026 per owner approval: 2000-2015 first, thinnest year (library + scheduled) first, then 2016-2025. Licences per record: FAOSTAT/WDI/Ember CC BY 4.0, BIS terms of permitted use; 0 LICENCE_HOLD series; 0 overlap by event id or dedup key with articles, packets or holds. Re-ordered 8 Dec (owner): within the thinnest year, the country with the fewest articles first.",
  "estimate": {
-  "records": 70,
-  "expected_input_tokens": 58207,
-  "expected_output_tokens": 29400,
+  "records": 68,
+  "expected_input_tokens": 56546,
+  "expected_output_tokens": 28560,
   "gpt-4.1-nano": {
-   "expected_usd": 0.017581,
-   "ceiling_microusd": 48494
+   "expected_usd": 0.017079,
+   "ceiling_microusd": 47109
   },
   "gpt-4.1-mini": {
-   "expected_usd": 0.070323,
-   "ceiling_microusd": 193974
+   "expected_usd": 0.068314,
+   "ceiling_microusd": 188436
   }
  }
 }

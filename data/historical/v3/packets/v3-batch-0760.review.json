@@ -1,7 +1,7 @@
 {
  "packet": "v3-batch-0760.jsonl.gz",
- "packet_sha256": "76371ecd5e1a9c602e07a79cb8c64c850de8b95a2a93df685f9916f1d4c9bc9f",
- "records": 70,
+ "packet_sha256": "b047163977134122a379137c534e12cc7fbaa2cf98566eacb8130a78cd03da28",
+ "records": 66,
  "prompt_version": "historical-v3.8",
  "event_ids": [
   "faostat-production-27-LK-2014",
@@ -11,7 +11,6 @@
   "faostat-trade-import-volume-236-IT-2002",
   "faostat-production-15-SK-2003",
   "faostat-production-328-MM-2004",
-  "faostat-trade-import-volume-176-PK-2005",
   "bis-property-prices-LT-2006-06",
   "faostat-production-56-LA-2007",
   "ember-demand-XK-2008",
@@ -24,7 +23,6 @@
   "bis-bilateral-fx-CG-2000-12",
   "faostat-trade-import-volume-486-CL-2001",
   "faostat-trade-import-volume-656-SY-2002",
-  "faostat-trade-export-volume-270-CZ-2003",
   "faostat-production-328-UZ-2004",
   "faostat-trade-import-volume-656-DK-2005",
   "faostat-production-83-YE-2006",
@@ -65,9 +63,7 @@
   "wdi-consumption-growth-ZW-2012",
   "wdi-agriculture-growth-RO-2013",
   "faostat-production-560-BG-2014",
-  "faostat-trade-import-volume-515-AT-2015",
   "faostat-trade-import-volume-15-AM-2000",
-  "faostat-trade-import-volume-15-PK-2001",
   "faostat-trade-import-volume-667-SY-2002",
   "bis-consumer-prices-NO-2003-01",
   "faostat-production-157-SK-2004",
@@ -76,26 +72,26 @@
   "wdi-export-share-CD-2007"
  ],
  "themes": {
-  "commodities": 39,
+  "commodities": 35,
   "markets": 25,
   "infrastructure": 4,
   "monetary-policy": 2
  },
  "regions": {
   "asia": 6,
-  "eu": 35,
-  "me": 8,
+  "eu": 33,
   "latam": 8,
   "af": 12,
+  "me": 6,
   "oc": 1
  },
  "years": {
   "2000": 5,
-  "2001": 5,
+  "2001": 4,
   "2002": 5,
-  "2003": 5,
+  "2003": 4,
   "2004": 5,
-  "2005": 5,
+  "2005": 4,
   "2006": 5,
   "2007": 5,
   "2008": 4,
@@ -104,22 +100,22 @@
   "2012": 4,
   "2013": 4,
   "2014": 5,
-  "2015": 5
+  "2015": 4
  },
- "countries": 62,
+ "countries": 59,
  "all_eligible_after_dedupe": true,
  "review": "The 15,000 azure-codex-15000 records (codex/azure-historical-expansion @174554a, packets 0128-0285) re-packed on 8 Dec 2026 per owner approval: 2000-2015 first, thinnest year (library + scheduled) first, then 2016-2025. Licences per record: FAOSTAT/WDI/Ember CC BY 4.0, BIS terms of permitted use; 0 LICENCE_HOLD series; 0 overlap by event id or dedup key with articles, packets or holds. Re-ordered 8 Dec (owner): within the thinnest year, the country with the fewest articles first.",
  "estimate": {
-  "records": 70,
-  "expected_input_tokens": 58183,
-  "expected_output_tokens": 29400,
+  "records": 66,
+  "expected_input_tokens": 54850,
+  "expected_output_tokens": 27720,
   "gpt-4.1-nano": {
-   "expected_usd": 0.017578,
-   "ceiling_microusd": 48484
+   "expected_usd": 0.016573,
+   "ceiling_microusd": 45710
   },
   "gpt-4.1-mini": {
-   "expected_usd": 0.070313,
-   "ceiling_microusd": 193936
+   "expected_usd": 0.066292,
+   "ceiling_microusd": 182840
   }
  }
 }

@@ -1,7 +1,7 @@
 {
  "packet": "v3-batch-0903.jsonl.gz",
- "packet_sha256": "0457f5fa55472b789b5dcecdc12ea6e4342febcd1793f3034713e82a3a53b308",
- "records": 70,
+ "packet_sha256": "a93428995ca808624fefd925b15db41df0dda5cc5ca383e7abb93b80e8fb9248",
+ "records": 67,
  "prompt_version": "historical-v3.8",
  "event_ids": [
   "faostat-production-490-MA-2021",
@@ -11,7 +11,6 @@
   "faostat-forestry-import-volume-1873-IR-2022",
   "ember-mix-NL-2020-02",
   "faostat-production-515-BE-2021",
-  "faostat-forestry-import-volume-1873-RU-2022",
   "ember-mix-NZ-2020-06",
   "faostat-production-515-BR-2021",
   "faostat-forestry-import-volume-1873-UA-2022",
@@ -53,7 +52,6 @@
   "faostat-forestry-production-1693-SK-2022",
   "ember-mix-SE-2020",
   "faostat-production-571-EG-2021",
-  "faostat-forestry-production-1865-MA-2022",
   "ember-mix-SE-2020-06",
   "faostat-production-571-TH-2021",
   "faostat-forestry-production-1872-ES-2022",
@@ -61,7 +59,6 @@
   "faostat-production-572-VN-2021",
   "faostat-forestry-production-1872-LT-2022",
   "ember-mix-SI-2020-10",
-  "faostat-production-574-EC-2021",
   "faostat-forestry-production-1872-ML-2022",
   "ember-mix-SI-2020-11",
   "faostat-production-656-CO-2021",
@@ -76,36 +73,36 @@
   "faostat-production-75-FI-2021"
  ],
  "themes": {
-  "commodities": 47,
+  "commodities": 44,
   "infrastructure": 23
  },
  "regions": {
-  "af": 7,
-  "latam": 14,
-  "eu": 36,
+  "af": 6,
+  "latam": 13,
+  "eu": 35,
   "asia": 7,
   "me": 4,
   "oc": 2
  },
  "years": {
   "2020": 23,
-  "2021": 24,
-  "2022": 23
+  "2021": 23,
+  "2022": 21
  },
  "countries": 44,
  "all_eligible_after_dedupe": true,
  "review": "The 15,000 azure-codex-15000 records (codex/azure-historical-expansion @174554a, packets 0128-0285) re-packed on 8 Dec 2026 per owner approval: 2000-2015 first, thinnest year (library + scheduled) first, then 2016-2025. Licences per record: FAOSTAT/WDI/Ember CC BY 4.0, BIS terms of permitted use; 0 LICENCE_HOLD series; 0 overlap by event id or dedup key with articles, packets or holds.",
  "estimate": {
-  "records": 70,
-  "expected_input_tokens": 58292,
-  "expected_output_tokens": 29400,
+  "records": 67,
+  "expected_input_tokens": 55785,
+  "expected_output_tokens": 28140,
   "gpt-4.1-nano": {
-   "expected_usd": 0.017589,
-   "ceiling_microusd": 48526
+   "expected_usd": 0.016834,
+   "ceiling_microusd": 46444
   },
   "gpt-4.1-mini": {
-   "expected_usd": 0.070357,
-   "ceiling_microusd": 194104
+   "expected_usd": 0.067338,
+   "ceiling_microusd": 185773
   }
  }
 }

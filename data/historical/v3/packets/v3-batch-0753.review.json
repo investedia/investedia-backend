@@ -1,7 +1,7 @@
 {
  "packet": "v3-batch-0753.jsonl.gz",
- "packet_sha256": "b5f398ed29c601bf6e30cb575fee7fb2e52670ffa04fa7a71985cf335033f377",
- "records": 70,
+ "packet_sha256": "dedeb0133ef140f0b8dbeb2c672a0b1838d53fcd3f3477947d41b0630db546a7",
+ "records": 68,
  "prompt_version": "historical-v3.8",
  "event_ids": [
   "faostat-production-176-TZ-2007",
@@ -16,7 +16,6 @@
   "wdi-government-consumption-growth-MZ-2002",
   "wdi-nominal-income-KI-2003",
   "wdi-nominal-income-AM-2004",
-  "faostat-trade-import-volume-836-SK-2005",
   "wdi-consumption-growth-EE-2006",
   "faostat-production-44-SE-2007",
   "faostat-forestry-production-1865-LU-2010",
@@ -53,7 +52,6 @@
   "faostat-forestry-export-volume-1669-RS-2013",
   "faostat-forestry-import-volume-1872-KG-2014",
   "bis-bilateral-fx-CL-2015-07",
-  "faostat-forestry-production-1872-CM-2000",
   "faostat-trade-import-volume-656-LB-2001",
   "faostat-trade-import-volume-656-BE-2002",
   "faostat-forestry-import-volume-1872-UZ-2003",
@@ -76,26 +74,26 @@
   "wdi-savings-share-GE-2006"
  ],
  "themes": {
-  "commodities": 29,
+  "commodities": 27,
   "markets": 31,
   "infrastructure": 8,
   "monetary-policy": 2
  },
  "regions": {
-  "af": 19,
+  "af": 18,
   "me": 10,
   "latam": 10,
-  "eu": 28,
+  "eu": 27,
   "oc": 1,
   "asia": 2
  },
  "years": {
-  "2000": 5,
+  "2000": 4,
   "2001": 5,
   "2002": 5,
   "2003": 5,
   "2004": 5,
-  "2005": 5,
+  "2005": 4,
   "2006": 5,
   "2007": 5,
   "2010": 5,
@@ -105,20 +103,20 @@
   "2014": 5,
   "2015": 5
  },
- "countries": 66,
+ "countries": 65,
  "all_eligible_after_dedupe": true,
  "review": "The 15,000 azure-codex-15000 records (codex/azure-historical-expansion @174554a, packets 0128-0285) re-packed on 8 Dec 2026 per owner approval: 2000-2015 first, thinnest year (library + scheduled) first, then 2016-2025. Licences per record: FAOSTAT/WDI/Ember CC BY 4.0, BIS terms of permitted use; 0 LICENCE_HOLD series; 0 overlap by event id or dedup key with articles, packets or holds. Re-ordered 8 Dec (owner): within the thinnest year, the country with the fewest articles first.",
  "estimate": {
-  "records": 70,
-  "expected_input_tokens": 58165,
-  "expected_output_tokens": 29400,
+  "records": 68,
+  "expected_input_tokens": 56500,
+  "expected_output_tokens": 28560,
   "gpt-4.1-nano": {
-   "expected_usd": 0.017576,
-   "ceiling_microusd": 48477
+   "expected_usd": 0.017074,
+   "ceiling_microusd": 47090
   },
   "gpt-4.1-mini": {
-   "expected_usd": 0.070306,
-   "ceiling_microusd": 193906
+   "expected_usd": 0.068296,
+   "ceiling_microusd": 188360
   }
  }
 }

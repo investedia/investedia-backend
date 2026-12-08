@@ -1,7 +1,7 @@
 {
  "packet": "v3-batch-0915.jsonl.gz",
- "packet_sha256": "0ce21cb210b4e9cfbfcdcc1908c737ec424956fc2e390d6cc8517a5e260aa63a",
- "records": 70,
+ "packet_sha256": "3a8a9699c10b4754ffb66f1006a884a7c5a247e5aaf72d4cc5c3bacb54fdfcba",
+ "records": 62,
  "prompt_version": "historical-v3.8",
  "event_ids": [
   "wdi-investment-share-DJ-2021",
@@ -12,22 +12,18 @@
   "faostat-trade-import-volume-15-AM-2020",
   "wdi-investment-share-GN-2021",
   "wdi-export-share-FJ-2022",
-  "faostat-trade-import-volume-15-BY-2020",
   "wdi-investment-share-IE-2021",
   "wdi-export-share-FM-2022",
   "faostat-trade-import-volume-15-DE-2020",
   "wdi-investment-share-IR-2021",
   "wdi-export-share-FO-2022",
-  "faostat-trade-import-volume-15-GB-2020",
   "wdi-investment-share-LT-2021",
   "wdi-export-share-GE-2022",
-  "faostat-trade-import-volume-15-NP-2020",
   "wdi-investment-share-MN-2021",
   "wdi-export-share-GN-2022",
   "faostat-trade-import-volume-15-SA-2020",
   "wdi-investment-share-NO-2021",
   "wdi-export-share-GR-2022",
-  "faostat-trade-import-volume-15-SE-2020",
   "wdi-investment-share-PA-2021",
   "wdi-export-share-HR-2022",
   "faostat-trade-import-volume-15-UZ-2020",
@@ -36,7 +32,6 @@
   "faostat-trade-import-volume-15-VE-2020",
   "wdi-investment-share-RW-2021",
   "wdi-export-share-IS-2022",
-  "faostat-trade-import-volume-15-ZW-2020",
   "wdi-investment-share-SB-2021",
   "wdi-export-share-KG-2022",
   "faostat-trade-import-volume-176-AE-2020",
@@ -48,13 +43,11 @@
   "faostat-trade-import-volume-176-PK-2020",
   "wdi-investment-share-UA-2021",
   "wdi-export-share-MA-2022",
-  "faostat-trade-import-volume-176-SV-2020",
   "wdi-manufacturing-share-GA-2021",
   "wdi-export-share-MD-2022",
   "faostat-trade-import-volume-176-US-2020",
   "wdi-manufacturing-share-TR-2021",
   "wdi-export-share-ME-2022",
-  "faostat-trade-import-volume-191-IT-2020",
   "wdi-nominal-gdp-CA-2021",
   "wdi-export-share-MT-2022",
   "faostat-trade-import-volume-191-PT-2020",
@@ -72,41 +65,40 @@
   "faostat-trade-import-volume-201-PE-2020",
   "wdi-nominal-gdp-JO-2021",
   "wdi-export-share-OM-2022",
-  "faostat-trade-import-volume-236-CU-2020",
   "wdi-nominal-gdp-NL-2021"
  ],
  "themes": {
   "markets": 47,
-  "commodities": 23
+  "commodities": 15
  },
  "regions": {
-  "af": 11,
-  "eu": 31,
-  "latam": 9,
+  "af": 10,
+  "eu": 27,
+  "latam": 7,
   "oc": 4,
   "me": 9,
-  "asia": 4,
+  "asia": 3,
   "na": 2
  },
  "years": {
-  "2020": 23,
+  "2020": 15,
   "2021": 24,
   "2022": 23
  },
- "countries": 62,
+ "countries": 57,
  "all_eligible_after_dedupe": true,
  "review": "The 15,000 azure-codex-15000 records (codex/azure-historical-expansion @174554a, packets 0128-0285) re-packed on 8 Dec 2026 per owner approval: 2000-2015 first, thinnest year (library + scheduled) first, then 2016-2025. Licences per record: FAOSTAT/WDI/Ember CC BY 4.0, BIS terms of permitted use; 0 LICENCE_HOLD series; 0 overlap by event id or dedup key with articles, packets or holds.",
  "estimate": {
-  "records": 70,
-  "expected_input_tokens": 58072,
-  "expected_output_tokens": 29400,
+  "records": 62,
+  "expected_input_tokens": 51425,
+  "expected_output_tokens": 26040,
   "gpt-4.1-nano": {
-   "expected_usd": 0.017567,
-   "ceiling_microusd": 48441
+   "expected_usd": 0.015558,
+   "ceiling_microusd": 42900
   },
   "gpt-4.1-mini": {
-   "expected_usd": 0.070269,
-   "ceiling_microusd": 193762
+   "expected_usd": 0.062234,
+   "ceiling_microusd": 171600
   }
  }
 }

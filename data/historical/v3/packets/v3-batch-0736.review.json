@@ -1,7 +1,7 @@
 {
  "packet": "v3-batch-0736.jsonl.gz",
- "packet_sha256": "bdfef553893723f8a8231053634881fbd63032e963606a152dcc9cde30c8c7d4",
- "records": 70,
+ "packet_sha256": "46b8ae6cfc49281e97892cd2574f94d43236b53557239331b154b503131087b0",
+ "records": 66,
  "prompt_version": "historical-v3.8",
  "event_ids": [
   "wdi-services-share-CV-2007",
@@ -27,14 +27,11 @@
   "wdi-rural-electricity-access-PA-2015",
   "bis-corporate-credit-LU-2000-12",
   "wdi-savings-share-SB-2001",
-  "faostat-production-44-UY-2002",
   "wdi-services-growth-LR-2003",
-  "faostat-forestry-production-1872-SV-2004",
   "wdi-nominal-income-KH-2005",
   "faostat-trade-export-volume-656-PG-2006",
   "wdi-government-consumption-growth-BI-2007",
   "bis-bilateral-fx-SZ-2010-09",
-  "faostat-production-328-MW-2011",
   "wdi-consumption-growth-LA-2012",
   "faostat-production-560-HU-2013",
   "faostat-production-116-CH-2014",
@@ -69,7 +66,6 @@
   "ember-demand-LA-2015",
   "faostat-trade-export-volume-486-GT-2000",
   "wdi-investment-share-TD-2001",
-  "faostat-production-242-SL-2002",
   "wdi-rural-electricity-access-TN-2003",
   "bis-bilateral-fx-LS-2004-11",
   "wdi-export-share-DO-2005",
@@ -77,48 +73,48 @@
  ],
  "themes": {
   "markets": 35,
-  "commodities": 25,
+  "commodities": 21,
   "infrastructure": 9,
   "economic-crisis": 1
  },
  "regions": {
-  "af": 25,
+  "af": 23,
   "oc": 4,
   "eu": 16,
-  "latam": 12,
+  "latam": 10,
   "asia": 9,
   "me": 4
  },
  "years": {
   "2000": 5,
   "2001": 5,
-  "2002": 5,
+  "2002": 3,
   "2003": 5,
-  "2004": 5,
+  "2004": 4,
   "2005": 5,
   "2006": 5,
   "2007": 5,
   "2010": 5,
-  "2011": 5,
+  "2011": 4,
   "2012": 5,
   "2013": 5,
   "2014": 5,
   "2015": 5
  },
- "countries": 63,
+ "countries": 59,
  "all_eligible_after_dedupe": true,
  "review": "The 15,000 azure-codex-15000 records (codex/azure-historical-expansion @174554a, packets 0128-0285) re-packed on 8 Dec 2026 per owner approval: 2000-2015 first, thinnest year (library + scheduled) first, then 2016-2025. Licences per record: FAOSTAT/WDI/Ember CC BY 4.0, BIS terms of permitted use; 0 LICENCE_HOLD series; 0 overlap by event id or dedup key with articles, packets or holds. Re-ordered 8 Dec (owner): within the thinnest year, the country with the fewest articles first.",
  "estimate": {
-  "records": 70,
-  "expected_input_tokens": 58134,
-  "expected_output_tokens": 29400,
+  "records": 66,
+  "expected_input_tokens": 54804,
+  "expected_output_tokens": 27720,
   "gpt-4.1-nano": {
-   "expected_usd": 0.017573,
-   "ceiling_microusd": 48465
+   "expected_usd": 0.016568,
+   "ceiling_microusd": 45693
   },
   "gpt-4.1-mini": {
-   "expected_usd": 0.070294,
-   "ceiling_microusd": 193858
+   "expected_usd": 0.066274,
+   "ceiling_microusd": 182769
   }
  }
 }
