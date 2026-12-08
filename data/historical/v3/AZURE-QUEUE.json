@@ -378,15 +378,16 @@
     "v3-batch-0603": 51,
     "v3-batch-0604": 55,
     "v3-batch-0605": 64,
-    "v3-batch-0606": 93,
+    "v3-batch-0606": 46,
     "v3-batch-0607": 90,
     "v3-batch-0608": 79,
     "v3-batch-0609": 84,
     "v3-batch-0610": 74,
-    "v3-batch-0700": 20
+    "v3-batch-0700": 20,
+    "v3-batch-0701": 47
    },
    "events": 4357,
-   "ranges": "0300-0318, 0400-0423, 0500-0523, 0600-0610 (packet numbers unchanged; packets now hold generation-ready events only) + 0700 (20 events restored from the old keyword dedupe)",
+   "ranges": "0300-0318, 0400-0423, 0500-0523, 0600-0610 (packet numbers unchanged; packets now hold generation-ready events only) + 0700 (20 events restored from the old keyword dedupe) + 0701 (second half of 0606, split 8 Dec 2026 to stay under the $0.06 ceiling)",
    "reviewed": "Final review 4 Dec 2026 (unified library session), tools/backfill16_final_review.py: licence context fixed (FP.CPI.TOTL.ZG removed), duplicates checked against existing historical articles and the news archive (tools/historical_v3_dupcheck.py), held events moved to data/historical/v3/backfill16/holds/. Generation still needs the owner ledger authorisation.",
    "held_8dec": {
     "sec-original-not-qualifying": 253,
@@ -417,7 +418,7 @@
    "rule": "Same event already exists as a historical article (same SEC filing, Federal Register document, World Bank project or BIS decision date) or as a published news article (same entity and action). Kept, not deleted; each record names the matching article."
   }
  ],
- "reserved_free_ranges": "0286-0289 and 0295-0299 unused; 0290-0294 reserved for energy2-markets; 0700 used (backfill16 restored); 0701+ unassigned. Record any new range here first.",
+ "reserved_free_ranges": "0286-0289 and 0295-0299 unused; 0290-0294 reserved for energy2-markets; 0700 used (backfill16 restored); 0701 used (split from 0606); 0702+ unassigned. Record any new range here first.",
  "licence_holds": {
   "rule": "Licence holds are kept on every segment. Held events and articles are never deleted and never generated for publication until cleared.",
   "series": "tools/historical_v3_audit.py LICENCE_HOLD (IMF IFS/BoP/GFS/FSI, UN Tourism, Bloomberg, WFE)",
