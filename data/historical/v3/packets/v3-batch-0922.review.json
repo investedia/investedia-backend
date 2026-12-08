@@ -1,0 +1,57 @@
+{
+ "packet": "v3-batch-0922.jsonl.gz",
+ "packet_sha256": "50490179c08143fd5841ea28f069077d0f8bd13cfc170a619493c02ee6392409",
+ "records": 20,
+ "prompt_version": "historical-v3.8",
+ "event_ids": [
+  "wdi-services-growth-IM-2020",
+  "wdi-services-growth-KN-2020",
+  "wdi-services-growth-LB-2020",
+  "wdi-services-growth-LC-2020",
+  "wdi-services-growth-LY-2020",
+  "wdi-services-growth-ME-2020",
+  "wdi-services-growth-MO-2020",
+  "wdi-services-growth-MU-2020",
+  "wdi-services-growth-MV-2020",
+  "wdi-services-growth-PE-2020",
+  "wdi-services-growth-SC-2020",
+  "wdi-services-growth-SR-2020",
+  "wdi-services-growth-TC-2020",
+  "wdi-services-growth-ZW-2020",
+  "wdi-services-share-BI-2020",
+  "wdi-services-share-GY-2020",
+  "wdi-services-share-IQ-2020",
+  "wdi-services-share-KW-2020",
+  "wdi-services-share-ST-2020",
+  "wdi-services-share-TL-2020"
+ ],
+ "themes": {
+  "markets": 20
+ },
+ "regions": {
+  "eu": 2,
+  "latam": 6,
+  "me": 3,
+  "af": 6,
+  "asia": 3
+ },
+ "years": {
+  "2020": 20
+ },
+ "countries": 20,
+ "all_eligible_after_dedupe": true,
+ "review": "The 15,000 azure-codex-15000 records (codex/azure-historical-expansion @174554a, packets 0128-0285) re-packed on 8 Dec 2026 per owner approval: 2000-2015 first, thinnest year (library + scheduled) first, then 2016-2025. Licences per record: FAOSTAT/WDI/Ember CC BY 4.0, BIS terms of permitted use; 0 LICENCE_HOLD series; 0 overlap by event id or dedup key with articles, packets or holds.",
+ "estimate": {
+  "records": 20,
+  "expected_input_tokens": 16501,
+  "expected_output_tokens": 8400,
+  "gpt-4.1-nano": {
+   "expected_usd": 0.00501,
+   "ceiling_microusd": 13804
+  },
+  "gpt-4.1-mini": {
+   "expected_usd": 0.02004,
+   "ceiling_microusd": 55215
+  }
+ }
+}
