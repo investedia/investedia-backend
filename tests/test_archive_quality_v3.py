@@ -19,3 +19,5 @@ class ArchiveAuditTest(unittest.TestCase):
             self.assertEqual(path.read_text(encoding='utf-8'), blob)
         self.assertEqual(result['lanes'], {'screened_unverified': 1, 'licensing_hold': 1})
         self.assertEqual(result['findings'][0]['related_id'], 'a')
+        self.assertEqual(result['findings'][0]['severity'], 'critical')
+        self.assertEqual(result['findings'][0]['peer_source'], source)
