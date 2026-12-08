@@ -27,7 +27,9 @@ def normalize(raw):
         for key, (series, units, price_basis) in SERIES.items():
             if source['indicators'].get(key) not in (series, SNAPSHOT_LABELS[key]):
                 raise ValueError('Unexpected source series: ' + key)
-            values = source['countries'].get(country, {}).get(key)
+            # Match the existing historical publication hold on this WDI series.
+            on_hold = series == 'FP.CPI.TOTL.ZG'
+            values = None if on_hold else source['countries'].get(country, {}).get(key)
             rows = values if key == 'growth' else [values] if values else []
             seen = set()
             observations = []
@@ -42,7 +44,8 @@ def normalize(raw):
                            'adjustment': None,
                            'value_status': 'modelled_estimate' if key == 'unemp' else 'source_published_status_unspecified',
                            'source_url': source['source_url'], 'source_license': source['license'],
-                           'redistribution_review': 'pending_series_check', 'observations': observations,
+                           'redistribution_review': 'licensing_hold' if on_hold else 'pending_series_check',
+                           'observations': observations,
                            'missing_in_snapshot': not observations})
     return {'schema': 'investedia.country-series/v1', 'input_sha256': sha256(raw).hexdigest(),
             'snapshot_asof': source['asof'], 'series': result}
