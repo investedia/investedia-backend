@@ -665,8 +665,11 @@ class AzureEditor(ClaudeEditor):
                                      headers={'Content-Type': 'application/json', 'api-key': self.key})
         try:
             with self.opener(req, timeout=180) as resp:
+                self.capture_receipt_id(call, getattr(resp, 'headers', None))
                 r = json.loads(resp.read().decode())
         except urllib.error.HTTPError as error:
+            call['http_status'] = error.code
+            self.capture_receipt_id(call, error.headers)
             b.failed[self.model] = 'http_%d' % error.code
             self.stop_on_unknown_usage(call, worst)
         except (OSError, ValueError, http.client.HTTPException) as error:
@@ -686,6 +689,7 @@ class AzureEditor(ClaudeEditor):
         self.spent += cost
         if self.expected_model and r.get('model') != self.expected_model:
             # The token totals are available, but this price model may not apply.
+            call['model_mismatch'] = True
             self.stop_on_unknown_usage(call, worst)
         if cost > worst:
             b.stop_reason = 'azure_usage_exceeded_reservation'
@@ -696,6 +700,14 @@ class AzureEditor(ClaudeEditor):
         text = ((choice.get('message') or {}).get('content') or '')
         try: return json.loads(re.sub(r'^```(json)?|```$', '', text.strip()))
         except ValueError: self.unusable['invalid_json'] += 1; return []
+
+    @staticmethod
+    def capture_receipt_id(call, headers):
+        if headers is None:
+            return
+        receipt = headers.get('apim-request-id') or headers.get('x-request-id') or ''
+        if re.fullmatch(r'[A-Za-z0-9_-]{1,128}', receipt):
+            call['provider_request_id'] = receipt
 
     def stop_on_unknown_usage(self, call, reservation):
         self.budget.stop_reason = 'azure_usage_unconfirmed'

@@ -112,7 +112,7 @@ export class AzureBudgetLedger {
     if (!columns.has('automatic_model')) this.sql.exec('ALTER TABLE reservation ADD COLUMN automatic_model TEXT');
     if (!columns.has('packet_review_sha256')) this.sql.exec('ALTER TABLE reservation ADD COLUMN packet_review_sha256 TEXT');
     this.sql.exec('CREATE UNIQUE INDEX IF NOT EXISTS unique_reservation_allocation ON reservation(allocation)');
-    for (const column of ['provisional_microusd', 'input_tokens', 'output_tokens', 'completed_at', 'usage_conflict']) {
+    for (const column of ['provisional_microusd', 'input_tokens', 'output_tokens', 'completed_at', 'usage_conflict', 'known_calls']) {
       if (!columns.has(column)) this.sql.exec(`ALTER TABLE reservation ADD COLUMN ${column} INTEGER`);
     }
   }
@@ -266,7 +266,8 @@ export class AzureBudgetLedger {
       case 'POST /automatic/complete':
       case 'POST /complete': {
         const {run, model, input_tokens, output_tokens, known_calls} = body;
-        const row = pending.find(entry => entry.run === run);
+        const row = typeof run === 'string' && runPattern.test(run)
+          ? this.first('SELECT * FROM reservation WHERE run = ?', run) : null;
         if (!row || row.allocation === 'pilot' || Boolean(row.automatic_model) !== (route === 'POST /automatic/complete')) return denied('no_completion_eligible_run');
         if (row.usage_conflict !== null) return denied('completion_usage_conflicts');
         const expected = row.automatic_model ?? (row.allocation === 'historical-evidence-v1' ? NANO : this.first(
@@ -280,13 +281,15 @@ export class AzureBudgetLedger {
         const provisional = Math.ceil(TARIFF_MULTIPLIER.get(model) * (input_tokens + 4 * output_tokens) / 10);
         if (provisional > row.ceiling) return denied('usage_exceeds_reservation');
         if (row.completed_at !== null) {
-          if (row.input_tokens !== input_tokens || row.output_tokens !== output_tokens) {
-            this.sql.exec('UPDATE reservation SET usage_conflict = ? WHERE run = ?', now, run);
+          if (row.input_tokens !== input_tokens || row.output_tokens !== output_tokens ||
+              (row.known_calls !== null && row.known_calls !== known_calls)) {
+            if (row.billed === null) this.sql.exec('UPDATE reservation SET usage_conflict = ? WHERE run = ?', now, run);
             return denied('completion_usage_conflicts');
           }
         } else {
+          if (row.billed !== null) return denied('no_completion_eligible_run');
           this.sql.exec(`UPDATE reservation SET provisional_microusd=?, input_tokens=?,
-            output_tokens=?, completed_at=? WHERE run=?`, provisional, input_tokens, output_tokens, now, run);
+            output_tokens=?, completed_at=?, known_calls=? WHERE run=?`, provisional, input_tokens, output_tokens, now, known_calls, run);
         }
         return json(200, {completed: true, provisional_microusd: provisional, reserved_microusd: row.ceiling});
       }
@@ -303,11 +306,16 @@ export class AzureBudgetLedger {
           if (!row || typeof row.run !== 'string' || !runPattern.test(row.run) ||
               !integer(row.billed_microusd, 0, 1_000_000_000) || !integer(row.billed_microeur, 0, 1_000_000_000) ||
               seen.has(row.run)) return denied('billing_evidence_required');
-          if (!pending.some(entry => entry.run === row.run)) return denied('no_open_reservation');
+          const prior = this.first('SELECT billed, billed_microeur, evidence FROM reservation WHERE run = ?', row.run);
+          if (!prior) return denied('no_open_reservation');
+          if (prior.billed !== null && (prior.billed !== row.billed_microusd ||
+              prior.billed_microeur !== row.billed_microeur || prior.evidence !== evidence.trim())) {
+            return denied('settlement_conflicts_with_recorded_receipt');
+          }
           seen.add(row.run);
         }
         for (const row of rows) {
-          this.sql.exec('UPDATE reservation SET billed = ?, billed_microeur = ?, evidence = ? WHERE run = ?',
+          this.sql.exec('UPDATE reservation SET billed = ?, billed_microeur = ?, evidence = ? WHERE run = ? AND billed IS NULL',
             row.billed_microusd, row.billed_microeur, evidence.trim(), row.run);
         }
         return json(200, route === 'POST /admin/settle' ? {settled: true} : {settled: rows.length});
