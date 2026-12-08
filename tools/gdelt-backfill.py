@@ -134,11 +134,30 @@ def day(value):
 
 
 RECENT_DAYS = 3  # owner request 12 Nov 2026 (item 1): the same thin-region discovery for the last few days
+# Owner 8 Dec 2026: recover the news missed while GitHub was suspended. Only with --outage dec-2026.
+# From the last published pre-suspension article (2026-12-04T10:42:46Z) to the first restored robot run (2026-12-08T09:06Z).
+OUTAGES = {'dec-2026': ('2026-12-04T10:42:46Z', '2026-12-08T09:06:00Z')}
+OUTAGE = None  # set by --outage; None = normal behaviour, unchanged
+OUTAGE_MODEL_RETRIES = 4   # outage mode only: retry a batch the model refused as busy (Gemini 503 on 8 Dec)
+OUTAGE_RETRY_WAIT = 90     # seconds between those retries
+OUTAGE_SLEEP = time.sleep
+
+
+def in_outage(t):
+    if not OUTAGE: return False
+    lo, hi = (stamp(x) for x in OUTAGES[OUTAGE])
+    return lo <= t < hi
 
 
 def window(start, end, today=None):
-    """Inclusive day range inside Jan 1 2024 - Nov 14 2026, or inside the last RECENT_DAYS days -> half-open UTC datetimes."""
+    """Inclusive day range inside Jan 1 2024 - Nov 14 2026, or inside the last RECENT_DAYS days -> half-open UTC datetimes.
+    In outage mode: only days of that outage, clipped to its exact start and end times."""
     a, b = day(start), day(end)
+    if OUTAGE:
+        lo, hi = (stamp(x) for x in OUTAGES[OUTAGE])
+        if not (lo.replace(hour=0, minute=0, second=0) <= a <= b <= hi.replace(hour=0, minute=0, second=0)):
+            raise ValueError('window_outside_outage')
+        return max(a, lo), min(b + timedelta(days=1), hi)
     today = (today or datetime.now(timezone.utc)).replace(hour=0, minute=0, second=0, microsecond=0)
     historic = day(ALLOWED_START) <= a <= b <= day(ALLOWED_END)
     recent = today - timedelta(days=RECENT_DAYS - 1) <= a <= b <= today
@@ -164,6 +183,10 @@ def gkg_plan(start, end, max_files):
     cursor = start
     while cursor < end: days.append(cursor); cursor += timedelta(days=1)
     plan = [d + timedelta(hours=h) for h in HOUR_ROUNDS for d in days]
+    if OUTAGE:  # every 15-minute file inside the outage window, newest first
+        t, plan = start.replace(minute=start.minute // 15 * 15, second=0, microsecond=0), []
+        while t < end: plan.append(t); t += timedelta(minutes=15)
+        return sorted(plan, reverse=True)[:max_files]
     if end > datetime.now(timezone.utc) - timedelta(days=1):  # recent window: hourly files, newest first, only published ones
         cutoff = datetime.now(timezone.utc) - timedelta(minutes=30)
         plan = sorted({d + timedelta(hours=h) for d in days for h in range(24)} - set(), reverse=True)
@@ -749,10 +772,19 @@ def generate(rows, start, end, now, ref, budget, fetcher, batch_size=MODEL_BATCH
                 def capture(prompt):
                     result = writer(prompt); picks.append(result); return result
                 robot.gemini = capture
-                try: got = robot.pick_stories(part, box, by_iso, sym, set(by_iso), len(part), preserve_source=True, feed_only=True, backfill=True)
-                except BudgetExceeded: break
-                finally: robot.gemini = writer
-                if not robot.status.get('gemini_ok'): break
+                tries = OUTAGE_MODEL_RETRIES if OUTAGE else 0  # outage recovery: a busy model (503) must not end the whole day
+                while True:
+                    try: got = robot.pick_stories(part, box, by_iso, sym, set(by_iso), len(part), preserve_source=True, feed_only=True, backfill=True)
+                    except BudgetExceeded: got = None
+                    finally: robot.gemini = writer
+                    if got is None or robot.status.get('gemini_ok') or tries <= 0 or budget.calls >= budget.limit: break
+                    if deadline is not None and time.monotonic() + OUTAGE_RETRY_WAIT >= deadline: break
+                    busy = {k for k, v in budget.failed.items() if re.match(r'(http_(429|5\d\d)|TimeoutError)', str(v))}
+                    if not busy: break  # a real model error, not overload: stop as before
+                    for k in busy: budget.failed.pop(k)
+                    tries -= 1; rejected['model_busy_batch_retried'] += 1; OUTAGE_SLEEP(OUTAGE_RETRY_WAIT)
+                    picks.clear(); robot.status['gemini_ok'] = False; robot.gemini = capture
+                if got is None or not robot.status.get('gemini_ok'): break
                 lookup = {sid(c['url']): c for c in part}
                 topics = {}
                 for p in (picks[-1] if picks and isinstance(picks[-1], list) else []):
@@ -886,7 +918,7 @@ def valid_backfilled(s, now):
     p = s.get('backfill_provenance') or {}
     t = stamp(s['published_at'])
     return (s.get('backfilled') is True and p.get('version') == VERSION and p.get('original_published_at') == s['published_at']
-            and (day(ALLOWED_START) <= t < day(ALLOWED_END) + timedelta(days=1) or now - timedelta(days=RECENT_DAYS + 1) <= t) and t <= now
+            and (day(ALLOWED_START) <= t < day(ALLOWED_END) + timedelta(days=1) or now - timedelta(days=RECENT_DAYS + 1) <= t or in_outage(t)) and t <= now
             and urlsplit((s.get('source') or {}).get('url', '')).scheme == 'https' and (s.get('source') or {}).get('name')
             and not any(i.get('scorable') is True for i in s.get('impacts') or [])
             and (not s.get('image') or (s['image'].get('kind') == 'topic' and s['image'].get('source') == 'Pixabay')))
@@ -1024,7 +1056,7 @@ def run(start, end, regions, dry_run, output, worker, cache_dir, gemini_model=No
         new, sent, enrich_rejected, judged = generate(ordered, a, b, now, ref, budget, fetcher, batch_size, deadline, translator=editor, prior_usage=prior,
                                                       checkpoint=lambda o, se, j: save_checkpoint(output, o, se, j),
                                                       country_cap=country_cap, country_prior={**COUNTRY_SEED, **(state.get('country_totals') or {})},
-                                                      thin_only=b > now - timedelta(days=RECENT_DAYS + 1))  # recent runs: thin regions only
+                                                      thin_only=not OUTAGE and b > now - timedelta(days=RECENT_DAYS + 1))  # recent runs: thin regions only
         report['country_cap'] = country_cap
         new, reasons = finalize(new, now, a, b, reference)
         days = library_days(new)
@@ -1083,6 +1115,7 @@ def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--start', default=ALLOWED_START); p.add_argument('--end', default=ALLOWED_END)
     p.add_argument('--regions', default='all'); p.add_argument('--confirm', required=True)
+    p.add_argument('--outage', choices=sorted(OUTAGES), default=None)
     p.add_argument('--dry-run', choices=['true', 'false'], default='true')
     p.add_argument('--gemini-model', default=os.environ.get('GEMINI_MODEL') or None)
     p.add_argument('--gemini-calls', type=int, default=DEFAULT_CALLS); p.add_argument('--batch-size', type=int, default=MODEL_BATCH)
@@ -1094,6 +1127,7 @@ def main(argv=None):
     p.add_argument('--sources', choices=['english', 'english+translated', 'translated'], default='english')
     p.add_argument('--cache', type=Path, default=ROOT/'.local/gdelt-cache'); p.add_argument('--output', type=Path, default=ROOT/'.local/gdelt-backfill')
     a = p.parse_args(argv)
+    global OUTAGE; OUTAGE = a.outage
     if a.confirm != 'BACKFILL': p.error('confirm_must_equal_BACKFILL')
     if not 1 <= a.gemini_calls <= HARD_CALL_LIMIT: p.error('gemini_calls_must_be_1_to_400')
     if not 1 <= a.batch_size <= 40: p.error('batch_size_must_be_1_to_40')
