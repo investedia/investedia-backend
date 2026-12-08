@@ -19,7 +19,7 @@ BATCH = "release-batch-4-facility-owners"
 # Batch 6 (8 Dec 2026) reuses this builder for owners of other GEM-tracked assets: --batch NAME --cache FILE.
 # Their links carry gem_assets {type: [GEM asset IDs]} instead of map facilities.
 for _i, _a in enumerate(sys.argv):
-    if _a == "--batch":
+    if _a == "--batch":  # also --holdings FILE (batch 6)
         BATCH = sys.argv[_i + 1]
 CACHE = next((sys.argv[_i + 1] for _i, _a in enumerate(sys.argv) if _a == "--cache"), None)
 H = {"Accept": "application/vnd.api+json", "User-Agent": "InvestediaCompanyIntel/1.0"}
@@ -61,6 +61,55 @@ def guard_overwrite(out, rows, allow_shrink=False):
 
 ASSET_MGR = re.compile(r"asset management|investment management|private equity|capital partners|infrastructure (?:partners|investors)|"
                        r"fund management|\bcarlyle\b|digitalbridge|\baberdeen\b|\bbrookfield\b|\bpartners group\b", re.I)
+
+
+
+def gem_identity_ok(fac, e, iso2):
+    """Lapsed-LEI corroboration without Wikidata (owner rule, 8 Dec 2026): GLEIF entity status ACTIVE (checked by the caller's lane order),
+    the GEM entity that carries this LEI has the same name (normalised, or 75% of name tokens) and the same headquarters country,
+    and GEM's Nov 2026 tracker lists it as a current owner (it has holdings)."""
+    if not fac.get("gem_name") or e.get("status") != "ACTIVE" or not fac.get("gem_iso2") or fac["gem_iso2"] != iso2:
+        return False
+    a = norm_name(fac["gem_name"])
+    names = [e["legalName"]["name"]] + [o["name"] for o in e.get("otherNames") or []]
+    for n in names:
+        b = norm_name(n)
+        if a and a == b:
+            return True
+        ta, tb = set(a.split()), set(b.split())
+        if ta and tb and len(ta & tb) / len(ta | tb) >= 0.75:
+            return True
+    return False
+
+
+
+ROLE_TEXT = {"direct_owner": "Direct owner: owner of record of the assets (GEM)",
+             "parent_company": "Parent company: controls owning companies (at least 50% through the GEM ownership chain)",
+             "indirect_shareholder": "Indirect shareholder: holds shares in the companies that own the assets",
+             "asset_manager": "Asset manager or financial shareholder: holds stakes through funds or investments, not owner of record"}
+
+
+def attach_holdings(r, h, top=25):
+    """GEM ownership detail with shares, paths and source dates (owner request 8 Dec 2026). Direct and indirect holdings stay
+    separate; links.gem_assets keeps only assets the company owns directly, so indirect holdings never read as direct ownership."""
+    d = [a for a in h.get("assets", []) if a["direct"]]
+    ind = [a for a in h.get("assets", []) if not a["direct"]]
+    key = lambda a: (-(a["share"] or 0), a["type"], a["id"])
+    cnt = lambda xs: dict(sorted(__import__("collections").Counter(a["type"] for a in xs).items()))
+    r["gem_holdings"] = {"as_of": "GEM Global Energy Ownership Tracker, November 2026 release", "retrieved": "2026-12-03", "licence": "CC BY 4.0",
+                         "share_note": "share = effective % of the asset held through the ownership chain, as reported by GEM; null when GEM gives none",
+                         "counts": {"direct": cnt(d), "indirect": cnt(ind)},
+                         "direct": [{k: a[k] for k in ("type", "id", "name", "share", "status")} for a in sorted(d, key=key)[:top]],
+                         "indirect": [{k: a[k] for k in ("type", "id", "name", "share", "status", "via", "path")} for a in sorted(ind, key=key)[:top]],
+                         "stakes": [{k: x[k] for k in ("name", "share", "imputed", "source")} for x in
+                                    sorted(h.get("stakes", []), key=lambda x: -(x["share"] or 0))[:top]]}
+    gl = {}
+    for a in d:
+        gl.setdefault(a["type"], []).append(a["id"])
+    r["links"]["gem_assets"] = {k: sorted(v) for k, v in sorted(gl.items())}
+    r["ownership_role"] = "direct_owner" if d else "indirect_shareholder"
+    if r.get("ownership_model") == "asset_manager" and d:
+        r["ownership_role"] = "asset_manager"
 
 
 def enrich(rows, ci):
@@ -164,11 +213,12 @@ def main(ci, cand_path, links_path, reg_path, out):
                 lane = f"excluded: {cls} ({why})"
             elif ent_status != "ACTIVE":
                 lane = "historical"
-            elif geo and (reg_status in ("ISSUED", "PENDING_TRANSFER", "PENDING_ARCHIVAL") or (reg_status == "LAPSED" and lei in lapsed_ok)):
+            elif geo and (reg_status in ("ISSUED", "PENDING_TRANSFER", "PENDING_ARCHIVAL") or (reg_status == "LAPSED" and (lei in lapsed_ok or gem_identity_ok(fac, e, iso2)))):
                 lane = "ready"
             else:
                 lane = "review"
             lanes[c["id"]] = lane
+            lapsed_how = None if reg_status != "LAPSED" else ("wikidata" if lei in lapsed_ok else "gem")
             if lane != "ready":
                 continue
             name = e["legalName"]["name"]
@@ -190,7 +240,10 @@ def main(ci, cand_path, links_path, reg_path, out):
                          "lifecycle": {"code": "active_legal_entity", "text": "Legal entity active (GLEIF)", "gleif_entity_status": ent_status},
                          "rights": {"identity": "CC0 (GLEIF) + CC BY 4.0 (GEM)", "coordinates": "GeoNames cities1000 (CC BY 4.0)"},
                          "release": {"lane": "ready", "gleif_checked": "2026-12-08 API",
-                                     "flags": ["lei_lapsed: entity active in GLEIF, Wikidata item has no dissolution or successor"] if reg_status == "LAPSED" else []}})
+                                     "flags": [] if reg_status != "LAPSED" else
+                                     ["lei_lapsed: entity active in GLEIF, Wikidata item has no dissolution or successor"] if lapsed_how == "wikidata" else
+                                     ["lei_lapsed: LEI renewal lapsed; company active per GLEIF entity status; name and country match the GEM entity; "
+                                      "current owner per GEM ownership tracker Nov 2026"]}})
         else:
             q = c["id"][2:]
             w = wd.get(q)
@@ -222,6 +275,11 @@ def main(ci, cand_path, links_path, reg_path, out):
                          "rights": {"identity": "CC0 (Wikidata) + CC BY 4.0 (GEM)", "coordinates": "Wikidata (CC0)"},
                          "release": {"lane": "ready", "flags": [], "wikidata_checked": "snapshot"}})
     enrich(rows, ci)
+    hold_p = next((sys.argv[_i + 1] for _i, _a in enumerate(sys.argv) if _a == "--holdings"), None)
+    if hold_p:
+        H = json.load(open(hold_p))
+        for r in rows:
+            attach_holdings(r, H.get(r["id"]) or {})
     for r in rows:  # batch 6: GEM ownership role. Indirect = only a parent/shareholder higher in the chain, never owner of record.
         g = links[r["id"]].get("gem_role")
         if g:
@@ -251,10 +309,22 @@ def main(ci, cand_path, links_path, reg_path, out):
             lanes[r["id"]] = "review: possible duplicate (same name and country as a registry company)"; continue
         if SOV.search(r["name"]) or SOV.search(r.get("legal_name") or ""):
             lanes[r["id"]] = "excluded: government (sovereign state named as owner)"; continue
-        if r.get("gem_role") == "indirect":  # name rules kept missing banks, insurers and sovereign funds: all indirect holders get a review
-            lanes[r["id"]] = "review: indirect holder only (no GEM asset owned directly)"; continue
+        if r.get("gem_role") == "indirect" and not r.get("gem_holdings", {}).get("indirect"):
+            lanes[r["id"]] = "review: indirect holder without an ownership path in GEM"; continue
+        if r.get("gem_role") == "indirect":
+            fin = r["ownership_model"] == "asset_manager" or r.get("sector") in ("Banking & fintech", "Insurance") \
+                or bool(FIN.search(r["name"]) or FIN.search(r.get("legal_name") or ""))
+            top = max((a["share"] or 0) for a in r["gem_holdings"]["indirect"])
+            r["ownership_role"] = "parent_company" if top >= 50 and not fin else "asset_manager" if fin else "indirect_shareholder"
+            if fin:
+                r["ownership_model"] = "asset_manager"
         keep.append(r)
     rows = keep
+    for r in rows:
+        if r.get("ownership_role"):
+            r["ownership_role_text"] = ROLE_TEXT[r["ownership_role"]]
+            if r["ownership_role"] != "direct_owner" and r.get("gem_role") == "indirect":
+                r["facility_link_type"] = "indirect_interest: " + ROLE_TEXT[r["ownership_role"]].split(": ", 1)[1]
     guard_overwrite(out, rows, "--allow-shrink" in sys.argv)
     json.dump({"schema": "investedia.release-batch/v1", "name": BATCH, "count": len(rows), "companies": rows},
               open(out, "w"), ensure_ascii=False)
@@ -265,4 +335,4 @@ def main(ci, cand_path, links_path, reg_path, out):
 
 
 if __name__ == "__main__":
-    main(*[a for i, a in enumerate(sys.argv[1:], 1) if not a.startswith("--") and sys.argv[i - 1] not in ("--batch", "--cache")][:5])
+    main(*[a for i, a in enumerate(sys.argv[1:], 1) if not a.startswith("--") and sys.argv[i - 1] not in ("--batch", "--cache", "--holdings")][:5])

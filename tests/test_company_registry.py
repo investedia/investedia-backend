@@ -334,10 +334,21 @@ class Batch6GemOwners(unittest.TestCase):
     def test_ready_rows_are_direct_owners(self):
         rows = json.load(open(ROOT / "data/company-intel/release/release-batch-6-gem-owners.json"))["companies"]
         self.assertGreater(len(rows), 500)
-        for r in rows:
-            self.assertEqual(r["gem_role"], "direct")
-            self.assertTrue(r["links"]["gem_assets"])
+        for r in rows:  # indirect holders are published since 8 Dec 2026, but never with direct asset links
+            if r["gem_role"] == "direct":
+                self.assertTrue(r["links"]["gem_assets"])
+            else:
+                self.assertEqual(r["links"]["gem_assets"], {})
+                self.assertNotEqual(r["ownership_role"], "direct_owner")
+                self.assertTrue(r["gem_holdings"]["indirect"])
+                self.assertTrue(r["facility_link_type"].startswith("indirect_interest"))
             self.assertNotRegex(r["name"], r"(?i)^(the )?(kingdom|republic|state|government) of\b")
+
+    def test_lapsed_lei_never_marks_company_inactive(self):
+        rows = json.load(open(ROOT / "data/company-intel/release/release-batch-6-gem-owners.json"))["companies"]
+        for r in rows:
+            if any(f.startswith("lei_lapsed") for f in r["release"]["flags"]):
+                self.assertEqual(r["lifecycle"]["code"], "active_legal_entity")
 
     def test_no_id_shared_with_batch4(self):
         b4 = {r["id"] for r in json.load(open(ROOT / "data/company-intel/release/release-batch-4-facility-owners.json"))["companies"]}

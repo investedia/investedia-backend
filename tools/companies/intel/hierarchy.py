@@ -241,7 +241,8 @@ def build(ci: Path, batches: list[Path], out: Path) -> dict:
                          "page": logo_ok[(r.get("logo") or {}).get("file")].get("page"),
                          "note": "logos may be trademarks; shown to identify the company only"}
                         if (r.get("logo") or {}).get("file") in logo_ok else None), "tier": r.get("tier"), "batch": r.get("_batch"),
-                 "ownership_model": r.get("ownership_model"), "facility_link_type": r.get("facility_link_type"),
+                 "ownership_model": r.get("ownership_model"), "facility_link_type": r.get("facility_link_type"), "ownership_role": r.get("ownership_role"),
+                 "gem_counts": (r.get("gem_holdings") or {}).get("counts"),
                  "verification": ({"level": "provisional", "note": r["validation_note"]} if r.get("validation_note") else {"level": "verified"})}
         entities.append(ent)
         if group_id:
