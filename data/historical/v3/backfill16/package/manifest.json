@@ -2,7 +2,7 @@
  "schema": "investedia.historical-package-candidate/v1",
  "status": "CANDIDATE - not published; publication needs separate owner approval (release ledger)",
  "inputs": {
-  "backend_commit": "db31b6f99729956f58eb96f5614a5ebbc07a5fe8",
+  "backend_commit": "096c6886c27bd1320f6104c9618ed02a66fac567",
   "frontend_commit": "3fddd19996ae07f77ad52e39c709e0c14a06e91a",
   "news_archive_rows": 105065,
   "historical_rows": 36000,
@@ -12,7 +12,7 @@
    "sec-revenue-surge-1318742-2016-02-29"
   ]
  },
- "articles": 1798,
+ "articles": 1841,
  "rejected": 227,
  "by_packet": {
   "v3-batch-0300": 59,
@@ -57,7 +57,8 @@
   "v3-batch-0421": 28,
   "v3-batch-0422": 45,
   "v3-batch-0423": 5,
-  "v3-batch-0500": 64
+  "v3-batch-0500": 64,
+  "v3-batch-0501": 43
  },
  "by_year": {
   "2016": 230,
@@ -66,7 +67,7 @@
   "2019": 317,
   "2020": 282,
   "2021": 456,
-  "2022": 64
+  "2022": 107
  },
  "by_source": {
   "BIS central bank policy rates": 16,
@@ -349,12 +350,14 @@
   "Federal Register document 2022-02722": 1,
   "Federal Register document 2022-02906": 1,
   "Federal Register document 2022-02949": 1,
-  "SEC EDGAR": 1503
+  "Federal Register document 2022-03361": 1,
+  "Federal Register document 2022-03378": 1,
+  "SEC EDGAR": 1544
  },
  "stats": {
-  "articles seen": 2025,
-  "packets with articles": 43,
-  "packets without ingested articles": 39,
+  "articles seen": 2068,
+  "packets with articles": 44,
+  "packets without ingested articles": 38,
   "rejected:editorial:EDGAR": 11,
   "rejected:editorial:deterministic": 153,
   "rejected:editorial:rule-built": 153,
@@ -366,5 +369,5 @@
   "rejected:hold:name-at-filing-generated.jsonl.gz": 30,
   "rejected:machine": 153
  },
- "candidate_sha256": "926cddbcc3fdfb62510d9a252dfab5ab4bbab09064db58c62421de5fbd8061ba"
+ "candidate_sha256": "a9ee6faf5efbd7b17ee88aa833cdc441df942e1eef3622ba97e4d649c38f5f47"
 }
