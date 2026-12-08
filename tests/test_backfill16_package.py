@@ -172,3 +172,25 @@ class BankruptcyEvidence(unittest.TestCase):
     def test_petition_on_the_date_passes(self):
         r = self.rec("2016-02-02", "On February 2, 2016, Horsehead Holding Corp. and certain subsidiaries filed voluntary petitions for relief")
         self.assertFalse([x for x in P.editorial_and_factual(r, self.art("2016-02-02")) if "bankruptcy" in x])
+
+
+class PublishedEventDedupe(unittest.TestCase):
+    """8 Dec 2026: batch-15 repeated older published events under other source ids."""
+    def pub(self):
+        import datetime
+        d = datetime.date
+        return {"bk": {"1004980": [d(2019, 1, 29)]}, "rate": {"EA": [(d(2022, 7, 27), 0.5)], "TH": [(d(2020, 5, 20), 0.5)]}}
+
+    def test_same_company_bankruptcy_within_120_days(self):
+        rec = {"event_id": "sec-bankruptcy-1004980-2019-01-14", "event_type": "bankruptcy", "date": "2019-01-14"}
+        self.assertIn("CIK 1004980", P.published_event_match(rec, self.pub()))
+
+    def test_same_rate_level_same_area_within_31_days(self):
+        rec = {"event_id": "bis-cbpol-XM-2022-07-27", "event_type": "policy-rate-hike", "date": "2022-07-27", "countries": ["XM"],
+               "facts": [{"text": "The European Central Bank raised its policy rate from 0% to 0.5%, effective 27 July 2022."}]}
+        self.assertIn("EA", P.published_event_match(rec, self.pub()))
+
+    def test_different_level_is_a_different_move(self):
+        rec = {"event_id": "bis-cbpol-TH-2020-05-06", "event_type": "policy-rate-cut", "date": "2020-05-06", "countries": ["TH"],
+               "facts": [{"text": "The Bank of Thailand reduced its policy rate from 1% to 0.75%."}]}
+        self.assertIsNone(P.published_event_match(rec, self.pub()))

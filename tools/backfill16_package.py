@@ -247,6 +247,62 @@ def article_run(packet):
     return m.group(1) if m else None
 
 
+def _cik(draft_id):
+    m = re.match(r"sec-(?:bk|[a-z-]+?)-(\d{3,10})-", draft_id or "")
+    return m.group(1) if m else None
+
+
+def _cc(cc):
+    return {"XM": "EA", "EU": "EA", "U2": "EA", "EMU": "EA"}.get((cc or "").upper(), (cc or "").upper())
+
+
+def _rate(text):
+    m = re.search(r"\bto (-?\d+(?:\.\d+)?)%", text or "")
+    return float(m.group(1)) if m else None
+
+
+def published_event_index(front):
+    """Published history articles keyed for event-level dedupe (8 Dec 2026: 11 live batch-15 articles repeated
+    older ones under different source ids: SEC bankruptcies dated from later 8-Ks, BIS rate moves also in
+    batch-1/batch-7). Returns {"bk": {cik: [dates]}, "rate": {iso2: [(date, level)]}}."""
+    out = {"bk": {}, "rate": {}}
+    hidx = front / "assets/history/index.json"
+    if not hidx.exists():
+        return out
+    idx = json.loads(hidx.read_text())
+    for sh in idx.get("articles", []):
+        for a in json.loads((front / "assets/history" / sh["file"]).read_text())["rows"]:
+            d = a.get("draft_id") or ""
+            if "bankrupt" in a.get("event_type", "") and _cik(d):
+                out["bk"].setdefault(_cik(d), []).append(_isodate(a["date"]))
+            if "policy rate" in a.get("headline", "").lower() or "cbpol" in d or "base rate" in a.get("headline", "").lower() \
+                    or "refinancing" in a.get("headline", "").lower():
+                lvl = _rate(a.get("headline")) if _rate(a.get("headline")) is not None else _rate(" ".join(a.get("body") or [])[:300])
+                ccs = set(a.get("countries") or [])
+                m = re.match(r"(?:bis-cbpol-)?([a-zA-Z]{2})-cbpol|bis-cbpol-([A-Z]{2})", d)
+                if m:
+                    ccs.add((m.group(1) or m.group(2)).upper())
+                for cc in ccs:
+                    out["rate"].setdefault(_cc(cc), []).append((_isodate(a["date"]), lvl))
+    return out
+
+
+def published_event_match(rec, pub):
+    """Same company bankruptcy within 120 days, or same country policy-rate move to the same level within 31 days."""
+    d = _isodate(rec["date"])
+    if rec.get("event_type") == "bankruptcy" and _cik(rec.get("event_id")):
+        for x in pub["bk"].get(_cik(rec["event_id"]), []):
+            if abs((x - d).days) <= 120:
+                return f"(bankruptcy, CIK {_cik(rec['event_id'])}, {x})"
+    if "cbpol" in (rec.get("event_id") or ""):
+        lvl = _rate(" ".join(f["text"] for f in rec.get("facts", [])[:1]))
+        for cc in rec.get("countries") or []:
+            for x, l in pub["rate"].get(_cc(cc), []):
+                if abs((x - d).days) <= 31 and (lvl is None or l is None or abs(l - lvl) < 1e-9):
+                    return f"(policy rate, {cc}, {x})"
+    return None
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--frontend", default="/home/user/investedia-frontend")
@@ -260,6 +316,7 @@ def main():
         idx = json.loads(hidx.read_text())
         for f in idx.get("library", []):
             published |= {r["id"] for r in json.loads((front / "assets/history" / f["file"]).read_text())}
+    pub_events = published_event_index(front)
     queue = json.loads((V3 / "AZURE-QUEUE.json").read_text())
     # Segments whose drafts go into the package: the 2016-2026 backfill and, since 8 Dec 2026, energy2-markets
     # (EIA public domain + World Bank WDI national-accounts series, CC BY 4.0; 0290-0294).
@@ -316,6 +373,9 @@ def main():
                     reasons.append(f"dedupe:news {av} " + ",".join(str(x.get("id")) for x in aref.get(av, [])[:2]))
                 if art["id"] in published:
                     reasons.append("dedupe:id already published")
+                same = published_event_match(rec, pub_events)
+                if same:
+                    reasons.append("dedupe:same event already published " + same)
             if reasons:
                 rejected.append({"event_id": eid, "id": art.get("id"), "packet": packet, "reasons": reasons})
                 for r in reasons:

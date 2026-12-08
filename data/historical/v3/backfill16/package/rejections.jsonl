@@ -197,8 +197,8 @@
 {"event_id": "sec-acquisition-816159-2016-01-26", "id": "h35937ef5b1", "packet": "v3-batch-0300", "reasons": ["dedupe:historical duplicate h35937ef5b1", "dedupe:id already published"]}
 {"event_id": "sec-acquisition-926326-2016-01-06", "id": "hc7e88fcd4b", "packet": "v3-batch-0300", "reasons": ["dedupe:historical duplicate hc7e88fcd4b", "dedupe:id already published"]}
 {"event_id": "sec-acquisition-944314-2016-01-26", "id": "hbc134e69ce", "packet": "v3-batch-0300", "reasons": ["dedupe:historical duplicate hbc134e69ce", "dedupe:id already published"]}
-{"event_id": "sec-bankruptcy-1385544-2016-02-02", "id": "hd918a5823f", "packet": "v3-batch-0300", "reasons": ["dedupe:historical duplicate hd918a5823f", "dedupe:id already published"]}
-{"event_id": "sec-bankruptcy-812906-2016-02-02", "id": "ha834b4f3ba", "packet": "v3-batch-0300", "reasons": ["dedupe:historical duplicate ha834b4f3ba", "dedupe:id already published"]}
+{"event_id": "sec-bankruptcy-1385544-2016-02-02", "id": "hd918a5823f", "packet": "v3-batch-0300", "reasons": ["dedupe:historical duplicate hd918a5823f", "dedupe:id already published", "dedupe:same event already published (bankruptcy, CIK 1385544, 2016-02-02)"]}
+{"event_id": "sec-bankruptcy-812906-2016-02-02", "id": "ha834b4f3ba", "packet": "v3-batch-0300", "reasons": ["dedupe:historical duplicate ha834b4f3ba", "dedupe:id already published", "dedupe:same event already published (bankruptcy, CIK 812906, 2016-02-02)"]}
 {"event_id": "sec-earnings-loss-103730-2016-02-17", "id": "h0f5c424e6a", "packet": "v3-batch-0300", "reasons": ["dedupe:id already published"]}
 {"event_id": "sec-earnings-loss-1038357-2016-02-19", "id": "heb47da9540", "packet": "v3-batch-0300", "reasons": ["dedupe:id already published"]}
 {"event_id": "sec-earnings-loss-1057058-2016-02-09", "id": "h746871a932", "packet": "v3-batch-0300", "reasons": ["dedupe:id already published"]}
@@ -242,7 +242,7 @@
 {"event_id": "sec-revenue-surge-875320-2016-02-16", "id": "hb4559e5349", "packet": "v3-batch-0300", "reasons": ["dedupe:id already published"]}
 {"event_id": "sec-revenue-surge-904979-2016-01-14", "id": "h1781411e08", "packet": "v3-batch-0300", "reasons": ["dedupe:id already published"]}
 {"event_id": "fedreg-2016-04289", "id": "h9a8cb324c4", "packet": "v3-batch-0301", "reasons": ["editorial:headline starts lowercase", "dedupe:historical duplicate h9a8cb324c4", "dedupe:id already published"]}
-{"event_id": "sec-bankruptcy-1159154-2016-02-26", "id": "ha17aa84a92", "packet": "v3-batch-0301", "reasons": ["dedupe:historical duplicate ha17aa84a92", "dedupe:id already published"]}
+{"event_id": "sec-bankruptcy-1159154-2016-02-26", "id": "ha17aa84a92", "packet": "v3-batch-0301", "reasons": ["dedupe:historical duplicate ha17aa84a92", "dedupe:id already published", "dedupe:same event already published (bankruptcy, CIK 1159154, 2016-02-26)"]}
 {"event_id": "sec-earnings-loss-1027884-2016-02-26", "id": "hfe8b552297", "packet": "v3-batch-0301", "reasons": ["dedupe:id already published"]}
 {"event_id": "sec-earnings-loss-104889-2016-02-26", "id": "h95d455ade7", "packet": "v3-batch-0301", "reasons": ["dedupe:id already published"]}
 {"event_id": "sec-earnings-loss-1056239-2016-02-26", "id": "h4c03300192", "packet": "v3-batch-0301", "reasons": ["dedupe:id already published"]}
@@ -332,9 +332,9 @@
 {"event_id": "sec-acquisition-70318-2016-04-01", "id": "h239fae208d", "packet": "v3-batch-0303", "reasons": ["dedupe:id already published"]}
 {"event_id": "sec-acquisition-776867-2016-04-18", "id": "h1a3f8468e0", "packet": "v3-batch-0303", "reasons": ["dedupe:id already published"]}
 {"event_id": "sec-acquisition-889331-2016-03-28", "id": "h7eb7878afa", "packet": "v3-batch-0303", "reasons": ["dedupe:historical duplicate h7eb7878afa", "dedupe:id already published"]}
-{"event_id": "sec-bankruptcy-1346980-2016-05-09", "id": "h26f2350692", "packet": "v3-batch-0303", "reasons": ["dedupe:historical duplicate h26f2350692", "dedupe:id already published"]}
-{"event_id": "sec-bankruptcy-1357371-2016-05-16", "id": "hc7bf28e3af", "packet": "v3-batch-0303", "reasons": ["dedupe:historical duplicate hc7bf28e3af", "dedupe:id already published"]}
-{"event_id": "sec-bankruptcy-1586300-2016-05-05", "id": "h6485649c0f", "packet": "v3-batch-0303", "reasons": ["dedupe:historical duplicate h6485649c0f", "dedupe:id already published"]}
+{"event_id": "sec-bankruptcy-1346980-2016-05-09", "id": "h26f2350692", "packet": "v3-batch-0303", "reasons": ["dedupe:historical duplicate h26f2350692", "dedupe:id already published", "dedupe:same event already published (bankruptcy, CIK 1346980, 2016-05-09)"]}
+{"event_id": "sec-bankruptcy-1357371-2016-05-16", "id": "hc7bf28e3af", "packet": "v3-batch-0303", "reasons": ["dedupe:historical duplicate hc7bf28e3af", "dedupe:id already published", "dedupe:same event already published (bankruptcy, CIK 1357371, 2016-05-16)"]}
+{"event_id": "sec-bankruptcy-1586300-2016-05-05", "id": "h6485649c0f", "packet": "v3-batch-0303", "reasons": ["dedupe:historical duplicate h6485649c0f", "dedupe:id already published", "dedupe:same event already published (bankruptcy, CIK 1586300, 2016-05-05)"]}
 {"event_id": "sec-earnings-loss-1351413-2016-04-28", "id": "hd23f702f9e", "packet": "v3-batch-0303", "reasons": ["dedupe:id already published"]}
 {"event_id": "sec-earnings-loss-1617898-2016-03-24", "id": "ha72d3b7759", "packet": "v3-batch-0303", "reasons": ["dedupe:id already published"]}
 {"event_id": "sec-earnings-loss-73887-2016-05-27", "id": "h857023ecff", "packet": "v3-batch-0303", "reasons": ["dedupe:id already published"]}
@@ -372,8 +372,8 @@
 {"event_id": "sec-acquisition-816761-2016-07-01", "id": "h01be0a513c", "packet": "v3-batch-0304", "reasons": ["dedupe:id already published"]}
 {"event_id": "sec-acquisition-918965-2016-08-30", "id": "hf4d00ac58b", "packet": "v3-batch-0304", "reasons": ["dedupe:historical duplicate hf4d00ac58b", "dedupe:id already published"]}
 {"event_id": "sec-acquisition-93389-2016-06-01", "id": "h00f48462fd", "packet": "v3-batch-0304", "reasons": ["dedupe:historical duplicate h00f48462fd", "dedupe:id already published"]}
-{"event_id": "sec-bankruptcy-1532750-2016-07-28", "id": "h91a2f38bcd", "packet": "v3-batch-0304", "reasons": ["dedupe:historical duplicate h91a2f38bcd", "dedupe:id already published"]}
-{"event_id": "sec-bankruptcy-1532930-2016-06-07", "id": "h3ca4310b81", "packet": "v3-batch-0304", "reasons": ["dedupe:historical duplicate h3ca4310b81", "dedupe:id already published"]}
+{"event_id": "sec-bankruptcy-1532750-2016-07-28", "id": "h91a2f38bcd", "packet": "v3-batch-0304", "reasons": ["dedupe:historical duplicate h91a2f38bcd", "dedupe:id already published", "dedupe:same event already published (bankruptcy, CIK 1532750, 2016-07-28)"]}
+{"event_id": "sec-bankruptcy-1532930-2016-06-07", "id": "h3ca4310b81", "packet": "v3-batch-0304", "reasons": ["dedupe:historical duplicate h3ca4310b81", "dedupe:id already published", "dedupe:same event already published (bankruptcy, CIK 1532930, 2016-06-07)"]}
 {"event_id": "sec-earnings-turnaround-1564708-2016-08-12", "id": "h4541f9fc56", "packet": "v3-batch-0304", "reasons": ["dedupe:id already published"]}
 {"event_id": "sec-ipo-1455684-2016-07-22", "id": "h13ed60e78f", "packet": "v3-batch-0304", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
 {"event_id": "sec-ipo-1643848-2016-07-22", "id": "hb0f8334772", "packet": "v3-batch-0304", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
@@ -381,7 +381,7 @@
 {"event_id": "sec-revenue-slump-1239188-2016-08-30", "id": "h021be17f5a", "packet": "v3-batch-0304", "reasons": ["dedupe:id already published"]}
 {"event_id": "sec-revenue-surge-56679-2016-06-28", "id": "hbbee47722f", "packet": "v3-batch-0304", "reasons": ["dedupe:id already published"]}
 {"event_id": "sec-revenue-surge-891024-2016-06-29", "id": "h7f91d680e9", "packet": "v3-batch-0304", "reasons": ["dedupe:id already published"]}
-{"event_id": "bis-cbpol-HK-2016-12-15", "id": "hbadb3c7747", "packet": "v3-batch-0305", "reasons": ["dedupe:historical duplicate hbadb3c7747", "dedupe:id already published"]}
+{"event_id": "bis-cbpol-HK-2016-12-15", "id": "hbadb3c7747", "packet": "v3-batch-0305", "reasons": ["dedupe:historical duplicate hbadb3c7747", "dedupe:id already published", "dedupe:same event already published (policy rate, HK, 2016-12-15)"]}
 {"event_id": "fedreg-2016-22000", "id": "h0f0dd85391", "packet": "v3-batch-0305", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
 {"event_id": "fedreg-2016-22003", "id": "h6654a61540", "packet": "v3-batch-0305", "reasons": ["dedupe:historical duplicate h6654a61540", "dedupe:id already published"]}
 {"event_id": "fedreg-2016-22507", "id": "h550ae246d0", "packet": "v3-batch-0305", "reasons": ["dedupe:historical duplicate h550ae246d0", "dedupe:id already published"]}
@@ -438,7 +438,7 @@
 {"event_id": "sec-acquisition-712034-2017-02-01", "id": "h216f51e01e", "packet": "v3-batch-0306", "reasons": ["editorial:EDGAR capitals in company name (BRANDS)"]}
 {"event_id": "sec-acquisition-743238-2017-01-05", "id": "h0f87ec2276", "packet": "v3-batch-0306", "reasons": ["dedupe:historical duplicate h0f87ec2276", "dedupe:id already published"]}
 {"event_id": "sec-acquisition-949157-2017-01-27", "id": "h9778749625", "packet": "v3-batch-0306", "reasons": ["dedupe:id already published"]}
-{"event_id": "sec-bankruptcy-1384072-2017-02-02", "id": "h4a51bd8898", "packet": "v3-batch-0306", "reasons": ["dedupe:historical duplicate h4a51bd8898", "dedupe:id already published"]}
+{"event_id": "sec-bankruptcy-1384072-2017-02-02", "id": "h4a51bd8898", "packet": "v3-batch-0306", "reasons": ["dedupe:historical duplicate h4a51bd8898", "dedupe:id already published", "dedupe:same event already published (bankruptcy, CIK 1384072, 2017-02-02)"]}
 {"event_id": "sec-earnings-loss-1108109-2017-02-21", "id": "h57fc2fca81", "packet": "v3-batch-0306", "reasons": ["dedupe:id already published"]}
 {"event_id": "sec-earnings-loss-1164727-2017-02-21", "id": "h8e14929673", "packet": "v3-batch-0306", "reasons": ["dedupe:id already published"]}
 {"event_id": "sec-earnings-loss-1320695-2017-02-16", "id": "h0729f26a35", "packet": "v3-batch-0306", "reasons": ["dedupe:id already published"]}
@@ -531,7 +531,7 @@
 {"event_id": "sec-revenue-surge-875320-2017-02-23", "id": "hbc39cad2c5", "packet": "v3-batch-0307", "reasons": ["dedupe:id already published"]}
 {"event_id": "sec-revenue-surge-878560-2017-02-28", "id": "hcada6faedf", "packet": "v3-batch-0307", "reasons": ["dedupe:id already published"]}
 {"event_id": "sec-revenue-surge-936402-2017-02-22", "id": "h1dca87cda0", "packet": "v3-batch-0307", "reasons": ["dedupe:id already published"]}
-{"event_id": "bis-cbpol-HK-2017-03-16", "id": "h67a62b6de6", "packet": "v3-batch-0308", "reasons": ["dedupe:historical duplicate h67a62b6de6", "dedupe:id already published"]}
+{"event_id": "bis-cbpol-HK-2017-03-16", "id": "h67a62b6de6", "packet": "v3-batch-0308", "reasons": ["dedupe:historical duplicate h67a62b6de6", "dedupe:id already published", "dedupe:same event already published (policy rate, HK, 2017-03-16)"]}
 {"event_id": "bis-cbpol-US-2017-03-16", "id": "h8c0fb09a6d", "packet": "v3-batch-0308", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
 {"event_id": "fedreg-2017-04055", "id": "h7ec7f810b0", "packet": "v3-batch-0308", "reasons": ["dedupe:historical duplicate h7ec7f810b0", "dedupe:id already published"]}
 {"event_id": "fedreg-2017-04121", "id": "h0602a5579c", "packet": "v3-batch-0308", "reasons": ["dedupe:historical duplicate h0602a5579c", "dedupe:id already published"]}
@@ -547,8 +547,8 @@
 {"event_id": "sec-acquisition-8858-2017-03-03", "id": "h1aff377ee1", "packet": "v3-batch-0308", "reasons": ["dedupe:id already published"]}
 {"event_id": "sec-acquisition-93556-2017-03-14", "id": "h8773a95ede", "packet": "v3-batch-0308", "reasons": ["dedupe:historical duplicate h8773a95ede", "dedupe:id already published"]}
 {"event_id": "sec-acquisition-97134-2017-04-07", "id": "h81ac687525", "packet": "v3-batch-0308", "reasons": ["dedupe:historical duplicate h81ac687525", "dedupe:id already published"]}
-{"event_id": "sec-bankruptcy-1396279-2017-03-07", "id": "hff82919125", "packet": "v3-batch-0308", "reasons": ["dedupe:historical duplicate hff82919125", "dedupe:id already published"]}
-{"event_id": "sec-bankruptcy-918581-2017-04-10", "id": "hfb26b9a419", "packet": "v3-batch-0308", "reasons": ["dedupe:historical duplicate hfb26b9a419", "dedupe:id already published"]}
+{"event_id": "sec-bankruptcy-1396279-2017-03-07", "id": "hff82919125", "packet": "v3-batch-0308", "reasons": ["dedupe:historical duplicate hff82919125", "dedupe:id already published", "dedupe:same event already published (bankruptcy, CIK 1396279, 2017-03-07)"]}
+{"event_id": "sec-bankruptcy-918581-2017-04-10", "id": "hfb26b9a419", "packet": "v3-batch-0308", "reasons": ["dedupe:historical duplicate hfb26b9a419", "dedupe:id already published", "dedupe:same event already published (bankruptcy, CIK 918581, 2017-04-10)"]}
 {"event_id": "sec-earnings-loss-1171825-2017-03-16", "id": "h23207e5f1b", "packet": "v3-batch-0308", "reasons": ["dedupe:id already published"]}
 {"event_id": "sec-earnings-loss-1447382-2017-03-22", "id": "h4181431f2c", "packet": "v3-batch-0308", "reasons": ["dedupe:id already published"]}
 {"event_id": "sec-earnings-loss-791519-2017-03-09", "id": "h8c66827e28", "packet": "v3-batch-0308", "reasons": ["dedupe:id already published"]}
@@ -571,8 +571,8 @@
 {"event_id": "sec-revenue-surge-20520-2017-03-01", "id": "h4407b21746", "packet": "v3-batch-0308", "reasons": ["dedupe:id already published"]}
 {"event_id": "sec-revenue-surge-778164-2017-03-15", "id": "h0d317a888c", "packet": "v3-batch-0308", "reasons": ["dedupe:id already published"]}
 {"event_id": "sec-revenue-surge-840489-2017-03-01", "id": "h575c15d86a", "packet": "v3-batch-0308", "reasons": ["dedupe:id already published"]}
-{"event_id": "bis-cbpol-HK-2017-06-15", "id": "hdd9dafe5de", "packet": "v3-batch-0309", "reasons": ["dedupe:historical duplicate hdd9dafe5de", "dedupe:id already published"]}
-{"event_id": "bis-cbpol-US-2017-06-15", "id": "hdde08b1e7f", "packet": "v3-batch-0309", "reasons": ["dedupe:historical duplicate hdde08b1e7f", "dedupe:id already published"]}
+{"event_id": "bis-cbpol-HK-2017-06-15", "id": "hdd9dafe5de", "packet": "v3-batch-0309", "reasons": ["dedupe:historical duplicate hdd9dafe5de", "dedupe:id already published", "dedupe:same event already published (policy rate, HK, 2017-06-15)"]}
+{"event_id": "bis-cbpol-US-2017-06-15", "id": "hdde08b1e7f", "packet": "v3-batch-0309", "reasons": ["dedupe:historical duplicate hdde08b1e7f", "dedupe:id already published", "dedupe:same event already published (policy rate, US, 2017-06-15)"]}
 {"event_id": "fedreg-2017-07913", "id": "hcfb7109aff", "packet": "v3-batch-0309", "reasons": ["dedupe:historical duplicate hcfb7109aff", "dedupe:id already published"]}
 {"event_id": "fedreg-2017-08499", "id": "heb036c9909", "packet": "v3-batch-0309", "reasons": ["dedupe:historical duplicate heb036c9909", "dedupe:id already published"]}
 {"event_id": "fedreg-2017-09161", "id": "hdc967c90ac", "packet": "v3-batch-0309", "reasons": ["editorial:headline starts lowercase", "dedupe:historical duplicate hdc967c90ac", "dedupe:id already published"]}
@@ -593,8 +593,8 @@
 {"event_id": "sec-acquisition-32604-2017-04-28", "id": "h23a31ceb66", "packet": "v3-batch-0309", "reasons": ["dedupe:historical duplicate h23a31ceb66", "dedupe:id already published"]}
 {"event_id": "sec-acquisition-6845-2017-06-14", "id": "h002af03196", "packet": "v3-batch-0309", "reasons": ["dedupe:historical duplicate h002af03196", "dedupe:id already published"]}
 {"event_id": "sec-acquisition-77360-2017-04-28", "id": "he53713d2d7", "packet": "v3-batch-0309", "reasons": ["dedupe:id already published"]}
-{"event_id": "sec-bankruptcy-18172-2017-06-19", "id": "h4339ebc846", "packet": "v3-batch-0309", "reasons": ["dedupe:historical duplicate h4339ebc846", "dedupe:id already published"]}
-{"event_id": "sec-bankruptcy-98222-2017-05-18", "id": "hdbdf7d6116", "packet": "v3-batch-0309", "reasons": ["dedupe:historical duplicate hdbdf7d6116", "dedupe:id already published"]}
+{"event_id": "sec-bankruptcy-18172-2017-06-19", "id": "h4339ebc846", "packet": "v3-batch-0309", "reasons": ["dedupe:historical duplicate h4339ebc846", "dedupe:id already published", "dedupe:same event already published (bankruptcy, CIK 18172, 2017-06-19)"]}
+{"event_id": "sec-bankruptcy-98222-2017-05-18", "id": "hdbdf7d6116", "packet": "v3-batch-0309", "reasons": ["dedupe:historical duplicate hdbdf7d6116", "dedupe:id already published", "dedupe:same event already published (bankruptcy, CIK 98222, 2017-05-18)"]}
 {"event_id": "sec-earnings-loss-1037038-2017-05-18", "id": "hd956fd3af0", "packet": "v3-batch-0309", "reasons": ["dedupe:id already published"]}
 {"event_id": "sec-earnings-loss-1145460-2017-06-05", "id": "hf13676bd50", "packet": "v3-batch-0309", "reasons": ["dedupe:id already published"]}
 {"event_id": "sec-earnings-loss-23082-2017-05-26", "id": "h639b1eb5dd", "packet": "v3-batch-0309", "reasons": ["dedupe:id already published"]}
@@ -631,7 +631,7 @@
 {"event_id": "sec-acquisition-892553-2017-09-21", "id": "hc870845bd4", "packet": "v3-batch-0310", "reasons": ["dedupe:historical duplicate hc870845bd4", "dedupe:id already published"]}
 {"event_id": "sec-acquisition-918965-2017-07-31", "id": "h9f1af9a326", "packet": "v3-batch-0310", "reasons": ["dedupe:historical duplicate h9f1af9a326", "dedupe:id already published"]}
 {"event_id": "sec-acquisition-95521-2017-06-26", "id": "h973b8a4202", "packet": "v3-batch-0310", "reasons": ["dedupe:historical duplicate h973b8a4202", "dedupe:id already published"]}
-{"event_id": "sec-bankruptcy-1166365-2017-10-02", "id": "hdc1de24206", "packet": "v3-batch-0310", "reasons": ["dedupe:historical duplicate hdc1de24206", "dedupe:id already published"]}
+{"event_id": "sec-bankruptcy-1166365-2017-10-02", "id": "hdc1de24206", "packet": "v3-batch-0310", "reasons": ["dedupe:historical duplicate hdc1de24206", "dedupe:id already published", "dedupe:same event already published (bankruptcy, CIK 1166365, 2017-10-02)"]}
 {"event_id": "sec-earnings-loss-1024305-2017-08-23", "id": "h89ef840597", "packet": "v3-batch-0310", "reasons": ["dedupe:id already published"]}
 {"event_id": "sec-earnings-loss-1262976-2017-08-11", "id": "he00c6e9070", "packet": "v3-batch-0310", "reasons": ["dedupe:id already published"]}
 {"event_id": "sec-earnings-loss-16160-2017-07-24", "id": "h6816f37cec", "packet": "v3-batch-0310", "reasons": ["dedupe:id already published"]}
@@ -639,7 +639,7 @@
 {"event_id": "sec-revenue-surge-1327567-2017-09-07", "id": "h5d2cb0c684", "packet": "v3-batch-0310", "reasons": ["dedupe:id already published"]}
 {"event_id": "sec-revenue-surge-1383312-2017-08-10", "id": "h2999c4f4ad", "packet": "v3-batch-0310", "reasons": ["dedupe:id already published"]}
 {"event_id": "bis-cbpol-HK-2017-12-14", "id": "h7bbb67e936", "packet": "v3-batch-0311", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
-{"event_id": "bis-cbpol-US-2017-12-14", "id": "h9758063217", "packet": "v3-batch-0311", "reasons": ["dedupe:historical duplicate h9758063217", "dedupe:id already published"]}
+{"event_id": "bis-cbpol-US-2017-12-14", "id": "h9758063217", "packet": "v3-batch-0311", "reasons": ["dedupe:historical duplicate h9758063217", "dedupe:id already published", "dedupe:same event already published (policy rate, US, 2017-12-14)"]}
 {"event_id": "fedreg-2017-23433", "id": "h88a5b43590", "packet": "v3-batch-0311", "reasons": ["dedupe:historical duplicate h88a5b43590", "dedupe:id already published"]}
 {"event_id": "fedreg-2017-24027", "id": "hb94f274bdc", "packet": "v3-batch-0311", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback", "editorial:title-case headline (newsroom style is sentence case)"]}
 {"event_id": "fedreg-2017-24447", "id": "h32e303179c", "packet": "v3-batch-0311", "reasons": ["dedupe:historical duplicate h32e303179c", "dedupe:id already published"]}
@@ -667,9 +667,9 @@
 {"event_id": "sec-acquisition-804269-2017-11-01", "id": "h08980f1274", "packet": "v3-batch-0311", "reasons": ["dedupe:id already published"]}
 {"event_id": "sec-acquisition-829224-2018-01-03", "id": "hbf0dd56d36", "packet": "v3-batch-0311", "reasons": ["dedupe:historical duplicate hbf0dd56d36", "dedupe:id already published"]}
 {"event_id": "sec-acquisition-95521-2017-12-11", "id": "h4665cd8e4a", "packet": "v3-batch-0311", "reasons": ["dedupe:historical duplicate h4665cd8e4a", "dedupe:id already published"]}
-{"event_id": "sec-bankruptcy-1040719-2017-12-01", "id": "h85f5582ea7", "packet": "v3-batch-0311", "reasons": ["dedupe:historical duplicate h85f5582ea7", "dedupe:id already published"]}
-{"event_id": "sec-bankruptcy-1058623-2017-11-30", "id": "h0d39a26ad5", "packet": "v3-batch-0311", "reasons": ["dedupe:historical duplicate h0d39a26ad5", "dedupe:id already published"]}
-{"event_id": "sec-bankruptcy-880460-2017-10-13", "id": "hf37cc5c1ab", "packet": "v3-batch-0311", "reasons": ["factual:bankruptcy petition date in the filing differs from the article date", "dedupe:historical duplicate hf37cc5c1ab"]}
+{"event_id": "sec-bankruptcy-1040719-2017-12-01", "id": "h85f5582ea7", "packet": "v3-batch-0311", "reasons": ["dedupe:historical duplicate h85f5582ea7", "dedupe:id already published", "dedupe:same event already published (bankruptcy, CIK 1040719, 2017-12-01)"]}
+{"event_id": "sec-bankruptcy-1058623-2017-11-30", "id": "h0d39a26ad5", "packet": "v3-batch-0311", "reasons": ["dedupe:historical duplicate h0d39a26ad5", "dedupe:id already published", "dedupe:same event already published (bankruptcy, CIK 1058623, 2017-11-30)"]}
+{"event_id": "sec-bankruptcy-880460-2017-10-13", "id": "hf37cc5c1ab", "packet": "v3-batch-0311", "reasons": ["factual:bankruptcy petition date in the filing differs from the article date", "dedupe:historical duplicate hf37cc5c1ab", "dedupe:same event already published (bankruptcy, CIK 880460, 2017-08-26)"]}
 {"event_id": "sec-earnings-turnaround-109177-2017-11-20", "id": "h729e195534", "packet": "v3-batch-0311", "reasons": ["dedupe:id already published"]}
 {"event_id": "sec-earnings-turnaround-1636023-2017-11-20", "id": "hffdd58d073", "packet": "v3-batch-0311", "reasons": ["dedupe:id already published"]}
 {"event_id": "sec-earnings-turnaround-70145-2017-11-17", "id": "hb140528c3e", "packet": "v3-batch-0311", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
@@ -895,7 +895,7 @@
 {"event_id": "sec-revenue-surge-727920-2018-04-11", "id": "hcec8574d4c", "packet": "v3-batch-0315", "reasons": ["hold:name-at-filing-generated.jsonl.gz"]}
 {"event_id": "sec-revenue-surge-790703-2018-03-22", "id": "h3d02601aa6", "packet": "v3-batch-0315", "reasons": ["dedupe:id already published"]}
 {"event_id": "sec-revenue-surge-95521-2018-04-24", "id": "hc3c94ad1e1", "packet": "v3-batch-0315", "reasons": ["dedupe:id already published"]}
-{"event_id": "bis-cbpol-HK-2018-06-14", "id": "h7604c9671e", "packet": "v3-batch-0316", "reasons": ["dedupe:historical duplicate h7604c9671e", "dedupe:id already published"]}
+{"event_id": "bis-cbpol-HK-2018-06-14", "id": "h7604c9671e", "packet": "v3-batch-0316", "reasons": ["dedupe:historical duplicate h7604c9671e", "dedupe:id already published", "dedupe:same event already published (policy rate, HK, 2018-06-14)"]}
 {"event_id": "fedreg-2018-11335", "id": "h8000eef157", "packet": "v3-batch-0316", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback", "editorial:title-case headline (newsroom style is sentence case)"]}
 {"event_id": "fedreg-2018-11574", "id": "h236b466bd9", "packet": "v3-batch-0316", "reasons": ["editorial:title-case headline (newsroom style is sentence case)"]}
 {"event_id": "fedreg-2018-12137", "id": "hbc61275849", "packet": "v3-batch-0316", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
@@ -936,8 +936,8 @@
 {"event_id": "sec-revenue-surge-67347-2018-05-24", "id": "hc0c4324474", "packet": "v3-batch-0316", "reasons": ["hold:name-at-filing-generated.jsonl.gz"]}
 {"event_id": "sec-revenue-surge-819220-2018-05-30", "id": "hdda78d6edb", "packet": "v3-batch-0316", "reasons": ["editorial:EDGAR capitals in company name (COLOR)"]}
 {"event_id": "sec-revenue-surge-929351-2018-05-24", "id": "hc334afd569", "packet": "v3-batch-0316", "reasons": ["hold:name-at-filing-generated.jsonl.gz"]}
-{"event_id": "bis-cbpol-HK-2018-09-27", "id": "hfc97105a7f", "packet": "v3-batch-0317", "reasons": ["dedupe:historical duplicate hfc97105a7f", "dedupe:id already published"]}
-{"event_id": "bis-cbpol-US-2018-09-27", "id": "h99bf58ffd0", "packet": "v3-batch-0317", "reasons": ["dedupe:historical duplicate h99bf58ffd0", "dedupe:id already published"]}
+{"event_id": "bis-cbpol-HK-2018-09-27", "id": "hfc97105a7f", "packet": "v3-batch-0317", "reasons": ["dedupe:historical duplicate hfc97105a7f", "dedupe:id already published", "dedupe:same event already published (policy rate, HK, 2018-09-27)"]}
+{"event_id": "bis-cbpol-US-2018-09-27", "id": "h99bf58ffd0", "packet": "v3-batch-0317", "reasons": ["dedupe:historical duplicate h99bf58ffd0", "dedupe:id already published", "dedupe:same event already published (policy rate, US, 2018-09-27)"]}
 {"event_id": "fedreg-2018-16919", "id": "he5debe2844", "packet": "v3-batch-0317", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback", "editorial:title-case headline (newsroom style is sentence case)"]}
 {"event_id": "fedreg-2018-17068", "id": "h54f0580864", "packet": "v3-batch-0317", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback", "editorial:title-case headline (newsroom style is sentence case)"]}
 {"event_id": "fedreg-2018-17703", "id": "h35c96ae5d1", "packet": "v3-batch-0317", "reasons": ["editorial:title-case headline (newsroom style is sentence case)"]}
@@ -978,7 +978,7 @@
 {"event_id": "sec-revenue-surge-1618732-2018-09-24", "id": "h674557a437", "packet": "v3-batch-0317", "reasons": ["dedupe:id already published"]}
 {"event_id": "sec-revenue-surge-65011-2018-09-04", "id": "h3b1999326a", "packet": "v3-batch-0317", "reasons": ["hold:name-at-filing-generated.jsonl.gz"]}
 {"event_id": "sec-revenue-surge-707549-2018-08-14", "id": "h2029bf985b", "packet": "v3-batch-0317", "reasons": ["dedupe:id already published"]}
-{"event_id": "bis-cbpol-HK-2018-12-20", "id": "h56e4f131c7", "packet": "v3-batch-0318", "reasons": ["dedupe:historical duplicate h56e4f131c7", "dedupe:id already published"]}
+{"event_id": "bis-cbpol-HK-2018-12-20", "id": "h56e4f131c7", "packet": "v3-batch-0318", "reasons": ["dedupe:historical duplicate h56e4f131c7", "dedupe:id already published", "dedupe:same event already published (policy rate, HK, 2018-12-20)"]}
 {"event_id": "fedreg-2018-22484", "id": "h6605fc65c5", "packet": "v3-batch-0318", "reasons": ["editorial:title-case headline (newsroom style is sentence case)"]}
 {"event_id": "fedreg-2018-23055", "id": "h98a1928584", "packet": "v3-batch-0318", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback", "editorial:title-case headline (newsroom style is sentence case)"]}
 {"event_id": "fedreg-2018-23569", "id": "hc0662e625e", "packet": "v3-batch-0318", "reasons": ["editorial:title-case headline (newsroom style is sentence case)"]}
@@ -1036,7 +1036,7 @@
 {"event_id": "sec-acquisition-70318-2019-01-29", "id": "haf424b459e", "packet": "v3-batch-0400", "reasons": ["dedupe:id already published"]}
 {"event_id": "sec-acquisition-92122-2019-01-04", "id": "he2fe970057", "packet": "v3-batch-0400", "reasons": ["dedupe:id already published"]}
 {"event_id": "sec-acquisition-921738-2019-01-03", "id": "h7a300ab099", "packet": "v3-batch-0400", "reasons": ["dedupe:historical duplicate h7a300ab099", "dedupe:id already published"]}
-{"event_id": "sec-bankruptcy-1004980-2019-01-14", "id": "h3e61152e12", "packet": "v3-batch-0400", "reasons": ["editorial:headline starts lowercase", "factual:bankruptcy filing states an intention to file, not a petition", "dedupe:historical duplicate h3e61152e12"]}
+{"event_id": "sec-bankruptcy-1004980-2019-01-14", "id": "h3e61152e12", "packet": "v3-batch-0400", "reasons": ["editorial:headline starts lowercase", "factual:bankruptcy filing states an intention to file, not a petition", "dedupe:historical duplicate h3e61152e12", "dedupe:same event already published (bankruptcy, CIK 1004980, 2019-01-29)"]}
 {"event_id": "sec-earnings-loss-1062231-2019-02-15", "id": "hc7fc288521", "packet": "v3-batch-0400", "reasons": ["dedupe:id already published"]}
 {"event_id": "sec-earnings-loss-106640-2019-02-12", "id": "h3e32e33aac", "packet": "v3-batch-0400", "reasons": ["dedupe:id already published"]}
 {"event_id": "sec-earnings-loss-107263-2019-02-21", "id": "hc98d2b6fb1", "packet": "v3-batch-0400", "reasons": ["dedupe:id already published"]}
@@ -1237,9 +1237,9 @@
 {"event_id": "sec-acquisition-833444-2019-05-01", "id": "h408935eff3", "packet": "v3-batch-0403", "reasons": ["dedupe:id already published"]}
 {"event_id": "sec-acquisition-84839-2019-05-03", "id": "h522f59bd02", "packet": "v3-batch-0403", "reasons": ["dedupe:historical duplicate h522f59bd02", "dedupe:id already published"]}
 {"event_id": "sec-acquisition-921738-2019-05-23", "id": "hbd7c1e20d5", "packet": "v3-batch-0403", "reasons": ["dedupe:historical duplicate hbd7c1e20d5", "dedupe:id already published"]}
-{"event_id": "sec-bankruptcy-13239-2019-04-01", "id": "h6cbf372ae8", "packet": "v3-batch-0403", "reasons": ["dedupe:historical duplicate h6cbf372ae8", "dedupe:id already published"]}
-{"event_id": "sec-bankruptcy-1384072-2019-04-01", "id": "h25540c93b6", "packet": "v3-batch-0403", "reasons": ["dedupe:historical duplicate h25540c93b6", "dedupe:id already published"]}
-{"event_id": "sec-bankruptcy-73887-2019-05-13", "id": "h5c882bb6f8", "packet": "v3-batch-0403", "reasons": ["dedupe:historical duplicate h5c882bb6f8", "dedupe:id already published"]}
+{"event_id": "sec-bankruptcy-13239-2019-04-01", "id": "h6cbf372ae8", "packet": "v3-batch-0403", "reasons": ["dedupe:historical duplicate h6cbf372ae8", "dedupe:id already published", "dedupe:same event already published (bankruptcy, CIK 13239, 2019-04-01)"]}
+{"event_id": "sec-bankruptcy-1384072-2019-04-01", "id": "h25540c93b6", "packet": "v3-batch-0403", "reasons": ["dedupe:historical duplicate h25540c93b6", "dedupe:id already published", "dedupe:same event already published (bankruptcy, CIK 1384072, 2019-04-01)"]}
+{"event_id": "sec-bankruptcy-73887-2019-05-13", "id": "h5c882bb6f8", "packet": "v3-batch-0403", "reasons": ["dedupe:historical duplicate h5c882bb6f8", "dedupe:id already published", "dedupe:same event already published (bankruptcy, CIK 73887, 2019-05-13)"]}
 {"event_id": "sec-earnings-loss-101830-2019-05-29", "id": "hcff23ea187", "packet": "v3-batch-0403", "reasons": ["dedupe:id already published"]}
 {"event_id": "sec-earnings-loss-1058057-2019-03-28", "id": "hcbb12901ab", "packet": "v3-batch-0403", "reasons": ["dedupe:id already published"]}
 {"event_id": "sec-earnings-loss-727920-2019-03-28", "id": "h9f798efa3d", "packet": "v3-batch-0403", "reasons": ["dedupe:id already published"]}
@@ -1283,11 +1283,11 @@
 {"event_id": "sec-acquisition-910406-2019-07-01", "id": "hefe746bc40", "packet": "v3-batch-0404", "reasons": ["dedupe:id already published"]}
 {"event_id": "sec-acquisition-91767-2019-08-13", "id": "ha8c4351a3d", "packet": "v3-batch-0404", "reasons": ["dedupe:historical duplicate ha8c4351a3d", "dedupe:id already published"]}
 {"event_id": "sec-acquisition-97216-2019-08-05", "id": "h16bd319a6c", "packet": "v3-batch-0404", "reasons": ["dedupe:id already published"]}
-{"event_id": "sec-bankruptcy-1735828-2019-06-21", "id": "h56872c2877", "packet": "v3-batch-0404", "reasons": ["dedupe:historical duplicate h56872c2877", "dedupe:id already published"]}
+{"event_id": "sec-bankruptcy-1735828-2019-06-21", "id": "h56872c2877", "packet": "v3-batch-0404", "reasons": ["dedupe:historical duplicate h56872c2877", "dedupe:id already published", "dedupe:same event already published (bankruptcy, CIK 1735828, 2019-06-21)"]}
 {"event_id": "sec-earnings-loss-939930-2019-06-14", "id": "h3fab4b23bd", "packet": "v3-batch-0404", "reasons": ["dedupe:id already published"]}
 {"event_id": "sec-earnings-turnaround-1556148-2019-06-25", "id": "hce13cc8061", "packet": "v3-batch-0404", "reasons": ["dedupe:id already published"]}
 {"event_id": "sec-revenue-surge-794619-2019-06-28", "id": "h45ab7c6a12", "packet": "v3-batch-0404", "reasons": ["dedupe:id already published"]}
-{"event_id": "bis-cbpol-CN-2019-09-20", "id": "h34238e7ef3", "packet": "v3-batch-0405", "reasons": ["dedupe:historical duplicate h34238e7ef3", "dedupe:id already published"]}
+{"event_id": "bis-cbpol-CN-2019-09-20", "id": "h34238e7ef3", "packet": "v3-batch-0405", "reasons": ["dedupe:historical duplicate h34238e7ef3", "dedupe:id already published", "dedupe:same event already published (policy rate, CN, 2019-09-20)"]}
 {"event_id": "fedreg-2019-17865", "id": "h9556b44365", "packet": "v3-batch-0405", "reasons": ["dedupe:historical duplicate h9556b44365", "dedupe:id already published"]}
 {"event_id": "fedreg-2019-18838", "id": "h38e106cbe7", "packet": "v3-batch-0405", "reasons": ["dedupe:historical duplicate h38e106cbe7", "dedupe:id already published"]}
 {"event_id": "fedreg-2019-18937", "id": "h7b96353192", "packet": "v3-batch-0405", "reasons": ["dedupe:historical duplicate h7b96353192", "dedupe:id already published"]}
@@ -1309,9 +1309,9 @@
 {"event_id": "sec-acquisition-76334-2019-09-16", "id": "ha22dc50680", "packet": "v3-batch-0405", "reasons": ["dedupe:historical duplicate ha22dc50680", "dedupe:id already published"]}
 {"event_id": "sec-acquisition-76334-2019-10-29", "id": "h605573ebf9", "packet": "v3-batch-0405", "reasons": ["dedupe:historical duplicate h605573ebf9", "dedupe:id already published"]}
 {"event_id": "sec-acquisition-882835-2019-08-22", "id": "h8171f42d87", "packet": "v3-batch-0405", "reasons": ["dedupe:historical duplicate h8171f42d87", "dedupe:id already published"]}
-{"event_id": "sec-bankruptcy-1441849-2019-10-08", "id": "he1e348d572", "packet": "v3-batch-0405", "reasons": ["dedupe:historical duplicate he1e348d572", "dedupe:id already published"]}
-{"event_id": "sec-bankruptcy-1690769-2019-09-12", "id": "ha0440a8d46", "packet": "v3-batch-0405", "reasons": ["dedupe:historical duplicate ha0440a8d46", "dedupe:id already published"]}
-{"event_id": "sec-bankruptcy-724571-2019-09-09", "id": "hac497d985d", "packet": "v3-batch-0405", "reasons": ["dedupe:historical duplicate hac497d985d", "dedupe:id already published"]}
+{"event_id": "sec-bankruptcy-1441849-2019-10-08", "id": "he1e348d572", "packet": "v3-batch-0405", "reasons": ["dedupe:historical duplicate he1e348d572", "dedupe:id already published", "dedupe:same event already published (bankruptcy, CIK 1441849, 2019-10-08)"]}
+{"event_id": "sec-bankruptcy-1690769-2019-09-12", "id": "ha0440a8d46", "packet": "v3-batch-0405", "reasons": ["dedupe:historical duplicate ha0440a8d46", "dedupe:id already published", "dedupe:same event already published (bankruptcy, CIK 1690769, 2019-09-12)"]}
+{"event_id": "sec-bankruptcy-724571-2019-09-09", "id": "hac497d985d", "packet": "v3-batch-0405", "reasons": ["dedupe:historical duplicate hac497d985d", "dedupe:id already published", "dedupe:same event already published (bankruptcy, CIK 724571, 2019-09-09)"]}
 {"event_id": "sec-earnings-loss-106040-2019-08-27", "id": "h588bfd412b", "packet": "v3-batch-0405", "reasons": ["dedupe:id already published"]}
 {"event_id": "sec-earnings-turnaround-1564708-2019-08-13", "id": "hae709c9ac8", "packet": "v3-batch-0405", "reasons": ["dedupe:id already published"]}
 {"event_id": "sec-ipo-1538716-2019-09-27", "id": "h87102498c9", "packet": "v3-batch-0405", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
@@ -1319,7 +1319,7 @@
 {"event_id": "sec-revenue-slump-1591588-2019-09-16", "id": "h6e8e3a1ceb", "packet": "v3-batch-0405", "reasons": ["dedupe:id already published"]}
 {"event_id": "sec-revenue-surge-866273-2019-09-04", "id": "h9418ee7204", "packet": "v3-batch-0405", "reasons": ["dedupe:id already published"]}
 {"event_id": "sec-revenue-surge-912093-2019-08-27", "id": "h1beb94d6b0", "packet": "v3-batch-0405", "reasons": ["dedupe:id already published"]}
-{"event_id": "bis-cbpol-CN-2019-11-20", "id": "h216e21bdee", "packet": "v3-batch-0406", "reasons": ["dedupe:historical duplicate h216e21bdee", "dedupe:id already published"]}
+{"event_id": "bis-cbpol-CN-2019-11-20", "id": "h216e21bdee", "packet": "v3-batch-0406", "reasons": ["dedupe:historical duplicate h216e21bdee", "dedupe:id already published", "dedupe:same event already published (policy rate, CN, 2019-11-20)"]}
 {"event_id": "fedreg-2019-24008", "id": "h6efe62d94e", "packet": "v3-batch-0406", "reasons": ["dedupe:historical duplicate h6efe62d94e", "dedupe:id already published"]}
 {"event_id": "fedreg-2019-24635", "id": "h920ce257aa", "packet": "v3-batch-0406", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
 {"event_id": "fedreg-2019-25095", "id": "h64cc4a3f45", "packet": "v3-batch-0406", "reasons": ["dedupe:historical duplicate h64cc4a3f45", "dedupe:id already published"]}
@@ -1344,7 +1344,7 @@
 {"event_id": "sec-acquisition-859737-2020-01-06", "id": "h1a13b650dd", "packet": "v3-batch-0406", "reasons": ["dedupe:id already published"]}
 {"event_id": "sec-acquisition-866706-2020-01-07", "id": "h4d8046009b", "packet": "v3-batch-0406", "reasons": ["dedupe:id already published"]}
 {"event_id": "sec-acquisition-91767-2020-01-02", "id": "hf4fd201eaa", "packet": "v3-batch-0406", "reasons": ["dedupe:historical duplicate hf4fd201eaa", "dedupe:id already published"]}
-{"event_id": "sec-bankruptcy-1540729-2019-11-04", "id": "h333ece2370", "packet": "v3-batch-0406", "reasons": ["dedupe:historical duplicate h333ece2370", "dedupe:id already published"]}
+{"event_id": "sec-bankruptcy-1540729-2019-11-04", "id": "h333ece2370", "packet": "v3-batch-0406", "reasons": ["dedupe:historical duplicate h333ece2370", "dedupe:id already published", "dedupe:same event already published (bankruptcy, CIK 1540729, 2019-11-04)"]}
 {"event_id": "sec-earnings-loss-1096752-2019-11-26", "id": "hb3419c5edd", "packet": "v3-batch-0406", "reasons": ["dedupe:id already published"]}
 {"event_id": "sec-earnings-loss-868857-2019-11-13", "id": "h9b825164ce", "packet": "v3-batch-0406", "reasons": ["dedupe:id already published"]}
 {"event_id": "sec-earnings-turnaround-1002517-2019-11-26", "id": "h0020ba5c5c", "packet": "v3-batch-0406", "reasons": ["dedupe:id already published"]}
@@ -1353,8 +1353,8 @@
 {"event_id": "sec-earnings-turnaround-936395-2019-12-20", "id": "hbda87dede2", "packet": "v3-batch-0406", "reasons": ["dedupe:id already published"]}
 {"event_id": "sec-revenue-surge-1102934-2019-11-27", "id": "h23cfbdaf4b", "packet": "v3-batch-0406", "reasons": ["dedupe:id already published"]}
 {"event_id": "sec-revenue-surge-1632790-2019-11-19", "id": "h4b6b1ad9ab", "packet": "v3-batch-0406", "reasons": ["dedupe:id already published"]}
-{"event_id": "bis-cbpol-CN-2020-02-20", "id": "h67bbca70db", "packet": "v3-batch-0407", "reasons": ["dedupe:historical duplicate h67bbca70db", "dedupe:id already published"]}
-{"event_id": "bis-cbpol-TR-2020-02-20", "id": "hf40cbf7a14", "packet": "v3-batch-0407", "reasons": ["dedupe:historical duplicate hf40cbf7a14", "dedupe:id already published"]}
+{"event_id": "bis-cbpol-CN-2020-02-20", "id": "h67bbca70db", "packet": "v3-batch-0407", "reasons": ["dedupe:historical duplicate h67bbca70db", "dedupe:id already published", "dedupe:same event already published (policy rate, CN, 2020-02-20)"]}
+{"event_id": "bis-cbpol-TR-2020-02-20", "id": "hf40cbf7a14", "packet": "v3-batch-0407", "reasons": ["dedupe:historical duplicate hf40cbf7a14", "dedupe:id already published", "dedupe:same event already published (policy rate, TR, 2020-02-20)"]}
 {"event_id": "fedreg-2020-00050", "id": "h16618556a8", "packet": "v3-batch-0407", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
 {"event_id": "fedreg-2020-00534", "id": "h8c75f423cd", "packet": "v3-batch-0407", "reasons": ["dedupe:historical duplicate h8c75f423cd", "dedupe:id already published"]}
 {"event_id": "fedreg-2020-00904", "id": "h68e64af3f8", "packet": "v3-batch-0407", "reasons": ["dedupe:historical duplicate h68e64af3f8", "dedupe:id already published"]}
@@ -1411,7 +1411,7 @@
 {"event_id": "sec-revenue-surge-949870-2020-02-19", "id": "hbadafcd3a6", "packet": "v3-batch-0407", "reasons": ["dedupe:id already published"]}
 {"event_id": "fedreg-2020-04220", "id": "hdf25585744", "packet": "v3-batch-0408", "reasons": ["dedupe:historical duplicate hdf25585744", "dedupe:id already published"]}
 {"event_id": "sec-acquisition-1440024-2020-03-02", "id": "hc37455474f", "packet": "v3-batch-0408", "reasons": ["dedupe:id already published"]}
-{"event_id": "sec-bankruptcy-320575-2020-03-02", "id": "hede3e7e37a", "packet": "v3-batch-0408", "reasons": ["dedupe:historical duplicate hede3e7e37a", "dedupe:id already published"]}
+{"event_id": "sec-bankruptcy-320575-2020-03-02", "id": "hede3e7e37a", "packet": "v3-batch-0408", "reasons": ["dedupe:historical duplicate hede3e7e37a", "dedupe:id already published", "dedupe:same event already published (bankruptcy, CIK 320575, 2020-03-02)"]}
 {"event_id": "sec-earnings-loss-1011659-2020-02-26", "id": "h4dbadd4e02", "packet": "v3-batch-0408", "reasons": ["dedupe:id already published"]}
 {"event_id": "sec-earnings-loss-1024725-2020-03-02", "id": "h47587779da", "packet": "v3-batch-0408", "reasons": ["dedupe:id already published"]}
 {"event_id": "sec-earnings-loss-1075415-2020-03-02", "id": "hb2884edbfc", "packet": "v3-batch-0408", "reasons": ["dedupe:id already published"]}
@@ -1490,8 +1490,8 @@
 {"event_id": "fedreg-2020-05726", "id": "hee45b250e1", "packet": "v3-batch-0409", "reasons": ["dedupe:historical duplicate hee45b250e1", "dedupe:id already published"]}
 {"event_id": "fedreg-2020-06041", "id": "h84001f8162", "packet": "v3-batch-0409", "reasons": ["dedupe:historical duplicate h84001f8162", "dedupe:id already published"]}
 {"event_id": "sec-acquisition-746838-2020-03-16", "id": "h1d899ef2a9", "packet": "v3-batch-0409", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
-{"event_id": "sec-bankruptcy-1056386-2020-03-16", "id": "he83fa161ef", "packet": "v3-batch-0409", "reasons": ["dedupe:historical duplicate he83fa161ef", "dedupe:id already published"]}
-{"event_id": "sec-bankruptcy-1540729-2020-03-10", "id": "h2b7f19bde4", "packet": "v3-batch-0409", "reasons": ["dedupe:historical duplicate h2b7f19bde4", "dedupe:id already published"]}
+{"event_id": "sec-bankruptcy-1056386-2020-03-16", "id": "he83fa161ef", "packet": "v3-batch-0409", "reasons": ["dedupe:historical duplicate he83fa161ef", "dedupe:id already published", "dedupe:same event already published (bankruptcy, CIK 1056386, 2020-03-16)"]}
+{"event_id": "sec-bankruptcy-1540729-2020-03-10", "id": "h2b7f19bde4", "packet": "v3-batch-0409", "reasons": ["dedupe:historical duplicate h2b7f19bde4", "dedupe:id already published", "dedupe:same event already published (bankruptcy, CIK 1540729, 2020-03-10)"]}
 {"event_id": "sec-earnings-loss-1592058-2020-03-12", "id": "he663c8bf1e", "packet": "v3-batch-0409", "reasons": ["dedupe:id already published"]}
 {"event_id": "sec-earnings-loss-1655020-2020-03-12", "id": "h40aac9423f", "packet": "v3-batch-0409", "reasons": ["dedupe:id already published"]}
 {"event_id": "sec-earnings-loss-1688476-2020-03-12", "id": "h2ce3c0ba6a", "packet": "v3-batch-0409", "reasons": ["dedupe:id already published"]}
@@ -1516,8 +1516,8 @@
 {"event_id": "sec-revenue-surge-874015-2020-03-02", "id": "h4c35a179a0", "packet": "v3-batch-0409", "reasons": ["dedupe:id already published"]}
 {"event_id": "sec-revenue-surge-894081-2020-03-02", "id": "h8eefc49292", "packet": "v3-batch-0409", "reasons": ["dedupe:id already published"]}
 {"event_id": "sec-revenue-surge-912752-2020-03-02", "id": "h973ecb644a", "packet": "v3-batch-0409", "reasons": ["dedupe:id already published"]}
-{"event_id": "bis-cbpol-CN-2020-04-20", "id": "h17d5c2a020", "packet": "v3-batch-0410", "reasons": ["dedupe:historical duplicate h17d5c2a020", "dedupe:id already published"]}
-{"event_id": "bis-cbpol-TH-2020-05-06", "id": "h686e783054", "packet": "v3-batch-0410", "reasons": ["dedupe:historical duplicate h686e783054", "dedupe:id already published"]}
+{"event_id": "bis-cbpol-CN-2020-04-20", "id": "h17d5c2a020", "packet": "v3-batch-0410", "reasons": ["dedupe:historical duplicate h17d5c2a020", "dedupe:id already published", "dedupe:same event already published (policy rate, CN, 2020-04-20)"]}
+{"event_id": "bis-cbpol-TH-2020-05-06", "id": "h686e783054", "packet": "v3-batch-0410", "reasons": ["dedupe:historical duplicate h686e783054", "dedupe:same event already published (policy rate, TH, 2020-05-20)"]}
 {"event_id": "bis-cbpol-TH-2020-05-07", "id": "h4330050af3", "packet": "v3-batch-0410", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
 {"event_id": "fedreg-2020-06985", "id": "hc571dd206e", "packet": "v3-batch-0410", "reasons": ["dedupe:historical duplicate hc571dd206e", "dedupe:id already published"]}
 {"event_id": "fedreg-2020-07483", "id": "hd6c3cac869", "packet": "v3-batch-0410", "reasons": ["dedupe:historical duplicate hd6c3cac869", "dedupe:id already published"]}
@@ -1535,9 +1535,9 @@
 {"event_id": "sec-acquisition-40545-2020-04-06", "id": "hb673988d19", "packet": "v3-batch-0410", "reasons": ["dedupe:id already published"]}
 {"event_id": "sec-acquisition-78890-2020-04-10", "id": "h168a1d2759", "packet": "v3-batch-0410", "reasons": ["dedupe:historical duplicate h168a1d2759", "dedupe:id already published"]}
 {"event_id": "sec-acquisition-861878-2020-04-06", "id": "h6e4c997961", "packet": "v3-batch-0410", "reasons": ["dedupe:id already published"]}
-{"event_id": "sec-bankruptcy-1669812-2020-04-13", "id": "h298365a191", "packet": "v3-batch-0410", "reasons": ["dedupe:historical duplicate h298365a191", "dedupe:id already published"]}
-{"event_id": "sec-bankruptcy-20520-2020-04-15", "id": "hbd4dcffb49", "packet": "v3-batch-0410", "reasons": ["dedupe:historical duplicate hbd4dcffb49", "dedupe:id already published"]}
-{"event_id": "sec-bankruptcy-949039-2020-04-27", "id": "h38b2b7da58", "packet": "v3-batch-0410", "reasons": ["dedupe:historical duplicate h38b2b7da58", "dedupe:id already published"]}
+{"event_id": "sec-bankruptcy-1669812-2020-04-13", "id": "h298365a191", "packet": "v3-batch-0410", "reasons": ["dedupe:historical duplicate h298365a191", "dedupe:id already published", "dedupe:same event already published (bankruptcy, CIK 1669812, 2020-04-13)"]}
+{"event_id": "sec-bankruptcy-20520-2020-04-15", "id": "hbd4dcffb49", "packet": "v3-batch-0410", "reasons": ["dedupe:historical duplicate hbd4dcffb49", "dedupe:id already published", "dedupe:same event already published (bankruptcy, CIK 20520, 2020-04-15)"]}
+{"event_id": "sec-bankruptcy-949039-2020-04-27", "id": "h38b2b7da58", "packet": "v3-batch-0410", "reasons": ["dedupe:historical duplicate h38b2b7da58", "dedupe:id already published", "dedupe:same event already published (bankruptcy, CIK 949039, 2020-04-27)"]}
 {"event_id": "sec-earnings-loss-884217-2020-04-08", "id": "h386789f257", "packet": "v3-batch-0410", "reasons": ["dedupe:id already published"]}
 {"event_id": "sec-earnings-turnaround-18498-2020-04-01", "id": "he795976242", "packet": "v3-batch-0410", "reasons": ["dedupe:id already published"]}
 {"event_id": "sec-earnings-turnaround-2809-2020-03-27", "id": "h4995b526b0", "packet": "v3-batch-0410", "reasons": ["dedupe:id already published"]}
@@ -1561,11 +1561,11 @@
 {"event_id": "sec-acquisition-1130310-2020-06-01", "id": "h025919ded4", "packet": "v3-batch-0411", "reasons": ["dedupe:id already published"]}
 {"event_id": "sec-acquisition-40211-2020-05-18", "id": "ha0b95c3c06", "packet": "v3-batch-0411", "reasons": ["dedupe:id already published"]}
 {"event_id": "sec-bankruptcy-1022646-2020-05-21", "id": "hdc8c38e45b", "packet": "v3-batch-0411", "reasons": ["factual:bankruptcy petition date in the filing differs from the article date", "dedupe:historical duplicate hdc8c38e45b"]}
-{"event_id": "sec-bankruptcy-1525773-2020-05-14", "id": "h8a9dfe584c", "packet": "v3-batch-0411", "reasons": ["dedupe:historical duplicate h8a9dfe584c", "dedupe:id already published"]}
-{"event_id": "sec-bankruptcy-1655020-2020-06-15", "id": "ha0709a073e", "packet": "v3-batch-0411", "reasons": ["dedupe:historical duplicate ha0709a073e", "dedupe:id already published"]}
-{"event_id": "sec-bankruptcy-1657853-2020-05-26", "id": "h37b252d2b2", "packet": "v3-batch-0411", "reasons": ["dedupe:historical duplicate h37b252d2b2,ha3caf5fc7f", "dedupe:id already published"]}
-{"event_id": "sec-bankruptcy-47129-2020-05-26", "id": "ha3caf5fc7f", "packet": "v3-batch-0411", "reasons": ["dedupe:historical duplicate h37b252d2b2,ha3caf5fc7f", "dedupe:id already published"]}
-{"event_id": "sec-bankruptcy-6885-2020-05-12", "id": "he5ac9986e3", "packet": "v3-batch-0411", "reasons": ["dedupe:historical duplicate he5ac9986e3", "dedupe:id already published"]}
+{"event_id": "sec-bankruptcy-1525773-2020-05-14", "id": "h8a9dfe584c", "packet": "v3-batch-0411", "reasons": ["dedupe:historical duplicate h8a9dfe584c", "dedupe:id already published", "dedupe:same event already published (bankruptcy, CIK 1525773, 2020-05-14)"]}
+{"event_id": "sec-bankruptcy-1655020-2020-06-15", "id": "ha0709a073e", "packet": "v3-batch-0411", "reasons": ["dedupe:historical duplicate ha0709a073e", "dedupe:id already published", "dedupe:same event already published (bankruptcy, CIK 1655020, 2020-06-15)"]}
+{"event_id": "sec-bankruptcy-1657853-2020-05-26", "id": "h37b252d2b2", "packet": "v3-batch-0411", "reasons": ["dedupe:historical duplicate h37b252d2b2,ha3caf5fc7f", "dedupe:id already published", "dedupe:same event already published (bankruptcy, CIK 1657853, 2020-05-26)"]}
+{"event_id": "sec-bankruptcy-47129-2020-05-26", "id": "ha3caf5fc7f", "packet": "v3-batch-0411", "reasons": ["dedupe:historical duplicate h37b252d2b2,ha3caf5fc7f", "dedupe:id already published", "dedupe:same event already published (bankruptcy, CIK 47129, 2020-05-26)"]}
+{"event_id": "sec-bankruptcy-6885-2020-05-12", "id": "he5ac9986e3", "packet": "v3-batch-0411", "reasons": ["dedupe:historical duplicate he5ac9986e3", "dedupe:id already published", "dedupe:same event already published (bankruptcy, CIK 6885, 2020-05-12)"]}
 {"event_id": "sec-earnings-loss-1504461-2020-06-01", "id": "h036886ce9e", "packet": "v3-batch-0411", "reasons": ["dedupe:id already published"]}
 {"event_id": "sec-earnings-loss-1604028-2020-06-01", "id": "h324e5ad845", "packet": "v3-batch-0411", "reasons": ["dedupe:id already published"]}
 {"event_id": "sec-earnings-loss-1688568-2020-06-01", "id": "h5e57ecc1ec", "packet": "v3-batch-0411", "reasons": ["dedupe:id already published"]}
@@ -1582,15 +1582,15 @@
 {"event_id": "fedreg-2020-19507", "id": "ha00a5ca1b4", "packet": "v3-batch-0412", "reasons": ["dedupe:historical duplicate ha00a5ca1b4", "dedupe:id already published"]}
 {"event_id": "fedreg-2020-19595", "id": "h29089ae793", "packet": "v3-batch-0412", "reasons": ["dedupe:historical duplicate h29089ae793", "dedupe:id already published"]}
 {"event_id": "sec-acquisition-1439404-2020-07-02", "id": "h906a8ab634", "packet": "v3-batch-0412", "reasons": ["dedupe:historical duplicate h906a8ab634", "dedupe:id already published"]}
-{"event_id": "sec-bankruptcy-1169055-2020-07-31", "id": "h8929bb0185", "packet": "v3-batch-0412", "reasons": ["dedupe:historical duplicate h8929bb0185", "dedupe:id already published"]}
-{"event_id": "sec-bankruptcy-1579252-2020-06-24", "id": "hc02c220b59", "packet": "v3-batch-0412", "reasons": ["dedupe:historical duplicate hc02c220b59", "dedupe:id already published"]}
-{"event_id": "sec-bankruptcy-1606180-2020-06-25", "id": "h9c2ec815df", "packet": "v3-batch-0412", "reasons": ["editorial:headline starts lowercase", "dedupe:historical duplicate h9c2ec815df", "dedupe:id already published"]}
-{"event_id": "sec-bankruptcy-1659122-2020-07-27", "id": "h17feb01126", "packet": "v3-batch-0412", "reasons": ["dedupe:historical duplicate h17feb01126", "dedupe:id already published"]}
-{"event_id": "sec-bankruptcy-1722287-2020-06-30", "id": "hde3226081e", "packet": "v3-batch-0412", "reasons": ["dedupe:historical duplicate hde3226081e", "dedupe:id already published"]}
+{"event_id": "sec-bankruptcy-1169055-2020-07-31", "id": "h8929bb0185", "packet": "v3-batch-0412", "reasons": ["dedupe:historical duplicate h8929bb0185", "dedupe:id already published", "dedupe:same event already published (bankruptcy, CIK 1169055, 2020-07-31)"]}
+{"event_id": "sec-bankruptcy-1579252-2020-06-24", "id": "hc02c220b59", "packet": "v3-batch-0412", "reasons": ["dedupe:historical duplicate hc02c220b59", "dedupe:id already published", "dedupe:same event already published (bankruptcy, CIK 1579252, 2020-06-24)"]}
+{"event_id": "sec-bankruptcy-1606180-2020-06-25", "id": "h9c2ec815df", "packet": "v3-batch-0412", "reasons": ["editorial:headline starts lowercase", "dedupe:historical duplicate h9c2ec815df", "dedupe:id already published", "dedupe:same event already published (bankruptcy, CIK 1606180, 2020-06-25)"]}
+{"event_id": "sec-bankruptcy-1659122-2020-07-27", "id": "h17feb01126", "packet": "v3-batch-0412", "reasons": ["dedupe:historical duplicate h17feb01126", "dedupe:id already published", "dedupe:same event already published (bankruptcy, CIK 1659122, 2020-07-27)"]}
+{"event_id": "sec-bankruptcy-1722287-2020-06-30", "id": "hde3226081e", "packet": "v3-batch-0412", "reasons": ["dedupe:historical duplicate hde3226081e", "dedupe:id already published", "dedupe:same event already published (bankruptcy, CIK 1722287, 2020-06-30)"]}
 {"event_id": "sec-bankruptcy-278130-2020-09-04", "id": "h4953e6d211", "packet": "v3-batch-0412", "reasons": ["factual:bankruptcy petition date in the filing differs from the article date", "dedupe:historical duplicate h4953e6d211"]}
-{"event_id": "sec-bankruptcy-798949-2020-06-25", "id": "hb22680a71c", "packet": "v3-batch-0412", "reasons": ["factual:bankruptcy evidence does not show a petition", "dedupe:historical duplicate hb22680a71c"]}
-{"event_id": "sec-bankruptcy-884940-2020-08-12", "id": "h5b5987d636", "packet": "v3-batch-0412", "reasons": ["dedupe:historical duplicate h5b5987d636", "dedupe:id already published"]}
-{"event_id": "sec-bankruptcy-945764-2020-07-31", "id": "h5aadb49112", "packet": "v3-batch-0412", "reasons": ["dedupe:historical duplicate h5aadb49112", "dedupe:id already published"]}
+{"event_id": "sec-bankruptcy-798949-2020-06-25", "id": "hb22680a71c", "packet": "v3-batch-0412", "reasons": ["factual:bankruptcy evidence does not show a petition", "dedupe:historical duplicate hb22680a71c", "dedupe:same event already published (bankruptcy, CIK 798949, 2020-05-22)"]}
+{"event_id": "sec-bankruptcy-884940-2020-08-12", "id": "h5b5987d636", "packet": "v3-batch-0412", "reasons": ["dedupe:historical duplicate h5b5987d636", "dedupe:id already published", "dedupe:same event already published (bankruptcy, CIK 884940, 2020-08-12)"]}
+{"event_id": "sec-bankruptcy-945764-2020-07-31", "id": "h5aadb49112", "packet": "v3-batch-0412", "reasons": ["dedupe:historical duplicate h5aadb49112", "dedupe:id already published", "dedupe:same event already published (bankruptcy, CIK 945764, 2020-07-31)"]}
 {"event_id": "sec-earnings-loss-107140-2020-06-26", "id": "h21f38cf1cc", "packet": "v3-batch-0412", "reasons": ["dedupe:id already published"]}
 {"event_id": "sec-earnings-loss-1116132-2020-08-13", "id": "hd65afb7bb7", "packet": "v3-batch-0412", "reasons": ["dedupe:id already published"]}
 {"event_id": "sec-earnings-loss-1618673-2020-08-18", "id": "h8bc98bbf57", "packet": "v3-batch-0412", "reasons": ["dedupe:id already published"]}
@@ -1621,9 +1621,9 @@
 {"event_id": "sec-acquisition-275880-2020-11-19", "id": "hc965c0fe99", "packet": "v3-batch-0413", "reasons": ["dedupe:historical duplicate hc965c0fe99", "dedupe:id already published"]}
 {"event_id": "sec-acquisition-310764-2020-11-16", "id": "h2ba2591e08", "packet": "v3-batch-0413", "reasons": ["dedupe:historical duplicate h2ba2591e08", "dedupe:id already published"]}
 {"event_id": "sec-acquisition-918965-2020-11-13", "id": "he6b5330d42", "packet": "v3-batch-0413", "reasons": ["dedupe:id already published"]}
-{"event_id": "sec-bankruptcy-1529463-2020-09-22", "id": "h17e942c76f", "packet": "v3-batch-0413", "reasons": ["dedupe:historical duplicate h17e942c76f", "dedupe:id already published"]}
+{"event_id": "sec-bankruptcy-1529463-2020-09-22", "id": "h17e942c76f", "packet": "v3-batch-0413", "reasons": ["dedupe:historical duplicate h17e942c76f", "dedupe:id already published", "dedupe:same event already published (bankruptcy, CIK 1529463, 2020-09-22)"]}
 {"event_id": "sec-bankruptcy-278130-2020-10-15", "id": "hcda73c17cd", "packet": "v3-batch-0413", "reasons": ["factual:bankruptcy petition date in the filing differs from the article date", "dedupe:historical duplicate hcda73c17cd"]}
-{"event_id": "sec-bankruptcy-77281-2020-11-03", "id": "hd2d52b338a", "packet": "v3-batch-0413", "reasons": ["dedupe:historical duplicate hd2d52b338a", "dedupe:id already published"]}
+{"event_id": "sec-bankruptcy-77281-2020-11-03", "id": "hd2d52b338a", "packet": "v3-batch-0413", "reasons": ["dedupe:historical duplicate hd2d52b338a", "dedupe:id already published", "dedupe:same event already published (bankruptcy, CIK 77281, 2020-11-03)"]}
 {"event_id": "sec-earnings-loss-1124198-2020-09-25", "id": "h3a0f4ec106", "packet": "v3-batch-0413", "reasons": ["dedupe:id already published"]}
 {"event_id": "sec-earnings-loss-1140859-2020-11-19", "id": "h91f02a2c9d", "packet": "v3-batch-0413", "reasons": ["dedupe:id already published"]}
 {"event_id": "sec-earnings-loss-1319161-2020-11-23", "id": "h2553aed5e2", "packet": "v3-batch-0413", "reasons": ["dedupe:id already published"]}
@@ -1663,8 +1663,8 @@
 {"event_id": "sec-acquisition-19411-2021-01-04", "id": "he8c9b9ca92", "packet": "v3-batch-0414", "reasons": ["dedupe:id already published"]}
 {"event_id": "sec-acquisition-712034-2020-12-18", "id": "hda683d7c50", "packet": "v3-batch-0414", "reasons": ["dedupe:historical duplicate hda683d7c50", "dedupe:id already published"]}
 {"event_id": "sec-acquisition-857005-2021-01-15", "id": "hbae882cedd", "packet": "v3-batch-0414", "reasons": ["dedupe:historical duplicate hbae882cedd", "dedupe:id already published"]}
-{"event_id": "sec-bankruptcy-922358-2021-01-11", "id": "h21b20c4964", "packet": "v3-batch-0414", "reasons": ["dedupe:historical duplicate h21b20c4964,h6323369fcf", "dedupe:id already published"]}
-{"event_id": "sec-bankruptcy-922359-2021-01-11", "id": "h6323369fcf", "packet": "v3-batch-0414", "reasons": ["dedupe:historical duplicate h21b20c4964,h6323369fcf", "dedupe:id already published"]}
+{"event_id": "sec-bankruptcy-922358-2021-01-11", "id": "h21b20c4964", "packet": "v3-batch-0414", "reasons": ["dedupe:historical duplicate h21b20c4964,h6323369fcf", "dedupe:id already published", "dedupe:same event already published (bankruptcy, CIK 922358, 2021-01-11)"]}
+{"event_id": "sec-bankruptcy-922359-2021-01-11", "id": "h6323369fcf", "packet": "v3-batch-0414", "reasons": ["dedupe:historical duplicate h21b20c4964,h6323369fcf", "dedupe:id already published", "dedupe:same event already published (bankruptcy, CIK 922359, 2021-01-11)"]}
 {"event_id": "sec-earnings-loss-16040-2020-11-25", "id": "h121890ae9f", "packet": "v3-batch-0414", "reasons": ["dedupe:id already published"]}
 {"event_id": "sec-earnings-loss-1645590-2020-12-10", "id": "h0b75171568", "packet": "v3-batch-0414", "reasons": ["dedupe:id already published"]}
 {"event_id": "sec-earnings-loss-1744489-2020-11-25", "id": "h26254ef326", "packet": "v3-batch-0414", "reasons": ["dedupe:id already published"]}
@@ -2035,7 +2035,7 @@
 {"event_id": "sec-acquisition-41719-2021-05-14", "id": "h359971455a", "packet": "v3-batch-0420", "reasons": ["dedupe:historical duplicate h359971455a", "dedupe:id already published"]}
 {"event_id": "sec-acquisition-48465-2021-06-07", "id": "h8e314e516f", "packet": "v3-batch-0420", "reasons": ["dedupe:historical duplicate h8e314e516f", "dedupe:id already published"]}
 {"event_id": "sec-acquisition-772406-2021-07-20", "id": "h0bf1773ffd", "packet": "v3-batch-0420", "reasons": ["dedupe:historical duplicate h0bf1773ffd", "dedupe:id already published"]}
-{"event_id": "sec-bankruptcy-1594686-2021-06-14", "id": "had837570a1", "packet": "v3-batch-0420", "reasons": ["dedupe:historical duplicate had837570a1", "dedupe:id already published"]}
+{"event_id": "sec-bankruptcy-1594686-2021-06-14", "id": "had837570a1", "packet": "v3-batch-0420", "reasons": ["dedupe:historical duplicate had837570a1", "dedupe:id already published", "dedupe:same event already published (bankruptcy, CIK 1594686, 2021-06-14)"]}
 {"event_id": "sec-earnings-loss-927653-2021-05-12", "id": "h3b5fc54a4e", "packet": "v3-batch-0420", "reasons": ["dedupe:id already published"]}
 {"event_id": "sec-earnings-turnaround-107140-2021-07-06", "id": "h6d80ac7d71", "packet": "v3-batch-0420", "reasons": ["dedupe:id already published"]}
 {"event_id": "sec-earnings-turnaround-1604028-2021-05-27", "id": "h5e400d9541", "packet": "v3-batch-0420", "reasons": ["dedupe:id already published"]}
@@ -2133,7 +2133,7 @@
 {"event_id": "sec-revenue-surge-823277-2021-11-04", "id": "h59deb4d99a", "packet": "v3-batch-0422", "reasons": ["dedupe:id already published"]}
 {"event_id": "sec-revenue-surge-859737-2021-11-16", "id": "he4e762a80a", "packet": "v3-batch-0422", "reasons": ["dedupe:id already published"]}
 {"event_id": "sec-revenue-surge-882184-2021-11-18", "id": "h04f4f39611", "packet": "v3-batch-0422", "reasons": ["dedupe:id already published"]}
-{"event_id": "bis-cbpol-CN-2021-12-20", "id": "h7c5714e0d8", "packet": "v3-batch-0423", "reasons": ["dedupe:historical duplicate h7c5714e0d8", "dedupe:id already published"]}
+{"event_id": "bis-cbpol-CN-2021-12-20", "id": "h7c5714e0d8", "packet": "v3-batch-0423", "reasons": ["dedupe:historical duplicate h7c5714e0d8", "dedupe:id already published", "dedupe:same event already published (policy rate, CN, 2021-12-20)"]}
 {"event_id": "fedreg-2021-27868", "id": "h480f17f015", "packet": "v3-batch-0423", "reasons": ["dedupe:historical duplicate h480f17f015", "dedupe:id already published"]}
 {"event_id": "fedreg-2021-28334", "id": "hf82e781077", "packet": "v3-batch-0423", "reasons": ["dedupe:historical duplicate hf82e781077", "dedupe:id already published"]}
 {"event_id": "sec-revenue-surge-1423221-2021-12-17", "id": "h20264b14d2", "packet": "v3-batch-0423", "reasons": ["dedupe:id already published"]}
@@ -2527,8 +2527,8 @@
 {"event_id": "sec-revenue-surge-912463-2022-03-24", "id": "h97c41bf320", "packet": "v3-batch-0505", "reasons": ["dedupe:id already published"]}
 {"event_id": "sec-revenue-surge-912615-2022-04-01", "id": "hf6197fd873", "packet": "v3-batch-0505", "reasons": ["dedupe:id already published"]}
 {"event_id": "sec-revenue-surge-919012-2022-03-14", "id": "hb90f357d1a", "packet": "v3-batch-0505", "reasons": ["dedupe:id already published"]}
-{"event_id": "bis-cbpol-HK-2022-05-05", "id": "h60ea25b489", "packet": "v3-batch-0506", "reasons": ["dedupe:historical duplicate h60ea25b489", "dedupe:id already published"]}
-{"event_id": "bis-cbpol-US-2022-05-05", "id": "hcebb1f5618", "packet": "v3-batch-0506", "reasons": ["dedupe:historical duplicate hcebb1f5618", "dedupe:id already published"]}
+{"event_id": "bis-cbpol-HK-2022-05-05", "id": "h60ea25b489", "packet": "v3-batch-0506", "reasons": ["dedupe:historical duplicate h60ea25b489", "dedupe:id already published", "dedupe:same event already published (policy rate, HK, 2022-05-05)"]}
+{"event_id": "bis-cbpol-US-2022-05-05", "id": "hcebb1f5618", "packet": "v3-batch-0506", "reasons": ["dedupe:historical duplicate hcebb1f5618", "dedupe:id already published", "dedupe:same event already published (policy rate, US, 2022-05-05)"]}
 {"event_id": "fedreg-2022-07284", "id": "h9300364050", "packet": "v3-batch-0506", "reasons": ["dedupe:historical duplicate h9300364050", "dedupe:id already published"]}
 {"event_id": "fedreg-2022-07757", "id": "h86373808ca", "packet": "v3-batch-0506", "reasons": ["dedupe:historical duplicate h86373808ca", "dedupe:id already published"]}
 {"event_id": "fedreg-2022-08872", "id": "h276bb5f27c", "packet": "v3-batch-0506", "reasons": ["editorial:headline starts lowercase", "dedupe:historical duplicate h276bb5f27c", "dedupe:id already published"]}
@@ -2563,11 +2563,11 @@
 {"event_id": "sec-revenue-surge-827054-2022-05-20", "id": "heb6d1bea7a", "packet": "v3-batch-0506", "reasons": ["dedupe:id already published"]}
 {"event_id": "sec-revenue-surge-90896-2022-05-24", "id": "h8507308f03", "packet": "v3-batch-0506", "reasons": ["dedupe:id already published"]}
 {"event_id": "bis-cbpol-CH-2022-06-17", "id": "h487dba21dc", "packet": "v3-batch-0507", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
-{"event_id": "bis-cbpol-HK-2022-06-16", "id": "h3d72769123", "packet": "v3-batch-0507", "reasons": ["dedupe:historical duplicate h3d72769123", "dedupe:id already published"]}
-{"event_id": "bis-cbpol-HK-2022-07-28", "id": "h762928008a", "packet": "v3-batch-0507", "reasons": ["dedupe:historical duplicate h762928008a", "dedupe:id already published"]}
-{"event_id": "bis-cbpol-HU-2022-06-29", "id": "hb1e188a6c6", "packet": "v3-batch-0507", "reasons": ["dedupe:historical duplicate hb1e188a6c6", "dedupe:id already published"]}
-{"event_id": "bis-cbpol-US-2022-07-28", "id": "h85df510860", "packet": "v3-batch-0507", "reasons": ["dedupe:historical duplicate h85df510860", "dedupe:id already published"]}
-{"event_id": "bis-cbpol-XM-2022-07-27", "id": "h380e039720", "packet": "v3-batch-0507", "reasons": ["dedupe:historical duplicate h380e039720", "dedupe:id already published"]}
+{"event_id": "bis-cbpol-HK-2022-06-16", "id": "h3d72769123", "packet": "v3-batch-0507", "reasons": ["dedupe:historical duplicate h3d72769123", "dedupe:id already published", "dedupe:same event already published (policy rate, HK, 2022-06-16)"]}
+{"event_id": "bis-cbpol-HK-2022-07-28", "id": "h762928008a", "packet": "v3-batch-0507", "reasons": ["dedupe:historical duplicate h762928008a", "dedupe:id already published", "dedupe:same event already published (policy rate, HK, 2022-07-28)"]}
+{"event_id": "bis-cbpol-HU-2022-06-29", "id": "hb1e188a6c6", "packet": "v3-batch-0507", "reasons": ["dedupe:historical duplicate hb1e188a6c6", "dedupe:id already published", "dedupe:same event already published (policy rate, HU, 2022-06-29)"]}
+{"event_id": "bis-cbpol-US-2022-07-28", "id": "h85df510860", "packet": "v3-batch-0507", "reasons": ["dedupe:historical duplicate h85df510860", "dedupe:id already published", "dedupe:same event already published (policy rate, US, 2022-07-28)"]}
+{"event_id": "bis-cbpol-XM-2022-07-27", "id": "h380e039720", "packet": "v3-batch-0507", "reasons": ["dedupe:historical duplicate h380e039720", "dedupe:same event already published (policy rate, XM, 2022-07-27)"]}
 {"event_id": "fedreg-2022-12445", "id": "h4a73ce673d", "packet": "v3-batch-0507", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
 {"event_id": "fedreg-2022-12498", "id": "hf464f56207", "packet": "v3-batch-0507", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
 {"event_id": "fedreg-2022-12578", "id": "h28257c4fc1", "packet": "v3-batch-0507", "reasons": ["editorial:headline starts lowercase", "dedupe:historical duplicate h28257c4fc1", "dedupe:id already published"]}
@@ -2579,7 +2579,7 @@
 {"event_id": "sec-acquisition-50725-2022-06-29", "id": "h5bce237499", "packet": "v3-batch-0507", "reasons": ["dedupe:id already published"]}
 {"event_id": "sec-acquisition-776867-2022-08-05", "id": "h7abd62147b", "packet": "v3-batch-0507", "reasons": ["dedupe:id already published"]}
 {"event_id": "sec-acquisition-866273-2022-06-28", "id": "h04e868018d", "packet": "v3-batch-0507", "reasons": ["dedupe:id already published"]}
-{"event_id": "sec-bankruptcy-887921-2022-06-16", "id": "h09650b4075", "packet": "v3-batch-0507", "reasons": ["dedupe:historical duplicate h09650b4075", "dedupe:id already published"]}
+{"event_id": "sec-bankruptcy-887921-2022-06-16", "id": "h09650b4075", "packet": "v3-batch-0507", "reasons": ["dedupe:historical duplicate h09650b4075", "dedupe:id already published", "dedupe:same event already published (bankruptcy, CIK 887921, 2022-06-16)"]}
 {"event_id": "sec-earnings-loss-721371-2022-08-11", "id": "h078dc46dd1", "packet": "v3-batch-0507", "reasons": ["dedupe:id already published"]}
 {"event_id": "sec-earnings-turnaround-1538789-2022-08-08", "id": "h1c2e13296c", "packet": "v3-batch-0507", "reasons": ["dedupe:id already published"]}
 {"event_id": "sec-revenue-surge-1600438-2022-06-23", "id": "hcd9b69cce3", "packet": "v3-batch-0507", "reasons": ["dedupe:id already published"]}
@@ -2592,10 +2592,10 @@
 {"event_id": "sec-revenue-surge-799850-2022-07-11", "id": "h1106afb51b", "packet": "v3-batch-0507", "reasons": ["dedupe:id already published"]}
 {"event_id": "sec-revenue-surge-866729-2022-07-22", "id": "h588d572053", "packet": "v3-batch-0507", "reasons": ["dedupe:id already published"]}
 {"event_id": "sec-revenue-surge-940944-2022-07-22", "id": "h2f353a4f42", "packet": "v3-batch-0507", "reasons": ["dedupe:id already published"]}
-{"event_id": "bis-cbpol-HK-2022-09-22", "id": "h6526fb04b3", "packet": "v3-batch-0508", "reasons": ["dedupe:historical duplicate h6526fb04b3", "dedupe:id already published"]}
-{"event_id": "bis-cbpol-HK-2022-11-03", "id": "hf7745d1c0f", "packet": "v3-batch-0508", "reasons": ["dedupe:historical duplicate hf7745d1c0f", "dedupe:id already published"]}
-{"event_id": "bis-cbpol-XM-2022-09-14", "id": "hdc0ede5676", "packet": "v3-batch-0508", "reasons": ["dedupe:historical duplicate hdc0ede5676", "dedupe:id already published"]}
-{"event_id": "bis-cbpol-XM-2022-11-02", "id": "heeac7083af", "packet": "v3-batch-0508", "reasons": ["dedupe:historical duplicate heeac7083af", "dedupe:id already published"]}
+{"event_id": "bis-cbpol-HK-2022-09-22", "id": "h6526fb04b3", "packet": "v3-batch-0508", "reasons": ["dedupe:historical duplicate h6526fb04b3", "dedupe:id already published", "dedupe:same event already published (policy rate, HK, 2022-09-22)"]}
+{"event_id": "bis-cbpol-HK-2022-11-03", "id": "hf7745d1c0f", "packet": "v3-batch-0508", "reasons": ["dedupe:historical duplicate hf7745d1c0f", "dedupe:id already published", "dedupe:same event already published (policy rate, HK, 2022-11-03)"]}
+{"event_id": "bis-cbpol-XM-2022-09-14", "id": "hdc0ede5676", "packet": "v3-batch-0508", "reasons": ["dedupe:historical duplicate hdc0ede5676", "dedupe:same event already published (policy rate, XM, 2022-09-14)"]}
+{"event_id": "bis-cbpol-XM-2022-11-02", "id": "heeac7083af", "packet": "v3-batch-0508", "reasons": ["dedupe:historical duplicate heeac7083af", "dedupe:same event already published (policy rate, XM, 2022-11-02)"]}
 {"event_id": "fedreg-2022-18268", "id": "hc056741ab7", "packet": "v3-batch-0508", "reasons": ["dedupe:historical duplicate hc056741ab7", "dedupe:id already published"]}
 {"event_id": "fedreg-2022-18348", "id": "hb605014a59", "packet": "v3-batch-0508", "reasons": ["dedupe:historical duplicate hb605014a59", "dedupe:id already published"]}
 {"event_id": "fedreg-2022-19138", "id": "h00625c8ac5", "packet": "v3-batch-0508", "reasons": ["dedupe:historical duplicate h00625c8ac5", "dedupe:id already published"]}
@@ -2629,12 +2629,12 @@
 {"event_id": "sec-revenue-surge-912603-2022-10-24", "id": "h802dc67184", "packet": "v3-batch-0508", "reasons": ["dedupe:id already published"]}
 {"event_id": "sec-revenue-surge-923120-2022-10-31", "id": "h7224c0ebea", "packet": "v3-batch-0508", "reasons": ["dedupe:id already published"]}
 {"event_id": "sec-revenue-surge-96021-2022-08-26", "id": "h325522a6d6", "packet": "v3-batch-0508", "reasons": ["dedupe:id already published"]}
-{"event_id": "bis-cbpol-CH-2022-12-16", "id": "hd538008c6a", "packet": "v3-batch-0509", "reasons": ["dedupe:historical duplicate hd538008c6a", "dedupe:id already published"]}
-{"event_id": "bis-cbpol-HK-2022-12-06", "id": "h4cbe41b5c5", "packet": "v3-batch-0509", "reasons": ["dedupe:historical duplicate h4cbe41b5c5", "dedupe:id already published"]}
-{"event_id": "bis-cbpol-HK-2022-12-07", "id": "h3109cbcc51", "packet": "v3-batch-0509", "reasons": ["dedupe:historical duplicate h3109cbcc51", "dedupe:id already published"]}
+{"event_id": "bis-cbpol-CH-2022-12-16", "id": "hd538008c6a", "packet": "v3-batch-0509", "reasons": ["dedupe:historical duplicate hd538008c6a", "dedupe:id already published", "dedupe:same event already published (policy rate, CH, 2022-12-16)"]}
+{"event_id": "bis-cbpol-HK-2022-12-06", "id": "h4cbe41b5c5", "packet": "v3-batch-0509", "reasons": ["dedupe:historical duplicate h4cbe41b5c5", "dedupe:id already published", "dedupe:same event already published (policy rate, HK, 2022-12-06)"]}
+{"event_id": "bis-cbpol-HK-2022-12-07", "id": "h3109cbcc51", "packet": "v3-batch-0509", "reasons": ["dedupe:historical duplicate h3109cbcc51", "dedupe:id already published", "dedupe:same event already published (policy rate, HK, 2022-12-07)"]}
 {"event_id": "bis-cbpol-HK-2022-12-08", "id": "h765a414ae6", "packet": "v3-batch-0509", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
-{"event_id": "bis-cbpol-HK-2022-12-15", "id": "he93dc29815", "packet": "v3-batch-0509", "reasons": ["dedupe:historical duplicate he93dc29815", "dedupe:id already published"]}
-{"event_id": "bis-cbpol-XM-2022-12-21", "id": "hc2688b94ca", "packet": "v3-batch-0509", "reasons": ["dedupe:historical duplicate hc2688b94ca", "dedupe:id already published"]}
+{"event_id": "bis-cbpol-HK-2022-12-15", "id": "he93dc29815", "packet": "v3-batch-0509", "reasons": ["dedupe:historical duplicate he93dc29815", "dedupe:id already published", "dedupe:same event already published (policy rate, HK, 2022-12-15)"]}
+{"event_id": "bis-cbpol-XM-2022-12-21", "id": "hc2688b94ca", "packet": "v3-batch-0509", "reasons": ["dedupe:historical duplicate hc2688b94ca", "dedupe:same event already published (policy rate, XM, 2022-12-21)"]}
 {"event_id": "fedreg-2022-25200", "id": "h489e6e994a", "packet": "v3-batch-0509", "reasons": ["dedupe:historical duplicate h489e6e994a", "dedupe:id already published"]}
 {"event_id": "fedreg-2022-25402", "id": "haa1887f6d9", "packet": "v3-batch-0509", "reasons": ["dedupe:historical duplicate haa1887f6d9", "dedupe:id already published"]}
 {"event_id": "fedreg-2022-26622", "id": "h9c829797f2", "packet": "v3-batch-0509", "reasons": ["editorial:headline starts lowercase", "dedupe:historical duplicate h9c829797f2", "dedupe:id already published"]}
@@ -2649,7 +2649,7 @@
 {"event_id": "sec-acquisition-318833-2022-11-07", "id": "h64c86caa05", "packet": "v3-batch-0509", "reasons": ["dedupe:id already published"]}
 {"event_id": "sec-acquisition-71829-2022-12-01", "id": "h0f8d4296d9", "packet": "v3-batch-0509", "reasons": ["dedupe:id already published"]}
 {"event_id": "sec-acquisition-797721-2023-01-09", "id": "h46d8218824", "packet": "v3-batch-0509", "reasons": ["dedupe:id already published"]}
-{"event_id": "sec-bankruptcy-1839341-2022-12-21", "id": "h26be9f753a", "packet": "v3-batch-0509", "reasons": ["dedupe:historical duplicate h26be9f753a", "dedupe:id already published"]}
+{"event_id": "sec-bankruptcy-1839341-2022-12-21", "id": "h26be9f753a", "packet": "v3-batch-0509", "reasons": ["dedupe:historical duplicate h26be9f753a", "dedupe:id already published", "dedupe:same event already published (bankruptcy, CIK 1839341, 2022-12-21)"]}
 {"event_id": "sec-earnings-loss-1632790-2022-11-15", "id": "hd58dd0a6d7", "packet": "v3-batch-0509", "reasons": ["dedupe:id already published"]}
 {"event_id": "sec-earnings-loss-825542-2022-11-28", "id": "h03035f7383", "packet": "v3-batch-0509", "reasons": ["dedupe:id already published"]}
 {"event_id": "sec-revenue-surge-1002590-2022-12-07", "id": "h59f22a51ca", "packet": "v3-batch-0509", "reasons": ["dedupe:id already published"]}
@@ -2670,8 +2670,8 @@
 {"event_id": "sec-revenue-surge-807882-2022-11-22", "id": "ha0560cf93a", "packet": "v3-batch-0509", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
 {"event_id": "sec-revenue-surge-884614-2022-11-21", "id": "h55b6cd6081", "packet": "v3-batch-0509", "reasons": ["dedupe:id already published"]}
 {"event_id": "sec-revenue-surge-913760-2022-11-29", "id": "hafa65801f5", "packet": "v3-batch-0509", "reasons": ["dedupe:id already published"]}
-{"event_id": "bis-cbpol-HK-2023-02-02", "id": "ha7490494e2", "packet": "v3-batch-0510", "reasons": ["dedupe:historical duplicate ha7490494e2", "dedupe:id already published"]}
-{"event_id": "bis-cbpol-XM-2023-02-08", "id": "h439084ce83", "packet": "v3-batch-0510", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
+{"event_id": "bis-cbpol-HK-2023-02-02", "id": "ha7490494e2", "packet": "v3-batch-0510", "reasons": ["dedupe:historical duplicate ha7490494e2", "dedupe:id already published", "dedupe:same event already published (policy rate, HK, 2023-02-02)"]}
+{"event_id": "bis-cbpol-XM-2023-02-08", "id": "h439084ce83", "packet": "v3-batch-0510", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback", "dedupe:same event already published (policy rate, XM, 2023-02-08)"]}
 {"event_id": "fedreg-2023-02130", "id": "hb1ffa94f4a", "packet": "v3-batch-0510", "reasons": ["dedupe:historical duplicate hb1ffa94f4a", "dedupe:id already published"]}
 {"event_id": "fedreg-2023-02817", "id": "h1102aa9aae", "packet": "v3-batch-0510", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
 {"event_id": "fedreg-2023-03193", "id": "h257cedef75", "packet": "v3-batch-0510", "reasons": ["dedupe:historical duplicate h257cedef75", "dedupe:id already published"]}
@@ -2679,7 +2679,7 @@
 {"event_id": "fedreg-2023-03282", "id": "hf2a180ee5a", "packet": "v3-batch-0510", "reasons": ["dedupe:historical duplicate hf2a180ee5a", "dedupe:id already published"]}
 {"event_id": "sec-acquisition-1692115-2023-02-14", "id": "hd134ec0c0c", "packet": "v3-batch-0510", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
 {"event_id": "sec-acquisition-742112-2023-02-01", "id": "he1abaa079f", "packet": "v3-batch-0510", "reasons": ["dedupe:id already published"]}
-{"event_id": "sec-bankruptcy-1418100-2023-02-14", "id": "h88006c07f9", "packet": "v3-batch-0510", "reasons": ["dedupe:historical duplicate h88006c07f9", "dedupe:id already published"]}
+{"event_id": "sec-bankruptcy-1418100-2023-02-14", "id": "h88006c07f9", "packet": "v3-batch-0510", "reasons": ["dedupe:historical duplicate h88006c07f9", "dedupe:id already published", "dedupe:same event already published (bankruptcy, CIK 1418100, 2023-02-14)"]}
 {"event_id": "sec-earnings-loss-10456-2023-02-09", "id": "hd6f34c5e0b", "packet": "v3-batch-0510", "reasons": ["dedupe:id already published"]}
 {"event_id": "sec-earnings-loss-106640-2023-02-10", "id": "ha6fb25e5c3", "packet": "v3-batch-0510", "reasons": ["dedupe:id already published"]}
 {"event_id": "sec-earnings-loss-1428439-2023-02-16", "id": "h394e81f38e", "packet": "v3-batch-0510", "reasons": ["dedupe:id already published"]}
@@ -2979,7 +2979,7 @@
 {"event_id": "sec-revenue-surge-920371-2023-02-28", "id": "h6be4992709", "packet": "v3-batch-0513", "reasons": ["dedupe:id already published"]}
 {"event_id": "sec-revenue-surge-926282-2023-03-01", "id": "hb3eeeb1536", "packet": "v3-batch-0513", "reasons": ["dedupe:id already published"]}
 {"event_id": "bis-cbpol-HK-2023-03-23", "id": "hf38d22addd", "packet": "v3-batch-0514", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
-{"event_id": "bis-cbpol-XM-2023-03-22", "id": "h9dafc5e611", "packet": "v3-batch-0514", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
+{"event_id": "bis-cbpol-XM-2023-03-22", "id": "h9dafc5e611", "packet": "v3-batch-0514", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback", "dedupe:same event already published (policy rate, XM, 2023-03-22)"]}
 {"event_id": "fedreg-2023-09318", "id": "hfae540f437", "packet": "v3-batch-0514", "reasons": ["editorial:headline starts lowercase"]}
 {"event_id": "sec-acquisition-719739-2023-03-14", "id": "hd55ab36c19", "packet": "v3-batch-0514", "reasons": ["editorial:headline starts lowercase"]}
 {"event_id": "eia-biofuels-production-AR-2008", "id": "h177ccaf2a8", "packet": "v3-batch-0704", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}

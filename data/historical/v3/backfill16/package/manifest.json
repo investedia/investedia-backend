@@ -2,11 +2,11 @@
  "schema": "investedia.historical-package-candidate/v1",
  "status": "CANDIDATE - not published; publication needs separate owner approval (release ledger)",
  "inputs": {
-  "backend_commit": "7b089749824717633671a8bce167f9906fca3292",
-  "frontend_commit": "9ed0291c05276608bdfe458e0b98383e831fc3cc",
+  "backend_commit": "3e5e804a1f3c163c34d7df2625351a6895cfc0ee",
+  "frontend_commit": "2d3b352e8a88d64adfcd8701f39c3bb9617d54f4",
   "news_archive_rows": 105885,
   "historical_rows": 38675,
-  "published_bundle_ids": 38669,
+  "published_bundle_ids": 38664,
   "holds": 3792,
   "export_exclusions": [
    "sec-revenue-surge-1318742-2016-02-29"
@@ -72,8 +72,9 @@
   "packets with articles": 71,
   "packets without ingested articles": 235,
   "rejected:dedupe:historical": 577,
-  "rejected:dedupe:id": 2669,
+  "rejected:dedupe:id": 2664,
   "rejected:dedupe:news": 1,
+  "rejected:dedupe:same": 88,
   "rejected:editorial:EDGAR": 11,
   "rejected:editorial:deterministic": 322,
   "rejected:editorial:headline": 37,
