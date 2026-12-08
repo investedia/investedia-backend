@@ -704,9 +704,21 @@
    },
    "note": "New WDI families, 2000-2015 (owner, 8 Dec: 3,000/year, even country spread). CC BY 4.0 checked per series at build time, no LICENCE_HOLD series; 77 near-duplicates and 108 licence-uncertain (OECD DAC) records held. Thinnest year then least-covered country first.",
    "events": 2376
+  },
+  {
+   "name": "pinkannual-xp5",
+   "branch": "claude/intelligent-maxwell-olydby",
+   "file": "data/historical/v3/candidates/pinkannual-xp5-2000-2015.jsonl.gz",
+   "packets": {
+    "v3-batch-0957": 70,
+    "v3-batch-0958": 70,
+    "v3-batch-0959": 66
+   },
+   "events": 206,
+   "note": "World Bank Pink Sheet commodity events 2000-2015 (owner, 8 Dec: commodity market developments). CC BY 4.0. 48 near-duplicates held in candidates/pinkannual-xp5-2000-2015-near-duplicates.jsonl.gz. Thinnest year then least-covered country first."
   }
  ],
- "reserved_free_ranges": "0286-0289 and 0295-0299 unused; 0290-0294 reserved for energy2-markets; 0700 used (backfill16 restored); 0701 used (split from 0606); 0702 used (split from 0607); 0703 used (split from 0501); 0704-0707 used (energy3); 0708-0922 used (codex-balanced); 0923-0956 used (wdi-xp2); 0957+ unassigned. Record any new range here first.",
+ "reserved_free_ranges": "0286-0289 and 0295-0299 unused; 0290-0294 reserved for energy2-markets; 0700 used (backfill16 restored); 0701 used (split from 0606); 0702 used (split from 0607); 0703 used (split from 0501); 0704-0707 used (energy3); 0708-0922 used (codex-balanced); 0923-0956 used (wdi-xp2); 0957-0959 used (pinkannual-xp5); 0960+ unassigned. Record any new range here first.",
  "licence_holds": {
   "rule": "Licence holds are kept on every segment. Held events and articles are never deleted and never generated for publication until cleared.",
   "series": "tools/historical_v3_audit.py LICENCE_HOLD (IMF IFS/BoP/GFS/FSI, UN Tourism, Bloomberg, WFE)",
