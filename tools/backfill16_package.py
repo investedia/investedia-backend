@@ -352,7 +352,9 @@ def main():
     # Segments whose drafts go into the package: the 2016-2026 backfill and, since 8 Dec 2026, energy2-markets
     # (EIA public domain + World Bank WDI national-accounts series, CC BY 4.0; 0290-0294).
     packets = sorted(p for s in queue["segments"] if s["name"] in PACKAGE_SEGMENTS for p in (s.get("packets") or {}))
-    held = {r["event_id"]: p.name for p in sorted((B16 / "holds").glob("*.jsonl.gz")) for r in rows(p)}
+    # Holds live in backfill16/holds and, since 8 Dec 2026, also data/historical/v3/holds (large-change review).
+    held = {r["event_id"]: p.name for d in (B16 / "holds", V3 / "holds") if d.exists()
+            for p in sorted(d.glob("*.jsonl.gz")) for r in rows(p)}
     excl = json.loads((B16 / "EXPORT-EXCLUSIONS.json").read_text())
     excluded = {e["event_id"]: e["reason"] for e in excl["events"]}
     # Runs the owner superseded (0300-0313 re-run, 8 Dec 2026): a packet's articles count only if the commit that
