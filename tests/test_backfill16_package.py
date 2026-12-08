@@ -194,3 +194,30 @@ class PublishedEventDedupe(unittest.TestCase):
         rec = {"event_id": "bis-cbpol-TH-2020-05-06", "event_type": "policy-rate-cut", "date": "2020-05-06", "countries": ["TH"],
                "facts": [{"text": "The Bank of Thailand reduced its policy rate from 1% to 0.75%."}]}
         self.assertIsNone(P.published_event_match(rec, self.pub()))
+
+
+    def test_joint_8k_already_published_for_another_cik(self):
+        rec = {"event_id": "sec-bankruptcy-47129-2020-05-26", "event_type": "bankruptcy", "date": "2020-05-26",
+               "sources": [{"url": "https://www.sec.gov/Archives/edgar/data/47129/000110465920065674/x8k.htm"}]}
+        pub = dict(self.pub(), acc={"000110465920065674": {"1657853"}})
+        self.assertIn("same filing", P.published_event_match(rec, pub))
+
+
+
+class StatisticalBreaks(unittest.TestCase):
+    def rec(self):
+        return {"facts": [{"id": "F1", "text": "World Bank data show Zimbabwe's exports rose 206.9% to US$12.6 billion in 2017."}],
+                "date": "2017-12-31", "date_precision": "year", "event_type": "exports-value-up", "source_key": "wdi",
+                "event_id": "wdi-exp-ZW-2017", "entity": {}}
+
+    def art(self, h):
+        return {"headline": h, "body": ["World Bank data show Zimbabwe's exports rose 206.9% to US$12.6 billion in 2017."],
+                "date": "2017-12-31", "date_precision": "year", "attribution": "World Bank", "sources": [{"url": "https://data.worldbank.org/"}],
+                "writer": "azure-openai", "ai_written": True}
+
+    def test_extreme_statistical_change_is_held_for_review(self):
+        self.assertTrue(any(r.startswith("review:extreme change") for r in P.editorial_and_factual(self.rec(), self.art("Zimbabwe's exports surged in 2017"))))
+
+    def test_share_worded_as_generation(self):
+        self.assertIn("editorial:share described as generation (say 'share of electricity')",
+                      P.editorial_and_factual(self.rec(), self.art("Morocco's coal electricity generation increased to 56.8% in 2014")))

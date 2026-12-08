@@ -125,6 +125,8 @@ def _isodate(s):
     return datetime.date.fromisoformat(s[:10])
 
 
+EXTREME = re.compile(r"(?:by|rose|fell|up|down|increased|decreased|declined|surged|plunged|dropped|jumped|grew)\s+(?:by\s+)?(\d+(?:\.\d+)?)%", re.I)
+SHARE_WORDING = re.compile(r"(coal|gas|hydro|solar|wind|nuclear|oil)[a-z ]* (electricity )?generation (increased|decreased|rose|fell|declined) to \d+(\.\d+)?%", re.I)
 LOWER_BRANDS = {"hhgregg", "ebay", "iphone", "irobot", "ishares", "e.on"}
 BRAND_CAPS = {"YETI", "AECOM", "IDEX", "NACCO", "AMERCO", "NVIDIA", "USANA", "HSBC"} | set(_KEEP) | {
     p for k in _KEEP for p in re.split(r"[-&]", k) if len(p) >= 4}
@@ -219,6 +221,16 @@ def editorial_and_factual(rec, art, check_names=False):
             reasons.append("factual:bankruptcy filing states an intention to file, not a petition")
         elif not FILED.search(ev):
             reasons.append("factual:bankruptcy evidence does not show a petition")
+    # Statistical series (EIA, FAOSTAT, WDI, Ember, BIS): a stated one-year change of 75% or more is held for an
+    # editor, since such moves are often source breaks (redenomination, reporting changes) rather than events
+    # (8 Dec 2026: Zimbabwe exports "+206.9%", Mali oranges "-81.4%"). Not a rejection of the record.
+    if rec.get("source_key") not in ("sec",) and not (rec.get("event_id") or "").startswith(("sec-", "fedreg")):
+        lead = art.get("headline", "") + " " + (list(art.get("body", [])) or [""])[0]
+        big = [float(x) for x in EXTREME.findall(lead)]
+        if big and max(big) >= 75:
+            reasons.append("review:extreme change (>=75%), editor to confirm it is not a source break")
+    if SHARE_WORDING.search(art.get("headline", "")):
+        reasons.append("editorial:share described as generation (say 'share of electricity')")
     ent = rec.get("entity") or {}
     at, now = ent.get("name_at_filing"), ent.get("name")
     if check_names:
@@ -284,7 +296,16 @@ def published_event_index(front):
                     ccs.add((m.group(1) or m.group(2)).upper())
                 for cc in ccs:
                     out["rate"].setdefault(_cc(cc), []).append((_isodate(a["date"]), lvl))
+    for sh in idx.get("articles", []):
+        for a in json.loads((front / "assets/history" / sh["file"]).read_text())["rows"]:
+            for src in a.get("sources") or []:
+                m = ACCESSION.search(src.get("url") or "")
+                if m:
+                    out.setdefault("acc", {}).setdefault(m.group(2), set()).add(m.group(1))
     return out
+
+
+ACCESSION = re.compile(r"/Archives/edgar/data/(\d+)/(\d{18})/")
 
 
 def published_event_match(rec, pub):
@@ -294,6 +315,12 @@ def published_event_match(rec, pub):
         for x in pub["bk"].get(_cik(rec["event_id"]), []):
             if abs((x - d).days) <= 120:
                 return f"(bankruptcy, CIK {_cik(rec['event_id'])}, {x})"
+    # A joint 8-K filed by a parent and its subsidiary (Hertz Global / Hertz Corp, Ferrellgas Partners / Ferrellgas
+    # L P) is one event: the same accession already published under another CIK is a duplicate.
+    for src in rec.get("sources") or []:
+        m = ACCESSION.search(src.get("url") or "")
+        if m and pub.get("acc", {}).get(m.group(2), set()) - {m.group(1)}:
+            return f"(same filing {m.group(2)} already published for CIK {sorted(pub['acc'][m.group(2)])[0]})"
     if "cbpol" in (rec.get("event_id") or ""):
         lvl = _rate(" ".join(f["text"] for f in rec.get("facts", [])[:1]))
         for cc in rec.get("countries") or []:
@@ -396,6 +423,22 @@ def main():
                 keep_ids.discard(r["id"])
                 rejected.append({"event_id": r["event_id"], "id": r["id"], "reasons": [f"dedupe:same event as {keep['event_id']}"]})
                 stats["rejected:dedupe:same event in package"] += 1
+    # Same filing (accession) under two CIKs inside the package: keep the parent (lower parent rule rank first).
+    by_acc = {}
+    for _p, r, a in accepted:
+        for src in r.get("sources") or []:
+            m = ACCESSION.search(src.get("url") or "")
+            if m and a["id"] in keep_ids:
+                by_acc.setdefault(m.group(2), []).append(r)
+    for accn, group in by_acc.items():
+        if len({ACCESSION.search(s["url"]).group(1) for g in group for s in g["sources"] if ACCESSION.search(s.get("url") or "")}) < 2:
+            continue
+        keep = max(group, key=lambda r: (D.parent_score(r), [-ord(c) for c in r["event_id"]]))
+        for r in group:
+            if r is not keep and r["id"] in keep_ids:
+                keep_ids.discard(r["id"])
+                rejected.append({"event_id": r["event_id"], "id": r["id"], "reasons": [f"dedupe:same filing {accn} as {keep['event_id']}"]})
+                stats["rejected:dedupe:same filing in package"] += 1
     final = [dict(a, editorial_status="awaiting_owner_approval", published=False,
                   package={"packet": p, "checks": "editorial, factual, licence, holds, archive dedupe: pass"})
              for p, _r, a in accepted if a["id"] in keep_ids]

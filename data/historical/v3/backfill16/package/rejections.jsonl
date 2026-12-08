@@ -1,12 +1,12 @@
 {"event_id": "eia-coal-exports-CN-2000", "id": "h2128233141", "packet": "v3-batch-0290", "reasons": ["dedupe:id already published"]}
 {"event_id": "eia-coal-exports-CO-2004", "id": "hc9cda8681a", "packet": "v3-batch-0290", "reasons": ["dedupe:id already published"]}
-{"event_id": "eia-coal-imports-CN-2002", "id": "h47fedab86c", "packet": "v3-batch-0290", "reasons": ["dedupe:id already published"]}
+{"event_id": "eia-coal-imports-CN-2002", "id": "h47fedab86c", "packet": "v3-batch-0290", "reasons": ["review:extreme change (>=75%), editor to confirm it is not a source break", "dedupe:id already published"]}
 {"event_id": "eia-coal-imports-DK-2003", "id": "h805592d5a5", "packet": "v3-batch-0290", "reasons": ["dedupe:id already published"]}
-{"event_id": "eia-coal-imports-FI-2003", "id": "h8080ac06ed", "packet": "v3-batch-0290", "reasons": ["dedupe:id already published"]}
+{"event_id": "eia-coal-imports-FI-2003", "id": "h8080ac06ed", "packet": "v3-batch-0290", "reasons": ["review:extreme change (>=75%), editor to confirm it is not a source break", "dedupe:id already published"]}
 {"event_id": "eia-coal-imports-FR-2001", "id": "h4958a96dad", "packet": "v3-batch-0290", "reasons": ["dedupe:id already published"]}
 {"event_id": "eia-coal-imports-RU-2003", "id": "hc8668f27b5", "packet": "v3-batch-0290", "reasons": ["dedupe:id already published"]}
 {"event_id": "eia-coal-imports-TW-2002", "id": "hd072f999b0", "packet": "v3-batch-0290", "reasons": ["dedupe:id already published"]}
-{"event_id": "eia-coal-imports-UA-2003", "id": "hb7f283883b", "packet": "v3-batch-0290", "reasons": ["dedupe:id already published"]}
+{"event_id": "eia-coal-imports-UA-2003", "id": "hb7f283883b", "packet": "v3-batch-0290", "reasons": ["review:extreme change (>=75%), editor to confirm it is not a source break", "dedupe:id already published"]}
 {"event_id": "eia-coal-imports-US-2003", "id": "h0b6b9a2a09", "packet": "v3-batch-0290", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
 {"event_id": "eia-electricity-consumption-CA-2000", "id": "h85c81a15d3", "packet": "v3-batch-0290", "reasons": ["dedupe:id already published"]}
 {"event_id": "eia-electricity-consumption-DE-2000", "id": "hac7297853f", "packet": "v3-batch-0290", "reasons": ["dedupe:id already published"]}
@@ -18,7 +18,7 @@
 {"event_id": "eia-gas-exports-AR-2001", "id": "h298c21344c", "packet": "v3-batch-0290", "reasons": ["dedupe:id already published"]}
 {"event_id": "eia-gas-exports-CA-2000", "id": "h537767200e", "packet": "v3-batch-0290", "reasons": ["dedupe:id already published"]}
 {"event_id": "eia-gas-exports-DE-2003", "id": "hc731f86e0b", "packet": "v3-batch-0290", "reasons": ["dedupe:id already published"]}
-{"event_id": "eia-gas-exports-GB-2000", "id": "he82574d851", "packet": "v3-batch-0290", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
+{"event_id": "eia-gas-exports-GB-2000", "id": "he82574d851", "packet": "v3-batch-0290", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback", "review:extreme change (>=75%), editor to confirm it is not a source break"]}
 {"event_id": "eia-gas-exports-NG-2003", "id": "hc44ebcafb6", "packet": "v3-batch-0290", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
 {"event_id": "eia-gas-exports-NL-2002", "id": "h0e133553d9", "packet": "v3-batch-0290", "reasons": ["dedupe:id already published"]}
 {"event_id": "eia-gas-exports-NO-2001", "id": "h835240830c", "packet": "v3-batch-0290", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
@@ -32,8 +32,8 @@
 {"event_id": "eia-gas-imports-IT-2000", "id": "h8d032403ed", "packet": "v3-batch-0290", "reasons": ["dedupe:id already published"]}
 {"event_id": "eia-gas-imports-PL-2004", "id": "h2eef72b843", "packet": "v3-batch-0290", "reasons": ["dedupe:id already published"]}
 {"event_id": "eia-gas-imports-RO-2001", "id": "hb4cb315c0c", "packet": "v3-batch-0290", "reasons": ["dedupe:id already published"]}
-{"event_id": "eia-gas-imports-RU-2003", "id": "he1870c512c", "packet": "v3-batch-0290", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
-{"event_id": "eia-gas-imports-TH-2001", "id": "hb8b3a206e2", "packet": "v3-batch-0290", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
+{"event_id": "eia-gas-imports-RU-2003", "id": "he1870c512c", "packet": "v3-batch-0290", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback", "review:extreme change (>=75%), editor to confirm it is not a source break"]}
+{"event_id": "eia-gas-imports-TH-2001", "id": "hb8b3a206e2", "packet": "v3-batch-0290", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback", "review:extreme change (>=75%), editor to confirm it is not a source break"]}
 {"event_id": "eia-gas-imports-TR-2002", "id": "h90ea364231", "packet": "v3-batch-0290", "reasons": ["dedupe:id already published"]}
 {"event_id": "eia-hydro-generation-AR-2000", "id": "hc894a54109", "packet": "v3-batch-0290", "reasons": ["dedupe:id already published"]}
 {"event_id": "eia-hydro-generation-CL-2000", "id": "h86b55c19a5", "packet": "v3-batch-0290", "reasons": ["dedupe:id already published"]}
@@ -77,7 +77,7 @@
 {"event_id": "wdi-savings-swing-SD-2001", "id": "h2f3ef9cf0b", "packet": "v3-batch-0290", "reasons": ["dedupe:id already published"]}
 {"event_id": "eia-coal-exports-CN-2009", "id": "h255521ecaf", "packet": "v3-batch-0291", "reasons": ["dedupe:id already published"]}
 {"event_id": "eia-coal-exports-NL-2005", "id": "h129f24fa40", "packet": "v3-batch-0291", "reasons": ["dedupe:id already published"]}
-{"event_id": "eia-coal-imports-CN-2009", "id": "h4a18da9934", "packet": "v3-batch-0291", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
+{"event_id": "eia-coal-imports-CN-2009", "id": "h4a18da9934", "packet": "v3-batch-0291", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback", "review:extreme change (>=75%), editor to confirm it is not a source break"]}
 {"event_id": "eia-coal-imports-IN-2007", "id": "h94837d73ea", "packet": "v3-batch-0291", "reasons": ["dedupe:id already published"]}
 {"event_id": "eia-coal-imports-PL-2008", "id": "h8f8ab2ac16", "packet": "v3-batch-0291", "reasons": ["dedupe:id already published"]}
 {"event_id": "eia-coal-imports-RO-2008", "id": "h7b4161415e", "packet": "v3-batch-0291", "reasons": ["dedupe:id already published"]}
@@ -87,19 +87,19 @@
 {"event_id": "eia-electricity-consumption-JP-2005", "id": "h2e6ca5453e", "packet": "v3-batch-0291", "reasons": ["dedupe:id already published"]}
 {"event_id": "eia-gas-exports-AR-2007", "id": "hc465903526", "packet": "v3-batch-0291", "reasons": ["dedupe:id already published"]}
 {"event_id": "eia-gas-exports-BO-2005", "id": "h97aef0d9a0", "packet": "v3-batch-0291", "reasons": ["dedupe:id already published"]}
-{"event_id": "eia-gas-exports-UA-2007", "id": "h90d1167e2b", "packet": "v3-batch-0291", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
+{"event_id": "eia-gas-exports-UA-2007", "id": "h90d1167e2b", "packet": "v3-batch-0291", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback", "review:extreme change (>=75%), editor to confirm it is not a source break"]}
 {"event_id": "eia-gas-imports-BR-2007", "id": "hf2a795b8d7", "packet": "v3-batch-0291", "reasons": ["dedupe:id already published"]}
 {"event_id": "eia-gas-imports-IN-2007", "id": "h18d826301c", "packet": "v3-batch-0291", "reasons": ["dedupe:id already published"]}
 {"event_id": "eia-gas-imports-TW-2006", "id": "h23ef0c2de9", "packet": "v3-batch-0291", "reasons": ["dedupe:id already published"]}
 {"event_id": "eia-hydro-generation-CN-2008", "id": "h06fb82d8e2", "packet": "v3-batch-0291", "reasons": ["dedupe:id already published"]}
 {"event_id": "eia-hydro-generation-IR-2008", "id": "h91424d5fa5", "packet": "v3-batch-0291", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
-{"event_id": "eia-hydro-generation-IS-2008", "id": "h38960213cf", "packet": "v3-batch-0291", "reasons": ["dedupe:id already published"]}
+{"event_id": "eia-hydro-generation-IS-2008", "id": "h38960213cf", "packet": "v3-batch-0291", "reasons": ["review:extreme change (>=75%), editor to confirm it is not a source break", "dedupe:id already published"]}
 {"event_id": "eia-hydro-generation-IT-2004", "id": "heb5692b17a", "packet": "v3-batch-0291", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
 {"event_id": "eia-hydro-generation-MX-2008", "id": "h8c08e782be", "packet": "v3-batch-0291", "reasons": ["dedupe:id already published"]}
 {"event_id": "eia-hydro-generation-SE-2004", "id": "h564ead6bf8", "packet": "v3-batch-0291", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
-{"event_id": "eia-refined-production-CU-2008", "id": "ha2208d5bfb", "packet": "v3-batch-0291", "reasons": ["dedupe:id already published"]}
+{"event_id": "eia-refined-production-CU-2008", "id": "ha2208d5bfb", "packet": "v3-batch-0291", "reasons": ["review:extreme change (>=75%), editor to confirm it is not a source break", "dedupe:id already published"]}
 {"event_id": "eia-refined-production-IQ-2007", "id": "h95c2d851e2", "packet": "v3-batch-0291", "reasons": ["dedupe:id already published"]}
-{"event_id": "eia-refined-production-NG-2005", "id": "h3babf0991a", "packet": "v3-batch-0291", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
+{"event_id": "eia-refined-production-NG-2005", "id": "h3babf0991a", "packet": "v3-batch-0291", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback", "review:extreme change (>=75%), editor to confirm it is not a source break"]}
 {"event_id": "eia-refined-production-NL-2007", "id": "ha561816aee", "packet": "v3-batch-0291", "reasons": ["dedupe:id already published"]}
 {"event_id": "eia-refined-production-SA-2005", "id": "h61df5aecd1", "packet": "v3-batch-0291", "reasons": ["dedupe:id already published"]}
 {"event_id": "eia-refined-production-TT-2005", "id": "h61a7a4f3aa", "packet": "v3-batch-0291", "reasons": ["dedupe:id already published"]}
@@ -153,25 +153,43 @@
 {"event_id": "wdi-savings-swing-UA-2005", "id": "h90c4cbe4f3", "packet": "v3-batch-0291", "reasons": ["dedupe:id already published"]}
 {"event_id": "wdi-savings-swing-UZ-2008", "id": "h1c3dcd4983", "packet": "v3-batch-0291", "reasons": ["dedupe:id already published"]}
 {"event_id": "eia-coal-exports-KP-2013", "id": "hf499b0cd7f", "packet": "v3-batch-0292", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
+{"event_id": "eia-coal-imports-SE-2010", "id": "h5d02ec5d08", "packet": "v3-batch-0292", "reasons": ["review:extreme change (>=75%), editor to confirm it is not a source break"]}
+{"event_id": "eia-gas-exports-ES-2013", "id": "hafcd3bb5ee", "packet": "v3-batch-0292", "reasons": ["review:extreme change (>=75%), editor to confirm it is not a source break"]}
+{"event_id": "eia-gas-exports-TM-2011", "id": "h4a143b69d6", "packet": "v3-batch-0292", "reasons": ["review:extreme change (>=75%), editor to confirm it is not a source break"]}
+{"event_id": "eia-gas-imports-AR-2011", "id": "h443f8b2ba2", "packet": "v3-batch-0292", "reasons": ["review:extreme change (>=75%), editor to confirm it is not a source break"]}
 {"event_id": "eia-gas-imports-AR-2013", "id": "h753ab8b5c2", "packet": "v3-batch-0292", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
 {"event_id": "eia-hydro-generation-KG-2011", "id": "hc5893a22a3", "packet": "v3-batch-0292", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
 {"event_id": "eia-hydro-generation-LA-2011", "id": "he8a6bd2450", "packet": "v3-batch-0292", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
+{"event_id": "eia-hydro-generation-PT-2013", "id": "h443fa5ec63", "packet": "v3-batch-0292", "reasons": ["review:extreme change (>=75%), editor to confirm it is not a source break"]}
 {"event_id": "eia-hydro-generation-RS-2011", "id": "hb8b9b4efd5", "packet": "v3-batch-0292", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
-{"event_id": "eia-refined-production-AW-2012", "id": "h26c4a3bcd5", "packet": "v3-batch-0292", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
+{"event_id": "eia-refined-production-AW-2012", "id": "h26c4a3bcd5", "packet": "v3-batch-0292", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback", "review:extreme change (>=75%), editor to confirm it is not a source break"]}
 {"event_id": "eia-refined-production-DZ-2014", "id": "h8f1c204445", "packet": "v3-batch-0292", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
-{"event_id": "eia-refined-production-QA-2010", "id": "h75eef01094", "packet": "v3-batch-0292", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
+{"event_id": "eia-refined-production-QA-2010", "id": "h75eef01094", "packet": "v3-batch-0292", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback", "review:extreme change (>=75%), editor to confirm it is not a source break"]}
 {"event_id": "wdi-exports-value-ZM-2010", "id": "h5b0d16f92b", "packet": "v3-batch-0292", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
 {"event_id": "wdi-investment-swing-WS-2013", "id": "h051640d609", "packet": "v3-batch-0292", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
 {"event_id": "wdi-savings-swing-LS-2009", "id": "h7c9b4b342b", "packet": "v3-batch-0292", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
-{"event_id": "eia-coal-exports-PH-2019", "id": "hbe827838cb", "packet": "v3-batch-0293", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
-{"event_id": "eia-gas-exports-AT-2015", "id": "h198cc4db07", "packet": "v3-batch-0293", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
+{"event_id": "eia-coal-exports-PH-2019", "id": "hbe827838cb", "packet": "v3-batch-0293", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback", "review:extreme change (>=75%), editor to confirm it is not a source break"]}
+{"event_id": "eia-coal-imports-EG-2018", "id": "h38c11ea641", "packet": "v3-batch-0293", "reasons": ["review:extreme change (>=75%), editor to confirm it is not a source break"]}
+{"event_id": "eia-coal-imports-VN-2019", "id": "h5b900c80aa", "packet": "v3-batch-0293", "reasons": ["review:extreme change (>=75%), editor to confirm it is not a source break"]}
+{"event_id": "eia-gas-exports-AT-2015", "id": "h198cc4db07", "packet": "v3-batch-0293", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback", "review:extreme change (>=75%), editor to confirm it is not a source break"]}
 {"event_id": "eia-gas-exports-AZ-2019", "id": "h108647cbad", "packet": "v3-batch-0293", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
+{"event_id": "eia-gas-exports-FR-2019", "id": "he8650b5bda", "packet": "v3-batch-0293", "reasons": ["review:extreme change (>=75%), editor to confirm it is not a source break"]}
 {"event_id": "eia-gas-exports-PG-2016", "id": "hdd84b2c183", "packet": "v3-batch-0293", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
+{"event_id": "eia-hydro-generation-BT-2020", "id": "hc09978f585", "packet": "v3-batch-0293", "reasons": ["review:extreme change (>=75%), editor to confirm it is not a source break"]}
 {"event_id": "eia-hydro-generation-FR-2018", "id": "hfaf8909cbf", "packet": "v3-batch-0293", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
+{"event_id": "wdi-exports-value-ZW-2017", "id": "h7629ef282d", "packet": "v3-batch-0293", "reasons": ["review:extreme change (>=75%), editor to confirm it is not a source break"]}
 {"event_id": "wdi-investment-swing-MH-2019", "id": "h836ac36739", "packet": "v3-batch-0293", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
 {"event_id": "wdi-savings-swing-MH-2017", "id": "h4c6b0a7f2f", "packet": "v3-batch-0293", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
+{"event_id": "eia-coal-exports-MN-2023", "id": "hb8c7fb9e3a", "packet": "v3-batch-0294", "reasons": ["review:extreme change (>=75%), editor to confirm it is not a source break"]}
+{"event_id": "eia-gas-exports-DK-2023", "id": "hff23683e60", "packet": "v3-batch-0294", "reasons": ["review:extreme change (>=75%), editor to confirm it is not a source break"]}
 {"event_id": "eia-gas-exports-US-2023", "id": "h915033f20b", "packet": "v3-batch-0294", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
+{"event_id": "eia-gas-imports-AT-2022", "id": "h517ae08cb5", "packet": "v3-batch-0294", "reasons": ["review:extreme change (>=75%), editor to confirm it is not a source break"]}
 {"event_id": "eia-gas-imports-CZ-2025", "id": "h9ac9e2672e", "packet": "v3-batch-0294", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
+{"event_id": "eia-gas-imports-DK-2023", "id": "h541a9402ea", "packet": "v3-batch-0294", "reasons": ["review:extreme change (>=75%), editor to confirm it is not a source break"]}
+{"event_id": "eia-gas-imports-GR-2021", "id": "hd825fa7260", "packet": "v3-batch-0294", "reasons": ["review:extreme change (>=75%), editor to confirm it is not a source break"]}
+{"event_id": "eia-gas-imports-UA-2025", "id": "h7429385584", "packet": "v3-batch-0294", "reasons": ["review:extreme change (>=75%), editor to confirm it is not a source break"]}
+{"event_id": "eia-gas-imports-UZ-2023", "id": "h5547941fbb", "packet": "v3-batch-0294", "reasons": ["review:extreme change (>=75%), editor to confirm it is not a source break"]}
+{"event_id": "eia-gas-imports-UZ-2024", "id": "h5fd1bf0a03", "packet": "v3-batch-0294", "reasons": ["review:extreme change (>=75%), editor to confirm it is not a source break"]}
 {"event_id": "eia-hydro-generation-JP-2025", "id": "hd3824bc521", "packet": "v3-batch-0294", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
 {"event_id": "eia-hydro-generation-KZ-2024", "id": "hb4c72437e0", "packet": "v3-batch-0294", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
 {"event_id": "eia-hydro-generation-RS-2023", "id": "hd88dde2280", "packet": "v3-batch-0294", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
@@ -1002,7 +1020,7 @@
 {"event_id": "sec-acquisition-310764-2018-11-09", "id": "h4f18258709", "packet": "v3-batch-0318", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
 {"event_id": "sec-acquisition-47111-2018-10-17", "id": "hfd47c542f5", "packet": "v3-batch-0318", "reasons": ["dedupe:historical duplicate hfd47c542f5", "dedupe:id already published"]}
 {"event_id": "sec-acquisition-895126-2018-10-29", "id": "he210bc6f80", "packet": "v3-batch-0318", "reasons": ["hold:name-at-filing-generated.jsonl.gz"]}
-{"event_id": "sec-bankruptcy-76321-2018-12-12", "id": "h1912b8b427", "packet": "v3-batch-0318", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback", "factual:bankruptcy debtor not verified (Item 1.03 may report an affiliate's case)"]}
+{"event_id": "sec-bankruptcy-76321-2018-12-12", "id": "h1912b8b427", "packet": "v3-batch-0318", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback", "factual:bankruptcy debtor not verified (Item 1.03 may report an affiliate's case)", "dedupe:historical duplicate h6163e89969,h6163e89969"]}
 {"event_id": "sec-earnings-loss-16040-2018-11-21", "id": "hc776e9bc07", "packet": "v3-batch-0318", "reasons": ["dedupe:id already published"]}
 {"event_id": "sec-earnings-loss-804328-2018-11-07", "id": "haad5ce6fa6", "packet": "v3-batch-0318", "reasons": ["dedupe:id already published"]}
 {"event_id": "sec-earnings-loss-859737-2018-11-20", "id": "h792cb56b55", "packet": "v3-batch-0318", "reasons": ["dedupe:id already published"]}
@@ -1518,7 +1536,7 @@
 {"event_id": "sec-revenue-surge-912752-2020-03-02", "id": "h973ecb644a", "packet": "v3-batch-0409", "reasons": ["dedupe:id already published"]}
 {"event_id": "bis-cbpol-CN-2020-04-20", "id": "h17d5c2a020", "packet": "v3-batch-0410", "reasons": ["dedupe:historical duplicate h17d5c2a020", "dedupe:id already published", "dedupe:same event already published (policy rate, CN, 2020-04-20)"]}
 {"event_id": "bis-cbpol-TH-2020-05-06", "id": "h686e783054", "packet": "v3-batch-0410", "reasons": ["dedupe:historical duplicate h686e783054", "dedupe:same event already published (policy rate, TH, 2020-05-20)"]}
-{"event_id": "bis-cbpol-TH-2020-05-07", "id": "h4330050af3", "packet": "v3-batch-0410", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
+{"event_id": "bis-cbpol-TH-2020-05-07", "id": "h4330050af3", "packet": "v3-batch-0410", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback", "dedupe:historical duplicate h1890fa9503,h686e783054"]}
 {"event_id": "fedreg-2020-06985", "id": "hc571dd206e", "packet": "v3-batch-0410", "reasons": ["dedupe:historical duplicate hc571dd206e", "dedupe:id already published"]}
 {"event_id": "fedreg-2020-07483", "id": "hd6c3cac869", "packet": "v3-batch-0410", "reasons": ["dedupe:historical duplicate hd6c3cac869", "dedupe:id already published"]}
 {"event_id": "fedreg-2020-07497", "id": "he9ff2d95d6", "packet": "v3-batch-0410", "reasons": ["dedupe:historical duplicate he9ff2d95d6", "dedupe:id already published"]}
@@ -1564,7 +1582,7 @@
 {"event_id": "sec-bankruptcy-1525773-2020-05-14", "id": "h8a9dfe584c", "packet": "v3-batch-0411", "reasons": ["dedupe:historical duplicate h8a9dfe584c", "dedupe:id already published", "dedupe:same event already published (bankruptcy, CIK 1525773, 2020-05-14)"]}
 {"event_id": "sec-bankruptcy-1655020-2020-06-15", "id": "ha0709a073e", "packet": "v3-batch-0411", "reasons": ["dedupe:historical duplicate ha0709a073e", "dedupe:id already published", "dedupe:same event already published (bankruptcy, CIK 1655020, 2020-06-15)"]}
 {"event_id": "sec-bankruptcy-1657853-2020-05-26", "id": "h37b252d2b2", "packet": "v3-batch-0411", "reasons": ["dedupe:historical duplicate h37b252d2b2,ha3caf5fc7f", "dedupe:id already published", "dedupe:same event already published (bankruptcy, CIK 1657853, 2020-05-26)"]}
-{"event_id": "sec-bankruptcy-47129-2020-05-26", "id": "ha3caf5fc7f", "packet": "v3-batch-0411", "reasons": ["dedupe:historical duplicate h37b252d2b2,ha3caf5fc7f", "dedupe:id already published", "dedupe:same event already published (bankruptcy, CIK 47129, 2020-05-26)"]}
+{"event_id": "sec-bankruptcy-47129-2020-05-26", "id": "ha3caf5fc7f", "packet": "v3-batch-0411", "reasons": ["dedupe:historical duplicate h37b252d2b2,ha3caf5fc7f", "dedupe:same event already published (same filing 000110465920065674 already published for CIK 1657853)"]}
 {"event_id": "sec-bankruptcy-6885-2020-05-12", "id": "he5ac9986e3", "packet": "v3-batch-0411", "reasons": ["dedupe:historical duplicate he5ac9986e3", "dedupe:id already published", "dedupe:same event already published (bankruptcy, CIK 6885, 2020-05-12)"]}
 {"event_id": "sec-earnings-loss-1504461-2020-06-01", "id": "h036886ce9e", "packet": "v3-batch-0411", "reasons": ["dedupe:id already published"]}
 {"event_id": "sec-earnings-loss-1604028-2020-06-01", "id": "h324e5ad845", "packet": "v3-batch-0411", "reasons": ["dedupe:id already published"]}
@@ -1664,7 +1682,7 @@
 {"event_id": "sec-acquisition-712034-2020-12-18", "id": "hda683d7c50", "packet": "v3-batch-0414", "reasons": ["dedupe:historical duplicate hda683d7c50", "dedupe:id already published"]}
 {"event_id": "sec-acquisition-857005-2021-01-15", "id": "hbae882cedd", "packet": "v3-batch-0414", "reasons": ["dedupe:historical duplicate hbae882cedd", "dedupe:id already published"]}
 {"event_id": "sec-bankruptcy-922358-2021-01-11", "id": "h21b20c4964", "packet": "v3-batch-0414", "reasons": ["dedupe:historical duplicate h21b20c4964,h6323369fcf", "dedupe:id already published", "dedupe:same event already published (bankruptcy, CIK 922358, 2021-01-11)"]}
-{"event_id": "sec-bankruptcy-922359-2021-01-11", "id": "h6323369fcf", "packet": "v3-batch-0414", "reasons": ["dedupe:historical duplicate h21b20c4964,h6323369fcf", "dedupe:id already published", "dedupe:same event already published (bankruptcy, CIK 922359, 2021-01-11)"]}
+{"event_id": "sec-bankruptcy-922359-2021-01-11", "id": "h6323369fcf", "packet": "v3-batch-0414", "reasons": ["dedupe:historical duplicate h21b20c4964,h6323369fcf", "dedupe:same event already published (same filing 000110465921002790 already published for CIK 922358)"]}
 {"event_id": "sec-earnings-loss-16040-2020-11-25", "id": "h121890ae9f", "packet": "v3-batch-0414", "reasons": ["dedupe:id already published"]}
 {"event_id": "sec-earnings-loss-1645590-2020-12-10", "id": "h0b75171568", "packet": "v3-batch-0414", "reasons": ["dedupe:id already published"]}
 {"event_id": "sec-earnings-loss-1744489-2020-11-25", "id": "h26254ef326", "packet": "v3-batch-0414", "reasons": ["dedupe:id already published"]}
@@ -2632,7 +2650,7 @@
 {"event_id": "bis-cbpol-CH-2022-12-16", "id": "hd538008c6a", "packet": "v3-batch-0509", "reasons": ["dedupe:historical duplicate hd538008c6a", "dedupe:id already published", "dedupe:same event already published (policy rate, CH, 2022-12-16)"]}
 {"event_id": "bis-cbpol-HK-2022-12-06", "id": "h4cbe41b5c5", "packet": "v3-batch-0509", "reasons": ["dedupe:historical duplicate h4cbe41b5c5", "dedupe:id already published", "dedupe:same event already published (policy rate, HK, 2022-12-06)"]}
 {"event_id": "bis-cbpol-HK-2022-12-07", "id": "h3109cbcc51", "packet": "v3-batch-0509", "reasons": ["dedupe:historical duplicate h3109cbcc51", "dedupe:id already published", "dedupe:same event already published (policy rate, HK, 2022-12-07)"]}
-{"event_id": "bis-cbpol-HK-2022-12-08", "id": "h765a414ae6", "packet": "v3-batch-0509", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
+{"event_id": "bis-cbpol-HK-2022-12-08", "id": "h765a414ae6", "packet": "v3-batch-0509", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback", "dedupe:historical duplicate h4cbe41b5c5,h3109cbcc51"]}
 {"event_id": "bis-cbpol-HK-2022-12-15", "id": "he93dc29815", "packet": "v3-batch-0509", "reasons": ["dedupe:historical duplicate he93dc29815", "dedupe:id already published", "dedupe:same event already published (policy rate, HK, 2022-12-15)"]}
 {"event_id": "bis-cbpol-XM-2022-12-21", "id": "hc2688b94ca", "packet": "v3-batch-0509", "reasons": ["dedupe:historical duplicate hc2688b94ca", "dedupe:same event already published (policy rate, XM, 2022-12-21)"]}
 {"event_id": "fedreg-2022-25200", "id": "h489e6e994a", "packet": "v3-batch-0509", "reasons": ["dedupe:historical duplicate h489e6e994a", "dedupe:id already published"]}
@@ -2671,7 +2689,7 @@
 {"event_id": "sec-revenue-surge-884614-2022-11-21", "id": "h55b6cd6081", "packet": "v3-batch-0509", "reasons": ["dedupe:id already published"]}
 {"event_id": "sec-revenue-surge-913760-2022-11-29", "id": "hafa65801f5", "packet": "v3-batch-0509", "reasons": ["dedupe:id already published"]}
 {"event_id": "bis-cbpol-HK-2023-02-02", "id": "ha7490494e2", "packet": "v3-batch-0510", "reasons": ["dedupe:historical duplicate ha7490494e2", "dedupe:id already published", "dedupe:same event already published (policy rate, HK, 2023-02-02)"]}
-{"event_id": "bis-cbpol-XM-2023-02-08", "id": "h439084ce83", "packet": "v3-batch-0510", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback", "dedupe:same event already published (policy rate, XM, 2023-02-08)"]}
+{"event_id": "bis-cbpol-XM-2023-02-08", "id": "h439084ce83", "packet": "v3-batch-0510", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback", "dedupe:historical duplicate h0cd67bf5ad", "dedupe:same event already published (policy rate, XM, 2023-02-08)"]}
 {"event_id": "fedreg-2023-02130", "id": "hb1ffa94f4a", "packet": "v3-batch-0510", "reasons": ["dedupe:historical duplicate hb1ffa94f4a", "dedupe:id already published"]}
 {"event_id": "fedreg-2023-02817", "id": "h1102aa9aae", "packet": "v3-batch-0510", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
 {"event_id": "fedreg-2023-03193", "id": "h257cedef75", "packet": "v3-batch-0510", "reasons": ["dedupe:historical duplicate h257cedef75", "dedupe:id already published"]}
@@ -2979,75 +2997,156 @@
 {"event_id": "sec-revenue-surge-920371-2023-02-28", "id": "h6be4992709", "packet": "v3-batch-0513", "reasons": ["dedupe:id already published"]}
 {"event_id": "sec-revenue-surge-926282-2023-03-01", "id": "hb3eeeb1536", "packet": "v3-batch-0513", "reasons": ["dedupe:id already published"]}
 {"event_id": "bis-cbpol-HK-2023-03-23", "id": "hf38d22addd", "packet": "v3-batch-0514", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
-{"event_id": "bis-cbpol-XM-2023-03-22", "id": "h9dafc5e611", "packet": "v3-batch-0514", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback", "dedupe:same event already published (policy rate, XM, 2023-03-22)"]}
+{"event_id": "bis-cbpol-XM-2023-03-22", "id": "h9dafc5e611", "packet": "v3-batch-0514", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback", "dedupe:historical duplicate h926719df82", "dedupe:same event already published (policy rate, XM, 2023-03-22)"]}
 {"event_id": "fedreg-2023-09318", "id": "hfae540f437", "packet": "v3-batch-0514", "reasons": ["editorial:headline starts lowercase"]}
 {"event_id": "sec-acquisition-719739-2023-03-14", "id": "hd55ab36c19", "packet": "v3-batch-0514", "reasons": ["editorial:headline starts lowercase"]}
-{"event_id": "eia-biofuels-production-AR-2008", "id": "h177ccaf2a8", "packet": "v3-batch-0704", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
-{"event_id": "eia-biofuels-production-CN-2003", "id": "h903933bfbc", "packet": "v3-batch-0704", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
-{"event_id": "eia-biofuels-production-CO-2009", "id": "h84e270e94b", "packet": "v3-batch-0704", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
-{"event_id": "eia-biofuels-production-JM-2006", "id": "h58bfbebe86", "packet": "v3-batch-0704", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
-{"event_id": "eia-biofuels-production-SV-2006", "id": "hab1b5a4b20", "packet": "v3-batch-0704", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
+{"event_id": "bis-cbpol-HK-2023-05-04", "id": "he6518849e0", "packet": "v3-batch-0515", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
+{"event_id": "bis-cbpol-XM-2023-05-10", "id": "hd1cacac13a", "packet": "v3-batch-0515", "reasons": ["dedupe:historical duplicate hfb4175ffb5", "dedupe:same event already published (policy rate, XM, 2023-05-10)"]}
+{"event_id": "bis-cbpol-XM-2023-06-21", "id": "hf766eca336", "packet": "v3-batch-0515", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback", "dedupe:historical duplicate hc3e6121546", "dedupe:same event already published (policy rate, XM, 2023-06-21)"]}
+{"event_id": "bis-cbpol-XM-2023-08-02", "id": "ha8bb4cdac9", "packet": "v3-batch-0515", "reasons": ["dedupe:historical duplicate h98ca4950fc", "dedupe:same event already published (policy rate, XM, 2023-08-02)"]}
+{"event_id": "fedreg-2023-10939", "id": "h7a64baeab6", "packet": "v3-batch-0515", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
+{"event_id": "fedreg-2023-12726", "id": "h23a2379822", "packet": "v3-batch-0515", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
+{"event_id": "sec-bankruptcy-870826-2023-06-29", "id": "h4a3363815b", "packet": "v3-batch-0515", "reasons": ["editorial:headline starts lowercase"]}
+{"event_id": "bis-cbpol-XM-2023-09-20", "id": "h005b5cc219", "packet": "v3-batch-0516", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback", "dedupe:historical duplicate h1a9160444b", "dedupe:same event already published (policy rate, XM, 2023-09-20)"]}
+{"event_id": "fedreg-2023-22536", "id": "h31a5f28a31", "packet": "v3-batch-0516", "reasons": ["editorial:headline starts lowercase"]}
+{"event_id": "fedreg-2023-23048", "id": "hc45c55cdf5", "packet": "v3-batch-0516", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
+{"event_id": "fedreg-2023-26935", "id": "h3bef1e88f7", "packet": "v3-batch-0517", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
+{"event_id": "fedreg-2024-00227", "id": "hbfa83ddebd", "packet": "v3-batch-0517", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback", "editorial:title-case headline (newsroom style is sentence case)"]}
+{"event_id": "eia-biofuels-production-AR-2008", "id": "h177ccaf2a8", "packet": "v3-batch-0704", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback", "review:extreme change (>=75%), editor to confirm it is not a source break"]}
+{"event_id": "eia-biofuels-production-CN-2003", "id": "h903933bfbc", "packet": "v3-batch-0704", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback", "review:extreme change (>=75%), editor to confirm it is not a source break"]}
+{"event_id": "eia-biofuels-production-CO-2009", "id": "h84e270e94b", "packet": "v3-batch-0704", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback", "review:extreme change (>=75%), editor to confirm it is not a source break"]}
+{"event_id": "eia-biofuels-production-ID-2008", "id": "hed423c0725", "packet": "v3-batch-0704", "reasons": ["review:extreme change (>=75%), editor to confirm it is not a source break"]}
+{"event_id": "eia-biofuels-production-JM-2006", "id": "h58bfbebe86", "packet": "v3-batch-0704", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback", "review:extreme change (>=75%), editor to confirm it is not a source break"]}
+{"event_id": "eia-biofuels-production-SV-2006", "id": "hab1b5a4b20", "packet": "v3-batch-0704", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback", "review:extreme change (>=75%), editor to confirm it is not a source break"]}
+{"event_id": "eia-biofuels-production-TH-2008", "id": "h53a0d4038a", "packet": "v3-batch-0704", "reasons": ["review:extreme change (>=75%), editor to confirm it is not a source break"]}
 {"event_id": "eia-electricity-exports-BA-2000", "id": "h0f445087d9", "packet": "v3-batch-0704", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
 {"event_id": "eia-electricity-exports-BT-2006", "id": "ha28712d391", "packet": "v3-batch-0704", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
+{"event_id": "eia-electricity-exports-BT-2007", "id": "ha0f0fe22f4", "packet": "v3-batch-0704", "reasons": ["review:extreme change (>=75%), editor to confirm it is not a source break"]}
 {"event_id": "eia-electricity-exports-IR-2009", "id": "hf51cc50e00", "packet": "v3-batch-0704", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
-{"event_id": "eia-electricity-exports-KZ-2003", "id": "h1d03e8f350", "packet": "v3-batch-0704", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
-{"event_id": "eia-electricity-exports-MY-2005", "id": "h0e0cccd7ab", "packet": "v3-batch-0704", "reasons": ["editorial:rule-built (not reviewed)", "machine", "percent:imprecise or series break (259.6%, nan..nan)", "editorial:deterministic fallback"]}
-{"event_id": "eia-electricity-exports-TJ-2010", "id": "h1a5235ca1f", "packet": "v3-batch-0704", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
+{"event_id": "eia-electricity-exports-KZ-2003", "id": "h1d03e8f350", "packet": "v3-batch-0704", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback", "review:extreme change (>=75%), editor to confirm it is not a source break"]}
+{"event_id": "eia-electricity-exports-MY-2005", "id": "h0e0cccd7ab", "packet": "v3-batch-0704", "reasons": ["editorial:rule-built (not reviewed)", "machine", "percent:imprecise or series break (259.6%, nan..nan)", "editorial:deterministic fallback", "review:extreme change (>=75%), editor to confirm it is not a source break"]}
+{"event_id": "eia-electricity-exports-TJ-2010", "id": "h1a5235ca1f", "packet": "v3-batch-0704", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback", "review:extreme change (>=75%), editor to confirm it is not a source break"]}
 {"event_id": "eia-electricity-exports-UA-2002", "id": "h992e0bcfad", "packet": "v3-batch-0704", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
-{"event_id": "eia-electricity-exports-ZA-2001", "id": "h48004173e4", "packet": "v3-batch-0704", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
+{"event_id": "eia-electricity-exports-ZA-2001", "id": "h48004173e4", "packet": "v3-batch-0704", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback", "review:extreme change (>=75%), editor to confirm it is not a source break"]}
 {"event_id": "eia-electricity-imports-AR-2007", "id": "h07947e6891", "packet": "v3-batch-0704", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
+{"event_id": "eia-electricity-imports-BA-2003", "id": "h13f9f5283b", "packet": "v3-batch-0704", "reasons": ["review:extreme change (>=75%), editor to confirm it is not a source break"]}
 {"event_id": "eia-electricity-imports-IN-2006", "id": "h0d8ddb184e", "packet": "v3-batch-0704", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
-{"event_id": "eia-electricity-imports-IN-2007", "id": "h6de2535c59", "packet": "v3-batch-0704", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
+{"event_id": "eia-electricity-imports-IN-2007", "id": "h6de2535c59", "packet": "v3-batch-0704", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback", "review:extreme change (>=75%), editor to confirm it is not a source break"]}
+{"event_id": "eia-electricity-imports-IQ-2006", "id": "hb259f7470a", "packet": "v3-batch-0704", "reasons": ["review:extreme change (>=75%), editor to confirm it is not a source break"]}
+{"event_id": "eia-electricity-imports-IQ-2009", "id": "h660fe9c046", "packet": "v3-batch-0704", "reasons": ["review:extreme change (>=75%), editor to confirm it is not a source break"]}
+{"event_id": "eia-electricity-imports-MZ-2001", "id": "h6c31f19df5", "packet": "v3-batch-0704", "reasons": ["review:extreme change (>=75%), editor to confirm it is not a source break"]}
 {"event_id": "eia-electricity-imports-RS-2009", "id": "hde016ab175", "packet": "v3-batch-0704", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
-{"event_id": "eia-electricity-imports-VN-2007", "id": "h9e02e2ca24", "packet": "v3-batch-0704", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
-{"event_id": "eia-hydro-capacity-BT-2007", "id": "h710eda6e1e", "packet": "v3-batch-0704", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
-{"event_id": "eia-hydro-capacity-ET-2009", "id": "h7608ec66bc", "packet": "v3-batch-0704", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
-{"event_id": "eia-hydro-capacity-MM-2009", "id": "hbb483c3ca1", "packet": "v3-batch-0704", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
-{"event_id": "eia-wind-capacity-CN-2008", "id": "hc3180a5b45", "packet": "v3-batch-0704", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
+{"event_id": "eia-electricity-imports-UA-2002", "id": "h818a1c8079", "packet": "v3-batch-0704", "reasons": ["review:extreme change (>=75%), editor to confirm it is not a source break"]}
+{"event_id": "eia-electricity-imports-VN-2007", "id": "h9e02e2ca24", "packet": "v3-batch-0704", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback", "review:extreme change (>=75%), editor to confirm it is not a source break"]}
+{"event_id": "eia-electricity-imports-ZA-2000", "id": "h83adde34aa", "packet": "v3-batch-0704", "reasons": ["review:extreme change (>=75%), editor to confirm it is not a source break"]}
+{"event_id": "eia-hydro-capacity-BT-2007", "id": "h710eda6e1e", "packet": "v3-batch-0704", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback", "review:extreme change (>=75%), editor to confirm it is not a source break"]}
+{"event_id": "eia-hydro-capacity-ET-2009", "id": "h7608ec66bc", "packet": "v3-batch-0704", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback", "review:extreme change (>=75%), editor to confirm it is not a source break"]}
+{"event_id": "eia-hydro-capacity-IQ-2004", "id": "h36924ec441", "packet": "v3-batch-0704", "reasons": ["review:extreme change (>=75%), editor to confirm it is not a source break"]}
+{"event_id": "eia-hydro-capacity-LA-2009", "id": "hf0c2d8f16f", "packet": "v3-batch-0704", "reasons": ["review:extreme change (>=75%), editor to confirm it is not a source break"]}
+{"event_id": "eia-hydro-capacity-MM-2009", "id": "hbb483c3ca1", "packet": "v3-batch-0704", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback", "review:extreme change (>=75%), editor to confirm it is not a source break"]}
+{"event_id": "eia-wind-capacity-CN-2006", "id": "h2eaf12dc5e", "packet": "v3-batch-0704", "reasons": ["review:extreme change (>=75%), editor to confirm it is not a source break"]}
+{"event_id": "eia-wind-capacity-CN-2008", "id": "hc3180a5b45", "packet": "v3-batch-0704", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback", "review:extreme change (>=75%), editor to confirm it is not a source break"]}
 {"event_id": "eia-wind-capacity-IN-2006", "id": "hf2530012a7", "packet": "v3-batch-0704", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
-{"event_id": "eia-wind-capacity-TR-2009", "id": "h0bd396c066", "packet": "v3-batch-0704", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
+{"event_id": "eia-wind-capacity-TR-2009", "id": "h0bd396c066", "packet": "v3-batch-0704", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback", "review:extreme change (>=75%), editor to confirm it is not a source break"]}
 {"event_id": "eia-biofuels-production-AR-2011", "id": "hb4b30c094c", "packet": "v3-batch-0705", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
-{"event_id": "eia-biofuels-production-MY-2013", "id": "hc3450d1161", "packet": "v3-batch-0705", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
+{"event_id": "eia-biofuels-production-ID-2011", "id": "ha249f071f0", "packet": "v3-batch-0705", "reasons": ["review:extreme change (>=75%), editor to confirm it is not a source break"]}
+{"event_id": "eia-biofuels-production-IN-2011", "id": "had38bb84f0", "packet": "v3-batch-0705", "reasons": ["review:extreme change (>=75%), editor to confirm it is not a source break"]}
+{"event_id": "eia-biofuels-production-MY-2013", "id": "hc3450d1161", "packet": "v3-batch-0705", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback", "review:extreme change (>=75%), editor to confirm it is not a source break"]}
 {"event_id": "eia-biofuels-production-MY-2015", "id": "hc8c3e12918", "packet": "v3-batch-0705", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
-{"event_id": "eia-electricity-exports-KZ-2017", "id": "h91088250a5", "packet": "v3-batch-0705", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
+{"event_id": "eia-electricity-exports-BR-2011", "id": "hac9917256c", "packet": "v3-batch-0705", "reasons": ["review:extreme change (>=75%), editor to confirm it is not a source break"]}
+{"event_id": "eia-electricity-exports-IN-2014", "id": "h0c3981d1a6", "packet": "v3-batch-0705", "reasons": ["review:extreme change (>=75%), editor to confirm it is not a source break"]}
+{"event_id": "eia-electricity-exports-KZ-2017", "id": "h91088250a5", "packet": "v3-batch-0705", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback", "review:extreme change (>=75%), editor to confirm it is not a source break"]}
+{"event_id": "eia-electricity-exports-MX-2014", "id": "h5e1bdee360", "packet": "v3-batch-0705", "reasons": ["review:extreme change (>=75%), editor to confirm it is not a source break"]}
 {"event_id": "eia-electricity-exports-NG-2017", "id": "hf674883272", "packet": "v3-batch-0705", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
+{"event_id": "eia-electricity-exports-TR-2014", "id": "h015ba2fd5d", "packet": "v3-batch-0705", "reasons": ["review:extreme change (>=75%), editor to confirm it is not a source break"]}
 {"event_id": "eia-electricity-imports-BW-2014", "id": "hb6d8de24f2", "packet": "v3-batch-0705", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
-{"event_id": "eia-electricity-imports-MX-2012", "id": "ha0a6911c01", "packet": "v3-batch-0705", "reasons": ["percent:imprecise or series break (265.3%, nan..nan)"]}
+{"event_id": "eia-electricity-imports-MX-2012", "id": "ha0a6911c01", "packet": "v3-batch-0705", "reasons": ["percent:imprecise or series break (265.3%, nan..nan)", "review:extreme change (>=75%), editor to confirm it is not a source break"]}
 {"event_id": "eia-electricity-imports-RS-2014", "id": "h1af9d3f5be", "packet": "v3-batch-0705", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
-{"event_id": "eia-electricity-imports-TH-2010", "id": "hae2ed7dcea", "packet": "v3-batch-0705", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
+{"event_id": "eia-electricity-imports-TH-2010", "id": "hae2ed7dcea", "packet": "v3-batch-0705", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback", "review:extreme change (>=75%), editor to confirm it is not a source break"]}
+{"event_id": "eia-electricity-imports-TJ-2010", "id": "hd4165700a9", "packet": "v3-batch-0705", "reasons": ["review:extreme change (>=75%), editor to confirm it is not a source break"]}
+{"event_id": "eia-electricity-imports-TR-2011", "id": "hf03ead545d", "packet": "v3-batch-0705", "reasons": ["review:extreme change (>=75%), editor to confirm it is not a source break"]}
 {"event_id": "eia-electricity-imports-UZ-2010", "id": "hd386a15e6f", "packet": "v3-batch-0705", "reasons": ["editorial:sentence not in evidence: The country's ranking among nations in electricity imports was 31st in"]}
-{"event_id": "eia-electricity-imports-ZM-2016", "id": "he2ae3298fa", "packet": "v3-batch-0705", "reasons": ["percent:imprecise or series break (178.3%, nan..nan)"]}
-{"event_id": "eia-electricity-imports-ZW-2016", "id": "h965a06164e", "packet": "v3-batch-0705", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
+{"event_id": "eia-electricity-imports-ZM-2016", "id": "he2ae3298fa", "packet": "v3-batch-0705", "reasons": ["percent:imprecise or series break (178.3%, nan..nan)", "review:extreme change (>=75%), editor to confirm it is not a source break"]}
+{"event_id": "eia-electricity-imports-ZW-2016", "id": "h965a06164e", "packet": "v3-batch-0705", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback", "review:extreme change (>=75%), editor to confirm it is not a source break"]}
+{"event_id": "eia-hydro-capacity-EC-2016", "id": "h2a990a4705", "packet": "v3-batch-0705", "reasons": ["review:extreme change (>=75%), editor to confirm it is not a source break"]}
 {"event_id": "eia-hydro-capacity-GH-2013", "id": "h6356ff381d", "packet": "v3-batch-0705", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
 {"event_id": "eia-hydro-capacity-MY-2011", "id": "h6a6e6412b1", "packet": "v3-batch-0705", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
 {"event_id": "eia-hydro-capacity-MY-2013", "id": "h5f7a14388f", "packet": "v3-batch-0705", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
-{"event_id": "eia-solar-capacity-IN-2014", "id": "h2cd2779998", "packet": "v3-batch-0705", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
+{"event_id": "eia-solar-capacity-CN-2010", "id": "h5eb727936e", "packet": "v3-batch-0705", "reasons": ["review:extreme change (>=75%), editor to confirm it is not a source break"]}
+{"event_id": "eia-solar-capacity-IN-2014", "id": "h2cd2779998", "packet": "v3-batch-0705", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback", "review:extreme change (>=75%), editor to confirm it is not a source break"]}
+{"event_id": "eia-solar-capacity-TH-2013", "id": "h022584fe24", "packet": "v3-batch-0705", "reasons": ["review:extreme change (>=75%), editor to confirm it is not a source break"]}
 {"event_id": "eia-solar-capacity-TW-2016", "id": "h5e1802209c", "packet": "v3-batch-0705", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
+{"event_id": "eia-solar-capacity-UA-2013", "id": "h0184b0f57d", "packet": "v3-batch-0705", "reasons": ["review:extreme change (>=75%), editor to confirm it is not a source break"]}
 {"event_id": "eia-solar-capacity-ZA-2016", "id": "hd3b760ce6e", "packet": "v3-batch-0705", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
 {"event_id": "eia-wind-capacity-BR-2015", "id": "hb7e9e024fa", "packet": "v3-batch-0705", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
 {"event_id": "eia-wind-capacity-MA-2014", "id": "hc0c5701777", "packet": "v3-batch-0705", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
-{"event_id": "eia-wind-capacity-TH-2016", "id": "hf669337f0e", "packet": "v3-batch-0705", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
+{"event_id": "eia-wind-capacity-MX-2012", "id": "hfac7fc5beb", "packet": "v3-batch-0705", "reasons": ["review:extreme change (>=75%), editor to confirm it is not a source break"]}
+{"event_id": "eia-wind-capacity-PK-2016", "id": "hbe65bd53d4", "packet": "v3-batch-0705", "reasons": ["review:extreme change (>=75%), editor to confirm it is not a source break"]}
+{"event_id": "eia-wind-capacity-TH-2016", "id": "hf669337f0e", "packet": "v3-batch-0705", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback", "review:extreme change (>=75%), editor to confirm it is not a source break"]}
+{"event_id": "eia-wind-capacity-ZA-2015", "id": "hc89729909c", "packet": "v3-batch-0705", "reasons": ["review:extreme change (>=75%), editor to confirm it is not a source break"]}
 {"event_id": "eia-biofuels-production-IN-2021", "id": "hdd0d43c7b6", "packet": "v3-batch-0706", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
 {"event_id": "eia-biofuels-production-TH-2018", "id": "hc35a6f4635", "packet": "v3-batch-0706", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
-{"event_id": "eia-electricity-exports-TJ-2018", "id": "hc7176f60bc", "packet": "v3-batch-0706", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
-{"event_id": "eia-electricity-imports-AL-2019", "id": "h7c424ead39", "packet": "v3-batch-0706", "reasons": ["percent:imprecise or series break (273.5%, nan..nan)"]}
-{"event_id": "eia-electricity-imports-BW-2020", "id": "ha689aee45c", "packet": "v3-batch-0706", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
+{"event_id": "eia-electricity-exports-AL-2021", "id": "h216ec793cd", "packet": "v3-batch-0706", "reasons": ["review:extreme change (>=75%), editor to confirm it is not a source break"]}
+{"event_id": "eia-electricity-exports-MX-2020", "id": "h9ddca3ffa8", "packet": "v3-batch-0706", "reasons": ["review:extreme change (>=75%), editor to confirm it is not a source break"]}
+{"event_id": "eia-electricity-exports-TH-2019", "id": "hf03944f794", "packet": "v3-batch-0706", "reasons": ["review:extreme change (>=75%), editor to confirm it is not a source break"]}
+{"event_id": "eia-electricity-exports-TJ-2018", "id": "hc7176f60bc", "packet": "v3-batch-0706", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback", "review:extreme change (>=75%), editor to confirm it is not a source break"]}
+{"event_id": "eia-electricity-exports-TR-2017", "id": "h06fa3741dd", "packet": "v3-batch-0706", "reasons": ["review:extreme change (>=75%), editor to confirm it is not a source break"]}
+{"event_id": "eia-electricity-imports-AL-2019", "id": "h7c424ead39", "packet": "v3-batch-0706", "reasons": ["percent:imprecise or series break (273.5%, nan..nan)", "review:extreme change (>=75%), editor to confirm it is not a source break"]}
+{"event_id": "eia-electricity-imports-BW-2020", "id": "ha689aee45c", "packet": "v3-batch-0706", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback", "review:extreme change (>=75%), editor to confirm it is not a source break"]}
+{"event_id": "eia-electricity-imports-GE-2021", "id": "hdd38777e01", "packet": "v3-batch-0706", "reasons": ["review:extreme change (>=75%), editor to confirm it is not a source break"]}
+{"event_id": "eia-electricity-imports-IR-2020", "id": "h90f3896697", "packet": "v3-batch-0706", "reasons": ["review:extreme change (>=75%), editor to confirm it is not a source break"]}
+{"event_id": "eia-electricity-imports-MA-2019", "id": "h61916231c7", "packet": "v3-batch-0706", "reasons": ["review:extreme change (>=75%), editor to confirm it is not a source break"]}
+{"event_id": "eia-electricity-imports-MK-2019", "id": "h9afef393ff", "packet": "v3-batch-0706", "reasons": ["review:extreme change (>=75%), editor to confirm it is not a source break"]}
+{"event_id": "eia-electricity-imports-MX-2020", "id": "h914eef9178", "packet": "v3-batch-0706", "reasons": ["review:extreme change (>=75%), editor to confirm it is not a source break"]}
+{"event_id": "eia-hydro-capacity-AO-2017", "id": "hf82bb652f2", "packet": "v3-batch-0706", "reasons": ["review:extreme change (>=75%), editor to confirm it is not a source break"]}
+{"event_id": "eia-hydro-capacity-ET-2017", "id": "h22eeb90f5b", "packet": "v3-batch-0706", "reasons": ["review:extreme change (>=75%), editor to confirm it is not a source break"]}
 {"event_id": "eia-hydro-capacity-ZW-2018", "id": "h498e2e1ae4", "packet": "v3-batch-0706", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
-{"event_id": "eia-solar-capacity-MA-2018", "id": "hee618a78e8", "packet": "v3-batch-0706", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
-{"event_id": "eia-wind-capacity-AR-2018", "id": "h592860fe4b", "packet": "v3-batch-0706", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
+{"event_id": "eia-solar-capacity-BR-2018", "id": "h3e0fe93ea0", "packet": "v3-batch-0706", "reasons": ["review:extreme change (>=75%), editor to confirm it is not a source break"]}
+{"event_id": "eia-solar-capacity-EG-2019", "id": "hddf7fcea8a", "packet": "v3-batch-0706", "reasons": ["review:extreme change (>=75%), editor to confirm it is not a source break"]}
+{"event_id": "eia-solar-capacity-JO-2018", "id": "hb0161108db", "packet": "v3-batch-0706", "reasons": ["review:extreme change (>=75%), editor to confirm it is not a source break"]}
+{"event_id": "eia-solar-capacity-KZ-2019", "id": "h83900eec9b", "packet": "v3-batch-0706", "reasons": ["review:extreme change (>=75%), editor to confirm it is not a source break"]}
+{"event_id": "eia-solar-capacity-MA-2018", "id": "hee618a78e8", "packet": "v3-batch-0706", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback", "review:extreme change (>=75%), editor to confirm it is not a source break"]}
+{"event_id": "eia-solar-capacity-MX-2017", "id": "he80a9cd494", "packet": "v3-batch-0706", "reasons": ["review:extreme change (>=75%), editor to confirm it is not a source break"]}
+{"event_id": "eia-solar-capacity-MX-2018", "id": "hc9d9441360", "packet": "v3-batch-0706", "reasons": ["review:extreme change (>=75%), editor to confirm it is not a source break"]}
+{"event_id": "eia-solar-capacity-UA-2019", "id": "h626b7c6e96", "packet": "v3-batch-0706", "reasons": ["review:extreme change (>=75%), editor to confirm it is not a source break"]}
+{"event_id": "eia-solar-capacity-VN-2020", "id": "he8041e2268", "packet": "v3-batch-0706", "reasons": ["review:extreme change (>=75%), editor to confirm it is not a source break"]}
+{"event_id": "eia-wind-capacity-AR-2018", "id": "h592860fe4b", "packet": "v3-batch-0706", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback", "review:extreme change (>=75%), editor to confirm it is not a source break"]}
+{"event_id": "eia-wind-capacity-AR-2019", "id": "h415f06742d", "packet": "v3-batch-0706", "reasons": ["review:extreme change (>=75%), editor to confirm it is not a source break"]}
 {"event_id": "eia-wind-capacity-JO-2020", "id": "h5741bca4f2", "packet": "v3-batch-0706", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
-{"event_id": "eia-electricity-exports-GE-2022", "id": "h50c4f7e712", "packet": "v3-batch-0707", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
+{"event_id": "eia-wind-capacity-TH-2018", "id": "h9cf0b8f2b6", "packet": "v3-batch-0706", "reasons": ["review:extreme change (>=75%), editor to confirm it is not a source break"]}
+{"event_id": "eia-wind-capacity-UA-2019", "id": "ha9072cd0f2", "packet": "v3-batch-0706", "reasons": ["review:extreme change (>=75%), editor to confirm it is not a source break"]}
+{"event_id": "eia-electricity-exports-AZ-2022", "id": "he7094fa78b", "packet": "v3-batch-0707", "reasons": ["review:extreme change (>=75%), editor to confirm it is not a source break"]}
+{"event_id": "eia-electricity-exports-DZ-2022", "id": "h74979831e6", "packet": "v3-batch-0707", "reasons": ["review:extreme change (>=75%), editor to confirm it is not a source break"]}
+{"event_id": "eia-electricity-exports-GE-2022", "id": "h50c4f7e712", "packet": "v3-batch-0707", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback", "review:extreme change (>=75%), editor to confirm it is not a source break"]}
 {"event_id": "eia-electricity-exports-PY-2022", "id": "h24febac077", "packet": "v3-batch-0707", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
+{"event_id": "eia-electricity-exports-TM-2022", "id": "he7c026dac7", "packet": "v3-batch-0707", "reasons": ["review:extreme change (>=75%), editor to confirm it is not a source break"]}
+{"event_id": "eia-electricity-exports-UA-2023", "id": "h8ae89e28e5", "packet": "v3-batch-0707", "reasons": ["review:extreme change (>=75%), editor to confirm it is not a source break"]}
 {"event_id": "eia-electricity-exports-ZM-2022", "id": "h04e513d86c", "packet": "v3-batch-0707", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
+{"event_id": "eia-electricity-imports-AR-2022", "id": "h13cefaaa92", "packet": "v3-batch-0707", "reasons": ["review:extreme change (>=75%), editor to confirm it is not a source break"]}
+{"event_id": "eia-electricity-imports-KZ-2022", "id": "hd264479eb9", "packet": "v3-batch-0707", "reasons": ["review:extreme change (>=75%), editor to confirm it is not a source break"]}
+{"event_id": "eia-electricity-imports-TN-2022", "id": "h46bf669448", "packet": "v3-batch-0707", "reasons": ["review:extreme change (>=75%), editor to confirm it is not a source break"]}
+{"event_id": "eia-electricity-imports-TR-2022", "id": "h9009c2f45b", "packet": "v3-batch-0707", "reasons": ["review:extreme change (>=75%), editor to confirm it is not a source break"]}
 {"event_id": "eia-hydro-capacity-KH-2024", "id": "h60f768a810", "packet": "v3-batch-0707", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
-{"event_id": "eia-solar-capacity-CO-2024", "id": "heebdb5de68", "packet": "v3-batch-0707", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
-{"event_id": "eia-solar-capacity-ID-2023", "id": "h1da7f65966", "packet": "v3-batch-0707", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
-{"event_id": "eia-solar-capacity-IR-2025", "id": "h229c6b7341", "packet": "v3-batch-0707", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
+{"event_id": "eia-hydro-capacity-TZ-2024", "id": "hfa3a833901", "packet": "v3-batch-0707", "reasons": ["review:extreme change (>=75%), editor to confirm it is not a source break"]}
+{"event_id": "eia-hydro-capacity-TZ-2025", "id": "h12a3e61d2e", "packet": "v3-batch-0707", "reasons": ["review:extreme change (>=75%), editor to confirm it is not a source break"]}
+{"event_id": "eia-solar-capacity-AL-2024", "id": "h892a416a7b", "packet": "v3-batch-0707", "reasons": ["review:extreme change (>=75%), editor to confirm it is not a source break"]}
+{"event_id": "eia-solar-capacity-BA-2024", "id": "ha9fa6d3ad4", "packet": "v3-batch-0707", "reasons": ["review:extreme change (>=75%), editor to confirm it is not a source break"]}
+{"event_id": "eia-solar-capacity-CO-2024", "id": "heebdb5de68", "packet": "v3-batch-0707", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback", "review:extreme change (>=75%), editor to confirm it is not a source break"]}
+{"event_id": "eia-solar-capacity-ID-2023", "id": "h1da7f65966", "packet": "v3-batch-0707", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback", "review:extreme change (>=75%), editor to confirm it is not a source break"]}
+{"event_id": "eia-solar-capacity-IR-2025", "id": "h229c6b7341", "packet": "v3-batch-0707", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback", "review:extreme change (>=75%), editor to confirm it is not a source break"]}
+{"event_id": "eia-solar-capacity-KH-2024", "id": "h2947d2fb0d", "packet": "v3-batch-0707", "reasons": ["review:extreme change (>=75%), editor to confirm it is not a source break"]}
 {"event_id": "eia-solar-capacity-KH-2025", "id": "h29607f0fc9", "packet": "v3-batch-0707", "reasons": ["factual:direction contradicts evidence"]}
 {"event_id": "eia-solar-capacity-LK-2024", "id": "h5d911189c1", "packet": "v3-batch-0707", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
-{"event_id": "eia-solar-capacity-TH-2025", "id": "h5008e6ef94", "packet": "v3-batch-0707", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
-{"event_id": "eia-solar-capacity-UZ-2024", "id": "habbc53516f", "packet": "v3-batch-0707", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
+{"event_id": "eia-solar-capacity-MK-2023", "id": "hbd5b2dc81e", "packet": "v3-batch-0707", "reasons": ["review:extreme change (>=75%), editor to confirm it is not a source break"]}
+{"event_id": "eia-solar-capacity-PE-2025", "id": "h683f0b5e88", "packet": "v3-batch-0707", "reasons": ["review:extreme change (>=75%), editor to confirm it is not a source break"]}
+{"event_id": "eia-solar-capacity-PK-2023", "id": "h19329306f7", "packet": "v3-batch-0707", "reasons": ["review:extreme change (>=75%), editor to confirm it is not a source break"]}
+{"event_id": "eia-solar-capacity-TH-2025", "id": "h5008e6ef94", "packet": "v3-batch-0707", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback", "review:extreme change (>=75%), editor to confirm it is not a source break"]}
+{"event_id": "eia-solar-capacity-TN-2023", "id": "hebb81a0690", "packet": "v3-batch-0707", "reasons": ["review:extreme change (>=75%), editor to confirm it is not a source break"]}
+{"event_id": "eia-solar-capacity-UZ-2023", "id": "h35eea037b3", "packet": "v3-batch-0707", "reasons": ["review:extreme change (>=75%), editor to confirm it is not a source break"]}
+{"event_id": "eia-solar-capacity-UZ-2024", "id": "habbc53516f", "packet": "v3-batch-0707", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback", "review:extreme change (>=75%), editor to confirm it is not a source break"]}
 {"event_id": "eia-wind-capacity-MX-2023", "id": "hb7c4331638", "packet": "v3-batch-0707", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
+{"event_id": "eia-wind-capacity-PE-2023", "id": "hdca08a60e0", "packet": "v3-batch-0707", "reasons": ["review:extreme change (>=75%), editor to confirm it is not a source break"]}
+{"event_id": "eia-wind-capacity-UZ-2025", "id": "h00347fea89", "packet": "v3-batch-0707", "reasons": ["review:extreme change (>=75%), editor to confirm it is not a source break"]}
 {"event_id": "bis-consumer-prices-DZ-2014-10", "id": "h5970c01302", "packet": "v3-batch-0709", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
 {"event_id": "bis-consumer-prices-HK-2014-09", "id": "hb4b5fba418", "packet": "v3-batch-0709", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
 {"event_id": "bis-consumer-prices-ID-2014-12", "id": "ha878d2fb00", "packet": "v3-batch-0709", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
@@ -3077,3 +3176,175 @@
 {"event_id": "ember-demand-NG-2014", "id": "hf5539a4bfc", "packet": "v3-batch-0712", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
 {"event_id": "ember-demand-VE-2014", "id": "hd5d30ee6c8", "packet": "v3-batch-0712", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
 {"event_id": "ember-mix-DO-2014-01", "id": "hb1b344163b", "packet": "v3-batch-0712", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback", "editorial:headline starts lowercase"]}
+{"event_id": "ember-demand-AL-2013", "id": "h93b1555798", "packet": "v3-batch-0713", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
+{"event_id": "ember-demand-BN-2013", "id": "h83f0646984", "packet": "v3-batch-0713", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
+{"event_id": "ember-demand-CO-2013", "id": "h549cf000ec", "packet": "v3-batch-0713", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
+{"event_id": "ember-demand-IQ-2013", "id": "h874a2b573b", "packet": "v3-batch-0713", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
+{"event_id": "ember-demand-LB-2013", "id": "h6c9869f341", "packet": "v3-batch-0713", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
+{"event_id": "ember-demand-MD-2013", "id": "h413136ab4c", "packet": "v3-batch-0713", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
+{"event_id": "ember-demand-ME-2013", "id": "h45f70cb2b7", "packet": "v3-batch-0713", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
+{"event_id": "ember-mix-JO-2014", "id": "hcefbed1820", "packet": "v3-batch-0713", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
+{"event_id": "ember-mix-KE-2014", "id": "h4def3cc776", "packet": "v3-batch-0713", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
+{"event_id": "ember-mix-LK-2014", "id": "h04585fbbfe", "packet": "v3-batch-0713", "reasons": ["editorial:headline starts lowercase"]}
+{"event_id": "ember-mix-MA-2014", "id": "hfa2e4fdca4", "packet": "v3-batch-0713", "reasons": ["editorial:share described as generation (say 'share of electricity')"]}
+{"event_id": "ember-mix-NC-2014", "id": "h5d8bf36338", "packet": "v3-batch-0713", "reasons": ["editorial:sentence not in evidence: Total electricity generation was 3.010 TWh in 2014 and 2.510 TWh in 20"]}
+{"event_id": "bis-consumer-prices-DZ-2012-01", "id": "ha718d21696", "packet": "v3-batch-0714", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
+{"event_id": "bis-consumer-prices-HK-2012-07", "id": "hb94b1d4b10", "packet": "v3-batch-0714", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
+{"event_id": "bis-consumer-prices-RS-2012-09", "id": "h0f6f6fadbe", "packet": "v3-batch-0714", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
+{"event_id": "ember-demand-MN-2013", "id": "hbd9f02359d", "packet": "v3-batch-0714", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
+{"event_id": "ember-demand-NP-2013", "id": "h6b23622096", "packet": "v3-batch-0714", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
+{"event_id": "ember-demand-SY-2013", "id": "hbdf5101367", "packet": "v3-batch-0714", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
+{"event_id": "ember-mix-DO-2013-05", "id": "hc53cf7a140", "packet": "v3-batch-0714", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback", "editorial:headline starts lowercase"]}
+{"event_id": "ember-mix-TZ-2014", "id": "h2c6af99328", "packet": "v3-batch-0714", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
+{"event_id": "faostat-forestry-export-volume-1693-BE-2014", "id": "hb6e6b5ffea", "packet": "v3-batch-0714", "reasons": ["review:extreme change (>=75%), editor to confirm it is not a source break"]}
+{"event_id": "bis-property-prices-AT-2001-09", "id": "h4031b1e5d8", "packet": "v3-batch-0715", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
+{"event_id": "bis-property-prices-CO-2001-03", "id": "h6cc879baa7", "packet": "v3-batch-0715", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
+{"event_id": "bis-property-prices-HR-2002-09", "id": "he9e05a9800", "packet": "v3-batch-0715", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
+{"event_id": "bis-property-prices-IL-2002-03", "id": "hc99441e347", "packet": "v3-batch-0715", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
+{"event_id": "ember-mix-HR-2013", "id": "h7700fca818", "packet": "v3-batch-0715", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
+{"event_id": "faostat-forestry-export-volume-1865-JP-2014", "id": "h82a8dfb797", "packet": "v3-batch-0715", "reasons": ["review:extreme change (>=75%), editor to confirm it is not a source break"]}
+{"event_id": "bis-bilateral-fx-GQ-2003-05", "id": "hb1d13f628d", "packet": "v3-batch-0716", "reasons": ["editorial:headline starts lowercase"]}
+{"event_id": "bis-property-prices-AT-2012-03", "id": "h7cf599ff42", "packet": "v3-batch-0716", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
+{"event_id": "bis-property-prices-HK-2001-06", "id": "h377759ed9a", "packet": "v3-batch-0716", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
+{"event_id": "bis-property-prices-HR-2001-03", "id": "h1344bde10d", "packet": "v3-batch-0716", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
+{"event_id": "bis-property-prices-HR-2001-12", "id": "h56d0136491", "packet": "v3-batch-0716", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
+{"event_id": "bis-property-prices-IE-2012-09", "id": "hea784f8903", "packet": "v3-batch-0716", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
+{"event_id": "bis-property-prices-LT-2001-09", "id": "h908b6cd9d0", "packet": "v3-batch-0716", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
+{"event_id": "bis-property-prices-PE-2001-06", "id": "hbffd853207", "packet": "v3-batch-0716", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
+{"event_id": "bis-property-prices-PE-2002-03", "id": "h9aea485b31", "packet": "v3-batch-0716", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
+{"event_id": "bis-property-prices-RS-2002-12", "id": "h5a165d80b0", "packet": "v3-batch-0716", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
+{"event_id": "ember-demand-NG-2002", "id": "h27569b4e50", "packet": "v3-batch-0716", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
+{"event_id": "ember-demand-SD-2002", "id": "h3ab0f8dfed", "packet": "v3-batch-0716", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
+{"event_id": "ember-mix-GH-2002", "id": "haa7f6f0158", "packet": "v3-batch-0716", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
+{"event_id": "ember-mix-LV-2013", "id": "h9f4570ddd3", "packet": "v3-batch-0716", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
+{"event_id": "ember-mix-ME-2013", "id": "h7402fb266c", "packet": "v3-batch-0716", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
+{"event_id": "ember-mix-SD-2013", "id": "h9bfd1ba824", "packet": "v3-batch-0716", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
+{"event_id": "ember-mix-SG-2013", "id": "ha929873257", "packet": "v3-batch-0716", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
+{"event_id": "faostat-forestry-export-volume-1875-PL-2014", "id": "h588c3f90fa", "packet": "v3-batch-0716", "reasons": ["review:extreme change (>=75%), editor to confirm it is not a source break"]}
+{"event_id": "bis-consumer-prices-DZ-2025-05", "id": "hf430c0edba", "packet": "v3-batch-0717", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback", "dedupe:news possible nea55717866"]}
+{"event_id": "bis-consumer-prices-TR-2025-05", "id": "h2f435d8aeb", "packet": "v3-batch-0717", "reasons": ["dedupe:news possible nea55717866"]}
+{"event_id": "bis-property-prices-HK-2025-09", "id": "h2e8f81f5e0", "packet": "v3-batch-0717", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
+{"event_id": "ember-mix-PR-2001", "id": "hcfc734089b", "packet": "v3-batch-0717", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
+{"event_id": "wdi-agriculture-growth-AD-2003", "id": "h56815d2aa8", "packet": "v3-batch-0717", "reasons": ["editorial:sentence not in evidence: The World Bank data show that Andorra's real agricultural value added "]}
+{"event_id": "wdi-agriculture-growth-TC-2012", "id": "hb35f8c7ec9", "packet": "v3-batch-0717", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
+{"event_id": "wdi-agriculture-growth-XK-2013", "id": "h62be64b00c", "packet": "v3-batch-0717", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
+{"event_id": "wdi-government-consumption-growth-TG-2002", "id": "h95a39349c3", "packet": "v3-batch-0717", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
+{"event_id": "wdi-import-share-FO-2003", "id": "h8662509c3b", "packet": "v3-batch-0717", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback", "editorial:headline starts lowercase"]}
+{"event_id": "wdi-manufacturing-share-PR-2001", "id": "hf4c1fef608", "packet": "v3-batch-0717", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
+{"event_id": "ember-demand-GT-2005", "id": "h9636caad9d", "packet": "v3-batch-0718", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
+{"event_id": "faostat-forestry-import-volume-1873-ML-2014", "id": "h18a3134566", "packet": "v3-batch-0718", "reasons": ["review:extreme change (>=75%), editor to confirm it is not a source break"]}
+{"event_id": "faostat-production-125-BI-2013", "id": "h588c052cbb", "packet": "v3-batch-0718", "reasons": ["review:extreme change (>=75%), editor to confirm it is not a source break"]}
+{"event_id": "faostat-production-242-TZ-2013", "id": "hfd5d46eba3", "packet": "v3-batch-0718", "reasons": ["review:extreme change (>=75%), editor to confirm it is not a source break"]}
+{"event_id": "wdi-agriculture-growth-AD-2012", "id": "hf1ec0b89ef", "packet": "v3-batch-0718", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
+{"event_id": "wdi-agriculture-growth-GD-2005", "id": "h9ed303927e", "packet": "v3-batch-0718", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
+{"event_id": "wdi-agriculture-growth-XK-2012", "id": "h54ab132a36", "packet": "v3-batch-0718", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
+{"event_id": "wdi-agriculture-share-TV-2012", "id": "h1878a10ab9", "packet": "v3-batch-0718", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
+{"event_id": "wdi-export-share-AS-2012", "id": "h51cd1d2254", "packet": "v3-batch-0718", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
+{"event_id": "wdi-extreme-poverty-XK-2012", "id": "hc3824fcfc2", "packet": "v3-batch-0718", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
+{"event_id": "wdi-fixed-investment-growth-KM-2012", "id": "h7a1894e47a", "packet": "v3-batch-0718", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
+{"event_id": "wdi-government-consumption-growth-TG-2001", "id": "h3a3c1c6d5f", "packet": "v3-batch-0718", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
+{"event_id": "wdi-government-consumption-growth-TZ-2002", "id": "h8f15b723d1", "packet": "v3-batch-0718", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
+{"event_id": "wdi-import-share-FO-2012", "id": "hc077c0faf4", "packet": "v3-batch-0718", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback", "editorial:headline starts lowercase"]}
+{"event_id": "wdi-investment-share-FO-2003", "id": "hf52f72b7a5", "packet": "v3-batch-0718", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback", "editorial:headline starts lowercase"]}
+{"event_id": "wdi-rural-electricity-access-ER-2014", "id": "hbdb373c4ea", "packet": "v3-batch-0718", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
+{"event_id": "wdi-rural-electricity-access-SZ-2013", "id": "hbfa4ab30ff", "packet": "v3-batch-0718", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
+{"event_id": "wdi-rural-electricity-access-VC-2001", "id": "h2e9f031055", "packet": "v3-batch-0718", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
+{"event_id": "wdi-savings-share-FO-2003", "id": "h2d3bac91c7", "packet": "v3-batch-0718", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback", "editorial:headline starts lowercase"]}
+{"event_id": "ember-demand-TZ-2005", "id": "h4f3c1624d1", "packet": "v3-batch-0719", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
+{"event_id": "ember-mix-TZ-2005", "id": "h1c00760a24", "packet": "v3-batch-0719", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
+{"event_id": "ember-mix-UG-2013", "id": "h1a0eaacc96", "packet": "v3-batch-0719", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
+{"event_id": "faostat-production-122-BF-2013", "id": "h8e20e713fa", "packet": "v3-batch-0719", "reasons": ["review:extreme change (>=75%), editor to confirm it is not a source break"]}
+{"event_id": "faostat-production-176-GT-2001", "id": "h5e623fb22d", "packet": "v3-batch-0719", "reasons": ["review:extreme change (>=75%), editor to confirm it is not a source break"]}
+{"event_id": "faostat-production-486-BI-2013", "id": "h1cd06dcefa", "packet": "v3-batch-0719", "reasons": ["review:extreme change (>=75%), editor to confirm it is not a source break"]}
+{"event_id": "faostat-production-574-BJ-2012", "id": "h4eae593144", "packet": "v3-batch-0719", "reasons": ["review:extreme change (>=75%), editor to confirm it is not a source break"]}
+{"event_id": "wdi-agriculture-growth-BM-2014", "id": "h7b49586e46", "packet": "v3-batch-0719", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
+{"event_id": "wdi-agriculture-growth-KN-2002", "id": "hc191a64a01", "packet": "v3-batch-0719", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
+{"event_id": "wdi-agriculture-growth-LC-2001", "id": "h43b9a961b7", "packet": "v3-batch-0719", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
+{"event_id": "wdi-agriculture-growth-LC-2005", "id": "h8f0c4a00a6", "packet": "v3-batch-0719", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
+{"event_id": "wdi-agriculture-growth-LC-2012", "id": "hc010ef2627", "packet": "v3-batch-0719", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
+{"event_id": "wdi-consumption-growth-BI-2013", "id": "h63b88ac98d", "packet": "v3-batch-0719", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
+{"event_id": "wdi-deflator-growth-AD-2000", "id": "h9fae659206", "packet": "v3-batch-0719", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
+{"event_id": "wdi-fixed-investment-growth-BJ-2013", "id": "hf1b9408a12", "packet": "v3-batch-0719", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
+{"event_id": "wdi-government-consumption-growth-RW-2014", "id": "hfca5eaead8", "packet": "v3-batch-0719", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
+{"event_id": "wdi-investment-share-WS-2014", "id": "h7a94844f02", "packet": "v3-batch-0719", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
+{"event_id": "wdi-manufacturing-share-DM-2001", "id": "h5d75e5e41d", "packet": "v3-batch-0719", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
+{"event_id": "wdi-manufacturing-share-TV-2000", "id": "h81d0339d08", "packet": "v3-batch-0719", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
+{"event_id": "wdi-nominal-income-TC-2004", "id": "hfedb6ccb5a", "packet": "v3-batch-0719", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
+{"event_id": "wdi-rural-electricity-access-SZ-2005", "id": "ha11fbd5703", "packet": "v3-batch-0719", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
+{"event_id": "wdi-rural-electricity-access-VC-2012", "id": "ha7e43099a7", "packet": "v3-batch-0719", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
+{"event_id": "ember-demand-BN-2003", "id": "h4a76378d9e", "packet": "v3-batch-0720", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
+{"event_id": "ember-demand-XK-2004", "id": "h1a02ef2d09", "packet": "v3-batch-0720", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
+{"event_id": "ember-mix-UG-2012", "id": "h854f92edaf", "packet": "v3-batch-0720", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
+{"event_id": "faostat-production-122-BF-2014", "id": "h5a7119f04e", "packet": "v3-batch-0720", "reasons": ["review:extreme change (>=75%), editor to confirm it is not a source break"]}
+{"event_id": "faostat-production-176-TZ-2012", "id": "h4a40d695b7", "packet": "v3-batch-0720", "reasons": ["review:extreme change (>=75%), editor to confirm it is not a source break"]}
+{"event_id": "faostat-production-242-BF-2001", "id": "hb93db262d6", "packet": "v3-batch-0720", "reasons": ["review:extreme change (>=75%), editor to confirm it is not a source break"]}
+{"event_id": "faostat-production-328-TZ-2001", "id": "h1e6f9145e5", "packet": "v3-batch-0720", "reasons": ["review:extreme change (>=75%), editor to confirm it is not a source break"]}
+{"event_id": "faostat-production-656-BI-2005", "id": "hce868d958b", "packet": "v3-batch-0720", "reasons": ["review:extreme change (>=75%), editor to confirm it is not a source break"]}
+{"event_id": "faostat-trade-export-volume-656-UG-2002", "id": "he70329611e", "packet": "v3-batch-0720", "reasons": ["review:extreme change (>=75%), editor to confirm it is not a source break"]}
+{"event_id": "faostat-trade-import-volume-1058-CU-2002", "id": "h4b9dd11fd6", "packet": "v3-batch-0720", "reasons": ["review:extreme change (>=75%), editor to confirm it is not a source break"]}
+{"event_id": "wdi-agriculture-growth-BS-2013", "id": "hd506a08bb7", "packet": "v3-batch-0720", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
+{"event_id": "wdi-agriculture-growth-ER-2000", "id": "h7bd87b7898", "packet": "v3-batch-0720", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
+{"event_id": "wdi-agriculture-growth-GL-2015", "id": "hb1c62e11ad", "packet": "v3-batch-0720", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
+{"event_id": "wdi-consumption-growth-ER-2000", "id": "hef7c273465", "packet": "v3-batch-0720", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
+{"event_id": "wdi-fixed-investment-growth-MG-2002", "id": "h263a6b1955", "packet": "v3-batch-0720", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
+{"event_id": "wdi-fixed-investment-growth-ML-2012", "id": "h05201ed312", "packet": "v3-batch-0720", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
+{"event_id": "wdi-government-consumption-growth-BJ-2003", "id": "hffb7856b05", "packet": "v3-batch-0720", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
+{"event_id": "wdi-government-consumption-growth-GW-2014", "id": "h0e4e5413a1", "packet": "v3-batch-0720", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
+{"event_id": "wdi-government-consumption-growth-HT-2002", "id": "h3ed1d8eb8f", "packet": "v3-batch-0720", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
+{"event_id": "wdi-government-consumption-growth-PR-2015", "id": "he0776361cc", "packet": "v3-batch-0720", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
+{"event_id": "wdi-import-share-FO-2004", "id": "h5212e6bd67", "packet": "v3-batch-0720", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback", "editorial:headline starts lowercase"]}
+{"event_id": "wdi-investment-share-TO-2013", "id": "h9ea1ded707", "packet": "v3-batch-0720", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
+{"event_id": "wdi-manufacturing-share-DM-2003", "id": "h1b87373417", "packet": "v3-batch-0720", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
+{"event_id": "wdi-nominal-gdp-TC-2015", "id": "h856bbc7b6b", "packet": "v3-batch-0720", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
+{"event_id": "wdi-savings-share-TG-2005", "id": "h549b9146e0", "packet": "v3-batch-0720", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
+{"event_id": "ember-mix-HN-2002", "id": "hbe7bc377f5", "packet": "v3-batch-0721", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
+{"event_id": "faostat-production-137-BF-2005", "id": "h7d9882f4b6", "packet": "v3-batch-0721", "reasons": ["review:extreme change (>=75%), editor to confirm it is not a source break"]}
+{"event_id": "faostat-production-137-CU-2014", "id": "h51808b8a35", "packet": "v3-batch-0721", "reasons": ["review:extreme change (>=75%), editor to confirm it is not a source break"]}
+{"event_id": "faostat-production-328-BF-2001", "id": "hafbc729d42", "packet": "v3-batch-0721", "reasons": ["review:extreme change (>=75%), editor to confirm it is not a source break"]}
+{"event_id": "faostat-production-826-MW-2013", "id": "h219e44153c", "packet": "v3-batch-0721", "reasons": ["review:extreme change (>=75%), editor to confirm it is not a source break"]}
+{"event_id": "faostat-trade-export-volume-176-NI-2012", "id": "h7ece50304f", "packet": "v3-batch-0721", "reasons": ["review:extreme change (>=75%), editor to confirm it is not a source break"]}
+{"event_id": "faostat-trade-import-volume-176-CU-2002", "id": "haa574c5d4e", "packet": "v3-batch-0721", "reasons": ["review:extreme change (>=75%), editor to confirm it is not a source break"]}
+{"event_id": "wdi-agriculture-growth-CF-2013", "id": "h879a415d7c", "packet": "v3-batch-0721", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback", "editorial:headline starts lowercase"]}
+{"event_id": "wdi-agriculture-growth-GW-2005", "id": "h141ff8561b", "packet": "v3-batch-0721", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
+{"event_id": "wdi-consumption-growth-CF-2013", "id": "he5b01c17c2", "packet": "v3-batch-0721", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback", "editorial:headline starts lowercase"]}
+{"event_id": "wdi-consumption-growth-MP-2005", "id": "h5d7792fd67", "packet": "v3-batch-0721", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
+{"event_id": "wdi-deflator-growth-ER-2004", "id": "hd432d5042f", "packet": "v3-batch-0721", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
+{"event_id": "wdi-deflator-growth-SZ-2000", "id": "h577d353024", "packet": "v3-batch-0721", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
+{"event_id": "wdi-fixed-investment-growth-BN-2012", "id": "h6e677177d6", "packet": "v3-batch-0721", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
+{"event_id": "wdi-fixed-investment-growth-BS-2005", "id": "h0d0ee6d38a", "packet": "v3-batch-0721", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
+{"event_id": "wdi-fixed-investment-growth-BS-2012", "id": "ha8d8bd4ed9", "packet": "v3-batch-0721", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
+{"event_id": "wdi-fixed-investment-growth-MR-2002", "id": "hf341e6fe8b", "packet": "v3-batch-0721", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
+{"event_id": "wdi-government-consumption-growth-GW-2005", "id": "haf3a27fec5", "packet": "v3-batch-0721", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
+{"event_id": "wdi-government-consumption-growth-HT-2001", "id": "hd3d5e28f14", "packet": "v3-batch-0721", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
+{"event_id": "wdi-government-consumption-growth-TG-2015", "id": "h521187997a", "packet": "v3-batch-0721", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
+{"event_id": "wdi-import-share-MH-2002", "id": "h9a7eccebb0", "packet": "v3-batch-0721", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback", "editorial:headline starts lowercase"]}
+{"event_id": "wdi-investment-share-RW-2004", "id": "h82ce1279c3", "packet": "v3-batch-0721", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
+{"event_id": "wdi-nominal-gdp-AG-2004", "id": "h34efe31d14", "packet": "v3-batch-0721", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
+{"event_id": "wdi-nominal-gdp-ER-2004", "id": "hfd9476c7bd", "packet": "v3-batch-0721", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
+{"event_id": "wdi-nominal-gdp-LC-2004", "id": "h3ceeae14ca", "packet": "v3-batch-0721", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
+{"event_id": "wdi-savings-share-TO-2013", "id": "h3ad02d617c", "packet": "v3-batch-0721", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
+{"event_id": "wdi-services-growth-SZ-2000", "id": "h4e93710d26", "packet": "v3-batch-0721", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
+{"event_id": "wdi-services-growth-TG-2003", "id": "h68f5e62fd0", "packet": "v3-batch-0721", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
+{"event_id": "ember-mix-NZ-2005", "id": "h4f80ef666c", "packet": "v3-batch-0722", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
+{"event_id": "ember-mix-NZ-2012-05", "id": "hbb4bbc63b2", "packet": "v3-batch-0722", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
+{"event_id": "faostat-production-176-MW-2001", "id": "h9dcd02d9d8", "packet": "v3-batch-0722", "reasons": ["review:extreme change (>=75%), editor to confirm it is not a source break"]}
+{"event_id": "faostat-production-490-ML-2014", "id": "h50a7127b1d", "packet": "v3-batch-0722", "reasons": ["review:extreme change (>=75%), editor to confirm it is not a source break"]}
+{"event_id": "faostat-trade-export-volume-826-UG-2013", "id": "h2bf6ef7597", "packet": "v3-batch-0722", "reasons": ["review:extreme change (>=75%), editor to confirm it is not a source break"]}
+{"event_id": "faostat-trade-import-volume-79-NE-2002", "id": "he9c65884cf", "packet": "v3-batch-0722", "reasons": ["review:extreme change (>=75%), editor to confirm it is not a source break"]}
+{"event_id": "wdi-agriculture-growth-SS-2013", "id": "h948d460b14", "packet": "v3-batch-0722", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
+{"event_id": "wdi-consumption-growth-BN-2003", "id": "h8aaf13ae88", "packet": "v3-batch-0722", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
+{"event_id": "wdi-deflator-growth-BN-2005", "id": "hfd5f48c196", "packet": "v3-batch-0722", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
+{"event_id": "wdi-export-share-MR-2014", "id": "h5f1f5e8cb5", "packet": "v3-batch-0722", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
+{"event_id": "wdi-fixed-investment-growth-BZ-2000", "id": "hdfdf7bb1cd", "packet": "v3-batch-0722", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
+{"event_id": "wdi-fixed-investment-growth-CF-2013", "id": "h4c1194c930", "packet": "v3-batch-0722", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback", "editorial:headline starts lowercase"]}
+{"event_id": "wdi-government-consumption-growth-BJ-2015", "id": "h162729f7e0", "packet": "v3-batch-0722", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
+{"event_id": "wdi-government-consumption-growth-BS-2012", "id": "h9650ba0ee4", "packet": "v3-batch-0722", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
+{"event_id": "wdi-government-consumption-growth-HT-2005", "id": "hb54298d4f6", "packet": "v3-batch-0722", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
+{"event_id": "wdi-government-consumption-growth-MR-2012", "id": "ha003f5460a", "packet": "v3-batch-0722", "reasons": ["editorial:sentence not in evidence: The World Bank data show Mauritania's real government consumption grow"]}
+{"event_id": "wdi-investment-share-FO-2006", "id": "h94f0408344", "packet": "v3-batch-0722", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback", "editorial:headline starts lowercase"]}
+{"event_id": "wdi-nominal-gdp-BZ-2000", "id": "h731fd04b36", "packet": "v3-batch-0722", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
+{"event_id": "wdi-nominal-gdp-SO-2006", "id": "h02bedbc2d1", "packet": "v3-batch-0722", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
+{"event_id": "wdi-rural-electricity-access-FM-2006", "id": "h8cfa27b3f4", "packet": "v3-batch-0722", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
+{"event_id": "wdi-rural-electricity-access-KN-2005", "id": "h74056359fa", "packet": "v3-batch-0722", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
+{"event_id": "wdi-services-growth-BB-2006", "id": "hd7f1dbfb45", "packet": "v3-batch-0722", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
+{"event_id": "wdi-services-growth-KN-2005", "id": "hf6b3ae4fdc", "packet": "v3-batch-0722", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"]}
