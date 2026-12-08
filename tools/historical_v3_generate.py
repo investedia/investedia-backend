@@ -32,7 +32,7 @@ from pathlib import Path
 from historical_v3_common import MONTHS, numbers_in, read_jsonl, render_deterministic, to_article, write_jsonl
 
 ROOT = Path(__file__).resolve().parents[1]
-PROMPT_VERSION = "historical-v3.5"
+PROMPT_VERSION = "historical-v3.6"
 MIN_WORDS, MAX_WORDS = 110, 380
 MIN_FACT_SHARE = 0.7
 BANNED = re.compile(
@@ -81,6 +81,7 @@ Write one historical article using ONLY the numbered facts below. Rules:
   and includes one year written in F1 (for annual results, the fiscal year; never add "in <year>"
   on top of it). It may only use numbers and names that appear in the facts.
 
+{plan}
 Company names may use ordinary capitalisation (for example "Synaptics" for "SYNAPTICS").
 Facts:
 {facts}"""
@@ -100,7 +101,13 @@ def prompt_for(rec):
     facts = "\n".join(f"{f['id']}: {f['text']}" for f in rec["facts"])
     low, high = word_bounds(rec)
     first, last = paragraph_bounds(rec)
-    return INSTRUCTIONS.replace("3 to 5 paragraphs, 130 to 330 words in total.",
+    ids = [f["id"] for f in rec["facts"]]
+    if len(ids) <= 3:   # few facts: the lead takes F1 alone, so the later paragraphs have something new to say
+        plan = (f"Paragraph plan: paragraph 1 uses only F1; paragraph 2 uses {' and '.join(ids[1:])}. "
+                "Do not mention any fact in more than one paragraph.")
+    else:
+        plan = "Do not mention any fact in more than one paragraph."
+    return INSTRUCTIONS.replace("{plan}", plan).replace("3 to 5 paragraphs, 130 to 330 words in total.",
                                 f"{first} to {last} paragraphs, {low} to {high} words in total; do not pad.").replace("{first}", str(first)).format(date=rec["date"], precision=rec["date_precision"], country=rec["location"]["country"],
                                theme=rec["theme"], facts=facts)
 

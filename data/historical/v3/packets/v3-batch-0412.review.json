@@ -2,7 +2,7 @@
  "packet": "v3-batch-0412.jsonl.gz",
  "packet_sha256": "c1c4428aa8f512a08a1d28383611f1c7359268ef123644924ec85041bb207050",
  "records": 41,
- "prompt_version": "historical-v3.5",
+ "prompt_version": "historical-v3.6",
  "event_ids": [
   "sec-bankruptcy-1004980-2020-06-24",
   "sec-bankruptcy-1579252-2020-06-24",
@@ -64,15 +64,15 @@
  "review": "Backfill16 2016-2026, 8 Dec 2026: unified library final review + SEC original-filing rebuild + same-source fact split + duplicate re-check against frontend main (39,052 historical rows)",
  "estimate": {
   "records": 41,
-  "expected_input_tokens": 32452,
+  "expected_input_tokens": 33655,
   "expected_output_tokens": 17220,
   "gpt-4.1-nano": {
-   "expected_usd": 0.010133,
-   "ceiling_microusd": 27747
+   "expected_usd": 0.010254,
+   "ceiling_microusd": 28229
   },
   "gpt-4.1-mini": {
-   "expected_usd": 0.040533,
-   "ceiling_microusd": 110988
+   "expected_usd": 0.041014,
+   "ceiling_microusd": 112913
   }
  }
 }
