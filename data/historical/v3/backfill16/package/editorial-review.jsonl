@@ -175,6 +175,31 @@
 {"event_id": "sec-earnings-loss-73887-2016-05-27", "packet": "v3-batch-0303", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
 {"event_id": "sec-revenue-slump-1504461-2016-05-31", "packet": "v3-batch-0303", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
 {"event_id": "sec-revenue-surge-1604778-2016-05-31", "packet": "v3-batch-0303", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "sec-acquisition-93389-2016-06-01", "packet": "v3-batch-0304", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "sec-bankruptcy-1532930-2016-06-07", "packet": "v3-batch-0304", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "sec-acquisition-1571283-2016-06-13", "packet": "v3-batch-0304", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "sec-acquisition-1048268-2016-06-15", "packet": "v3-batch-0304", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "sec-revenue-surge-56679-2016-06-28", "packet": "v3-batch-0304", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "sec-revenue-surge-891024-2016-06-29", "packet": "v3-batch-0304", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "sec-acquisition-816761-2016-07-01", "packet": "v3-batch-0304", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "fedreg-2016-16174", "packet": "v3-batch-0304", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "sec-acquisition-791915-2016-07-07", "packet": "v3-batch-0304", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "sec-acquisition-1562039-2016-07-08", "packet": "v3-batch-0304", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"], "reviewer": "unified-library session, automated final checks", "verdict": "reject"}
+{"event_id": "fedreg-2016-17202", "packet": "v3-batch-0304", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback", "editorial:title-case headline (newsroom style is sentence case)"], "reviewer": "unified-library session, automated final checks", "verdict": "reject"}
+{"event_id": "sec-revenue-slump-1058057-2016-07-21", "packet": "v3-batch-0304", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "sec-ipo-1455684-2016-07-22", "packet": "v3-batch-0304", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"], "reviewer": "unified-library session, automated final checks", "verdict": "reject"}
+{"event_id": "sec-ipo-1643848-2016-07-22", "packet": "v3-batch-0304", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"], "reviewer": "unified-library session, automated final checks", "verdict": "reject"}
+{"event_id": "fedreg-2016-17563", "packet": "v3-batch-0304", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "sec-acquisition-1548621-2016-07-25", "packet": "v3-batch-0304", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "sec-bankruptcy-1532750-2016-07-28", "packet": "v3-batch-0304", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "fedreg-2016-19155", "packet": "v3-batch-0304", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "fedreg-2016-19248", "packet": "v3-batch-0304", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "sec-earnings-turnaround-1564708-2016-08-12", "packet": "v3-batch-0304", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "fedreg-2016-19256", "packet": "v3-batch-0304", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"], "reviewer": "unified-library session, automated final checks", "verdict": "reject"}
+{"event_id": "sec-acquisition-1611702-2016-08-23", "packet": "v3-batch-0304", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "sec-acquisition-35214-2016-08-26", "packet": "v3-batch-0304", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "sec-acquisition-918965-2016-08-30", "packet": "v3-batch-0304", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "sec-revenue-slump-1239188-2016-08-30", "packet": "v3-batch-0304", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
 {"event_id": "sec-earnings-loss-789460-2018-02-28", "packet": "v3-batch-0314", "reasons": ["hold:name-at-filing-generated.jsonl.gz"], "reviewer": "unified-library session, automated final checks", "verdict": "reject"}
 {"event_id": "sec-earnings-turnaround-1276520-2018-02-28", "packet": "v3-batch-0314", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
 {"event_id": "sec-earnings-turnaround-1494319-2018-02-28", "packet": "v3-batch-0314", "reasons": ["hold:name-at-filing-generated.jsonl.gz"], "reviewer": "unified-library session, automated final checks", "verdict": "reject"}
