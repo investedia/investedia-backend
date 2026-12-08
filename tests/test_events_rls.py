@@ -105,6 +105,19 @@ class EventsRollbackEndToEnd(unittest.TestCase):
                            capture_output=True, text=True, check=True)
         self.assertEqual(r.stdout.strip(), '0')
 
+    def test_definer_functions_locked(self):
+        db = self._db('definer')
+        fn = """create function public.ingest_alert_articles(token text, articles jsonb, dry_run boolean default true)
+          returns jsonb language sql security definer as $$ select '{}'::jsonb $$;
+          grant execute on function public.ingest_alert_articles(text, jsonb, boolean) to anon, authenticated;"""
+        f = Path(self.tmp) / 'fn.sql'; f.write_text(fn); os.chmod(f, 0o644)
+        self._psql(db, STUB, f, ROOT / 'supabase/migrations/20261208c_lock_definer_functions.sql')
+        r = subprocess.run([str(self.bin / 'psql'), '-h', self.tmp, '-p', '5498', '-U', 'postgres', '-d', db, '-tAc',
+                            "select has_function_privilege('anon','public.ingest_alert_articles(text,jsonb,boolean)','execute')::text"
+                            " || has_function_privilege('authenticated','public.ingest_alert_articles(text,jsonb,boolean)','execute')::text"],
+                           capture_output=True, text=True, check=True)
+        self.assertEqual(r.stdout.strip(), 'falsefalse')
+
     def test_legacy_state_is_caught(self):
         out = self._psql(self._db('legacy'), STUB, LEGACY, ROLLBACK_TEST)
         self.assertIn('member insert refused', out)  # return-visit blocked by the old type check
