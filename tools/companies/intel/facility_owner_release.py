@@ -12,7 +12,7 @@ import json, sys, time, urllib.request
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from common import Countries  # noqa
-from pipeline import Geo  # noqa
+from pipeline import Geo, classify  # noqa
 
 H = {"Accept": "application/vnd.api+json", "User-Agent": "InvestediaCompanyIntel/1.0"}
 
@@ -84,8 +84,14 @@ def main(ci, cand_path, links_path, reg_path, out):
             iso2 = e["headquartersAddress"]["country"]; city = e["headquartersAddress"]["city"]
             geo = G.city(iso2, city)
             ent_status, reg_status = e.get("status"), reg_.get("status")
+            cls, why = classify({"category": e.get("category") or "GENERAL", "name": e["legalName"]["name"],
+                                 "other_names": [o["name"] for o in e.get("otherNames") or []],
+                                 "headquarters": {"country": iso2}, "registered_office": {"country": e["legalAddress"]["country"]},
+                                 "jurisdiction": (e.get("jurisdiction") or "")[:2]}, None, {}, False)
             if lei in have_lei:
                 lane = "duplicate"
+            elif cls != "commercial":
+                lane = f"excluded: {cls} ({why})"
             elif ent_status != "ACTIVE":
                 lane = "historical"
             elif reg_status in ("ISSUED", "PENDING_TRANSFER", "PENDING_ARCHIVAL") and geo:
@@ -119,6 +125,10 @@ def main(ci, cand_path, links_path, reg_path, out):
             w = wd.get(q)
             if q in have_q:
                 lanes[c["id"]] = "duplicate"; continue
+            cls, why = classify({"category": "GENERAL", "name": (w or {}).get("n") or wd_extra.get(q, ""), "other_names": [],
+                                 "headquarters": {"country": None}, "registered_office": {"country": None}, "jurisdiction": ""}, None, {}, False)
+            if cls != "commercial":
+                lanes[c["id"]] = f"excluded: {cls} ({why})"; continue
             if not w or not w.get("cc"):
                 lanes[c["id"]] = "review: no Wikidata HQ"; continue
             iso2 = w["cc"].upper()
