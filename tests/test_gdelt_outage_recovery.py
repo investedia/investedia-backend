@@ -39,6 +39,22 @@ class OutageMode(unittest.TestCase):
         self.assertTrue(all(a.replace(minute=0) <= t < b for t in plan))
         self.assertEqual(plan, sorted(plan, reverse=True))
 
+    def test_ingest_accepts_outage_dates_after_recent_window(self):
+        now = datetime(2026, 12, 8, 11, 30, tzinfo=UTC)
+        t = datetime(2026, 12, 4, 11, 0, tzinfo=UTC)  # older than RECENT_DAYS + 1 at ingest time
+        m.OUTAGE = None
+        self.assertFalse(m.in_outage(t))
+        m.OUTAGE = 'dec-2026'
+        self.assertTrue(m.in_outage(t))
+        self.assertFalse(m.in_outage(datetime(2026, 12, 4, 10, 0, tzinfo=UTC)))
+        self.assertFalse(m.in_outage(datetime(2026, 12, 8, 9, 6, tzinfo=UTC)))
+        s = {'backfilled': True, 'published_at': '2026-12-04T11:00:00Z',
+             'backfill_provenance': {'version': m.VERSION, 'original_published_at': '2026-12-04T11:00:00Z'},
+             'source': {'url': 'https://example.com/a', 'name': 'Example'}, 'impacts': []}
+        self.assertTrue(m.valid_backfilled(s, now))
+        m.OUTAGE = None
+        self.assertFalse(m.valid_backfilled(s, now))
+
     def test_cli_requires_known_outage(self):
         with self.assertRaises(SystemExit):
             m.main(['--confirm', 'BACKFILL', '--outage', 'nov-2026', '--start', '2026-12-04', '--end', '2026-12-04', '--phase', 'rescue'])

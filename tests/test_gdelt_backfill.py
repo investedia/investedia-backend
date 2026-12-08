@@ -330,6 +330,38 @@ class EndToEndTests(unittest.TestCase):
         self.assertEqual(report['gemini_calls'], 4); self.assertEqual(report['new_articles'], 1)
         self.assertEqual(report['actual_model_used'], order[1])
 
+    @staticmethod
+    def normal_plan():
+        plan = m.gkg_plan
+        def normal(*args):  # the fixture serves the normal plan's GDELT files; only the model loop is under test
+            saved, m.OUTAGE = m.OUTAGE, None
+            try: return plan(*args)
+            finally: m.OUTAGE = saved
+        return normal
+
+    def test_outage_mode_retries_a_batch_when_every_model_is_busy(self):
+        good, state = self.model, {'busy': True}
+        def model(url, **kw):
+            if state['busy']:
+                raise urllib.error.HTTPError(url, 503, 'x', {}, io.BytesIO(json.dumps({'error': {'message': 'high demand'}}).encode()))
+            return good(url, **kw)
+        def wait(seconds): state['busy'] = False  # the model recovers during the pause
+        self.model = model
+        with patch.dict(m.OUTAGES, {'test-only': ('2026-09-01T00:00:00Z', '2026-09-04T00:00:00Z')}), \
+             patch.object(m, 'OUTAGE', 'test-only'), patch.object(m, 'OUTAGE_RETRY_WAIT', 0), \
+             patch.object(m, 'OUTAGE_SLEEP', wait), patch.object(m, 'gkg_plan', self.normal_plan()):
+            report = self.run_once(True, calls=40)
+        self.assertEqual(report['new_articles'], 1)
+        self.assertEqual(report['rejections']['pages_and_rules'].get('model_busy_batch_retried'), 1)
+
+    def test_normal_mode_still_stops_when_every_model_is_busy(self):
+        def model(url, **kw):
+            raise urllib.error.HTTPError(url, 503, 'x', {}, io.BytesIO(json.dumps({'error': {'message': 'high demand'}}).encode()))
+        self.model = model
+        with self.assertRaises(ValueError): self.run_once(True, calls=40)
+        report = json.loads((self.out/'report.json').read_text())
+        self.assertEqual(report['new_articles'], 0); self.assertNotIn('model_busy_batch_retried', json.dumps(report))
+
     def test_all_models_failing_stops_and_says_why(self):
         def model(url, **kw): raise http_error(url, 400)
         self.model = model
@@ -386,6 +418,8 @@ class ClaudeProviderTests(EndToEndTests):
         super().setUp()
         def no_gemini(url, **kw): raise AssertionError('Gemini must not be called with provider=claude')
         self.model = no_gemini
+
+    def test_outage_mode_retries_a_batch_when_every_model_is_busy(self): self.skipTest('Gemini-only behaviour')
 
     def test_haiku_writes_through_the_same_robot_rules_and_reports_cost(self):
         fake = FakeClaude('```json\n' + json.dumps(self.PICKED) + '\n```')
