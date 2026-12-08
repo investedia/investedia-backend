@@ -2,7 +2,7 @@
  "schema": "investedia.historical-package-candidate/v1",
  "status": "CANDIDATE - not published; publication needs separate owner approval (release ledger)",
  "inputs": {
-  "backend_commit": "31cc07b87b8f25861b3350cbfb6a3ef65e213eea",
+  "backend_commit": "d21bd526c264210c33305586b99fa90d23c268cc",
   "frontend_commit": "3fddd19996ae07f77ad52e39c709e0c14a06e91a",
   "news_archive_rows": 105065,
   "historical_rows": 36000,
@@ -12,8 +12,8 @@
    "sec-revenue-surge-1318742-2016-02-29"
   ]
  },
- "articles": 1985,
- "rejected": 230,
+ "articles": 2058,
+ "rejected": 232,
  "by_packet": {
   "v3-batch-0300": 59,
   "v3-batch-0301": 77,
@@ -60,7 +60,8 @@
   "v3-batch-0500": 64,
   "v3-batch-0501": 43,
   "v3-batch-0502": 77,
-  "v3-batch-0503": 67
+  "v3-batch-0503": 67,
+  "v3-batch-0504": 73
  },
  "by_year": {
   "2016": 230,
@@ -69,7 +70,7 @@
   "2019": 317,
   "2020": 282,
   "2021": 456,
-  "2022": 251
+  "2022": 324
  },
  "by_source": {
   "BIS central bank policy rates": 16,
@@ -355,22 +356,23 @@
   "Federal Register document 2022-03361": 1,
   "Federal Register document 2022-03378": 1,
   "Federal Register document 2022-04020": 1,
-  "SEC EDGAR": 1687
+  "Federal Register document 2022-04281": 1,
+  "SEC EDGAR": 1759
  },
  "stats": {
-  "articles seen": 2215,
-  "packets with articles": 46,
-  "packets without ingested articles": 36,
+  "articles seen": 2290,
+  "packets with articles": 47,
+  "packets without ingested articles": 35,
   "rejected:editorial:EDGAR": 11,
-  "rejected:editorial:deterministic": 156,
-  "rejected:editorial:rule-built": 156,
+  "rejected:editorial:deterministic": 158,
+  "rejected:editorial:rule-built": 158,
   "rejected:editorial:sentence": 1,
   "rejected:editorial:title-case": 59,
   "rejected:factual:bankruptcy": 9,
   "rejected:factual:direction": 1,
   "rejected:factual:number": 2,
   "rejected:hold:name-at-filing-generated.jsonl.gz": 30,
-  "rejected:machine": 156
+  "rejected:machine": 158
  },
- "candidate_sha256": "d911f591a1cb94a2336bb87520cf13370da2b43c7c2808328b78b5a6daf671fc"
+ "candidate_sha256": "dfadd9b2a48fc884f2d95d2fefbee55d57cf0037082bff6985d3c04bc4c41ef6"
 }
