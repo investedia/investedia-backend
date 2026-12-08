@@ -39,7 +39,12 @@ def companyfacts(cik):
     if cik not in _facts:
         url = f"https://data.sec.gov/api/xbrl/companyfacts/CIK{cik:010d}.json"
         try:
-            data, sha, at = sec.get_json(url)
+            full, sha, at = sec.get_json(url)
+            # keep only the revenue and net-income tags: full companyfacts files are large and exhausted memory
+            keep = {t for _, t in sec.REV_TAGS + sec.NI_TAGS}
+            data = {"facts": {tax: {t: v for t, v in tags.items() if t in keep}
+                              for tax, tags in full.get("facts", {}).items()}}
+            del full
         except Exception:  # noqa: BLE001
             data, sha, at = None, None, None
         _facts[cik] = (data, url, sha, at)
@@ -49,7 +54,8 @@ def companyfacts(cik):
 def subs(cik):
     if cik not in _subs:
         try:
-            _subs[cik] = sec.submissions(cik)
+            data, rows, ref = sec.submissions(cik)
+            _subs[cik] = ({"name": data.get("name")}, [r for r in rows if r["form"] in FORMS], ref)
         except Exception:  # noqa: BLE001
             _subs[cik] = None
     return _subs[cik]
