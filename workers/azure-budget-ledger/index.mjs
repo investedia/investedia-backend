@@ -21,6 +21,11 @@ const SCALE = 1_000_000;
 const SNAPSHOT_MAX_AGE = 48 * 60 * 60 * 1000;
 // Automatic renewal only extends the expiry of an owner-attested snapshot; it never raises the balance. It is
 // refused beyond ROLL_MAX_AGE after the attestation and whenever the subscription spent more than the ledger knows.
+// Without a billing feed, a completed automatic run is settled at its own verified upper bound (confirmed tokens at
+// the uncached tariff + the worst case of every call with unknown usage) one hour after completion, instead of
+// holding its whole ceiling forever. Never under-counts; a later /reconciler/day replaces it with the actual debit.
+const BOUND_SETTLE_AFTER_MS = 60 * 60 * 1000;
+const UPPER_BOUND = 'upper-bound:';
 const ROLL_MAX_AGE = 14 * 24 * 60 * 60 * 1000;
 const ROLL_TOLERANCE_MICROEUR = 500_000;
 const encoder = new TextEncoder();
@@ -79,7 +84,7 @@ export default {
     const route = request.method + ' ' + path;
     if (!routes.has(route)) return json(404, {error: 'not_found'});
     // Public, no state: lets the runner send bounded-usage completions only to a ledger that understands them.
-    if (route === 'GET /version') return json(200, {bounded_usage: true, reconciler: true});
+    if (route === 'GET /version') return json(200, {bounded_usage: true, reconciler: true, upper_bound_settlement: true});
     const admin = path.startsWith('/admin/');
     const automatic = path.startsWith('/automatic/');
     const reconciler = path.startsWith('/reconciler/');
@@ -168,6 +173,16 @@ export class AzureBudgetLedger {
   apply(route, body, now) {
     const denied = error => json(409, {error});
     const snapshot = this.first('SELECT * FROM credit_snapshot WHERE id = 1');
+    if (snapshot) {
+      for (const row of this.sql.exec(`SELECT run, provisional_microusd, reserved_microeur FROM reservation
+          WHERE billed IS NULL AND automatic_model IS NOT NULL AND completed_at IS NOT NULL
+            AND usage_conflict IS NULL AND completed_at <= ?`, now - BOUND_SETTLE_AFTER_MS).toArray()) {
+        const eur = Math.min(row.reserved_microeur,
+          Math.ceil(row.provisional_microusd * snapshot.max_eur_per_usd_micros / SCALE));
+        this.sql.exec('UPDATE reservation SET billed = ?, billed_microeur = ?, evidence = ? WHERE run = ?',
+          row.provisional_microusd, eur, UPPER_BOUND + 'tokens-at-uncached-tariff', row.run);
+      }
+    }
     const pending = this.sql.exec('SELECT * FROM reservation WHERE billed IS NULL ORDER BY run').toArray();
     const open = pending.find(row => row.completed_at === null || row.usage_conflict !== null);
     const totals = this.first(`SELECT COALESCE(SUM(billed), 0) AS usd,
@@ -205,6 +220,7 @@ export class AzureBudgetLedger {
           })),
           automation_paused: this.first('SELECT reason FROM automation_pause WHERE id = 1')?.reason ?? null,
           last_reconciled_day: this.first('SELECT MAX(day) AS day FROM reconciled_day')?.day ?? null,
+          upper_bound_settled: this.first('SELECT COUNT(*) AS n FROM reservation WHERE evidence LIKE ?', UPPER_BOUND + '%').n,
         });
       case 'POST /admin/credit': {
         const {balance_microeur, max_eur_per_usd_micros, expires_at, evidence} = body;
@@ -390,8 +406,10 @@ export class AzureBudgetLedger {
         }
         // Runs still open (reserved but not completed) on that day would be missed: wait for them.
         if (pending.some(row => row.completed_at === null && row.automatic_model)) return denied('run_still_open');
-        const rows = pending.filter(row => row.automatic_model && row.completed_at !== null &&
-          row.usage_conflict === null && row.completed_at >= start && row.completed_at < end);
+        // Runs held at their reservation or settled at their upper bound are both replaced by the actual debit.
+        const rows = this.sql.exec(`SELECT * FROM reservation WHERE automatic_model IS NOT NULL
+          AND completed_at IS NOT NULL AND usage_conflict IS NULL AND completed_at >= ? AND completed_at < ?
+          AND (billed IS NULL OR evidence LIKE ?) ORDER BY run`, start, end, UPPER_BOUND + '%').toArray();
         const estimate = rows.reduce((total, row) => total + row.provisional_microusd, 0);
         // Pro-rata split of the day's debit by provisional estimate; no run is billed above its own estimate,
         // any excess is kept on an unattributed row so the totals stay exact.

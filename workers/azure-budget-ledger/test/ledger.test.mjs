@@ -155,3 +155,41 @@ test('credit snapshot renews automatically only while spend is explained, and ne
   assert.equal((await call('POST /reconciler/roll', body('2026-12-01', 0), t0 + 4 * DAY + 15 * DAY)).body.error,
     'owner_reattestation_required');
 });
+
+test('a completed run settles at its upper bound after an hour; billing later replaces it without double counting', async () => {
+  const t0 = Date.UTC(2026, 11, 1, 10);
+  const {call, db} = await ready(t0);
+  assert.equal((await reserve(call, 'run-1', t0)).status, 201);
+  const done = await call('POST /automatic/complete', {run: 'run-1', model: NANO, known_calls: 10,
+    input_tokens: 7755, output_tokens: 1162}, t0 + 1000);
+  const bound = done.body.provisional_microusd;
+  const billed = () => db.prepare("SELECT billed, billed_microeur, evidence FROM reservation WHERE run = 'run-1'").get();
+  await call('GET /admin/status', {}, t0 + 30 * 60 * 1000);
+  assert.equal(billed().billed, null);                       // still held at its ceiling inside the hour
+  const status = await call('GET /admin/status', {}, t0 + 61 * 60 * 1000);
+  assert.equal(billed().billed, bound);                      // settled at the bound, never below it
+  assert.ok(billed().billed_microeur >= bound);              // EUR at the conservative snapshot rate (1.0)
+  assert.equal(status.body.upper_bound_settled, 1);
+  // a replay with different figures can no longer lower it
+  assert.equal((await call('POST /automatic/complete', {run: 'run-1', model: NANO, known_calls: 10,
+    input_tokens: 10, output_tokens: 1}, t0 + 62 * 60 * 1000)).status, 409);
+  // the actual debit replaces the bound: no unattributed row, total equals the bill
+  const r = await call('POST /reconciler/day', {day: '2026-12-01', billed_microusd: 1000, billed_microeur: 900,
+    evidence_sha256: H('d')}, t0 + 4 * DAY);
+  assert.equal(r.status, 200);
+  assert.equal(r.body.settled, 1);
+  assert.equal(r.body.unattributed_microusd, 0);
+  assert.equal(billed().billed, 1000);
+  assert.equal(db.prepare("SELECT COUNT(*) AS n FROM reservation WHERE run LIKE 'unattributed:%'").get().n, 0);
+});
+
+test('a run with conflicting usage is never settled at a bound', async () => {
+  const t0 = Date.UTC(2026, 11, 1, 10);
+  const {call, db} = await ready(t0);
+  await reserve(call, 'run-1', t0);
+  const body = {run: 'run-1', model: NANO, known_calls: 10, input_tokens: 7755, output_tokens: 1162};
+  await call('POST /automatic/complete', body, t0 + 1000);
+  await call('POST /automatic/complete', {...body, output_tokens: 1}, t0 + 2000);
+  await call('GET /admin/status', {}, t0 + 2 * 60 * 60 * 1000);
+  assert.equal(db.prepare("SELECT billed FROM reservation WHERE run = 'run-1'").get().billed, null);
+});
