@@ -148,3 +148,27 @@ class Rankings(unittest.TestCase):
         rec = self.rec("On EIA figures for coal imports, X ranked 4th among countries in 2012, against 6th in 2011.")
         self.assertTrue(any(r.startswith("factual:number not in evidence")
                             for r in P.editorial_and_factual(rec, self.art("X enters the global top 10 in 2012"))))
+
+
+class BankruptcyEvidence(unittest.TestCase):
+    """8 Dec 2026: six live articles were dated from a later 8-K or an intention-to-file notice."""
+    def rec(self, date, ev):
+        return {"facts": [{"id": "F1", "text": "X reported under Item 1.03 of a Form 8-K that it had filed for Chapter 11."}],
+                "date": date, "date_precision": "day", "event_type": "bankruptcy", "source_key": "sec",
+                "debtor_verified": True, "debtor_evidence": ev, "entity": {}}
+
+    def art(self, date):
+        return {"headline": "X files for Chapter 11 protection", "body": [], "date": date, "date_precision": "day",
+                "attribution": "SEC", "sources": [{"url": "https://www.sec.gov/"}], "writer": "azure-openai", "ai_written": True}
+
+    def test_later_8k_rereporting_the_petition_fails(self):
+        r = self.rec("2017-10-13", "Item 1.03. On August 26, 2017, Perfumania Holdings, Inc. and certain subsidiaries filed voluntary petitions")
+        self.assertIn("factual:bankruptcy petition date in the filing differs from the article date", P.editorial_and_factual(r, self.art("2017-10-13")))
+
+    def test_intention_to_file_fails(self):
+        r = self.rec("2019-01-14", "The Corporation and the Utility currently expect that they will file for reorganization under Chapter 11")
+        self.assertIn("factual:bankruptcy filing states an intention to file, not a petition", P.editorial_and_factual(r, self.art("2019-01-14")))
+
+    def test_petition_on_the_date_passes(self):
+        r = self.rec("2016-02-02", "On February 2, 2016, Horsehead Holding Corp. and certain subsidiaries filed voluntary petitions for relief")
+        self.assertFalse([x for x in P.editorial_and_factual(r, self.art("2016-02-02")) if "bankruptcy" in x])

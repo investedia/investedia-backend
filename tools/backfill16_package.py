@@ -108,6 +108,23 @@ try:
     from backfill16_name_case import KEEP as _KEEP
 except ImportError:
     _KEEP = set()
+MONTHS = {m: i for i, m in enumerate(["january", "february", "march", "april", "may", "june", "july", "august",
+                                      "september", "october", "november", "december"], 1)}
+EV_DATE = re.compile(r"\b(January|February|March|April|May|June|July|August|September|October|November|December) (\d{1,2}), (\d{4})")
+INTENT = re.compile(r"\b(expect|intend|anticipate|plan)s?\b[^.]{0,60}\bfile", re.I)
+FILED = re.compile(r"\b(filed|commenced)\b[^.]{0,80}\b(petitions?|cases?|chapter 11|chapter 7)\b|\bvoluntary petitions?\b", re.I)
+
+
+def _evdate(m):
+    import datetime
+    return datetime.date(int(m[2]), MONTHS[m[0].lower()], int(m[1]))
+
+
+def _isodate(s):
+    import datetime
+    return datetime.date.fromisoformat(s[:10])
+
+
 LOWER_BRANDS = {"hhgregg", "ebay", "iphone", "irobot", "ishares", "e.on"}
 BRAND_CAPS = {"YETI", "AECOM", "IDEX", "NACCO", "AMERCO", "NVIDIA", "USANA", "HSBC"} | set(_KEEP) | {
     p for k in _KEEP for p in re.split(r"[-&]", k) if len(p) >= 4}
@@ -190,6 +207,18 @@ def editorial_and_factual(rec, art, check_names=False):
     # cannot tell which, so bankruptcy articles wait until the debtor is verified from the filing text.
     if rec.get("source_key") == "sec" and rec.get("event_type") == "bankruptcy" and not rec.get("debtor_verified"):
         reasons.append("factual:bankruptcy debtor not verified (Item 1.03 may report an affiliate's case)")
+    # The debtor evidence must show a petition filed on (about) the article's date. Live check 8 Dec 2026 found 6
+    # published articles dated from a later 8-K re-reporting the petition (Perfumania, Pier 1, Unit Corp, Ultra
+    # Petroleum) or from a notice of intention to file (PG&E, 14 Jan 2019).
+    if rec.get("source_key") == "sec" and rec.get("event_type") == "bankruptcy" and rec.get("debtor_verified"):
+        ev = rec.get("debtor_evidence") or ""
+        when = [_evdate(m) for m in EV_DATE.findall(ev)]
+        if when and min(abs((d - _isodate(rec["date"])).days) for d in when) > 7:
+            reasons.append("factual:bankruptcy petition date in the filing differs from the article date")
+        elif INTENT.search(ev) and not FILED.search(ev):
+            reasons.append("factual:bankruptcy filing states an intention to file, not a petition")
+        elif not FILED.search(ev):
+            reasons.append("factual:bankruptcy evidence does not show a petition")
     ent = rec.get("entity") or {}
     at, now = ent.get("name_at_filing"), ent.get("name")
     if check_names:

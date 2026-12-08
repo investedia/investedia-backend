@@ -840,7 +840,7 @@
 {"event_id": "sec-acquisition-1367644-2017-10-06", "packet": "v3-batch-0310", "reasons": ["dedupe:historical duplicate hd1dea0d94a", "dedupe:id already published"], "reviewer": "unified-library session, automated final checks", "verdict": "reject"}
 {"event_id": "sec-acquisition-353569-2017-10-06", "packet": "v3-batch-0311", "reasons": ["dedupe:historical duplicate h656e41db27", "dedupe:id already published"], "reviewer": "unified-library session, automated final checks", "verdict": "reject"}
 {"event_id": "sec-acquisition-1594109-2017-10-11", "packet": "v3-batch-0311", "reasons": ["dedupe:historical duplicate h74770c419f", "dedupe:id already published"], "reviewer": "unified-library session, automated final checks", "verdict": "reject"}
-{"event_id": "sec-bankruptcy-880460-2017-10-13", "packet": "v3-batch-0311", "reasons": ["dedupe:historical duplicate hf37cc5c1ab", "dedupe:id already published"], "reviewer": "unified-library session, automated final checks", "verdict": "reject"}
+{"event_id": "sec-bankruptcy-880460-2017-10-13", "packet": "v3-batch-0311", "reasons": ["factual:bankruptcy petition date in the filing differs from the article date", "dedupe:historical duplicate hf37cc5c1ab"], "reviewer": "unified-library session, automated final checks", "verdict": "reject"}
 {"event_id": "sec-acquisition-1345016-2017-10-16", "packet": "v3-batch-0311", "reasons": ["dedupe:id already published"], "reviewer": "unified-library session, automated final checks", "verdict": "reject"}
 {"event_id": "sec-revenue-surge-107687-2017-10-20", "packet": "v3-batch-0311", "reasons": ["dedupe:id already published"], "reviewer": "unified-library session, automated final checks", "verdict": "reject"}
 {"event_id": "sec-acquisition-1071255-2017-10-23", "packet": "v3-batch-0311", "reasons": ["dedupe:historical duplicate h21987bce77", "dedupe:id already published"], "reviewer": "unified-library session, automated final checks", "verdict": "reject"}
@@ -1224,7 +1224,7 @@
 {"event_id": "sec-acquisition-921738-2019-01-03", "packet": "v3-batch-0400", "reasons": ["dedupe:historical duplicate h7a300ab099", "dedupe:id already published"], "reviewer": "unified-library session, automated final checks", "verdict": "reject"}
 {"event_id": "sec-acquisition-92122-2019-01-04", "packet": "v3-batch-0400", "reasons": ["dedupe:id already published"], "reviewer": "unified-library session, automated final checks", "verdict": "reject"}
 {"event_id": "sec-acquisition-40987-2019-01-09", "packet": "v3-batch-0400", "reasons": ["dedupe:historical duplicate hb8b80e3daa", "dedupe:id already published"], "reviewer": "unified-library session, automated final checks", "verdict": "reject"}
-{"event_id": "sec-bankruptcy-1004980-2019-01-14", "packet": "v3-batch-0400", "reasons": ["editorial:headline starts lowercase", "dedupe:historical duplicate h3e61152e12", "dedupe:id already published"], "reviewer": "unified-library session, automated final checks", "verdict": "reject"}
+{"event_id": "sec-bankruptcy-1004980-2019-01-14", "packet": "v3-batch-0400", "reasons": ["editorial:headline starts lowercase", "factual:bankruptcy filing states an intention to file, not a petition", "dedupe:historical duplicate h3e61152e12"], "reviewer": "unified-library session, automated final checks", "verdict": "reject"}
 {"event_id": "sec-acquisition-1071255-2019-01-15", "packet": "v3-batch-0400", "reasons": ["dedupe:historical duplicate hb90605787e", "dedupe:id already published"], "reviewer": "unified-library session, automated final checks", "verdict": "reject"}
 {"event_id": "sec-acquisition-58492-2019-01-16", "packet": "v3-batch-0400", "reasons": ["dedupe:historical duplicate hb600ad2d8d", "dedupe:id already published"], "reviewer": "unified-library session, automated final checks", "verdict": "reject"}
 {"event_id": "sec-acquisition-1326380-2019-01-23", "packet": "v3-batch-0400", "reasons": ["dedupe:id already published"], "reviewer": "unified-library session, automated final checks", "verdict": "reject"}
@@ -1750,7 +1750,7 @@
 {"event_id": "fedreg-2020-10491", "packet": "v3-batch-0411", "reasons": ["dedupe:historical duplicate h8d7474efa4", "dedupe:id already published"], "reviewer": "unified-library session, automated final checks", "verdict": "reject"}
 {"event_id": "sec-acquisition-40211-2020-05-18", "packet": "v3-batch-0411", "reasons": ["dedupe:id already published"], "reviewer": "unified-library session, automated final checks", "verdict": "reject"}
 {"event_id": "fedreg-2020-10715", "packet": "v3-batch-0411", "reasons": ["dedupe:historical duplicate h8bf5819904", "dedupe:id already published"], "reviewer": "unified-library session, automated final checks", "verdict": "reject"}
-{"event_id": "sec-bankruptcy-1022646-2020-05-21", "packet": "v3-batch-0411", "reasons": ["dedupe:historical duplicate hdc8c38e45b", "dedupe:id already published"], "reviewer": "unified-library session, automated final checks", "verdict": "reject"}
+{"event_id": "sec-bankruptcy-1022646-2020-05-21", "packet": "v3-batch-0411", "reasons": ["factual:bankruptcy petition date in the filing differs from the article date", "dedupe:historical duplicate hdc8c38e45b"], "reviewer": "unified-library session, automated final checks", "verdict": "reject"}
 {"event_id": "sec-earnings-turnaround-90896-2020-05-21", "packet": "v3-batch-0411", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"], "reviewer": "unified-library session, automated final checks", "verdict": "reject"}
 {"event_id": "fedreg-2020-11093", "packet": "v3-batch-0411", "reasons": ["dedupe:historical duplicate h41dfbc52b6", "dedupe:id already published"], "reviewer": "unified-library session, automated final checks", "verdict": "reject"}
 {"event_id": "sec-earnings-loss-1724670-2020-05-22", "packet": "v3-batch-0411", "reasons": ["dedupe:id already published"], "reviewer": "unified-library session, automated final checks", "verdict": "reject"}
@@ -1775,7 +1775,7 @@
 {"event_id": "sec-bankruptcy-1579252-2020-06-24", "packet": "v3-batch-0412", "reasons": ["dedupe:historical duplicate hc02c220b59", "dedupe:id already published"], "reviewer": "unified-library session, automated final checks", "verdict": "reject"}
 {"event_id": "sec-earnings-loss-891024-2020-06-24", "packet": "v3-batch-0412", "reasons": ["dedupe:id already published"], "reviewer": "unified-library session, automated final checks", "verdict": "reject"}
 {"event_id": "sec-bankruptcy-1606180-2020-06-25", "packet": "v3-batch-0412", "reasons": ["editorial:headline starts lowercase", "dedupe:historical duplicate h9c2ec815df", "dedupe:id already published"], "reviewer": "unified-library session, automated final checks", "verdict": "reject"}
-{"event_id": "sec-bankruptcy-798949-2020-06-25", "packet": "v3-batch-0412", "reasons": ["dedupe:historical duplicate hb22680a71c", "dedupe:id already published"], "reviewer": "unified-library session, automated final checks", "verdict": "reject"}
+{"event_id": "sec-bankruptcy-798949-2020-06-25", "packet": "v3-batch-0412", "reasons": ["factual:bankruptcy evidence does not show a petition", "dedupe:historical duplicate hb22680a71c"], "reviewer": "unified-library session, automated final checks", "verdict": "reject"}
 {"event_id": "sec-earnings-loss-107140-2020-06-26", "packet": "v3-batch-0412", "reasons": ["dedupe:id already published"], "reviewer": "unified-library session, automated final checks", "verdict": "reject"}
 {"event_id": "sec-bankruptcy-1722287-2020-06-30", "packet": "v3-batch-0412", "reasons": ["dedupe:historical duplicate hde3226081e", "dedupe:id already published"], "reviewer": "unified-library session, automated final checks", "verdict": "reject"}
 {"event_id": "sec-acquisition-1439404-2020-07-02", "packet": "v3-batch-0412", "reasons": ["dedupe:historical duplicate h906a8ab634", "dedupe:id already published"], "reviewer": "unified-library session, automated final checks", "verdict": "reject"}
@@ -1801,7 +1801,7 @@
 {"event_id": "sec-revenue-slump-716643-2020-08-31", "packet": "v3-batch-0412", "reasons": ["dedupe:id already published"], "reviewer": "unified-library session, automated final checks", "verdict": "reject"}
 {"event_id": "fedreg-2020-19595", "packet": "v3-batch-0412", "reasons": ["dedupe:historical duplicate h29089ae793", "dedupe:id already published"], "reviewer": "unified-library session, automated final checks", "verdict": "reject"}
 {"event_id": "fedreg-2020-19507", "packet": "v3-batch-0412", "reasons": ["dedupe:historical duplicate ha00a5ca1b4", "dedupe:id already published"], "reviewer": "unified-library session, automated final checks", "verdict": "reject"}
-{"event_id": "sec-bankruptcy-278130-2020-09-04", "packet": "v3-batch-0412", "reasons": ["dedupe:historical duplicate h4953e6d211", "dedupe:id already published"], "reviewer": "unified-library session, automated final checks", "verdict": "reject"}
+{"event_id": "sec-bankruptcy-278130-2020-09-04", "packet": "v3-batch-0412", "reasons": ["factual:bankruptcy petition date in the filing differs from the article date", "dedupe:historical duplicate h4953e6d211"], "reviewer": "unified-library session, automated final checks", "verdict": "reject"}
 {"event_id": "sec-revenue-surge-1639825-2020-09-11", "packet": "v3-batch-0413", "reasons": ["dedupe:id already published"], "reviewer": "unified-library session, automated final checks", "verdict": "reject"}
 {"event_id": "sec-ipo-1796022-2020-09-16", "packet": "v3-batch-0413", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"], "reviewer": "unified-library session, automated final checks", "verdict": "reject"}
 {"event_id": "sec-bankruptcy-1529463-2020-09-22", "packet": "v3-batch-0413", "reasons": ["dedupe:historical duplicate h17e942c76f", "dedupe:id already published"], "reviewer": "unified-library session, automated final checks", "verdict": "reject"}
@@ -1814,7 +1814,7 @@
 {"event_id": "sec-acquisition-1439404-2020-10-02", "packet": "v3-batch-0413", "reasons": ["dedupe:historical duplicate h9a3444f9f3", "dedupe:id already published"], "reviewer": "unified-library session, automated final checks", "verdict": "reject"}
 {"event_id": "fedreg-2020-22270", "packet": "v3-batch-0413", "reasons": ["dedupe:historical duplicate h3026374828", "dedupe:id already published"], "reviewer": "unified-library session, automated final checks", "verdict": "reject"}
 {"event_id": "fedreg-2020-22271", "packet": "v3-batch-0413", "reasons": ["dedupe:historical duplicate h767b264b59", "dedupe:id already published"], "reviewer": "unified-library session, automated final checks", "verdict": "reject"}
-{"event_id": "sec-bankruptcy-278130-2020-10-15", "packet": "v3-batch-0413", "reasons": ["dedupe:historical duplicate hcda73c17cd", "dedupe:id already published"], "reviewer": "unified-library session, automated final checks", "verdict": "reject"}
+{"event_id": "sec-bankruptcy-278130-2020-10-15", "packet": "v3-batch-0413", "reasons": ["factual:bankruptcy petition date in the filing differs from the article date", "dedupe:historical duplicate hcda73c17cd"], "reviewer": "unified-library session, automated final checks", "verdict": "reject"}
 {"event_id": "fedreg-2020-23108", "packet": "v3-batch-0413", "reasons": ["editorial:headline starts lowercase", "dedupe:historical duplicate hbb6effdcf0", "dedupe:id already published"], "reviewer": "unified-library session, automated final checks", "verdict": "reject"}
 {"event_id": "fedreg-2020-22999", "packet": "v3-batch-0413", "reasons": ["dedupe:historical duplicate h4dcffc3064", "dedupe:id already published"], "reviewer": "unified-library session, automated final checks", "verdict": "reject"}
 {"event_id": "fedreg-2020-23725", "packet": "v3-batch-0413", "reasons": ["dedupe:historical duplicate h1a823046ae", "dedupe:id already published"], "reviewer": "unified-library session, automated final checks", "verdict": "reject"}
@@ -3178,6 +3178,50 @@
 {"event_id": "sec-revenue-surge-1759824-2023-03-09", "packet": "v3-batch-0513", "reasons": ["dedupe:id already published"], "reviewer": "unified-library session, automated final checks", "verdict": "reject"}
 {"event_id": "sec-revenue-surge-1875444-2023-03-09", "packet": "v3-batch-0513", "reasons": ["dedupe:id already published"], "reviewer": "unified-library session, automated final checks", "verdict": "reject"}
 {"event_id": "sec-revenue-surge-77159-2023-03-09", "packet": "v3-batch-0513", "reasons": ["dedupe:id already published"], "reviewer": "unified-library session, automated final checks", "verdict": "reject"}
+{"event_id": "sec-earnings-loss-914748-2023-03-10", "packet": "v3-batch-0514", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "sec-revenue-surge-1232582-2023-03-10", "packet": "v3-batch-0514", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "sec-revenue-surge-867773-2023-03-10", "packet": "v3-batch-0514", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "sec-revenue-slump-1828962-2023-03-13", "packet": "v3-batch-0514", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "sec-acquisition-719739-2023-03-14", "packet": "v3-batch-0514", "reasons": ["editorial:headline starts lowercase"], "reviewer": "unified-library session, automated final checks", "verdict": "reject"}
+{"event_id": "sec-earnings-loss-39911-2023-03-14", "packet": "v3-batch-0514", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "sec-revenue-surge-1006837-2023-03-14", "packet": "v3-batch-0514", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "sec-revenue-surge-1709682-2023-03-14", "packet": "v3-batch-0514", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "sec-revenue-surge-885568-2023-03-14", "packet": "v3-batch-0514", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "sec-earnings-loss-77543-2023-03-15", "packet": "v3-batch-0514", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "sec-revenue-surge-1340122-2023-03-15", "packet": "v3-batch-0514", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "sec-revenue-surge-1464343-2023-03-15", "packet": "v3-batch-0514", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "sec-revenue-surge-1874944-2023-03-15", "packet": "v3-batch-0514", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "sec-revenue-slump-1464790-2023-03-16", "packet": "v3-batch-0514", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "sec-revenue-surge-2178-2023-03-16", "packet": "v3-batch-0514", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "sec-revenue-surge-1441816-2023-03-17", "packet": "v3-batch-0514", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "sec-revenue-surge-1632970-2023-03-17", "packet": "v3-batch-0514", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "bis-cbpol-XM-2023-03-22", "packet": "v3-batch-0514", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"], "reviewer": "unified-library session, automated final checks", "verdict": "reject"}
+{"event_id": "sec-revenue-surge-1820721-2023-03-22", "packet": "v3-batch-0514", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "bis-cbpol-HK-2023-03-23", "packet": "v3-batch-0514", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"], "reviewer": "unified-library session, automated final checks", "verdict": "reject"}
+{"event_id": "bis-cbpol-US-2023-03-23", "packet": "v3-batch-0514", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "sec-revenue-surge-1353283-2023-03-23", "packet": "v3-batch-0514", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "bis-cbpol-CH-2023-03-24", "packet": "v3-batch-0514", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "fedreg-2023-06170", "packet": "v3-batch-0514", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "sec-revenue-surge-788816-2023-03-27", "packet": "v3-batch-0514", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "sec-earnings-loss-768835-2023-03-28", "packet": "v3-batch-0514", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "sec-revenue-surge-1525769-2023-03-28", "packet": "v3-batch-0514", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "sec-revenue-surge-1856525-2023-03-28", "packet": "v3-batch-0514", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "sec-earnings-loss-1223389-2023-03-29", "packet": "v3-batch-0514", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "sec-revenue-surge-1640147-2023-03-29", "packet": "v3-batch-0514", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "sec-revenue-surge-1813756-2023-03-29", "packet": "v3-batch-0514", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "sec-revenue-surge-1839839-2023-03-29", "packet": "v3-batch-0514", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "fedreg-2023-06663", "packet": "v3-batch-0514", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "sec-revenue-surge-1409171-2023-03-30", "packet": "v3-batch-0514", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "sec-revenue-surge-1819516-2023-03-31", "packet": "v3-batch-0514", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "sec-acquisition-1108109-2023-04-03", "packet": "v3-batch-0514", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "sec-acquisition-1504461-2023-04-03", "packet": "v3-batch-0514", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "sec-revenue-surge-1474432-2023-04-03", "packet": "v3-batch-0514", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "sec-earnings-loss-1834585-2023-04-04", "packet": "v3-batch-0514", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "sec-revenue-surge-1703399-2023-04-06", "packet": "v3-batch-0514", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "sec-revenue-surge-1020710-2023-04-17", "packet": "v3-batch-0514", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "sec-revenue-slump-1474627-2023-04-27", "packet": "v3-batch-0514", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "sec-revenue-surge-1508478-2023-04-28", "packet": "v3-batch-0514", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "fedreg-2023-09318", "packet": "v3-batch-0514", "reasons": ["editorial:headline starts lowercase"], "reviewer": "unified-library session, automated final checks", "verdict": "reject"}
 {"event_id": "eia-electricity-exports-BA-2000", "packet": "v3-batch-0704", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"], "reviewer": "unified-library session, automated final checks", "verdict": "reject"}
 {"event_id": "eia-electricity-exports-CN-2000", "packet": "v3-batch-0704", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
 {"event_id": "eia-electricity-exports-KG-2000", "packet": "v3-batch-0704", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
@@ -3503,3 +3547,283 @@
 {"event_id": "bis-bilateral-fx-BR-2013-11", "packet": "v3-batch-0708", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
 {"event_id": "bis-bilateral-fx-TR-2014-09", "packet": "v3-batch-0708", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
 {"event_id": "bis-bilateral-fx-IS-2002-12", "packet": "v3-batch-0708", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "bis-bilateral-fx-BT-2013-06", "packet": "v3-batch-0709", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "bis-bilateral-fx-TR-2014-12", "packet": "v3-batch-0709", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "bis-bilateral-fx-KM-2002-06", "packet": "v3-batch-0709", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "bis-bilateral-fx-BT-2013-09", "packet": "v3-batch-0709", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "bis-bilateral-fx-ZA-2014-09", "packet": "v3-batch-0709", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "bis-bilateral-fx-KM-2002-12", "packet": "v3-batch-0709", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "bis-bilateral-fx-BW-2013-05", "packet": "v3-batch-0709", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "bis-consumer-prices-AR-2014-01", "packet": "v3-batch-0709", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "bis-bilateral-fx-AO-2001-08", "packet": "v3-batch-0709", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "bis-bilateral-fx-KR-2002-05", "packet": "v3-batch-0709", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "bis-bilateral-fx-CZ-2013-11", "packet": "v3-batch-0709", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "bis-consumer-prices-DZ-2014-10", "packet": "v3-batch-0709", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"], "reviewer": "unified-library session, automated final checks", "verdict": "reject"}
+{"event_id": "bis-bilateral-fx-AO-2001-11", "packet": "v3-batch-0709", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "bis-bilateral-fx-LR-2002-03", "packet": "v3-batch-0709", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "bis-bilateral-fx-EG-2013-01", "packet": "v3-batch-0709", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "bis-consumer-prices-HK-2014-09", "packet": "v3-batch-0709", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"], "reviewer": "unified-library session, automated final checks", "verdict": "reject"}
+{"event_id": "bis-bilateral-fx-AU-2001-09", "packet": "v3-batch-0709", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "bis-bilateral-fx-LS-2002-04", "packet": "v3-batch-0709", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "bis-bilateral-fx-GM-2013-05", "packet": "v3-batch-0709", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "bis-consumer-prices-ID-2014-07", "packet": "v3-batch-0709", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "bis-bilateral-fx-BA-2001-05", "packet": "v3-batch-0709", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "bis-bilateral-fx-ML-2002-06", "packet": "v3-batch-0709", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "bis-bilateral-fx-HU-2013-03", "packet": "v3-batch-0709", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "bis-consumer-prices-ID-2014-12", "packet": "v3-batch-0709", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"], "reviewer": "unified-library session, automated final checks", "verdict": "reject"}
+{"event_id": "bis-bilateral-fx-BD-2001-05", "packet": "v3-batch-0709", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "bis-bilateral-fx-ML-2002-12", "packet": "v3-batch-0709", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "bis-bilateral-fx-IN-2013-05", "packet": "v3-batch-0709", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "bis-consumer-prices-RU-2014-12", "packet": "v3-batch-0709", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"], "reviewer": "unified-library session, automated final checks", "verdict": "reject"}
+{"event_id": "bis-bilateral-fx-BR-2001-03", "packet": "v3-batch-0709", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "bis-bilateral-fx-MW-2002-12", "packet": "v3-batch-0709", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "bis-bilateral-fx-IS-2013-04", "packet": "v3-batch-0709", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "bis-corporate-credit-BE-2014-03", "packet": "v3-batch-0709", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "bis-bilateral-fx-BR-2001-09", "packet": "v3-batch-0709", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "bis-bilateral-fx-NA-2002-04", "packet": "v3-batch-0709", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "bis-bilateral-fx-JP-2013-01", "packet": "v3-batch-0709", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "bis-corporate-credit-CL-2014-03", "packet": "v3-batch-0709", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "bis-bilateral-fx-CL-2001-07", "packet": "v3-batch-0709", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "bis-bilateral-fx-NE-2002-06", "packet": "v3-batch-0709", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "bis-bilateral-fx-KI-2013-05", "packet": "v3-batch-0709", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "bis-corporate-credit-ES-2014-12", "packet": "v3-batch-0709", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "bis-bilateral-fx-CV-2001-05", "packet": "v3-batch-0709", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "bis-bilateral-fx-NE-2002-12", "packet": "v3-batch-0709", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "bis-bilateral-fx-LS-2013-01", "packet": "v3-batch-0709", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "bis-corporate-credit-GB-2014-06", "packet": "v3-batch-0709", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "bis-bilateral-fx-DZ-2001-03", "packet": "v3-batch-0709", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "bis-bilateral-fx-NO-2002-05", "packet": "v3-batch-0709", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "bis-bilateral-fx-MM-2013-05", "packet": "v3-batch-0709", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "bis-corporate-credit-IE-2014-12", "packet": "v3-batch-0709", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "bis-bilateral-fx-EG-2001-09", "packet": "v3-batch-0709", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "bis-bilateral-fx-NO-2002-12", "packet": "v3-batch-0709", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "bis-bilateral-fx-MN-2013-12", "packet": "v3-batch-0709", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "bis-corporate-credit-NL-2014-12", "packet": "v3-batch-0709", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "bis-bilateral-fx-ID-2001-03", "packet": "v3-batch-0709", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "bis-bilateral-fx-NZ-2002-12", "packet": "v3-batch-0709", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "bis-bilateral-fx-MW-2013-01", "packet": "v3-batch-0709", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "bis-corporate-credit-PT-2014-03", "packet": "v3-batch-0709", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "bis-bilateral-fx-ID-2001-10", "packet": "v3-batch-0709", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "bis-bilateral-fx-PG-2002-10", "packet": "v3-batch-0709", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "bis-bilateral-fx-MX-2013-05", "packet": "v3-batch-0709", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "bis-corporate-credit-RU-2014-09", "packet": "v3-batch-0709", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "bis-bilateral-fx-IS-2001-03", "packet": "v3-batch-0709", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "bis-bilateral-fx-PL-2002-01", "packet": "v3-batch-0709", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "bis-bilateral-fx-NA-2013-01", "packet": "v3-batch-0709", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "bis-corporate-credit-SG-2014-12", "packet": "v3-batch-0709", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "bis-bilateral-fx-JP-2001-03", "packet": "v3-batch-0709", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "bis-bilateral-fx-RS-2002-12", "packet": "v3-batch-0709", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "bis-bilateral-fx-NZ-2013-09", "packet": "v3-batch-0709", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "bis-effective-fx-AR-2014-01", "packet": "v3-batch-0709", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "bis-bilateral-fx-JP-2001-12", "packet": "v3-batch-0709", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "bis-bilateral-fx-SB-2002-01", "packet": "v3-batch-0709", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "bis-bilateral-fx-SC-2013-02", "packet": "v3-batch-0710", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "bis-effective-fx-BR-2014-04", "packet": "v3-batch-0710", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "bis-bilateral-fx-KI-2001-08", "packet": "v3-batch-0710", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "bis-bilateral-fx-SE-2002-05", "packet": "v3-batch-0710", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "bis-bilateral-fx-AL-2012-05", "packet": "v3-batch-0710", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "bis-bilateral-fx-SZ-2013-01", "packet": "v3-batch-0710", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "bis-effective-fx-CO-2014-12", "packet": "v3-batch-0710", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "bis-bilateral-fx-KR-2001-03", "packet": "v3-batch-0710", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "bis-bilateral-fx-SL-2002-05", "packet": "v3-batch-0710", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "bis-bilateral-fx-AU-2012-05", "packet": "v3-batch-0710", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "bis-bilateral-fx-TR-2013-08", "packet": "v3-batch-0710", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "bis-effective-fx-ID-2014-03", "packet": "v3-batch-0710", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "bis-bilateral-fx-LA-2001-07", "packet": "v3-batch-0710", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "bis-bilateral-fx-SN-2002-06", "packet": "v3-batch-0710", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "bis-bilateral-fx-BA-2012-05", "packet": "v3-batch-0710", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "bis-bilateral-fx-TR-2013-12", "packet": "v3-batch-0710", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "bis-effective-fx-JP-2014-11", "packet": "v3-batch-0710", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "bis-bilateral-fx-LR-2001-04", "packet": "v3-batch-0710", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "bis-bilateral-fx-SN-2002-12", "packet": "v3-batch-0710", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "bis-bilateral-fx-BF-2012-05", "packet": "v3-batch-0710", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "bis-bilateral-fx-UY-2013-05", "packet": "v3-batch-0710", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "bis-effective-fx-NO-2014-12", "packet": "v3-batch-0710", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "bis-bilateral-fx-LR-2001-07", "packet": "v3-batch-0710", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "bis-bilateral-fx-SR-2002-07", "packet": "v3-batch-0710", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "bis-bilateral-fx-BJ-2012-05", "packet": "v3-batch-0710", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "bis-bilateral-fx-UY-2013-08", "packet": "v3-batch-0710", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "bis-effective-fx-RU-2014-02", "packet": "v3-batch-0710", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "bis-bilateral-fx-MA-2001-04", "packet": "v3-batch-0710", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "bis-bilateral-fx-SZ-2002-04", "packet": "v3-batch-0710", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "bis-bilateral-fx-BR-2012-01", "packet": "v3-batch-0710", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "bis-bilateral-fx-ZA-2013-01", "packet": "v3-batch-0710", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "bis-effective-fx-RU-2014-10", "packet": "v3-batch-0710", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "bis-bilateral-fx-MK-2001-05", "packet": "v3-batch-0710", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "bis-bilateral-fx-TD-2002-06", "packet": "v3-batch-0710", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "bis-bilateral-fx-BR-2012-05", "packet": "v3-batch-0710", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "bis-consumer-prices-BG-2013-07", "packet": "v3-batch-0710", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"], "reviewer": "unified-library session, automated final checks", "verdict": "reject"}
+{"event_id": "bis-effective-fx-TR-2014-01", "packet": "v3-batch-0710", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "bis-bilateral-fx-MZ-2001-04", "packet": "v3-batch-0710", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "bis-bilateral-fx-TD-2002-12", "packet": "v3-batch-0710", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "bis-bilateral-fx-BT-2012-01", "packet": "v3-batch-0710", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "bis-consumer-prices-DZ-2013-02", "packet": "v3-batch-0710", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"], "reviewer": "unified-library session, automated final checks", "verdict": "reject"}
+{"event_id": "bis-effective-fx-TR-2014-04", "packet": "v3-batch-0710", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "bis-bilateral-fx-NZ-2001-08", "packet": "v3-batch-0710", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "bis-bilateral-fx-TG-2002-06", "packet": "v3-batch-0710", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "bis-bilateral-fx-BT-2012-09", "packet": "v3-batch-0710", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "bis-consumer-prices-DZ-2013-10", "packet": "v3-batch-0710", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "bis-household-credit-IE-2014-06", "packet": "v3-batch-0710", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "bis-bilateral-fx-PG-2001-11", "packet": "v3-batch-0710", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "bis-bilateral-fx-TG-2002-12", "packet": "v3-batch-0710", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "bis-bilateral-fx-CF-2012-05", "packet": "v3-batch-0710", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "bis-consumer-prices-HK-2013-07", "packet": "v3-batch-0710", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"], "reviewer": "unified-library session, automated final checks", "verdict": "reject"}
+{"event_id": "bis-private-debt-service-HK-2014-03", "packet": "v3-batch-0710", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "bis-bilateral-fx-PL-2001-07", "packet": "v3-batch-0710", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "bis-bilateral-fx-TR-2002-01", "packet": "v3-batch-0710", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "bis-bilateral-fx-CG-2012-05", "packet": "v3-batch-0710", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "bis-consumer-prices-ID-2013-07", "packet": "v3-batch-0710", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"], "reviewer": "unified-library session, automated final checks", "verdict": "reject"}
+{"event_id": "bis-private-debt-service-HU-2014-03", "packet": "v3-batch-0710", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "bis-bilateral-fx-PY-2001-07", "packet": "v3-batch-0710", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "bis-bilateral-fx-TR-2002-05", "packet": "v3-batch-0710", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "bis-bilateral-fx-CH-2012-05", "packet": "v3-batch-0710", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "bis-consumer-prices-IN-2013-01", "packet": "v3-batch-0710", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"], "reviewer": "unified-library session, automated final checks", "verdict": "reject"}
+{"event_id": "bis-private-debt-service-RU-2014-12", "packet": "v3-batch-0710", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "bis-bilateral-fx-RS-2001-05", "packet": "v3-batch-0710", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "bis-bilateral-fx-TR-2002-11", "packet": "v3-batch-0710", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "bis-bilateral-fx-CI-2012-05", "packet": "v3-batch-0710", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "bis-consumer-prices-RS-2013-09", "packet": "v3-batch-0710", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"], "reviewer": "unified-library session, automated final checks", "verdict": "reject"}
+{"event_id": "bis-private-debt-service-TR-2014-03", "packet": "v3-batch-0710", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "bis-bilateral-fx-SE-2001-03", "packet": "v3-batch-0710", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "bis-bilateral-fx-UY-2002-04", "packet": "v3-batch-0710", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "bis-bilateral-fx-CL-2012-01", "packet": "v3-batch-0710", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "bis-consumer-prices-SG-2013-04", "packet": "v3-batch-0711", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "bis-property-prices-CL-2014-09", "packet": "v3-batch-0711", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "bis-bilateral-fx-SL-2001-02", "packet": "v3-batch-0711", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "bis-bilateral-fx-VE-2002-02", "packet": "v3-batch-0711", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "bis-bilateral-fx-CM-2012-05", "packet": "v3-batch-0711", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "bis-corporate-credit-CN-2013-09", "packet": "v3-batch-0711", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "bis-property-prices-HK-2014-12", "packet": "v3-batch-0711", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "bis-bilateral-fx-SL-2001-11", "packet": "v3-batch-0711", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "bis-bilateral-fx-VE-2002-05", "packet": "v3-batch-0711", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "bis-bilateral-fx-CO-2012-01", "packet": "v3-batch-0711", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "bis-corporate-credit-DK-2013-12", "packet": "v3-batch-0711", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "bis-property-prices-IE-2014-06", "packet": "v3-batch-0711", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "bis-bilateral-fx-TJ-2001-01", "packet": "v3-batch-0711", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "bis-bilateral-fx-VE-2002-08", "packet": "v3-batch-0711", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "bis-bilateral-fx-DK-2012-05", "packet": "v3-batch-0711", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "bis-corporate-credit-ES-2013-03", "packet": "v3-batch-0711", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "bis-property-prices-LV-2014-12", "packet": "v3-batch-0711", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "bis-bilateral-fx-TR-2001-06", "packet": "v3-batch-0711", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "bis-bilateral-fx-VE-2002-11", "packet": "v3-batch-0711", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "bis-bilateral-fx-FJ-2012-05", "packet": "v3-batch-0711", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "bis-corporate-credit-HK-2013-06", "packet": "v3-batch-0711", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "bis-property-prices-MT-2014-12", "packet": "v3-batch-0711", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "bis-bilateral-fx-TR-2001-09", "packet": "v3-batch-0711", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "bis-bilateral-fx-XM-2002-06", "packet": "v3-batch-0711", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "bis-bilateral-fx-GA-2012-05", "packet": "v3-batch-0711", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "bis-corporate-credit-IN-2013-12", "packet": "v3-batch-0711", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "bis-property-prices-PE-2014-09", "packet": "v3-batch-0711", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "bis-bilateral-fx-UY-2001-12", "packet": "v3-batch-0711", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "bis-bilateral-fx-XM-2002-12", "packet": "v3-batch-0711", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "bis-bilateral-fx-GH-2012-01", "packet": "v3-batch-0711", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "bis-corporate-credit-RU-2013-09", "packet": "v3-batch-0711", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "bis-property-prices-RS-2014-03", "packet": "v3-batch-0711", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"], "reviewer": "unified-library session, automated final checks", "verdict": "reject"}
+{"event_id": "bis-bilateral-fx-UZ-2001-06", "packet": "v3-batch-0711", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "bis-bilateral-fx-ZA-2002-04", "packet": "v3-batch-0711", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "bis-bilateral-fx-GQ-2012-05", "packet": "v3-batch-0711", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "bis-corporate-credit-SG-2013-12", "packet": "v3-batch-0711", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "ember-demand-AO-2014", "packet": "v3-batch-0711", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"], "reviewer": "unified-library session, automated final checks", "verdict": "reject"}
+{"event_id": "bis-bilateral-fx-ZM-2001-01", "packet": "v3-batch-0711", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "bis-bilateral-fx-ZA-2002-10", "packet": "v3-batch-0711", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "bis-bilateral-fx-GW-2012-05", "packet": "v3-batch-0711", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "bis-effective-fx-AU-2013-06", "packet": "v3-batch-0711", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "ember-demand-AR-2014-08", "packet": "v3-batch-0711", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "bis-bilateral-fx-ZM-2001-05", "packet": "v3-batch-0711", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "bis-bilateral-fx-ZM-2002-05", "packet": "v3-batch-0711", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "bis-bilateral-fx-IN-2012-01", "packet": "v3-batch-0711", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "bis-effective-fx-BR-2013-06", "packet": "v3-batch-0711", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "ember-demand-DO-2014-03", "packet": "v3-batch-0711", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "bis-consumer-prices-AU-2001-07", "packet": "v3-batch-0711", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"], "reviewer": "unified-library session, automated final checks", "verdict": "reject"}
+{"event_id": "bis-bilateral-fx-ZM-2002-12", "packet": "v3-batch-0711", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "bis-bilateral-fx-IN-2012-05", "packet": "v3-batch-0711", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "bis-effective-fx-CL-2013-06", "packet": "v3-batch-0711", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "ember-demand-DO-2014-12", "packet": "v3-batch-0711", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "bis-consumer-prices-BG-2001-01", "packet": "v3-batch-0711", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "bis-consumer-prices-AR-2002-01", "packet": "v3-batch-0711", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "bis-bilateral-fx-JP-2012-02", "packet": "v3-batch-0711", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "bis-effective-fx-ID-2013-09", "packet": "v3-batch-0711", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "ember-demand-KE-2014", "packet": "v3-batch-0711", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"], "reviewer": "unified-library session, automated final checks", "verdict": "reject"}
+{"event_id": "bis-consumer-prices-BG-2001-08", "packet": "v3-batch-0711", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "bis-consumer-prices-AR-2002-04", "packet": "v3-batch-0711", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"], "reviewer": "unified-library session, automated final checks", "verdict": "reject"}
+{"event_id": "bis-bilateral-fx-KM-2012-05", "packet": "v3-batch-0711", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "bis-effective-fx-IN-2013-06", "packet": "v3-batch-0711", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "ember-demand-LA-2014", "packet": "v3-batch-0711", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"], "reviewer": "unified-library session, automated final checks", "verdict": "reject"}
+{"event_id": "bis-consumer-prices-CN-2001-02", "packet": "v3-batch-0711", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "bis-consumer-prices-AR-2002-07", "packet": "v3-batch-0711", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"], "reviewer": "unified-library session, automated final checks", "verdict": "reject"}
+{"event_id": "bis-bilateral-fx-LK-2012-02", "packet": "v3-batch-0711", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "bis-effective-fx-IS-2013-03", "packet": "v3-batch-0711", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "ember-demand-NC-2014", "packet": "v3-batch-0711", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "bis-consumer-prices-CY-2001-07", "packet": "v3-batch-0711", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "bis-consumer-prices-BG-2002-01", "packet": "v3-batch-0711", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"], "reviewer": "unified-library session, automated final checks", "verdict": "reject"}
+{"event_id": "bis-bilateral-fx-MA-2012-05", "packet": "v3-batch-0711", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "bis-effective-fx-JP-2013-02", "packet": "v3-batch-0712", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "ember-demand-NG-2014", "packet": "v3-batch-0712", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"], "reviewer": "unified-library session, automated final checks", "verdict": "reject"}
+{"event_id": "bis-consumer-prices-DZ-2001-05", "packet": "v3-batch-0712", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "bis-consumer-prices-BG-2002-05", "packet": "v3-batch-0712", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"], "reviewer": "unified-library session, automated final checks", "verdict": "reject"}
+{"event_id": "bis-bilateral-fx-MK-2012-05", "packet": "v3-batch-0712", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "bis-effective-fx-JP-2013-06", "packet": "v3-batch-0712", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "ember-demand-SA-2014", "packet": "v3-batch-0712", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "bis-consumer-prices-HK-2001-12", "packet": "v3-batch-0712", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "bis-consumer-prices-BR-2002-11", "packet": "v3-batch-0712", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "bis-bilateral-fx-AL-2003-05", "packet": "v3-batch-0712", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "bis-bilateral-fx-ML-2012-05", "packet": "v3-batch-0712", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "bis-effective-fx-MX-2013-06", "packet": "v3-batch-0712", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "ember-demand-VE-2014", "packet": "v3-batch-0712", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"], "reviewer": "unified-library session, automated final checks", "verdict": "reject"}
+{"event_id": "bis-consumer-prices-MK-2001-04", "packet": "v3-batch-0712", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"], "reviewer": "unified-library session, automated final checks", "verdict": "reject"}
+{"event_id": "bis-consumer-prices-DZ-2002-01", "packet": "v3-batch-0712", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "bis-bilateral-fx-AL-2003-12", "packet": "v3-batch-0712", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "bis-bilateral-fx-MW-2012-09", "packet": "v3-batch-0712", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "bis-effective-fx-TR-2013-06", "packet": "v3-batch-0712", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "ember-mix-BW-2014", "packet": "v3-batch-0712", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "bis-consumer-prices-PH-2001-01", "packet": "v3-batch-0712", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback", "editorial:headline starts lowercase"], "reviewer": "unified-library session, automated final checks", "verdict": "reject"}
+{"event_id": "bis-consumer-prices-DZ-2002-05", "packet": "v3-batch-0712", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "bis-bilateral-fx-AO-2003-06", "packet": "v3-batch-0712", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "bis-bilateral-fx-AM-2005-09", "packet": "v3-batch-0712", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "bis-bilateral-fx-NE-2012-05", "packet": "v3-batch-0712", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "bis-effective-fx-ZA-2013-06", "packet": "v3-batch-0712", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "ember-mix-DO-2014-01", "packet": "v3-batch-0712", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback", "editorial:headline starts lowercase"], "reviewer": "unified-library session, automated final checks", "verdict": "reject"}
+{"event_id": "bis-consumer-prices-RO-2001-04", "packet": "v3-batch-0712", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "bis-consumer-prices-DZ-2002-11", "packet": "v3-batch-0712", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "bis-bilateral-fx-AO-2003-09", "packet": "v3-batch-0712", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "bis-bilateral-fx-BF-2005-05", "packet": "v3-batch-0712", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "bis-bilateral-fx-NO-2012-05", "packet": "v3-batch-0712", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "bis-property-prices-AT-2013-03", "packet": "v3-batch-0712", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "ember-mix-DO-2014-05", "packet": "v3-batch-0712", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "bis-consumer-prices-RO-2001-07", "packet": "v3-batch-0712", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "bis-consumer-prices-HK-2002-12", "packet": "v3-batch-0712", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"], "reviewer": "unified-library session, automated final checks", "verdict": "reject"}
+{"event_id": "bis-bilateral-fx-AR-2003-03", "packet": "v3-batch-0712", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "bis-bilateral-fx-BJ-2005-05", "packet": "v3-batch-0712", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "bis-bilateral-fx-NP-2012-05", "packet": "v3-batch-0712", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "bis-property-prices-HK-2013-06", "packet": "v3-batch-0712", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "ember-mix-GE-2014-09", "packet": "v3-batch-0712", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "bis-consumer-prices-RS-2001-04", "packet": "v3-batch-0712", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"], "reviewer": "unified-library session, automated final checks", "verdict": "reject"}
+{"event_id": "bis-consumer-prices-MK-2002-06", "packet": "v3-batch-0712", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "bis-bilateral-fx-AU-2003-09", "packet": "v3-batch-0712", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "bis-bilateral-fx-BR-2005-04", "packet": "v3-batch-0712", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "bis-bilateral-fx-NZ-2012-01", "packet": "v3-batch-0712", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "bis-property-prices-HK-2013-12", "packet": "v3-batch-0712", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "ember-mix-GE-2014-10", "packet": "v3-batch-0712", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "bis-consumer-prices-RS-2001-07", "packet": "v3-batch-0712", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"], "reviewer": "unified-library session, automated final checks", "verdict": "reject"}
+{"event_id": "bis-consumer-prices-RS-2002-01", "packet": "v3-batch-0712", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "bis-bilateral-fx-BA-2003-05", "packet": "v3-batch-0712", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "bis-bilateral-fx-BR-2005-09", "packet": "v3-batch-0712", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "bis-bilateral-fx-PL-2012-01", "packet": "v3-batch-0712", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "bis-property-prices-IN-2013-03", "packet": "v3-batch-0712", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "ember-mix-GH-2014", "packet": "v3-batch-0712", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "bis-consumer-prices-TR-2001-01", "packet": "v3-batch-0712", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "bis-consumer-prices-RS-2002-04", "packet": "v3-batch-0712", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"], "reviewer": "unified-library session, automated final checks", "verdict": "reject"}
+{"event_id": "bis-bilateral-fx-BA-2003-08", "packet": "v3-batch-0712", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "bis-bilateral-fx-BR-2005-12", "packet": "v3-batch-0712", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "bis-bilateral-fx-PY-2012-01", "packet": "v3-batch-0712", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "bis-property-prices-MT-2013-03", "packet": "v3-batch-0712", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "ember-mix-IE-2014-02", "packet": "v3-batch-0712", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "bis-consumer-prices-TR-2001-04", "packet": "v3-batch-0712", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "bis-consumer-prices-RS-2002-07", "packet": "v3-batch-0712", "reasons": ["editorial:rule-built (not reviewed)", "machine", "editorial:deterministic fallback"], "reviewer": "unified-library session, automated final checks", "verdict": "reject"}
+{"event_id": "bis-bilateral-fx-BF-2003-05", "packet": "v3-batch-0712", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "bis-bilateral-fx-BW-2005-03", "packet": "v3-batch-0712", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "bis-bilateral-fx-RO-2012-08", "packet": "v3-batch-0712", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "bis-property-prices-RS-2013-03", "packet": "v3-batch-0712", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "ember-mix-IE-2014-07", "packet": "v3-batch-0712", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "bis-consumer-prices-TR-2001-09", "packet": "v3-batch-0712", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
+{"event_id": "bis-consumer-prices-TR-2002-01", "packet": "v3-batch-0712", "reasons": [], "reviewer": "unified-library session, automated final checks", "verdict": "accept"}
