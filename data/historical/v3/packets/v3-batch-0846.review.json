@@ -1,7 +1,7 @@
 {
  "packet": "v3-batch-0846.jsonl.gz",
- "packet_sha256": "ffaa326918563cc011e621a6566894b8686ee67ac1eee33d30503018eadb62e3",
- "records": 70,
+ "packet_sha256": "e9269fc05a1465dd54be9a53d5f84244f82e571df76c38852487b8ff4f625616",
+ "records": 61,
  "prompt_version": "historical-v3.8",
  "event_ids": [
   "faostat-production-572-AU-2024",
@@ -12,7 +12,6 @@
   "bis-bilateral-fx-ST-2017-04",
   "faostat-production-656-CR-2024",
   "bis-bilateral-fx-SZ-2017-12",
-  "faostat-production-75-AU-2024",
   "bis-bilateral-fx-TR-2017-10",
   "faostat-production-75-CL-2024",
   "bis-bilateral-fx-UZ-2017-03",
@@ -28,9 +27,7 @@
   "bis-consumer-prices-SA-2017-01",
   "faostat-production-826-MZ-2024",
   "bis-corporate-credit-BE-2017-06",
-  "faostat-production-83-BJ-2024",
   "bis-corporate-credit-CH-2017-12",
-  "faostat-production-83-BO-2024",
   "bis-corporate-credit-CN-2017-06",
   "faostat-production-83-IN-2024",
   "bis-corporate-credit-IN-2017-12",
@@ -45,13 +42,10 @@
   "faostat-production-977-MN-2024",
   "bis-bilateral-fx-AR-2016-03",
   "bis-effective-fx-MX-2017-01",
-  "faostat-trade-export-volume-15-UY-2024",
   "bis-bilateral-fx-AR-2016-06",
   "bis-effective-fx-RU-2017-07",
-  "faostat-trade-export-volume-176-AU-2024",
   "bis-bilateral-fx-AZ-2016-11",
   "bis-effective-fx-TR-2017-11",
-  "faostat-trade-export-volume-191-MX-2024",
   "bis-bilateral-fx-BR-2016-11",
   "bis-effective-fx-ZA-2017-04",
   "faostat-trade-export-volume-249-TH-2024",
@@ -60,13 +54,10 @@
   "faostat-trade-export-volume-249-VN-2024",
   "bis-bilateral-fx-CD-2016-10",
   "bis-private-debt-service-HK-2017-06",
-  "faostat-trade-export-volume-267-HU-2024",
   "bis-bilateral-fx-CO-2016-07",
   "bis-property-prices-HK-2017-06",
-  "faostat-trade-export-volume-267-RS-2024",
   "bis-bilateral-fx-CO-2016-11",
   "bis-property-prices-IS-2017-06",
-  "faostat-trade-export-volume-270-DK-2024",
   "bis-bilateral-fx-GB-2016-10",
   "bis-property-prices-IS-2017-12",
   "faostat-trade-export-volume-403-IN-2024",
@@ -76,39 +67,39 @@
   "bis-bilateral-fx-GE-2016-11"
  ],
  "themes": {
-  "commodities": 30,
+  "commodities": 21,
   "markets": 30,
   "monetary-policy": 3,
   "economic-crisis": 7
  },
  "regions": {
-  "oc": 3,
-  "latam": 17,
+  "oc": 1,
+  "latam": 14,
   "me": 4,
-  "af": 9,
-  "eu": 23,
+  "af": 8,
+  "eu": 20,
   "asia": 13,
   "na": 1
  },
  "years": {
   "2016": 11,
   "2017": 29,
-  "2024": 30
+  "2024": 21
  },
- "countries": 50,
+ "countries": 44,
  "all_eligible_after_dedupe": true,
  "review": "The 15,000 azure-codex-15000 records (codex/azure-historical-expansion @174554a, packets 0128-0285) re-packed on 8 Dec 2026 per owner approval: 2000-2015 first, thinnest year (library + scheduled) first, then 2016-2025. Licences per record: FAOSTAT/WDI/Ember CC BY 4.0, BIS terms of permitted use; 0 LICENCE_HOLD series; 0 overlap by event id or dedup key with articles, packets or holds.",
  "estimate": {
-  "records": 70,
-  "expected_input_tokens": 58452,
-  "expected_output_tokens": 29400,
+  "records": 61,
+  "expected_input_tokens": 50971,
+  "expected_output_tokens": 25620,
   "gpt-4.1-nano": {
-   "expected_usd": 0.017605,
-   "ceiling_microusd": 48592
+   "expected_usd": 0.015345,
+   "ceiling_microusd": 42358
   },
   "gpt-4.1-mini": {
-   "expected_usd": 0.070421,
-   "ceiling_microusd": 194368
+   "expected_usd": 0.06138,
+   "ceiling_microusd": 169432
   }
  }
 }

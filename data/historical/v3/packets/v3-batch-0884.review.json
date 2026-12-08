@@ -1,7 +1,7 @@
 {
  "packet": "v3-batch-0884.jsonl.gz",
- "packet_sha256": "e86f6a712504b9f9ab32b2d7ebe29d6c70c8ac476a818f0eef83ce38b5c53735",
- "records": 70,
+ "packet_sha256": "e2e7d0a1aa45f2643d585c8bc3882e36355b5267aa7264ae76f0b8868dfd1a08",
+ "records": 65,
  "prompt_version": "historical-v3.8",
  "event_ids": [
   "faostat-production-157-ES-2023",
@@ -10,7 +10,6 @@
   "faostat-production-157-GB-2023",
   "ember-demand-AR-2021-06",
   "bis-bilateral-fx-JP-2022-11",
-  "faostat-production-157-HU-2023",
   "ember-demand-AT-2021-04",
   "bis-bilateral-fx-KG-2022-02",
   "faostat-production-157-KZ-2023",
@@ -34,7 +33,6 @@
   "faostat-production-191-AR-2023",
   "ember-demand-BO-2021-04",
   "bis-bilateral-fx-ML-2022-04",
-  "faostat-production-201-AR-2023",
   "ember-demand-BO-2021-05",
   "bis-bilateral-fx-MY-2022-11",
   "faostat-production-201-IN-2023",
@@ -52,13 +50,11 @@
   "faostat-production-236-EG-2023",
   "ember-demand-CL-2021-07",
   "bis-bilateral-fx-NZ-2022-04",
-  "faostat-production-236-PY-2023",
   "ember-demand-CN-2021-01",
   "bis-bilateral-fx-PL-2022-04",
   "faostat-production-236-RS-2023",
   "ember-demand-CN-2021-03",
   "bis-bilateral-fx-PL-2022-09",
-  "faostat-production-236-UY-2023",
   "ember-demand-CO-2021-04",
   "bis-bilateral-fx-RO-2022-04",
   "faostat-production-236-ZM-2023",
@@ -67,7 +63,6 @@
   "faostat-production-242-AR-2023",
   "ember-demand-CZ-2021-05",
   "bis-bilateral-fx-RU-2022-05",
-  "faostat-production-242-MZ-2023",
   "ember-demand-DE-2021-06",
   "bis-bilateral-fx-RU-2022-10",
   "faostat-production-242-TZ-2023",
@@ -76,36 +71,36 @@
   "faostat-production-260-GR-2023"
  ],
  "themes": {
-  "commodities": 24,
+  "commodities": 19,
   "infrastructure": 23,
   "markets": 23
  },
  "regions": {
-  "eu": 30,
-  "latam": 15,
+  "eu": 29,
+  "latam": 12,
   "asia": 9,
   "oc": 2,
-  "af": 14
+  "af": 13
  },
  "years": {
   "2021": 23,
   "2022": 23,
-  "2023": 24
+  "2023": 19
  },
- "countries": 50,
+ "countries": 46,
  "all_eligible_after_dedupe": true,
  "review": "The 15,000 azure-codex-15000 records (codex/azure-historical-expansion @174554a, packets 0128-0285) re-packed on 8 Dec 2026 per owner approval: 2000-2015 first, thinnest year (library + scheduled) first, then 2016-2025. Licences per record: FAOSTAT/WDI/Ember CC BY 4.0, BIS terms of permitted use; 0 LICENCE_HOLD series; 0 overlap by event id or dedup key with articles, packets or holds.",
  "estimate": {
-  "records": 70,
-  "expected_input_tokens": 57581,
-  "expected_output_tokens": 29400,
+  "records": 65,
+  "expected_input_tokens": 53419,
+  "expected_output_tokens": 27300,
   "gpt-4.1-nano": {
-   "expected_usd": 0.017518,
-   "ceiling_microusd": 48243
+   "expected_usd": 0.016262,
+   "ceiling_microusd": 44777
   },
   "gpt-4.1-mini": {
-   "expected_usd": 0.070072,
-   "ceiling_microusd": 192970
+   "expected_usd": 0.065048,
+   "ceiling_microusd": 179107
   }
  }
 }

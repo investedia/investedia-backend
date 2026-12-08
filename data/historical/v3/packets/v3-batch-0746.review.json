@@ -1,11 +1,10 @@
 {
  "packet": "v3-batch-0746.jsonl.gz",
- "packet_sha256": "1d3ee08681ac5990c96ae47028570e75a70bf52e6a660de484bdab193d612e2f",
- "records": 70,
+ "packet_sha256": "d816efc0dff67738cc9a83f95b4f5070557253de8a9a014e2f706b000f2a7584",
+ "records": 67,
  "prompt_version": "historical-v3.8",
  "event_ids": [
   "ember-demand-UG-2007",
-  "faostat-trade-import-volume-236-TN-2010",
   "wdi-consumption-growth-TZ-2011",
   "faostat-forestry-production-1873-UY-2012",
   "faostat-forestry-import-volume-1865-NO-2013",
@@ -29,7 +28,6 @@
   "ember-mix-ZW-2001",
   "faostat-production-403-LB-2002",
   "faostat-production-116-AM-2003",
-  "faostat-production-125-TD-2004",
   "bis-effective-fx-CL-2005-08",
   "bis-bilateral-fx-BD-2006-03",
   "wdi-nominal-income-LU-2007",
@@ -43,7 +41,6 @@
   "faostat-production-157-SK-2001",
   "faostat-forestry-production-1872-PE-2002",
   "faostat-production-156-TT-2003",
-  "faostat-production-328-PY-2004",
   "faostat-forestry-production-1872-MM-2005",
   "bis-bilateral-fx-BW-2006-05",
   "wdi-savings-share-ML-2007",
@@ -77,13 +74,13 @@
  ],
  "themes": {
   "infrastructure": 10,
-  "commodities": 29,
   "markets": 30,
+  "commodities": 26,
   "economic-crisis": 1
  },
  "regions": {
-  "af": 22,
-  "latam": 12,
+  "af": 20,
+  "latam": 11,
   "eu": 22,
   "asia": 5,
   "me": 6,
@@ -94,31 +91,31 @@
   "2001": 5,
   "2002": 5,
   "2003": 5,
-  "2004": 5,
+  "2004": 3,
   "2005": 5,
   "2006": 5,
   "2007": 5,
-  "2010": 5,
+  "2010": 4,
   "2011": 5,
   "2012": 5,
   "2013": 5,
   "2014": 5,
   "2015": 5
  },
- "countries": 65,
+ "countries": 63,
  "all_eligible_after_dedupe": true,
  "review": "The 15,000 azure-codex-15000 records (codex/azure-historical-expansion @174554a, packets 0128-0285) re-packed on 8 Dec 2026 per owner approval: 2000-2015 first, thinnest year (library + scheduled) first, then 2016-2025. Licences per record: FAOSTAT/WDI/Ember CC BY 4.0, BIS terms of permitted use; 0 LICENCE_HOLD series; 0 overlap by event id or dedup key with articles, packets or holds. Re-ordered 8 Dec (owner): within the thinnest year, the country with the fewest articles first.",
  "estimate": {
-  "records": 70,
-  "expected_input_tokens": 58106,
-  "expected_output_tokens": 29400,
+  "records": 67,
+  "expected_input_tokens": 55617,
+  "expected_output_tokens": 28140,
   "gpt-4.1-nano": {
-   "expected_usd": 0.017571,
-   "ceiling_microusd": 48454
+   "expected_usd": 0.016818,
+   "ceiling_microusd": 46378
   },
   "gpt-4.1-mini": {
-   "expected_usd": 0.070282,
-   "ceiling_microusd": 193815
+   "expected_usd": 0.067271,
+   "ceiling_microusd": 185510
   }
  }
 }

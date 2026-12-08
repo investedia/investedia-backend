@@ -1,7 +1,7 @@
 {
  "packet": "v3-batch-0873.jsonl.gz",
- "packet_sha256": "015e3a0895ba268899fee61465ad60782372a1732549ba740f3b6eecacb45a1b",
- "records": 70,
+ "packet_sha256": "353d12151e71c4ec9ddf4fa9646b1e33c25b7e170a6d6634b18ab5e1ba4cacca",
+ "records": 63,
  "prompt_version": "historical-v3.8",
  "event_ids": [
   "ember-mix-BO-2023-06",
@@ -15,34 +15,28 @@
   "faostat-trade-export-volume-289-BF-2018",
   "wdi-agriculture-growth-BS-2019",
   "ember-mix-CH-2023-05",
-  "faostat-trade-import-volume-15-IE-2016",
   "wdi-agriculture-growth-ZW-2017",
   "faostat-trade-export-volume-289-SD-2018",
   "wdi-agriculture-growth-DM-2019",
   "ember-mix-CH-2023-11",
-  "faostat-trade-import-volume-15-MA-2016",
   "wdi-agriculture-share-SY-2017",
   "faostat-trade-export-volume-44-DK-2018",
   "wdi-agriculture-growth-EE-2019",
   "ember-mix-CL-2023-03",
   "faostat-trade-import-volume-15-PH-2016",
   "wdi-consumption-growth-CG-2017",
-  "faostat-trade-export-volume-44-KZ-2018",
   "wdi-agriculture-growth-GB-2019",
   "ember-mix-CL-2023-07",
-  "faostat-trade-import-volume-157-DE-2016",
   "wdi-consumption-growth-CV-2017",
   "faostat-trade-export-volume-486-PH-2018",
   "wdi-agriculture-growth-GN-2019",
   "ember-mix-CO-2023-09",
-  "faostat-trade-import-volume-176-ZA-2016",
   "wdi-consumption-growth-LY-2017",
   "faostat-trade-export-volume-489-EC-2018",
   "wdi-agriculture-growth-IE-2019",
   "ember-mix-CO-2023-10",
   "faostat-trade-import-volume-236-FR-2016",
   "wdi-consumption-growth-MH-2017",
-  "faostat-trade-export-volume-489-ES-2018",
   "wdi-agriculture-growth-IM-2019",
   "ember-mix-CR-2023-05",
   "faostat-trade-import-volume-236-IT-2016",
@@ -70,46 +64,45 @@
   "faostat-trade-export-volume-661-GH-2018",
   "wdi-agriculture-growth-SR-2019",
   "ember-mix-DK-2023-03",
-  "faostat-trade-import-volume-403-IN-2016",
   "wdi-deflator-growth-EG-2017",
   "faostat-trade-export-volume-79-UA-2018",
   "wdi-agriculture-growth-TT-2019"
  ],
  "themes": {
   "infrastructure": 14,
-  "commodities": 28,
+  "commodities": 21,
   "markets": 26,
   "monetary-policy": 2
  },
  "regions": {
   "latam": 14,
-  "eu": 25,
+  "eu": 21,
   "oc": 5,
-  "asia": 7,
-  "af": 15,
+  "asia": 6,
+  "af": 13,
   "me": 4
  },
  "years": {
-  "2016": 14,
+  "2016": 9,
   "2017": 14,
-  "2018": 14,
+  "2018": 12,
   "2019": 14,
   "2023": 14
  },
- "countries": 52,
+ "countries": 48,
  "all_eligible_after_dedupe": true,
  "review": "The 15,000 azure-codex-15000 records (codex/azure-historical-expansion @174554a, packets 0128-0285) re-packed on 8 Dec 2026 per owner approval: 2000-2015 first, thinnest year (library + scheduled) first, then 2016-2025. Licences per record: FAOSTAT/WDI/Ember CC BY 4.0, BIS terms of permitted use; 0 LICENCE_HOLD series; 0 overlap by event id or dedup key with articles, packets or holds.",
  "estimate": {
-  "records": 70,
-  "expected_input_tokens": 58289,
-  "expected_output_tokens": 29400,
+  "records": 63,
+  "expected_input_tokens": 52444,
+  "expected_output_tokens": 26460,
   "gpt-4.1-nano": {
-   "expected_usd": 0.017589,
-   "ceiling_microusd": 48528
+   "expected_usd": 0.015828,
+   "ceiling_microusd": 43669
   },
   "gpt-4.1-mini": {
-   "expected_usd": 0.070356,
-   "ceiling_microusd": 194111
+   "expected_usd": 0.063314,
+   "ceiling_microusd": 174675
   }
  }
 }

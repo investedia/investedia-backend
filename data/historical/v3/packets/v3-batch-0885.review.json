@@ -1,7 +1,7 @@
 {
  "packet": "v3-batch-0885.jsonl.gz",
- "packet_sha256": "a3932220b5cb856beb3c1964232e4bc3dbc3090085612cd4eb4eb09695706e4e",
- "records": 70,
+ "packet_sha256": "c28711b2a41b6d310ca4b5d4fe10802a12b9aa9e53f7e79774f479a1005ff07d",
+ "records": 66,
  "prompt_version": "historical-v3.8",
  "event_ids": [
   "ember-demand-DO-2021-03",
@@ -12,7 +12,6 @@
   "faostat-production-267-CN-2023",
   "ember-demand-EG-2021-04",
   "bis-bilateral-fx-SN-2022-04",
-  "faostat-production-267-EG-2023",
   "ember-demand-EG-2021-07",
   "bis-bilateral-fx-SR-2022-07",
   "faostat-production-267-GR-2023",
@@ -33,7 +32,6 @@
   "faostat-production-270-BD-2023",
   "ember-demand-FR-2021-05",
   "bis-bilateral-fx-TD-2022-04",
-  "faostat-production-270-BR-2023",
   "ember-demand-GB-2021-04",
   "bis-bilateral-fx-TG-2022-04",
   "faostat-production-270-EE-2023",
@@ -42,7 +40,6 @@
   "faostat-production-270-SE-2023",
   "ember-demand-GE-2021",
   "bis-bilateral-fx-UA-2022-01",
-  "faostat-production-270-UY-2023",
   "ember-demand-GE-2021-08",
   "bis-bilateral-fx-UG-2022-05",
   "faostat-production-289-AF-2023",
@@ -69,7 +66,6 @@
   "faostat-production-388-MZ-2023",
   "ember-demand-IE-2021-05",
   "bis-bilateral-fx-ZA-2022-03",
-  "faostat-production-388-NE-2023",
   "ember-demand-IN-2021-03",
   "bis-bilateral-fx-ZA-2022-09",
   "faostat-production-388-OM-2023",
@@ -78,11 +74,11 @@
  "themes": {
   "infrastructure": 24,
   "markets": 23,
-  "commodities": 23
+  "commodities": 19
  },
  "regions": {
-  "latam": 10,
-  "af": 23,
+  "latam": 8,
+  "af": 21,
   "asia": 5,
   "eu": 24,
   "me": 7,
@@ -91,22 +87,22 @@
  "years": {
   "2021": 24,
   "2022": 23,
-  "2023": 23
+  "2023": 19
  },
- "countries": 46,
+ "countries": 43,
  "all_eligible_after_dedupe": true,
  "review": "The 15,000 azure-codex-15000 records (codex/azure-historical-expansion @174554a, packets 0128-0285) re-packed on 8 Dec 2026 per owner approval: 2000-2015 first, thinnest year (library + scheduled) first, then 2016-2025. Licences per record: FAOSTAT/WDI/Ember CC BY 4.0, BIS terms of permitted use; 0 LICENCE_HOLD series; 0 overlap by event id or dedup key with articles, packets or holds.",
  "estimate": {
-  "records": 70,
-  "expected_input_tokens": 57556,
-  "expected_output_tokens": 29400,
+  "records": 66,
+  "expected_input_tokens": 54239,
+  "expected_output_tokens": 27720,
   "gpt-4.1-nano": {
-   "expected_usd": 0.017516,
-   "ceiling_microusd": 48234
+   "expected_usd": 0.016512,
+   "ceiling_microusd": 45466
   },
   "gpt-4.1-mini": {
-   "expected_usd": 0.070062,
-   "ceiling_microusd": 192933
+   "expected_usd": 0.066048,
+   "ceiling_microusd": 181862
   }
  }
 }

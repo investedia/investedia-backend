@@ -1,7 +1,7 @@
 {
  "packet": "v3-batch-0966.jsonl.gz",
- "packet_sha256": "79fd6034a75198a72dec73de45e163bb10a6ad164e6ea2bc1ecc90bcf49a3918",
- "records": 70,
+ "packet_sha256": "6b297a3da80c9fc4838bb344844a0f2d3713ea514545992411522a29f028cd44",
+ "records": 66,
  "prompt_version": "historical-v3.8",
  "event_ids": [
   "bis-xp3-intl-debt-securities-SA-2014-03",
@@ -23,12 +23,9 @@
   "bis-xp3-intl-debt-securities-HK-2014-09",
   "bis-xp3-intl-debt-securities-financial-HK-2013-12",
   "bis-xp3-intl-debt-securities-nonfinancial-HK-2013-12",
-  "bis-xp3-intl-debt-securities-financial-ID-2013-09",
   "bis-xp3-intl-debt-securities-government-JP-2013-06",
   "bis-xp3-intl-debt-securities-milestone-ID-2013-09",
-  "bis-xp3-intl-debt-securities-nonfinancial-ID-2013-03",
   "bis-xp3-intl-debt-securities-nonfinancial-TH-2014-06",
-  "bis-xp3-intl-debt-securities-MA-2014-06",
   "bis-xp3-intl-debt-securities-government-MA-2014-06",
   "bis-xp3-intl-debt-securities-KZ-2013-03",
   "bis-xp3-intl-debt-securities-KZ-2014-03",
@@ -68,7 +65,6 @@
   "bis-xp3-intl-debt-securities-BM-2001-09",
   "bis-xp3-intl-debt-securities-financial-BM-2001-09",
   "bis-xp3-intl-debt-securities-milestone-BM-2003-12",
-  "bis-xp3-intl-debt-securities-nonfinancial-BM-2005-12",
   "bis-xp3-intl-debt-securities-BS-2003-09",
   "bis-xp3-intl-debt-securities-BS-2005-03",
   "bis-xp3-intl-debt-securities-BS-2012-03",
@@ -76,40 +72,40 @@
   "bis-xp3-intl-debt-securities-financial-BS-2005-03"
  ],
  "themes": {
-  "economic-crisis": 70
+  "economic-crisis": 66
  },
  "regions": {
   "me": 6,
   "eu": 25,
-  "asia": 16,
+  "asia": 14,
   "latam": 10,
-  "af": 6,
+  "af": 5,
   "oc": 1,
-  "na": 6
+  "na": 5
  },
  "years": {
   "2001": 3,
   "2002": 2,
   "2003": 4,
-  "2005": 4,
+  "2005": 3,
   "2012": 1,
-  "2013": 30,
-  "2014": 26
+  "2013": 28,
+  "2014": 25
  },
  "countries": 28,
  "all_eligible_after_dedupe": true,
  "review": "BIS banking, debt-securities and credit events 2000-2015 (BIS terms of permitted use). 277 near-duplicates held; records with changes of 100% or more held for series-break review in candidates/bis-xp3-2000-2015-review.jsonl.gz.",
  "estimate": {
-  "records": 70,
-  "expected_input_tokens": 58822,
-  "expected_output_tokens": 29400,
+  "records": 66,
+  "expected_input_tokens": 55455,
+  "expected_output_tokens": 27720,
   "gpt-4.1-nano": {
-   "expected_usd": 0.017642,
-   "ceiling_microusd": 48741
+   "expected_usd": 0.016634,
+   "ceiling_microusd": 45954
   },
   "gpt-4.1-mini": {
-   "expected_usd": 0.070569,
-   "ceiling_microusd": 194963
+   "expected_usd": 0.066534,
+   "ceiling_microusd": 183814
   }
  }
 }

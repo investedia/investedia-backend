@@ -1,7 +1,7 @@
 {
  "packet": "v3-batch-0895.jsonl.gz",
- "packet_sha256": "160c7c92b824f21a93d36f4230d94f149bf97d44fddddf2092537f6afc1bc878",
- "records": 70,
+ "packet_sha256": "92520feb22016e6060a906234766db36c2ba49bd3cb82b1d6db994a8abb02c0b",
+ "records": 66,
  "prompt_version": "historical-v3.8",
  "event_ids": [
   "ember-mix-AT-2022-02",
@@ -15,7 +15,6 @@
   "ember-mix-BA-2022-02",
   "wdi-export-share-GQ-2023",
   "bis-effective-fx-ID-2020-03",
-  "faostat-forestry-export-volume-1875-NL-2021",
   "ember-mix-BA-2022-03",
   "wdi-export-share-HK-2023",
   "bis-effective-fx-IL-2020-03",
@@ -23,7 +22,6 @@
   "ember-mix-BD-2022-07",
   "wdi-export-share-HU-2023",
   "bis-effective-fx-IS-2020-04",
-  "faostat-forestry-export-volume-1876-IR-2021",
   "ember-mix-BD-2022-11",
   "wdi-export-share-KG-2023",
   "bis-effective-fx-IS-2020-12",
@@ -31,7 +29,6 @@
   "ember-mix-BE-2022-07",
   "wdi-export-share-LT-2023",
   "bis-effective-fx-MX-2020-04",
-  "faostat-forestry-import-volume-1630-CA-2021",
   "ember-mix-BE-2022-08",
   "wdi-export-share-LV-2023",
   "bis-effective-fx-NO-2020-03",
@@ -51,7 +48,6 @@
   "ember-mix-BR-2022-07",
   "wdi-export-share-NL-2023",
   "bis-effective-fx-TR-2020-04",
-  "faostat-forestry-import-volume-1669-IR-2021",
   "ember-mix-BR-2022-08",
   "wdi-export-share-PW-2023",
   "bis-effective-fx-TR-2020-10",
@@ -78,38 +74,38 @@
  "themes": {
   "infrastructure": 18,
   "markets": 33,
-  "commodities": 17,
+  "commodities": 13,
   "economic-crisis": 2
  },
  "regions": {
-  "eu": 40,
+  "eu": 39,
   "af": 4,
   "asia": 7,
-  "me": 4,
+  "me": 2,
   "latam": 8,
-  "na": 3,
-  "oc": 4
+  "oc": 4,
+  "na": 2
  },
  "years": {
   "2020": 17,
-  "2021": 17,
+  "2021": 13,
   "2022": 18,
   "2023": 18
  },
- "countries": 48,
+ "countries": 47,
  "all_eligible_after_dedupe": true,
  "review": "The 15,000 azure-codex-15000 records (codex/azure-historical-expansion @174554a, packets 0128-0285) re-packed on 8 Dec 2026 per owner approval: 2000-2015 first, thinnest year (library + scheduled) first, then 2016-2025. Licences per record: FAOSTAT/WDI/Ember CC BY 4.0, BIS terms of permitted use; 0 LICENCE_HOLD series; 0 overlap by event id or dedup key with articles, packets or holds.",
  "estimate": {
-  "records": 70,
-  "expected_input_tokens": 58536,
-  "expected_output_tokens": 29400,
+  "records": 66,
+  "expected_input_tokens": 55192,
+  "expected_output_tokens": 27720,
   "gpt-4.1-nano": {
-   "expected_usd": 0.017614,
-   "ceiling_microusd": 48625
+   "expected_usd": 0.016607,
+   "ceiling_microusd": 45846
   },
   "gpt-4.1-mini": {
-   "expected_usd": 0.070454,
-   "ceiling_microusd": 194497
+   "expected_usd": 0.066429,
+   "ceiling_microusd": 183384
   }
  }
 }

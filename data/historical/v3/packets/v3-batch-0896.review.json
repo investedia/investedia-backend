@@ -1,7 +1,7 @@
 {
  "packet": "v3-batch-0896.jsonl.gz",
- "packet_sha256": "2646e639c87472a955263ced195586f778c7753c6c7680b33736369add916e68",
- "records": 70,
+ "packet_sha256": "62c5c4f642d4bf0d5f4d4a2551fcd7eb16671f354cf8c0ff52522c00a95a5b3a",
+ "records": 68,
  "prompt_version": "historical-v3.8",
  "event_ids": [
   "bis-household-credit-HK-2020-09",
@@ -17,7 +17,6 @@
   "ember-mix-DE-2022-03",
   "wdi-fixed-investment-growth-HR-2023",
   "bis-household-credit-TH-2020-09",
-  "faostat-forestry-import-volume-1693-RO-2021",
   "ember-mix-DK-2022",
   "wdi-fixed-investment-growth-KG-2023",
   "bis-private-debt-service-DK-2020-09",
@@ -63,7 +62,6 @@
   "ember-demand-AT-2020-04",
   "faostat-forestry-import-volume-1876-SI-2021",
   "ember-mix-ES-2022-02",
-  "wdi-government-consumption-growth-LB-2023",
   "ember-demand-AT-2020-05",
   "faostat-forestry-production-1630-ES-2021",
   "ember-mix-FI-2022-01",
@@ -77,38 +75,38 @@
  ],
  "themes": {
   "economic-crisis": 7,
-  "commodities": 18,
+  "commodities": 17,
   "infrastructure": 31,
-  "markets": 14
+  "markets": 13
  },
  "regions": {
   "asia": 8,
-  "eu": 41,
+  "eu": 40,
   "oc": 3,
   "latam": 7,
-  "me": 4,
+  "me": 3,
   "af": 7
  },
  "years": {
   "2020": 18,
-  "2021": 18,
+  "2021": 17,
   "2022": 17,
-  "2023": 17
+  "2023": 16
  },
- "countries": 45,
+ "countries": 44,
  "all_eligible_after_dedupe": true,
  "review": "The 15,000 azure-codex-15000 records (codex/azure-historical-expansion @174554a, packets 0128-0285) re-packed on 8 Dec 2026 per owner approval: 2000-2015 first, thinnest year (library + scheduled) first, then 2016-2025. Licences per record: FAOSTAT/WDI/Ember CC BY 4.0, BIS terms of permitted use; 0 LICENCE_HOLD series; 0 overlap by event id or dedup key with articles, packets or holds.",
  "estimate": {
-  "records": 70,
-  "expected_input_tokens": 58485,
-  "expected_output_tokens": 29400,
+  "records": 68,
+  "expected_input_tokens": 56826,
+  "expected_output_tokens": 28560,
   "gpt-4.1-nano": {
-   "expected_usd": 0.017608,
-   "ceiling_microusd": 48606
+   "expected_usd": 0.017107,
+   "ceiling_microusd": 47222
   },
   "gpt-4.1-mini": {
-   "expected_usd": 0.070434,
-   "ceiling_microusd": 194421
+   "expected_usd": 0.068426,
+   "ceiling_microusd": 188885
   }
  }
 }

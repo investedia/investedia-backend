@@ -1,7 +1,7 @@
 {
  "packet": "v3-batch-0773.jsonl.gz",
- "packet_sha256": "5c78f6994804402853e07ba23f2767e914494a0c1411df9ec172f1f37234a8e1",
- "records": 70,
+ "packet_sha256": "dcd21a72e03f17f7ee309eefa24593c13aa4ac7a9e98a96a669da68200522976",
+ "records": 68,
  "prompt_version": "historical-v3.8",
  "event_ids": [
   "wdi-export-share-BN-2008",
@@ -37,7 +37,6 @@
   "wdi-nominal-gdp-MU-2008",
   "wdi-nominal-income-MO-2010",
   "faostat-production-560-HU-2011",
-  "faostat-production-79-KE-2012",
   "faostat-trade-import-volume-116-CA-2013",
   "faostat-production-260-ES-2014",
   "wdi-export-share-EC-2015",
@@ -56,7 +55,6 @@
   "wdi-agriculture-growth-CA-2013",
   "faostat-forestry-import-volume-1875-MY-2014",
   "bis-bilateral-fx-DZ-2015-08",
-  "faostat-production-83-UY-2000",
   "faostat-forestry-export-volume-1876-MX-2001",
   "faostat-forestry-export-volume-1876-JP-2002",
   "bis-effective-fx-CO-2003-01",
@@ -77,22 +75,22 @@
  ],
  "themes": {
   "markets": 27,
-  "commodities": 39,
+  "commodities": 37,
   "infrastructure": 2,
   "economic-crisis": 1,
   "monetary-policy": 1
  },
  "regions": {
   "asia": 17,
-  "latam": 12,
+  "latam": 11,
   "eu": 19,
   "me": 5,
-  "af": 14,
+  "af": 13,
   "oc": 1,
   "na": 2
  },
  "years": {
-  "2000": 5,
+  "2000": 4,
   "2001": 5,
   "2002": 5,
   "2003": 4,
@@ -103,25 +101,25 @@
   "2008": 5,
   "2010": 5,
   "2011": 5,
-  "2012": 5,
+  "2012": 4,
   "2013": 5,
   "2014": 5,
   "2015": 5
  },
- "countries": 55,
+ "countries": 54,
  "all_eligible_after_dedupe": true,
  "review": "The 15,000 azure-codex-15000 records (codex/azure-historical-expansion @174554a, packets 0128-0285) re-packed on 8 Dec 2026 per owner approval: 2000-2015 first, thinnest year (library + scheduled) first, then 2016-2025. Licences per record: FAOSTAT/WDI/Ember CC BY 4.0, BIS terms of permitted use; 0 LICENCE_HOLD series; 0 overlap by event id or dedup key with articles, packets or holds. Re-ordered 8 Dec (owner): within the thinnest year, the country with the fewest articles first.",
  "estimate": {
-  "records": 70,
-  "expected_input_tokens": 58183,
-  "expected_output_tokens": 29400,
+  "records": 68,
+  "expected_input_tokens": 56529,
+  "expected_output_tokens": 28560,
   "gpt-4.1-nano": {
-   "expected_usd": 0.017578,
-   "ceiling_microusd": 48484
+   "expected_usd": 0.017077,
+   "ceiling_microusd": 47102
   },
   "gpt-4.1-mini": {
-   "expected_usd": 0.070313,
-   "ceiling_microusd": 193936
+   "expected_usd": 0.068308,
+   "ceiling_microusd": 188408
   }
  }
 }

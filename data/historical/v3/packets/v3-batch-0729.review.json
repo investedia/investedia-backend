@@ -1,7 +1,7 @@
 {
  "packet": "v3-batch-0729.jsonl.gz",
- "packet_sha256": "59a2296a4515004a2bd3ccaed319460d4a0faa7f09705198100ed396e1601b4e",
- "records": 70,
+ "packet_sha256": "243272cd3bd0be57b60e5a980f2bf87afa70affed599e6244330c9d3337b466e",
+ "records": 67,
  "prompt_version": "historical-v3.8",
  "event_ids": [
   "faostat-production-826-LA-2013",
@@ -42,11 +42,9 @@
   "wdi-rural-electricity-access-GT-2012",
   "faostat-production-116-BA-2013",
   "faostat-production-15-PY-2014",
-  "wdi-agriculture-growth-SS-2015",
   "bis-bilateral-fx-MG-2000-06",
   "faostat-forestry-export-volume-1865-CM-2001",
   "faostat-production-560-GE-2002",
-  "faostat-trade-export-volume-656-UG-2003",
   "wdi-agriculture-share-LR-2004",
   "faostat-production-249-DO-2005",
   "faostat-production-486-HN-2006",
@@ -60,7 +58,6 @@
   "wdi-agriculture-share-SB-2002",
   "wdi-nominal-income-SR-2003",
   "wdi-nominal-income-MU-2004",
-  "faostat-production-56-LA-2005",
   "wdi-government-consumption-growth-BN-2006",
   "faostat-production-176-NI-2011",
   "ember-mix-IL-2012",
@@ -76,14 +73,14 @@
   "wdi-services-share-MR-2006"
  ],
  "themes": {
-  "commodities": 23,
-  "markets": 33,
+  "commodities": 21,
+  "markets": 32,
   "monetary-policy": 4,
   "infrastructure": 10
  },
  "regions": {
-  "asia": 4,
-  "af": 26,
+  "asia": 3,
+  "af": 24,
   "oc": 7,
   "latam": 17,
   "eu": 13,
@@ -93,30 +90,30 @@
   "2000": 6,
   "2001": 6,
   "2002": 6,
-  "2003": 6,
+  "2003": 5,
   "2004": 6,
-  "2005": 6,
+  "2005": 5,
   "2006": 6,
   "2011": 5,
   "2012": 5,
   "2013": 6,
   "2014": 6,
-  "2015": 6
+  "2015": 5
  },
- "countries": 51,
+ "countries": 49,
  "all_eligible_after_dedupe": true,
  "review": "The 15,000 azure-codex-15000 records (codex/azure-historical-expansion @174554a, packets 0128-0285) re-packed on 8 Dec 2026 per owner approval: 2000-2015 first, thinnest year (library + scheduled) first, then 2016-2025. Licences per record: FAOSTAT/WDI/Ember CC BY 4.0, BIS terms of permitted use; 0 LICENCE_HOLD series; 0 overlap by event id or dedup key with articles, packets or holds. Re-ordered 8 Dec (owner): within the thinnest year, the country with the fewest articles first.",
  "estimate": {
-  "records": 70,
-  "expected_input_tokens": 58126,
-  "expected_output_tokens": 29400,
+  "records": 67,
+  "expected_input_tokens": 55638,
+  "expected_output_tokens": 28140,
   "gpt-4.1-nano": {
-   "expected_usd": 0.017573,
-   "ceiling_microusd": 48461
+   "expected_usd": 0.01682,
+   "ceiling_microusd": 46385
   },
   "gpt-4.1-mini": {
-   "expected_usd": 0.07029,
-   "ceiling_microusd": 193842
+   "expected_usd": 0.067279,
+   "ceiling_microusd": 185540
   }
  }
 }

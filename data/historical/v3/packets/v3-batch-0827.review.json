@@ -1,7 +1,7 @@
 {
  "packet": "v3-batch-0827.jsonl.gz",
- "packet_sha256": "9055283ff52197b424afc4e5c979f252b2fcb2c46f85934e115ed76ec5a9accb",
- "records": 70,
+ "packet_sha256": "f75d5c2d9d741cf3cc07fd01fd7f88b7ef409a23239543386904412c70eac578",
+ "records": 66,
  "prompt_version": "historical-v3.8",
  "event_ids": [
   "wdi-nominal-gdp-VE-2000",
@@ -30,8 +30,6 @@
   "faostat-production-572-US-2010",
   "bis-effective-fx-RU-2000-01",
   "wdi-fixed-investment-growth-PE-2008",
-  "faostat-trade-import-volume-191-NO-2009",
-  "faostat-trade-export-volume-191-US-2010",
   "faostat-trade-import-volume-236-FR-2000",
   "wdi-nominal-income-QA-2008",
   "wdi-export-share-ZW-2009",
@@ -46,11 +44,9 @@
   "faostat-trade-export-volume-656-US-2010",
   "faostat-trade-import-volume-572-FR-2000",
   "wdi-services-growth-QA-2008",
-  "faostat-production-122-ZM-2009",
   "faostat-trade-import-volume-388-US-2010",
   "bis-consumer-prices-TR-2000-04",
   "bis-bilateral-fx-CL-2008-09",
-  "faostat-trade-import-volume-83-NO-2009",
   "faostat-trade-import-volume-403-US-2010",
   "bis-private-debt-service-RU-2000-06",
   "bis-effective-fx-CO-2008-10",
@@ -78,38 +74,38 @@
  "themes": {
   "markets": 26,
   "monetary-policy": 5,
-  "commodities": 33,
+  "commodities": 29,
   "economic-crisis": 5,
   "infrastructure": 1
  },
  "regions": {
   "latam": 9,
-  "eu": 27,
+  "eu": 25,
   "me": 6,
-  "na": 13,
-  "af": 10,
+  "na": 12,
+  "af": 9,
   "asia": 5
  },
  "years": {
   "2000": 19,
   "2008": 19,
-  "2009": 19,
-  "2010": 13
+  "2009": 16,
+  "2010": 12
  },
  "countries": 21,
  "all_eligible_after_dedupe": true,
  "review": "The 15,000 azure-codex-15000 records (codex/azure-historical-expansion @174554a, packets 0128-0285) re-packed on 8 Dec 2026 per owner approval: 2000-2015 first, thinnest year (library + scheduled) first, then 2016-2025. Licences per record: FAOSTAT/WDI/Ember CC BY 4.0, BIS terms of permitted use; 0 LICENCE_HOLD series; 0 overlap by event id or dedup key with articles, packets or holds. Re-ordered 8 Dec (owner): within the thinnest year, the country with the fewest articles first.",
  "estimate": {
-  "records": 70,
-  "expected_input_tokens": 58333,
-  "expected_output_tokens": 29400,
+  "records": 66,
+  "expected_input_tokens": 55003,
+  "expected_output_tokens": 27720,
   "gpt-4.1-nano": {
-   "expected_usd": 0.017593,
-   "ceiling_microusd": 48544
+   "expected_usd": 0.016588,
+   "ceiling_microusd": 45771
   },
   "gpt-4.1-mini": {
-   "expected_usd": 0.070373,
-   "ceiling_microusd": 194173
+   "expected_usd": 0.066353,
+   "ceiling_microusd": 183081
   }
  }
 }

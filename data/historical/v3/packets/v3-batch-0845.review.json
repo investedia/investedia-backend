@@ -1,7 +1,7 @@
 {
  "packet": "v3-batch-0845.jsonl.gz",
- "packet_sha256": "8804b31ef10b864fcb2f8a62241c715dbeb470695d43341bba2b80c47b75112a",
- "records": 70,
+ "packet_sha256": "bffdbe3add58bafc11061955415fba9cb0f844fa2bff180b93c33ceb0371b8ba",
+ "records": 64,
  "prompt_version": "historical-v3.8",
  "event_ids": [
   "faostat-production-116-MN-2024",
@@ -14,19 +14,15 @@
   "faostat-production-157-AT-2024",
   "faostat-production-157-CL-2024",
   "faostat-production-157-FI-2024",
-  "faostat-production-176-KZ-2024",
   "faostat-production-176-MX-2024",
   "faostat-production-176-ZM-2024",
-  "faostat-production-191-MX-2024",
   "faostat-production-201-NP-2024",
   "faostat-production-236-HU-2024",
   "faostat-production-236-ID-2024",
-  "faostat-production-236-ZM-2024",
   "faostat-production-242-BJ-2024",
   "faostat-production-242-MX-2024",
   "faostat-production-242-ZM-2024",
   "faostat-production-254-EC-2024",
-  "faostat-production-260-PE-2024",
   "faostat-production-267-CA-2024",
   "faostat-production-267-KZ-2024",
   "faostat-production-27-BO-2024",
@@ -34,7 +30,6 @@
   "faostat-production-270-BR-2024",
   "faostat-production-328-TJ-2024",
   "faostat-production-328-TZ-2024",
-  "faostat-production-328-ZM-2024",
   "faostat-production-388-AU-2024",
   "faostat-production-388-KZ-2024",
   "faostat-production-388-MY-2024",
@@ -72,40 +67,39 @@
   "bis-bilateral-fx-NA-2017-12",
   "faostat-production-571-BD-2024",
   "bis-bilateral-fx-NO-2017-07",
-  "faostat-production-571-EC-2024",
   "bis-bilateral-fx-NZ-2017-10"
  ],
  "themes": {
-  "commodities": 57,
+  "commodities": 51,
   "markets": 13
  },
  "regions": {
   "asia": 5,
-  "af": 16,
-  "latam": 17,
-  "eu": 28,
+  "af": 14,
+  "latam": 14,
+  "eu": 27,
   "na": 1,
   "oc": 2,
   "me": 1
  },
  "years": {
   "2017": 13,
-  "2024": 57
+  "2024": 51
  },
- "countries": 49,
+ "countries": 48,
  "all_eligible_after_dedupe": true,
  "review": "The 15,000 azure-codex-15000 records (codex/azure-historical-expansion @174554a, packets 0128-0285) re-packed on 8 Dec 2026 per owner approval: 2000-2015 first, thinnest year (library + scheduled) first, then 2016-2025. Licences per record: FAOSTAT/WDI/Ember CC BY 4.0, BIS terms of permitted use; 0 LICENCE_HOLD series; 0 overlap by event id or dedup key with articles, packets or holds.",
  "estimate": {
-  "records": 70,
-  "expected_input_tokens": 58130,
-  "expected_output_tokens": 29400,
+  "records": 64,
+  "expected_input_tokens": 53139,
+  "expected_output_tokens": 26880,
   "gpt-4.1-nano": {
-   "expected_usd": 0.017573,
-   "ceiling_microusd": 48464
+   "expected_usd": 0.016066,
+   "ceiling_microusd": 44307
   },
   "gpt-4.1-mini": {
-   "expected_usd": 0.070292,
-   "ceiling_microusd": 193856
+   "expected_usd": 0.064264,
+   "ceiling_microusd": 177226
   }
  }
 }

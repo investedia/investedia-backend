@@ -1,7 +1,7 @@
 {
  "packet": "v3-batch-0977.jsonl.gz",
- "packet_sha256": "e7cd7d9c1e7a373a010b0cce23ea601eead7c0da288c981f1d6de5156f1be1e0",
- "records": 15,
+ "packet_sha256": "0f70f7e7d349c391911de0621d1423c81014779bd9cae408417ee7833b865aff",
+ "records": 14,
  "prompt_version": "historical-v3.8",
  "event_ids": [
   "bis-xp3-private-credit-JP-2009-03",
@@ -16,38 +16,36 @@
   "bis-xp3-intl-debt-securities-financial-BR-2009-12",
   "bis-xp3-intl-debt-securities-nonfinancial-BR-2009-12",
   "bis-xp3-government-credit-SG-2009-03",
-  "bis-xp3-intl-debt-securities-government-AU-2009-09",
   "bis-xp3-intl-debt-securities-government-NL-2009-03",
   "bis-xp3-government-credit-US-2009-12"
  ],
  "themes": {
-  "economic-crisis": 15
+  "economic-crisis": 14
  },
  "regions": {
   "asia": 3,
   "latam": 3,
   "eu": 5,
   "me": 2,
-  "oc": 1,
   "na": 1
  },
  "years": {
-  "2009": 15
+  "2009": 14
  },
- "countries": 11,
+ "countries": 10,
  "all_eligible_after_dedupe": true,
  "review": "BIS banking, debt-securities and credit events 2000-2015 (BIS terms of permitted use). 277 near-duplicates held; records with changes of 100% or more held for series-break review in candidates/bis-xp3-2000-2015-review.jsonl.gz.",
  "estimate": {
-  "records": 15,
-  "expected_input_tokens": 12583,
-  "expected_output_tokens": 6300,
+  "records": 14,
+  "expected_input_tokens": 11739,
+  "expected_output_tokens": 5880,
   "gpt-4.1-nano": {
-   "expected_usd": 0.003778,
-   "ceiling_microusd": 10436
+   "expected_usd": 0.003526,
+   "ceiling_microusd": 9738
   },
   "gpt-4.1-mini": {
-   "expected_usd": 0.015113,
-   "ceiling_microusd": 41743
+   "expected_usd": 0.014104,
+   "ceiling_microusd": 38952
   }
  }
 }

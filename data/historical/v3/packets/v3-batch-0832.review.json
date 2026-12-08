@@ -1,7 +1,7 @@
 {
  "packet": "v3-batch-0832.jsonl.gz",
- "packet_sha256": "845015c0f06f4729d5f9ffb06366a892e6972f62dddb816699d0f3b6cec387c1",
- "records": 70,
+ "packet_sha256": "d169ab9cf4a6046372901be7cfcc3ad9fd56c7eb093cd2c048ef8d3a6cd93e61",
+ "records": 65,
  "prompt_version": "historical-v3.8",
  "event_ids": [
   "faostat-production-116-SY-2008",
@@ -52,19 +52,14 @@
   "ember-mix-IQ-2008",
   "bis-property-prices-HK-2009-03",
   "faostat-production-157-KZ-2008",
-  "faostat-trade-export-volume-867-BY-2009",
   "faostat-production-977-ES-2008",
   "faostat-trade-import-volume-267-IT-2009",
-  "faostat-trade-import-volume-56-IE-2008",
   "bis-property-prices-CL-2009-03",
   "wdi-agriculture-growth-ZA-2008",
   "bis-property-prices-HK-2009-09",
   "faostat-production-116-IQ-2008",
   "ember-mix-CO-2009",
   "faostat-production-328-KZ-2008",
-  "faostat-trade-import-volume-15-BY-2009",
-  "faostat-production-242-IQ-2008",
-  "faostat-trade-import-volume-490-IT-2009",
   "faostat-production-75-KZ-2008",
   "wdi-consumption-growth-AE-2009",
   "wdi-deflator-growth-LY-2008",
@@ -76,39 +71,39 @@
   "faostat-production-15-CA-2008"
  ],
  "themes": {
-  "commodities": 31,
+  "commodities": 26,
   "markets": 26,
   "infrastructure": 8,
   "monetary-policy": 4,
   "economic-crisis": 1
  },
  "regions": {
-  "me": 9,
+  "me": 8,
   "latam": 14,
   "na": 10,
   "af": 11,
-  "eu": 21,
+  "eu": 17,
   "asia": 5
  },
  "years": {
   "2000": 9,
-  "2008": 31,
-  "2009": 30
+  "2008": 29,
+  "2009": 27
  },
  "countries": 20,
  "all_eligible_after_dedupe": true,
  "review": "The 15,000 azure-codex-15000 records (codex/azure-historical-expansion @174554a, packets 0128-0285) re-packed on 8 Dec 2026 per owner approval: 2000-2015 first, thinnest year (library + scheduled) first, then 2016-2025. Licences per record: FAOSTAT/WDI/Ember CC BY 4.0, BIS terms of permitted use; 0 LICENCE_HOLD series; 0 overlap by event id or dedup key with articles, packets or holds. Re-ordered 8 Dec (owner): within the thinnest year, the country with the fewest articles first.",
  "estimate": {
-  "records": 70,
-  "expected_input_tokens": 58341,
-  "expected_output_tokens": 29400,
+  "records": 65,
+  "expected_input_tokens": 54175,
+  "expected_output_tokens": 27300,
   "gpt-4.1-nano": {
-   "expected_usd": 0.017594,
-   "ceiling_microusd": 48546
+   "expected_usd": 0.016338,
+   "ceiling_microusd": 45079
   },
   "gpt-4.1-mini": {
-   "expected_usd": 0.070376,
-   "ceiling_microusd": 194184
+   "expected_usd": 0.06535,
+   "ceiling_microusd": 180313
   }
  }
 }

@@ -1,7 +1,7 @@
 {
  "packet": "v3-batch-0853.jsonl.gz",
- "packet_sha256": "1c7cc0786645c4f68fb854601c19adf2cf8d170ea7cb521b9f322c44a23d9c37",
- "records": 70,
+ "packet_sha256": "5d7bffc16e7eae0202560dd5e18178a99e14ed0349de5d8f493522f4eefd0889",
+ "records": 69,
  "prompt_version": "historical-v3.8",
  "event_ids": [
   "ember-mix-BG-2019-04",
@@ -47,7 +47,6 @@
   "ember-mix-CO-2019-01",
   "wdi-investment-share-NE-2024",
   "ember-mix-ES-2016-04",
-  "faostat-forestry-export-volume-1693-SK-2017",
   "ember-demand-OM-2018-11",
   "ember-mix-CO-2019-11",
   "wdi-investment-share-SN-2024",
@@ -78,10 +77,10 @@
  "themes": {
   "infrastructure": 42,
   "markets": 14,
-  "commodities": 14
+  "commodities": 13
  },
  "regions": {
-  "eu": 44,
+  "eu": 43,
   "asia": 3,
   "af": 10,
   "latam": 10,
@@ -90,7 +89,7 @@
  },
  "years": {
   "2016": 14,
-  "2017": 14,
+  "2017": 13,
   "2018": 14,
   "2019": 14,
   "2024": 14
@@ -99,16 +98,16 @@
  "all_eligible_after_dedupe": true,
  "review": "The 15,000 azure-codex-15000 records (codex/azure-historical-expansion @174554a, packets 0128-0285) re-packed on 8 Dec 2026 per owner approval: 2000-2015 first, thinnest year (library + scheduled) first, then 2016-2025. Licences per record: FAOSTAT/WDI/Ember CC BY 4.0, BIS terms of permitted use; 0 LICENCE_HOLD series; 0 overlap by event id or dedup key with articles, packets or holds.",
  "estimate": {
-  "records": 70,
-  "expected_input_tokens": 57965,
-  "expected_output_tokens": 29400,
+  "records": 69,
+  "expected_input_tokens": 57130,
+  "expected_output_tokens": 28980,
   "gpt-4.1-nano": {
-   "expected_usd": 0.017556,
-   "ceiling_microusd": 48397
+   "expected_usd": 0.017305,
+   "ceiling_microusd": 47703
   },
   "gpt-4.1-mini": {
-   "expected_usd": 0.070226,
-   "ceiling_microusd": 193587
+   "expected_usd": 0.06922,
+   "ceiling_microusd": 190810
   }
  }
 }

@@ -1,7 +1,7 @@
 {
  "packet": "v3-batch-0857.jsonl.gz",
- "packet_sha256": "ddbec5f31a590c8776e9df912294c6ea10db4f7d2a9ba48c22d63eb28e0b0aba",
- "records": 70,
+ "packet_sha256": "bc0717746b946f60311899ba5487ebfb698e67495097471810415dbc7e28c365",
+ "records": 66,
  "prompt_version": "historical-v3.8",
  "event_ids": [
   "ember-mix-MT-2018",
@@ -11,14 +11,12 @@
   "ember-mix-MW-2018",
   "ember-mix-SE-2019-10",
   "faostat-forestry-export-volume-1875-ES-2016",
-  "faostat-production-116-BG-2017",
   "ember-mix-NA-2018",
   "ember-mix-TR-2019",
   "faostat-forestry-export-volume-1875-IT-2016",
   "faostat-production-116-CO-2017",
   "ember-mix-NZ-2018-06",
   "ember-mix-TR-2019-02",
-  "faostat-forestry-export-volume-1875-NL-2016",
   "faostat-production-116-FR-2017",
   "ember-mix-NZ-2018-12",
   "ember-mix-TR-2019-05",
@@ -36,12 +34,10 @@
   "ember-mix-VN-2019",
   "bis-bilateral-fx-AL-2023-07",
   "faostat-forestry-import-volume-1669-FI-2016",
-  "faostat-production-122-BJ-2017",
   "ember-mix-PT-2018-03",
   "faostat-forestry-export-volume-1630-PL-2019",
   "bis-bilateral-fx-AL-2023-11",
   "faostat-forestry-import-volume-1669-GB-2016",
-  "faostat-production-122-ML-2017",
   "ember-mix-RO-2018-04",
   "faostat-forestry-export-volume-1669-ZA-2019",
   "bis-bilateral-fx-AR-2023-02",
@@ -77,38 +73,38 @@
  ],
  "themes": {
   "infrastructure": 24,
-  "commodities": 38,
+  "commodities": 34,
   "markets": 8
  },
  "regions": {
   "me": 3,
-  "eu": 42,
-  "af": 11,
+  "eu": 40,
+  "af": 9,
   "latam": 11,
   "oc": 2,
   "asia": 1
  },
  "years": {
-  "2016": 15,
-  "2017": 15,
+  "2016": 14,
+  "2017": 12,
   "2018": 16,
   "2019": 16,
   "2023": 8
  },
- "countries": 48,
+ "countries": 44,
  "all_eligible_after_dedupe": true,
  "review": "The 15,000 azure-codex-15000 records (codex/azure-historical-expansion @174554a, packets 0128-0285) re-packed on 8 Dec 2026 per owner approval: 2000-2015 first, thinnest year (library + scheduled) first, then 2016-2025. Licences per record: FAOSTAT/WDI/Ember CC BY 4.0, BIS terms of permitted use; 0 LICENCE_HOLD series; 0 overlap by event id or dedup key with articles, packets or holds.",
  "estimate": {
-  "records": 70,
-  "expected_input_tokens": 58207,
-  "expected_output_tokens": 29400,
+  "records": 66,
+  "expected_input_tokens": 54875,
+  "expected_output_tokens": 27720,
   "gpt-4.1-nano": {
-   "expected_usd": 0.017581,
-   "ceiling_microusd": 48493
+   "expected_usd": 0.016576,
+   "ceiling_microusd": 45719
   },
   "gpt-4.1-mini": {
-   "expected_usd": 0.070323,
-   "ceiling_microusd": 193969
+   "expected_usd": 0.066302,
+   "ceiling_microusd": 182876
   }
  }
 }

@@ -1,7 +1,7 @@
 {
  "packet": "v3-batch-0841.jsonl.gz",
- "packet_sha256": "1a6dd8cb98aae4dc0f9df2c4740763f004f408a2325c350ead5e5726632d7bf6",
- "records": 70,
+ "packet_sha256": "27967e80ac7b3a368ed07936dd011b48a57d7e04b6e3ae93911205f132650254",
+ "records": 68,
  "prompt_version": "historical-v3.8",
  "event_ids": [
   "ember-demand-HR-2024-07",
@@ -55,9 +55,7 @@
   "ember-demand-QA-2024-06",
   "wdi-deflator-growth-HT-2025",
   "ember-demand-QA-2024-11",
-  "wdi-deflator-growth-SD-2025",
   "ember-demand-RS-2024-07",
-  "wdi-deflator-growth-ZW-2025",
   "ember-demand-SE-2024-01",
   "wdi-export-share-AM-2025",
   "ember-demand-SI-2024-08",
@@ -78,33 +76,33 @@
  "themes": {
   "infrastructure": 51,
   "markets": 15,
-  "monetary-policy": 4
+  "monetary-policy": 2
  },
  "regions": {
   "eu": 29,
   "latam": 9,
   "me": 7,
   "asia": 14,
-  "af": 11
+  "af": 9
  },
  "years": {
   "2024": 35,
-  "2025": 35
+  "2025": 33
  },
  "countries": 44,
  "all_eligible_after_dedupe": true,
  "review": "The 15,000 azure-codex-15000 records (codex/azure-historical-expansion @174554a, packets 0128-0285) re-packed on 8 Dec 2026 per owner approval: 2000-2015 first, thinnest year (library + scheduled) first, then 2016-2025. Licences per record: FAOSTAT/WDI/Ember CC BY 4.0, BIS terms of permitted use; 0 LICENCE_HOLD series; 0 overlap by event id or dedup key with articles, packets or holds.",
  "estimate": {
-  "records": 70,
-  "expected_input_tokens": 57567,
-  "expected_output_tokens": 29400,
+  "records": 68,
+  "expected_input_tokens": 55940,
+  "expected_output_tokens": 28560,
   "gpt-4.1-nano": {
-   "expected_usd": 0.017517,
-   "ceiling_microusd": 48238
+   "expected_usd": 0.017018,
+   "ceiling_microusd": 46867
   },
   "gpt-4.1-mini": {
-   "expected_usd": 0.070067,
-   "ceiling_microusd": 192952
+   "expected_usd": 0.068072,
+   "ceiling_microusd": 187467
   }
  }
 }

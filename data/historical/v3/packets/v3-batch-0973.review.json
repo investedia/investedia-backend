@@ -1,16 +1,14 @@
 {
  "packet": "v3-batch-0973.jsonl.gz",
- "packet_sha256": "99fec586a2317d41e058144a696deb9e85dc2392c80fdf55e694610360df7017",
- "records": 70,
+ "packet_sha256": "0ee4090e80195780045cb9a1343fdfdaf9a3f0279a1ccc579330be2a75b59abb",
+ "records": 62,
  "prompt_version": "historical-v3.8",
  "event_ids": [
-  "bis-xp3-intl-debt-securities-financial-NG-2007-03",
   "bis-xp3-intl-debt-securities-government-EG-2007-09",
   "bis-xp3-intl-debt-securities-VE-2007-06",
   "bis-xp3-intl-debt-securities-ES-2007-03",
   "bis-xp3-intl-debt-securities-financial-CA-2007-12",
   "bis-xp3-private-credit-CA-2007-03",
-  "bis-xp3-cross-border-liabilities-MY-2007-06",
   "bis-xp3-intl-debt-securities-nonfinancial-MY-2007-06",
   "bis-xp3-intl-debt-securities-government-TH-2007-06",
   "bis-xp3-intl-debt-securities-milestone-ID-2007-06",
@@ -20,7 +18,6 @@
   "bis-xp3-intl-debt-securities-milestone-FR-2007-03",
   "bis-xp3-cross-border-claims-AE-2007-09",
   "bis-xp3-cross-border-liabilities-AE-2007-03",
-  "bis-xp3-intl-debt-securities-nonfinancial-AE-2007-12",
   "bis-xp3-cross-border-claims-RU-2007-09",
   "bis-xp3-intl-debt-securities-RU-2007-03",
   "bis-xp3-intl-debt-securities-nonfinancial-RU-2007-06",
@@ -38,15 +35,12 @@
   "bis-xp3-cross-border-claims-NL-2007-09",
   "bis-xp3-cross-border-liabilities-CN-2007-09",
   "bis-xp3-intl-debt-securities-CN-2007-12",
-  "bis-xp3-consolidated-bank-claims-WS-2010-09",
   "bis-xp3-intl-debt-securities-nonfinancial-NZ-2010-12",
-  "bis-xp3-consolidated-bank-claims-PY-2010-09",
   "bis-xp3-cross-border-liabilities-TN-2010-03",
   "bis-xp3-intl-debt-securities-SV-2010-09",
   "bis-xp3-government-credit-FI-2010-09",
   "bis-xp3-intl-debt-securities-government-FI-2010-06",
   "bis-xp3-intl-debt-securities-CY-2010-03",
-  "bis-xp3-intl-debt-securities-financial-CZ-2010-09",
   "bis-xp3-intl-debt-securities-government-CY-2010-12",
   "bis-xp3-intl-debt-securities-nonfinancial-CZ-2010-06",
   "bis-xp3-intl-debt-securities-government-LU-2010-06",
@@ -57,9 +51,7 @@
   "bis-xp3-intl-debt-securities-government-LT-2010-12",
   "bis-xp3-intl-debt-securities-CL-2010-09",
   "bis-xp3-intl-debt-securities-PE-2010-12",
-  "bis-xp3-intl-debt-securities-financial-CL-2010-09",
   "bis-xp3-intl-debt-securities-financial-PE-2010-03",
-  "bis-xp3-intl-debt-securities-government-CL-2010-09",
   "bis-xp3-intl-debt-securities-government-PE-2010-12",
   "bis-xp3-intl-debt-securities-nonfinancial-CL-2010-12",
   "bis-xp3-intl-debt-securities-PL-2010-03",
@@ -76,35 +68,35 @@
   "bis-xp3-private-credit-SA-2010-09"
  ],
  "themes": {
-  "economic-crisis": 70
+  "economic-crisis": 62
  },
  "regions": {
-  "af": 4,
-  "latam": 15,
-  "eu": 27,
+  "af": 3,
+  "latam": 12,
+  "eu": 26,
   "na": 2,
-  "asia": 10,
-  "me": 7,
-  "oc": 5
+  "asia": 9,
+  "me": 6,
+  "oc": 4
  },
  "years": {
-  "2007": 34,
-  "2010": 36
+  "2007": 31,
+  "2010": 31
  },
- "countries": 42,
+ "countries": 39,
  "all_eligible_after_dedupe": true,
  "review": "BIS banking, debt-securities and credit events 2000-2015 (BIS terms of permitted use). 277 near-duplicates held; records with changes of 100% or more held for series-break review in candidates/bis-xp3-2000-2015-review.jsonl.gz.",
  "estimate": {
-  "records": 70,
-  "expected_input_tokens": 58621,
-  "expected_output_tokens": 29400,
+  "records": 62,
+  "expected_input_tokens": 51896,
+  "expected_output_tokens": 26040,
   "gpt-4.1-nano": {
-   "expected_usd": 0.017622,
-   "ceiling_microusd": 48661
+   "expected_usd": 0.015606,
+   "ceiling_microusd": 43090
   },
   "gpt-4.1-mini": {
-   "expected_usd": 0.070488,
-   "ceiling_microusd": 194644
+   "expected_usd": 0.062422,
+   "ceiling_microusd": 172358
   }
  }
 }

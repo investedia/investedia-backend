@@ -1,7 +1,7 @@
 {
  "packet": "v3-batch-0811.jsonl.gz",
- "packet_sha256": "0a0a389af93a18a22b88740f64cbd9521b04689f4a70e6e65432289e910f3944",
- "records": 70,
+ "packet_sha256": "76c1f85b03601da0025b3b2f5d370edf02a79b106af53cadb71e72fab4de1e24",
+ "records": 69,
  "prompt_version": "historical-v3.8",
  "event_ids": [
   "faostat-trade-import-volume-486-ES-2006",
@@ -60,7 +60,6 @@
   "bis-private-debt-service-BR-2003-12",
   "bis-consumer-prices-TR-2004-01",
   "wdi-extreme-poverty-KZ-2006",
-  "faostat-trade-export-volume-56-ZA-2007",
   "wdi-fixed-investment-growth-UZ-2008",
   "wdi-deflator-growth-UG-2009",
   "faostat-production-157-EG-2010",
@@ -76,7 +75,7 @@
   "wdi-savings-share-BH-2009"
  ],
  "themes": {
-  "commodities": 30,
+  "commodities": 29,
   "infrastructure": 3,
   "markets": 24,
   "monetary-policy": 8,
@@ -88,7 +87,7 @@
   "me": 6,
   "asia": 5,
   "na": 2,
-  "af": 11,
+  "af": 10,
   "oc": 4
  },
  "years": {
@@ -96,7 +95,7 @@
   "2003": 6,
   "2004": 6,
   "2006": 7,
-  "2007": 7,
+  "2007": 6,
   "2008": 7,
   "2009": 7,
   "2010": 6,
@@ -108,16 +107,16 @@
  "all_eligible_after_dedupe": true,
  "review": "The 15,000 azure-codex-15000 records (codex/azure-historical-expansion @174554a, packets 0128-0285) re-packed on 8 Dec 2026 per owner approval: 2000-2015 first, thinnest year (library + scheduled) first, then 2016-2025. Licences per record: FAOSTAT/WDI/Ember CC BY 4.0, BIS terms of permitted use; 0 LICENCE_HOLD series; 0 overlap by event id or dedup key with articles, packets or holds. Re-ordered 8 Dec (owner): within the thinnest year, the country with the fewest articles first.",
  "estimate": {
-  "records": 70,
-  "expected_input_tokens": 58360,
-  "expected_output_tokens": 29400,
+  "records": 69,
+  "expected_input_tokens": 57527,
+  "expected_output_tokens": 28980,
   "gpt-4.1-nano": {
-   "expected_usd": 0.017596,
-   "ceiling_microusd": 48555
+   "expected_usd": 0.017345,
+   "ceiling_microusd": 47861
   },
   "gpt-4.1-mini": {
-   "expected_usd": 0.070384,
-   "ceiling_microusd": 194218
+   "expected_usd": 0.069379,
+   "ceiling_microusd": 191444
   }
  }
 }

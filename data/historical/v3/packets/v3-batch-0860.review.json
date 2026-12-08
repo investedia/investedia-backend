@@ -1,7 +1,7 @@
 {
  "packet": "v3-batch-0860.jsonl.gz",
- "packet_sha256": "ccec7a08a429dcf14935204a445c41a02235cb03c776297c8180940ab95d6f54",
- "records": 70,
+ "packet_sha256": "d7893565f12d47b51fed29c2b9d81d17db5c845a5d1bd48f517411865b6140fe",
+ "records": 63,
  "prompt_version": "historical-v3.8",
  "event_ids": [
   "bis-bilateral-fx-VE-2023-05",
@@ -17,7 +17,6 @@
   "bis-bilateral-fx-ZA-2023-02",
   "faostat-production-122-BI-2016",
   "faostat-production-201-FR-2017",
-  "faostat-forestry-import-volume-1669-BY-2018",
   "faostat-forestry-production-1693-PT-2019",
   "bis-bilateral-fx-ZA-2023-08",
   "faostat-production-122-KE-2016",
@@ -25,12 +24,10 @@
   "faostat-forestry-import-volume-1669-CA-2018",
   "faostat-forestry-production-1865-CZ-2019",
   "bis-bilateral-fx-ZM-2023-03",
-  "faostat-production-122-ML-2016",
   "faostat-production-236-ID-2017",
   "faostat-forestry-import-volume-1669-CH-2018",
   "faostat-forestry-production-1865-PE-2019",
   "bis-bilateral-fx-ZM-2023-10",
-  "faostat-production-122-ZM-2016",
   "faostat-production-236-MW-2017",
   "faostat-forestry-import-volume-1669-FI-2018",
   "faostat-forestry-production-1865-RS-2019",
@@ -41,7 +38,6 @@
   "faostat-forestry-production-1872-CG-2019",
   "bis-bilateral-fx-ZW-2023-04",
   "faostat-production-125-SN-2016",
-  "faostat-production-236-ZA-2017",
   "faostat-forestry-import-volume-1693-LT-2018",
   "faostat-forestry-production-1872-GT-2019",
   "bis-bilateral-fx-ZW-2023-07",
@@ -52,16 +48,13 @@
   "bis-bilateral-fx-ZW-2023-12",
   "faostat-production-15-CH-2016",
   "faostat-production-242-GN-2017",
-  "faostat-forestry-import-volume-1693-PL-2018",
   "faostat-forestry-production-1872-PE-2019",
   "bis-consumer-prices-AR-2023-03",
   "faostat-production-15-IR-2016",
   "faostat-production-242-MW-2017",
-  "faostat-forestry-import-volume-1693-PT-2018",
   "faostat-forestry-production-1872-SR-2019",
   "bis-consumer-prices-AR-2023-07",
   "faostat-production-15-MK-2016",
-  "faostat-production-249-SV-2017",
   "faostat-forestry-import-volume-1693-RS-2018",
   "faostat-production-1058-KE-2019",
   "bis-consumer-prices-AR-2023-10",
@@ -77,38 +70,38 @@
  ],
  "themes": {
   "markets": 10,
-  "commodities": 56,
+  "commodities": 49,
   "monetary-policy": 4
  },
  "regions": {
-  "latam": 15,
-  "eu": 25,
+  "latam": 14,
+  "eu": 22,
   "asia": 5,
-  "af": 23,
+  "af": 20,
   "na": 1,
   "me": 1
  },
  "years": {
-  "2016": 14,
-  "2017": 14,
-  "2018": 14,
+  "2016": 12,
+  "2017": 12,
+  "2018": 11,
   "2019": 14,
   "2023": 14
  },
- "countries": 46,
+ "countries": 43,
  "all_eligible_after_dedupe": true,
  "review": "The 15,000 azure-codex-15000 records (codex/azure-historical-expansion @174554a, packets 0128-0285) re-packed on 8 Dec 2026 per owner approval: 2000-2015 first, thinnest year (library + scheduled) first, then 2016-2025. Licences per record: FAOSTAT/WDI/Ember CC BY 4.0, BIS terms of permitted use; 0 LICENCE_HOLD series; 0 overlap by event id or dedup key with articles, packets or holds.",
  "estimate": {
-  "records": 70,
-  "expected_input_tokens": 58339,
-  "expected_output_tokens": 29400,
+  "records": 63,
+  "expected_input_tokens": 52499,
+  "expected_output_tokens": 26460,
   "gpt-4.1-nano": {
-   "expected_usd": 0.017594,
-   "ceiling_microusd": 48547
+   "expected_usd": 0.015834,
+   "ceiling_microusd": 43690
   },
   "gpt-4.1-mini": {
-   "expected_usd": 0.070376,
-   "ceiling_microusd": 194188
+   "expected_usd": 0.063336,
+   "ceiling_microusd": 174759
   }
  }
 }

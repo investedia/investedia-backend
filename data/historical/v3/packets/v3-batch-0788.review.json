@@ -1,7 +1,7 @@
 {
  "packet": "v3-batch-0788.jsonl.gz",
- "packet_sha256": "b55b0d3836e594192e9012387a269e3d23c2c336c841d776fa334ccb2142a2ff",
- "records": 70,
+ "packet_sha256": "59ceeec591263d34f2f0ee398fa6a3a851d96c75f281835482988fdb471847ac",
+ "records": 66,
  "prompt_version": "historical-v3.8",
  "event_ids": [
   "faostat-trade-export-volume-867-FR-2002",
@@ -28,7 +28,6 @@
   "faostat-production-156-LK-2007",
   "bis-bilateral-fx-GN-2008-12",
   "bis-bilateral-fx-GW-2009-05",
-  "faostat-trade-export-volume-236-UY-2010",
   "faostat-production-267-RO-2011",
   "faostat-forestry-import-volume-1872-IE-2012",
   "wdi-nominal-income-VN-2014",
@@ -61,13 +60,10 @@
   "wdi-services-growth-ZW-2010",
   "wdi-deflator-growth-BY-2011",
   "faostat-trade-import-volume-71-JP-2012",
-  "faostat-trade-export-volume-116-IN-2014",
   "faostat-production-571-EG-2015",
-  "faostat-production-656-EC-2000",
   "wdi-investment-share-KZ-2001",
   "faostat-forestry-export-volume-1865-BR-2002",
   "bis-consumer-prices-ZA-2003-10",
-  "faostat-trade-import-volume-826-PH-2004",
   "wdi-nominal-income-VE-2005",
   "wdi-fixed-investment-growth-SA-2006",
   "wdi-nominal-income-PL-2007",
@@ -76,7 +72,7 @@
   "bis-property-prices-SK-2010-09"
  ],
  "themes": {
-  "commodities": 44,
+  "commodities": 40,
   "markets": 19,
   "infrastructure": 5,
   "monetary-policy": 2
@@ -84,44 +80,44 @@
  "regions": {
   "eu": 23,
   "af": 21,
-  "asia": 10,
-  "latam": 9,
+  "asia": 8,
+  "latam": 7,
   "oc": 1,
   "me": 5,
   "na": 1
  },
  "years": {
-  "2000": 4,
+  "2000": 3,
   "2001": 4,
   "2002": 5,
   "2003": 5,
-  "2004": 5,
+  "2004": 4,
   "2005": 5,
   "2006": 5,
   "2007": 5,
   "2008": 5,
   "2009": 5,
-  "2010": 5,
+  "2010": 4,
   "2011": 4,
   "2012": 4,
   "2013": 1,
-  "2014": 4,
+  "2014": 3,
   "2015": 4
  },
- "countries": 54,
+ "countries": 52,
  "all_eligible_after_dedupe": true,
  "review": "The 15,000 azure-codex-15000 records (codex/azure-historical-expansion @174554a, packets 0128-0285) re-packed on 8 Dec 2026 per owner approval: 2000-2015 first, thinnest year (library + scheduled) first, then 2016-2025. Licences per record: FAOSTAT/WDI/Ember CC BY 4.0, BIS terms of permitted use; 0 LICENCE_HOLD series; 0 overlap by event id or dedup key with articles, packets or holds. Re-ordered 8 Dec (owner): within the thinnest year, the country with the fewest articles first.",
  "estimate": {
-  "records": 70,
-  "expected_input_tokens": 58187,
-  "expected_output_tokens": 29400,
+  "records": 66,
+  "expected_input_tokens": 54845,
+  "expected_output_tokens": 27720,
   "gpt-4.1-nano": {
-   "expected_usd": 0.017579,
-   "ceiling_microusd": 48485
+   "expected_usd": 0.016572,
+   "ceiling_microusd": 45708
   },
   "gpt-4.1-mini": {
-   "expected_usd": 0.070315,
-   "ceiling_microusd": 193937
+   "expected_usd": 0.06629,
+   "ceiling_microusd": 182829
   }
  }
 }

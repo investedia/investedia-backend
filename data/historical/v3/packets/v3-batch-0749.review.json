@@ -1,10 +1,9 @@
 {
  "packet": "v3-batch-0749.jsonl.gz",
- "packet_sha256": "673a5501f7cd359c8c5d31fb51c1363c9d949209937a73fcd04d3c02fa3cdc99",
- "records": 70,
+ "packet_sha256": "5091ecd4cc11e7ec80145d130dceb04fadb59265b999566f0ecd30828d171618",
+ "records": 67,
  "prompt_version": "historical-v3.8",
  "event_ids": [
-  "faostat-production-1035-CU-2007",
   "wdi-investment-share-MG-2010",
   "wdi-government-consumption-growth-SB-2011",
   "wdi-services-growth-YE-2012",
@@ -59,12 +58,10 @@
   "wdi-nominal-gdp-BH-2003",
   "wdi-agriculture-growth-TT-2004",
   "wdi-nominal-income-HR-2005",
-  "faostat-trade-export-volume-191-TZ-2006",
   "bis-corporate-credit-SE-2007-06",
   "wdi-manufacturing-share-LS-2010",
   "wdi-nominal-gdp-SB-2011",
   "faostat-trade-export-volume-267-HU-2012",
-  "faostat-trade-import-volume-236-DK-2013",
   "faostat-production-289-MZ-2014",
   "faostat-forestry-production-1693-LV-2015",
   "bis-effective-fx-NZ-2000-09",
@@ -76,17 +73,17 @@
   "faostat-trade-import-volume-1058-CU-2006"
  ],
  "themes": {
-  "commodities": 35,
   "markets": 28,
+  "commodities": 32,
   "infrastructure": 6,
   "economic-crisis": 1
  },
  "regions": {
-  "latam": 14,
-  "af": 17,
+  "af": 16,
   "oc": 4,
   "me": 5,
-  "eu": 24,
+  "eu": 23,
+  "latam": 13,
   "asia": 6
  },
  "years": {
@@ -96,29 +93,29 @@
   "2003": 5,
   "2004": 5,
   "2005": 5,
-  "2006": 5,
-  "2007": 5,
+  "2006": 4,
+  "2007": 4,
   "2010": 5,
   "2011": 5,
   "2012": 5,
-  "2013": 5,
+  "2013": 4,
   "2014": 5,
   "2015": 5
  },
- "countries": 65,
+ "countries": 63,
  "all_eligible_after_dedupe": true,
  "review": "The 15,000 azure-codex-15000 records (codex/azure-historical-expansion @174554a, packets 0128-0285) re-packed on 8 Dec 2026 per owner approval: 2000-2015 first, thinnest year (library + scheduled) first, then 2016-2025. Licences per record: FAOSTAT/WDI/Ember CC BY 4.0, BIS terms of permitted use; 0 LICENCE_HOLD series; 0 overlap by event id or dedup key with articles, packets or holds. Re-ordered 8 Dec (owner): within the thinnest year, the country with the fewest articles first.",
  "estimate": {
-  "records": 70,
-  "expected_input_tokens": 58266,
-  "expected_output_tokens": 29400,
+  "records": 67,
+  "expected_input_tokens": 55761,
+  "expected_output_tokens": 28140,
   "gpt-4.1-nano": {
-   "expected_usd": 0.017587,
-   "ceiling_microusd": 48516
+   "expected_usd": 0.016832,
+   "ceiling_microusd": 46434
   },
   "gpt-4.1-mini": {
-   "expected_usd": 0.070346,
-   "ceiling_microusd": 194064
+   "expected_usd": 0.067328,
+   "ceiling_microusd": 185734
   }
  }
 }

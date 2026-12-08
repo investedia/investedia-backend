@@ -1,7 +1,7 @@
 {
  "packet": "v3-batch-0834.jsonl.gz",
- "packet_sha256": "5169953a3e7b62556a72f74a0dfde8e0a13f019cc8ccf09ad5314b5d8570c753",
- "records": 70,
+ "packet_sha256": "b2e146cfb32ccceaa7f5c4689441ab0a6b1fd3816089c4bc8463add0e30121a2",
+ "records": 69,
  "prompt_version": "historical-v3.8",
  "event_ids": [
   "bis-effective-fx-JP-2009-03",
@@ -72,41 +72,40 @@
   "faostat-production-267-AR-2008",
   "wdi-services-share-AZ-2009",
   "bis-property-prices-RU-2008-12",
-  "faostat-trade-import-volume-289-JP-2009",
-  "faostat-production-75-AR-2008"
+  "faostat-trade-import-volume-289-JP-2009"
  ],
  "themes": {
   "markets": 25,
   "infrastructure": 2,
-  "commodities": 35,
+  "commodities": 34,
   "monetary-policy": 4,
   "economic-crisis": 4
  },
  "regions": {
   "asia": 16,
-  "latam": 8,
+  "latam": 7,
   "eu": 36,
   "me": 2,
   "af": 8
  },
  "years": {
-  "2008": 35,
+  "2008": 34,
   "2009": 35
  },
  "countries": 16,
  "all_eligible_after_dedupe": true,
  "review": "The 15,000 azure-codex-15000 records (codex/azure-historical-expansion @174554a, packets 0128-0285) re-packed on 8 Dec 2026 per owner approval: 2000-2015 first, thinnest year (library + scheduled) first, then 2016-2025. Licences per record: FAOSTAT/WDI/Ember CC BY 4.0, BIS terms of permitted use; 0 LICENCE_HOLD series; 0 overlap by event id or dedup key with articles, packets or holds. Re-ordered 8 Dec (owner): within the thinnest year, the country with the fewest articles first.",
  "estimate": {
-  "records": 70,
-  "expected_input_tokens": 58334,
-  "expected_output_tokens": 29400,
+  "records": 69,
+  "expected_input_tokens": 57506,
+  "expected_output_tokens": 28980,
   "gpt-4.1-nano": {
-   "expected_usd": 0.017593,
-   "ceiling_microusd": 48545
+   "expected_usd": 0.017343,
+   "ceiling_microusd": 47853
   },
   "gpt-4.1-mini": {
-   "expected_usd": 0.070374,
-   "ceiling_microusd": 194177
+   "expected_usd": 0.06937,
+   "ceiling_microusd": 191412
   }
  }
 }

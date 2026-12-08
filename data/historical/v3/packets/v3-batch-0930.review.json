@@ -1,10 +1,9 @@
 {
  "packet": "v3-batch-0930.jsonl.gz",
- "packet_sha256": "c0ba48f8c8005720ba47a0b300d10998a6e729e4204b4537e964909a99d972dd",
- "records": 70,
+ "packet_sha256": "0fc871ebd38badfbbf08757f4742193a454db85836444505c86d82f42f821a7c",
+ "records": 69,
  "prompt_version": "historical-v3.8",
  "event_ids": [
-  "wdixp2-fish-catch-shift-VU-2004",
   "wdixp2-food-production-shift-CM-2005",
   "wdixp2-population-milestone-TZ-2006",
   "wdixp2-life-expectancy-drop-SO-2011",
@@ -76,25 +75,25 @@
   "wdixp2-life-expectancy-milestone-KH-2001"
  ],
  "themes": {
-  "commodities": 21,
+  "commodities": 20,
   "markets": 39,
   "economic-crisis": 7,
   "infrastructure": 3
  },
  "regions": {
-  "oc": 6,
   "af": 20,
   "me": 3,
   "latam": 18,
   "eu": 16,
-  "asia": 7
+  "asia": 7,
+  "oc": 5
  },
  "years": {
   "2000": 6,
   "2001": 6,
   "2002": 5,
   "2003": 5,
-  "2004": 6,
+  "2004": 5,
   "2005": 6,
   "2006": 6,
   "2011": 6,
@@ -107,16 +106,16 @@
  "all_eligible_after_dedupe": true,
  "review": "New WDI families, 2000-2015 (owner, 8 Dec: 3,000/year, even country spread). CC BY 4.0 checked per series at build time, no LICENCE_HOLD series; 77 near-duplicates and 108 licence-uncertain (OECD DAC) records held. Thinnest year then least-covered country first.",
  "estimate": {
-  "records": 70,
-  "expected_input_tokens": 57878,
-  "expected_output_tokens": 29400,
+  "records": 69,
+  "expected_input_tokens": 57048,
+  "expected_output_tokens": 28980,
   "gpt-4.1-nano": {
-   "expected_usd": 0.017548,
-   "ceiling_microusd": 48362
+   "expected_usd": 0.017297,
+   "ceiling_microusd": 47670
   },
   "gpt-4.1-mini": {
-   "expected_usd": 0.070191,
-   "ceiling_microusd": 193446
+   "expected_usd": 0.069187,
+   "ceiling_microusd": 190678
   }
  }
 }

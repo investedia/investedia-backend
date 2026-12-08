@@ -1,7 +1,7 @@
 {
  "packet": "v3-batch-0735.jsonl.gz",
- "packet_sha256": "0b8d861beab6b92964dbccbb9a8117e5fa973221612e194addf4467bba06613c",
- "records": 70,
+ "packet_sha256": "4002cddbbdcba7e1cc8e5ae4c76dfb8c6bbdec889f866dfa56d0fcf8010095b7",
+ "records": 65,
  "prompt_version": "historical-v3.8",
  "event_ids": [
   "wdi-fixed-investment-growth-GW-2007",
@@ -12,7 +12,6 @@
   "faostat-production-486-BO-2014",
   "wdi-fixed-investment-growth-CU-2015",
   "wdi-deflator-growth-LR-2000",
-  "wdi-deflator-growth-CD-2001",
   "wdi-investment-share-TD-2002",
   "faostat-production-572-IL-2003",
   "faostat-forestry-export-volume-1875-NZ-2004",
@@ -20,7 +19,6 @@
   "faostat-production-176-SV-2006",
   "wdi-nominal-gdp-AL-2007",
   "wdi-investment-share-NC-2010",
-  "faostat-production-191-TZ-2011",
   "faostat-production-116-BA-2012",
   "faostat-forestry-import-volume-1630-PT-2013",
   "wdi-fixed-investment-growth-GE-2014",
@@ -44,11 +42,9 @@
   "faostat-production-560-HU-2002",
   "wdi-government-consumption-growth-MG-2003",
   "wdi-services-share-GM-2004",
-  "faostat-trade-export-volume-15-AT-2005",
   "wdi-fixed-investment-growth-GT-2006",
   "wdi-nominal-gdp-CR-2007",
   "bis-bilateral-fx-XM-2010-05",
-  "faostat-production-328-ML-2011",
   "ember-mix-YE-2012",
   "faostat-production-56-HR-2013",
   "faostat-forestry-production-1693-CH-2014",
@@ -58,7 +54,6 @@
   "faostat-production-83-BO-2002",
   "wdi-nominal-gdp-TM-2003",
   "bis-bilateral-fx-LS-2004-08",
-  "faostat-trade-export-volume-486-CZ-2005",
   "wdi-manufacturing-share-GY-2006",
   "wdi-savings-share-GW-2007",
   "bis-bilateral-fx-XM-2010-09",
@@ -78,12 +73,12 @@
  "themes": {
   "infrastructure": 8,
   "markets": 32,
-  "commodities": 25,
-  "monetary-policy": 5
+  "commodities": 21,
+  "monetary-policy": 4
  },
  "regions": {
-  "af": 23,
-  "eu": 19,
+  "af": 20,
+  "eu": 17,
   "latam": 13,
   "me": 4,
   "oc": 5,
@@ -91,34 +86,34 @@
  },
  "years": {
   "2000": 5,
-  "2001": 5,
+  "2001": 4,
   "2002": 5,
   "2003": 5,
   "2004": 5,
-  "2005": 5,
+  "2005": 3,
   "2006": 5,
   "2007": 5,
   "2010": 5,
-  "2011": 5,
+  "2011": 3,
   "2012": 5,
   "2013": 5,
   "2014": 5,
   "2015": 5
  },
- "countries": 61,
+ "countries": 57,
  "all_eligible_after_dedupe": true,
  "review": "The 15,000 azure-codex-15000 records (codex/azure-historical-expansion @174554a, packets 0128-0285) re-packed on 8 Dec 2026 per owner approval: 2000-2015 first, thinnest year (library + scheduled) first, then 2016-2025. Licences per record: FAOSTAT/WDI/Ember CC BY 4.0, BIS terms of permitted use; 0 LICENCE_HOLD series; 0 overlap by event id or dedup key with articles, packets or holds. Re-ordered 8 Dec (owner): within the thinnest year, the country with the fewest articles first.",
  "estimate": {
-  "records": 70,
-  "expected_input_tokens": 57975,
-  "expected_output_tokens": 29400,
+  "records": 65,
+  "expected_input_tokens": 53813,
+  "expected_output_tokens": 27300,
   "gpt-4.1-nano": {
-   "expected_usd": 0.017558,
-   "ceiling_microusd": 48402
+   "expected_usd": 0.016301,
+   "ceiling_microusd": 44936
   },
   "gpt-4.1-mini": {
-   "expected_usd": 0.07023,
-   "ceiling_microusd": 193608
+   "expected_usd": 0.065205,
+   "ceiling_microusd": 179744
   }
  }
 }
