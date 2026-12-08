@@ -120,7 +120,7 @@ for _cc, _m in {"ID": {"jakarta selatan": "Jakarta"}, "KR": {"incheon metropolit
                 "PH": {"taguig city": "Taguig"}, "KW": {"safat": "Kuwait City"}, "DK": {"aalborg øst": "Aalborg", "kobenhavn k": "Copenhagen",
                        "københavn k": "Copenhagen", "københavn v": "Copenhagen", "nordhavn": "Copenhagen"},
                 "EG": {"6th october city": "6th of October City"}, "KZ": {"asthana": "Astana"}, "AT": {"st.pölten": "Sankt Pölten"},
-                "TW": {"taipei city": "Taipei"}, "TH": {"กรุงเทมหานคร": "Bangkok"}, "AU": {"barangaroo": "Sydney"}}.items():
+                "TW": {"taipei city": "Taipei"}, "TH": {"กรุงเทมหานคร": "Bangkok"}, "AU": {"barangaroo": "Sydney"}, "BH": {"الواجهة البحرية": "Manama"}, "AE": {"جزيرة ابوظبي": "Abu Dhabi"}}.items():
     DISTRICTS.setdefault(_cc, {}).update(_m)
 
 
@@ -147,8 +147,13 @@ class Geo:
         city = unicodedata.normalize("NFKC", str(city)).strip()
         cands = [city, re.sub(r"\s*[-,(].*$", "", city), city.split()[-1] if " " in city else city] + \
             [x.strip() for x in re.split(r"[,/]", city) if x.strip()]
+        if " " in city and city.isascii():  # "Trith Saint Leger" -> Trith-Saint-Léger, "Pangkal Pinang" -> Pangkalpinang (8 Dec 2026)
+            cands += [city.replace(" ", "-"), city.replace(" ", "")]
         if re.search(r"[\u3040-\u30ff\u4e00-\u9fff]", city):  # Japanese/Chinese: also try without the ward/city suffix
-            cands += [re.sub(r"[区市町村]$", "", c) for c in list(cands)] + [re.sub(r"^.+?市", "", c) for c in list(cands) if "市" in c[:-1]]
+            # Japanese "prefecture city-市 ward-区": the city comes first. The ward alone is ambiguous (Kita-ku, Chūō-ku exist in many cities)
+            # and was dropped on 8 Dec 2026 after it put Osaka and Fukuoka companies in Tokyo wards.
+            cities = [m.group(1) for c in [city] for m in re.finditer(r"(?:^|[\s県府都道])([^\s県府都道市]+?)市", c)]
+            cands = [city] + cities + cands[1:] + [re.sub(r"[区市町村]$", "", c) for c in list(cands) if not re.search(r"市.+区$", c)]
         for c in cands:
             hits = self.idx.get((cc, c.casefold())) or self.idx.get((cc, ascii_lower(c)))
             if hits:

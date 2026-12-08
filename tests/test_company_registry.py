@@ -326,7 +326,8 @@ class Batch4ReviewRules(unittest.TestCase):
     def test_asset_managers_label_managed_assets(self):
         for r in self.rows:
             self.assertIn(r["ownership_model"], ("asset_manager", "direct_owner"))
-            self.assertEqual(r["facility_link_type"].split(":")[0], "managed_assets" if r["ownership_model"] == "asset_manager" else "direct_ownership")
+            want = {"asset_manager": "managed_assets", "direct_owner": "direct_ownership"}.get(r["ownership_role"], "indirect_interest")
+            self.assertEqual(r["facility_link_type"].split(":")[0], want)  # since 8 Dec 2026 the role decides (parents are indirect)
 
 
 class Batch6GemOwners(unittest.TestCase):
@@ -341,7 +342,7 @@ class Batch6GemOwners(unittest.TestCase):
                 self.assertEqual(r["links"]["gem_assets"], {})
                 self.assertNotEqual(r["ownership_role"], "direct_owner")
                 self.assertTrue(r["gem_holdings"]["indirect"])
-                self.assertTrue(r["facility_link_type"].startswith("indirect_interest"))
+                self.assertTrue(r["facility_link_type"].startswith(("indirect_interest", "managed_assets")))
             self.assertNotRegex(r["name"], r"(?i)^(the )?(kingdom|republic|state|government) of\b")
 
     def test_lapsed_lei_never_marks_company_inactive(self):
@@ -354,3 +355,27 @@ class Batch6GemOwners(unittest.TestCase):
         b4 = {r["id"] for r in json.load(open(ROOT / "data/company-intel/release/release-batch-4-facility-owners.json"))["companies"]}
         b6 = {r["id"] for r in json.load(open(ROOT / "data/company-intel/release/release-batch-6-gem-owners.json"))["companies"]}
         self.assertFalse(b4 & b6)
+
+
+class OwnershipRolesEverywhere(unittest.TestCase):
+    """8 Dec 2026: direct ownership, parents and asset managers kept apart across batch 4 (power) and batch 6 (other assets)."""
+    def rows(self, f):
+        return json.load(open(ROOT / f"data/company-intel/release/{f}.json"))["companies"]
+
+    def test_batch4_parent_plants_are_not_direct_links(self):
+        L = json.load(open(ROOT / "data/company-intel/ids/links-facilities.json"))["links"]
+        for r in self.rows("release-batch-4-facility-owners"):
+            parent = {f["id"] for f in L[r["id"]]["facilities"] if f["role"] == "parent"}
+            self.assertFalse(parent & set(r["links"]["facilities"]), r["id"])
+            self.assertEqual(set(r["links"]["facilities_indirect"]), parent)
+            if not r["links"]["facilities"]:
+                self.assertNotEqual(r["ownership_role"], "direct_owner")
+
+    def test_via_companies_exist(self):
+        reg = {e["id"] for e in json.load(open(ROOT / "data/company-intel/registry/entities.json"))["entities"]}
+        for f in ("release-batch-4-facility-owners", "release-batch-6-gem-owners"):
+            for r in self.rows(f):
+                for a in r["gem_holdings"]["indirect"]:
+                    for v in a.get("via_in_investedia") or []:
+                        self.assertIn(v, reg)
+                        self.assertNotEqual(v, r["id"])
