@@ -2,27 +2,29 @@
  "schema": "investedia.historical-package-candidate/v1",
  "status": "CANDIDATE - not published; publication needs separate owner approval (release ledger)",
  "inputs": {
-  "backend_commit": "fa83164839ac17a0f88efcab8bfbd04fe9801513",
+  "backend_commit": "a0eb11aae2bfda0593a2aaf8536fd590c90463fc",
   "frontend_commit": "3fddd19996ae07f77ad52e39c709e0c14a06e91a",
   "news_archive_rows": 105065,
   "historical_rows": 36000,
   "published_bundle_ids": 36000,
-  "holds": 3592,
+  "holds": 3630,
   "export_exclusions": [
    "sec-revenue-surge-1318742-2016-02-29"
   ]
  },
- "articles": 128,
- "rejected": 102,
+ "articles": 187,
+ "rejected": 103,
  "by_packet": {
   "v3-batch-0314": 47,
   "v3-batch-0315": 18,
   "v3-batch-0316": 21,
   "v3-batch-0317": 14,
-  "v3-batch-0318": 28
+  "v3-batch-0318": 28,
+  "v3-batch-0400": 59
  },
  "by_year": {
-  "2018": 128
+  "2018": 128,
+  "2019": 59
  },
  "by_source": {
   "BIS central bank policy rates": 4,
@@ -51,20 +53,24 @@
   "Federal Register document 2018-26156": 1,
   "Federal Register document 2018-27458": 1,
   "Federal Register document 2018-27533": 1,
-  "SEC EDGAR": 99
+  "Federal Register document 2019-00615": 1,
+  "Federal Register document 2019-02656": 1,
+  "Federal Register document 2019-02657": 1,
+  "Federal Register document 2019-02783": 1,
+  "SEC EDGAR": 154
  },
  "stats": {
-  "articles seen": 230,
-  "packets with articles": 5,
-  "packets without ingested articles": 77,
-  "rejected:editorial:deterministic": 63,
-  "rejected:editorial:rule-built": 63,
+  "articles seen": 290,
+  "packets with articles": 6,
+  "packets without ingested articles": 76,
+  "rejected:editorial:deterministic": 64,
+  "rejected:editorial:rule-built": 64,
   "rejected:editorial:sentence": 1,
   "rejected:editorial:title-case": 38,
   "rejected:factual:bankruptcy": 11,
   "rejected:factual:direction": 2,
   "rejected:factual:name": 3,
-  "rejected:machine": 63
+  "rejected:machine": 64
  },
- "candidate_sha256": "ea274adea19a1b7a12c54ede5c81500e8f286b2ff8c6354069a39a0dd9f2aaeb"
+ "candidate_sha256": "4ac4d5dce8c1254600de0f5b9f7f0e20c1dae0ce12ace8f102bfc4d8080878c0"
 }
