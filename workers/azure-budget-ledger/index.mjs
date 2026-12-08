@@ -25,7 +25,7 @@ const routes = new Set([
   'GET /health', 'POST /reserve', 'GET /admin/status',
   'POST /automatic/reserve', 'POST /automatic/complete', 'POST /admin/automation',
   'POST /admin/credit', 'POST /admin/settle', 'POST /complete', 'POST /admin/reconcile', 'POST /admin/authorize',
-  'POST /reconciler/day', 'POST /admin/resume',
+  'POST /reconciler/day', 'POST /admin/resume', 'GET /version',
 ]);
 
 function json(status, body) {
@@ -74,6 +74,8 @@ export default {
     const path = new URL(request.url).pathname;
     const route = request.method + ' ' + path;
     if (!routes.has(route)) return json(404, {error: 'not_found'});
+    // Public, no state: lets the runner send bounded-usage completions only to a ledger that understands them.
+    if (route === 'GET /version') return json(200, {bounded_usage: true, reconciler: true});
     const admin = path.startsWith('/admin/');
     const automatic = path.startsWith('/automatic/');
     const reconciler = path.startsWith('/reconciler/');

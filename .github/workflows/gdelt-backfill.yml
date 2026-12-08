@@ -333,7 +333,8 @@ jobs:
             completion="$(jq -c --arg run "$run" --arg m "$ledger_model" '{run:$run,model:$m,known_calls:.calls,input_tokens:.usage.input_tokens,output_tokens:.usage.output_tokens}' "$report")"
             curl --fail-with-body --silent --show-error --user-agent 'Investedia-Historical-V3/1.0' --max-time 30 --proto '=https' \
               --header "Authorization: Bearer $token" --header 'Content-Type: application/json' --data-binary "$completion" "${LEDGER_URL%/}/$done_route"
-          elif [[ -f "$report" && "$done_route" == automatic/complete ]] && jq -e '.usage_bounded == true and .unknown_calls > 0' "$report" >/dev/null; then
+          elif [[ -f "$report" && "$done_route" == automatic/complete ]] && jq -e '.usage_bounded == true and .unknown_calls > 0' "$report" >/dev/null \
+              && curl --fail --silent --max-time 15 --proto '=https' "${LEDGER_URL%/}/version" | jq -e '.bounded_usage == true' >/dev/null; then
             # Some calls failed: confirmed usage plus each failed call's pre-call worst case, an upper bound. The run
             # completes instead of holding the ledger; daily billing reconciliation records the actual debit.
             completion="$(jq -c --arg run "$run" --arg m "$ledger_model" '{run:$run,model:$m,known_calls:(.calls-.unknown_calls),input_tokens:.usage.input_tokens,output_tokens:.usage.output_tokens,unknown_calls,unknown_reserved_microusd}' "$report")"
