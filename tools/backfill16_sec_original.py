@@ -149,6 +149,18 @@ def rebuild(rec):
     return new, None
 
 
+def save_holds(moved_review, moved_drop):
+    """Write the moved records before the packet that lost them is rewritten (crash-safe, idempotent by event_id)."""
+    for name, recs in (("sec-original-review", moved_review), ("sec-original-not-qualifying", moved_drop)):
+        p = V3 / f"backfill16/holds/{name}.jsonl.gz"
+        prev = {json.loads(x)["event_id"]: json.loads(x) for x in gzip.open(p, "rt")} if p.exists() else {}
+        for r in recs:
+            prev[r["event_id"]] = r
+        with gzip.open(p, "wt") as f:
+            for r in prev.values():
+                f.write(json.dumps(r, sort_keys=True) + "\n")
+
+
 def main():
     q = json.loads((V3 / "AZURE-QUEUE.json").read_text())
     seg = next(s for s in q["segments"] if s["name"] == "backfill16-2016-2026")
@@ -174,17 +186,15 @@ def main():
                 STATS["figures changed"] += not all(x in old for x in common.re.findall(r"\$[\d.,]+ (?:billion|million)",
                                                                                          new["facts"][0]["text"]))
                 out.append(new)
+        save_holds(moved_review, moved_drop)
         if out != rows:
             with gzip.open(path, "wt") as f:
                 for r in out:
                     f.write(json.dumps(r, sort_keys=True) + "\n")
         seg["packets"][packet] = len(out)
-    for name, recs in (("sec-original-review", moved_review), ("sec-original-not-qualifying", moved_drop)):
-        p = V3 / f"backfill16/holds/{name}.jsonl.gz"
-        prev = [json.loads(x) for x in gzip.open(p, "rt")] if p.exists() else []
-        with gzip.open(p, "wt") as f:
-            for r in prev + recs:
-                f.write(json.dumps(r, sort_keys=True) + "\n")
+        seg["events"] = sum(seg["packets"].values())
+        (V3 / "AZURE-QUEUE.json").write_text(json.dumps(q, indent=1))
+        print(packet, dict(STATS), flush=True)
     seg["events"] = sum(seg["packets"].values())
     (V3 / "AZURE-QUEUE.json").write_text(json.dumps(q, indent=1))
     print(json.dumps(dict(STATS), indent=1), "packet events now", seg["events"])
