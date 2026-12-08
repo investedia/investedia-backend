@@ -1,0 +1,152 @@
+"""Batch 4: verified owners of GEM power facilities -> release batch in the pipeline record format.
+
+  python3 tools/companies/intel/facility_owner_release.py CI_DIR CANDIDATES_JSON LINKS_JSON REGISTRY_ENTITIES OUT_JSON
+
+Tier F: identity from the GEM Global Energy Ownership Tracker (CC BY 4.0) entity -> LEI or Wikidata ID (exact ID, no name match),
+confirmed by the identifier's own registry: GLEIF Level 1 + Level 2 (CC0) for LEIs, Wikidata (CC0, local snapshot) for QIDs.
+Lanes: ready (GLEIF ACTIVE + ISSUED/PENDING_TRANSFER/PENDING_ARCHIVAL, HQ geocoded), review (lapsed registration or no HQ point),
+historical (GLEIF entity INACTIVE / RETIRED / MERGED), duplicate (already in the registry by LEI or Wikidata ID).
+Deterministic; GLEIF API at <= 1 request/second.
+"""
+import json, sys, time, urllib.request
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from common import Countries  # noqa
+from pipeline import Geo  # noqa
+
+H = {"Accept": "application/vnd.api+json", "User-Agent": "InvestediaCompanyIntel/1.0"}
+
+
+def api(url):
+    for attempt in range(4):
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url, headers=H), timeout=60) as r:
+                return json.load(r)
+        except urllib.error.HTTPError as e:
+            if e.code == 404:
+                return None
+            time.sleep(5 * (attempt + 1))
+        except Exception:
+            time.sleep(5 * (attempt + 1))
+        finally:
+            time.sleep(1)
+    return None
+
+
+def parent(lei, kind):
+    j = api(f"https://api.gleif.org/api/v1/lei-records/{lei}/{kind}")
+    if not j or not j.get("data"):
+        return None
+    a = j["data"]["attributes"]
+    return {"lei": a["lei"], "name": a["entity"]["legalName"]["name"], "country": a["entity"]["headquartersAddress"]["country"]}
+
+
+def main(ci, cand_path, links_path, reg_path, out):
+    ci = Path(ci)
+    C, G = Countries(ci / "raw/wb-countries.json"), Geo(ci / "dl/cities1000.zip")
+    cands = json.load(open(cand_path))["candidates"]
+    links = json.load(open(links_path))["links"]
+    reg = json.load(open(reg_path))["entities"]
+    have_lei = {e["ids"].get("lei") for e in reg if e["ids"].get("lei")}
+    have_q = {e["ids"].get("wikidata") for e in reg if e["ids"].get("wikidata")}
+    cache_p = ci / "work/gleif-batch4.json"
+    cache = json.load(open(cache_p)) if cache_p.exists() else {}
+    leis = [c["id"][4:] for c in cands if c["id"].startswith("lei:") and c["id"][4:] not in cache]
+    for i in range(0, len(leis), 100):
+        j = api("https://api.gleif.org/api/v1/lei-records?page[size]=100&filter[lei]=" + ",".join(leis[i:i + 100]))
+        for x in (j or {}).get("data", []):
+            cache[x["id"]] = {"l1": x["attributes"]}
+    for lei, v in cache.items():
+        if "dp" not in v:
+            v["dp"], v["up"] = parent(lei, "direct-parent"), parent(lei, "ultimate-parent")
+            json.dump(cache, open(cache_p, "w"), ensure_ascii=False)
+    json.dump(cache, open(cache_p, "w"), ensure_ascii=False)
+    wd = {}
+    for r in json.load(open(ci / "raw/companies-wd.json")) if isinstance(json.load(open(ci / "raw/companies-wd.json")), list) else []:
+        wd[r["q"]] = r
+    wd_extra = json.load(open(ci / "work/wikidata-owner-labels.json"))
+    rows, lanes = [], {}
+    for c in cands:
+        fac = links[c["id"]]
+        evid_gem = {"counts": True, "id": c["id"], "policy": "GEM", "source": "GEM Global Energy Ownership Tracker, Nov 2026 (CC BY 4.0): entity -> " +
+                    ("LEI" if c["id"].startswith("lei:") else "Wikidata ID"), "retrieved": "2026-12-03",
+                    "facilities": len(fac["facilities"]), "total_mw": fac["total_mw"]}
+        base = {"class": "commercial", "description": None, "duplicate": None, "links": {"events": [], "news": [], "projects": [],
+                "subsidiaries_in_directory": [], "parent_in_directory": None, "facilities": [f["id"] for f in fac["facilities"]]},
+                "listings": [], "logo": None, "industry": None, "sector": None, "sector_source": None, "relevance": 7, "private": False,
+                "website": None, "sec_status": None, "_batch": "release-batch-4-facility-owners"}
+        if c["id"].startswith("lei:"):
+            lei = c["id"][4:]
+            v = cache.get(lei)
+            if not v:
+                lanes[c["id"]] = "review: no GLEIF record"; continue
+            a = v["l1"]; e = a["entity"]; reg_ = a["registration"]
+            iso2 = e["headquartersAddress"]["country"]; city = e["headquartersAddress"]["city"]
+            geo = G.city(iso2, city)
+            ent_status, reg_status = e.get("status"), reg_.get("status")
+            if lei in have_lei:
+                lane = "duplicate"
+            elif ent_status != "ACTIVE":
+                lane = "historical"
+            elif reg_status in ("ISSUED", "PENDING_TRANSFER", "PENDING_ARCHIVAL") and geo:
+                lane = "ready"
+            else:
+                lane = "review"
+            lanes[c["id"]] = lane
+            if lane != "ready":
+                continue
+            name = e["legalName"]["name"]
+            dp, up = v.get("dp"), v.get("up")
+            hq = {**{k: geo[k] for k in ("lat", "lon", "geonames_id", "matched", "precision", "confidence")}, "city": city, "address_country": iso2,
+                  "from_address": "GLEIF headquarters address", "source": "GeoNames cities1000 (CC BY 4.0)",
+                  "verification": {"state": "two-source", "registered_office_differs": e["legalAddress"]["country"] != iso2 or e["legalAddress"]["city"] != city}}
+            rows.append({**base, "id": c["id"], "iso2": iso2, "country": C.name(iso2), "group": C.group(iso2), "legal_name": name,
+                         "name": name.title() if name.isupper() and name.isascii() else name, "hq": hq,
+                         "ids": {"lei": lei, "cik": None, "wikidata": None, "isin_count": 0, "tickers": []},
+                         "evidence": [evid_gem, {"counts": True, "id": lei, "policy": "GLEIF", "source": "GLEIF API Level 1/2 (CC0)", "retrieved": "2026-12-08",
+                                                 "entity_status": ent_status, "registration_status": reg_status}],
+                         "ownership": "subsidiary" if dp else "independent / parent", "parent": dp and {**dp, "source": "GLEIF Level 2 (CC0)"},
+                         "relationships": {"gleif_direct_parent": dp and dp["lei"], "gleif_ultimate_parent": up and up["lei"], "wikidata_parent": None,
+                                           "gleif_children": {"direct": 0, "ultimate": 0}},
+                         "corporate_group": {"parent_in_investedia": False, "size": 1, "ultimate_parent": up and up["lei"]},
+                         "registered_office": {"country": e["legalAddress"]["country"], "city": e["legalAddress"]["city"]},
+                         "status": "publication_ready", "tier": "F: GEM ownership ID + GLEIF",
+                         "lifecycle": {"code": "active_legal_entity", "text": "Legal entity active (GLEIF)", "gleif_entity_status": ent_status},
+                         "rights": {"identity": "CC0 (GLEIF) + CC BY 4.0 (GEM)", "coordinates": "GeoNames cities1000 (CC BY 4.0)"},
+                         "release": {"lane": "ready", "flags": [], "gleif_checked": "2026-12-08 API"}})
+        else:
+            q = c["id"][2:]
+            w = wd.get(q)
+            if q in have_q:
+                lanes[c["id"]] = "duplicate"; continue
+            if not w or not w.get("cc"):
+                lanes[c["id"]] = "review: no Wikidata HQ"; continue
+            iso2 = w["cc"].upper()
+            geo = {"lat": w["la"], "lon": w["lo"], "precision": "Wikidata P159/P625", "source": "Wikidata (CC0)"} if w.get("la") is not None else G.city(iso2, w.get("city"))
+            if not geo:
+                lanes[c["id"]] = "review: no HQ point"; continue
+            lanes[c["id"]] = "ready"
+            rows.append({**base, "id": c["id"], "iso2": iso2, "country": C.name(iso2), "group": C.group(iso2), "legal_name": w["n"], "name": w["n"],
+                         "hq": {**geo, "city": w.get("city"), "address_country": iso2, "from_address": "Wikidata headquarters (P159)",
+                                "verification": {"state": "wikidata", "registered_office_differs": None}},
+                         "ids": {"lei": None, "cik": None, "wikidata": q, "isin_count": 0, "tickers": []},
+                         "website": w.get("w") and {"url": w["w"], "source": "Wikidata P856 (CC0)"},
+                         "evidence": [evid_gem, {"counts": True, "id": q, "policy": "Wikidata", "source": "Wikidata (CC0), local snapshot", "retrieved": "2026-11"}],
+                         "ownership": "independent / parent", "parent": None,
+                         "relationships": {"gleif_direct_parent": None, "gleif_ultimate_parent": None, "wikidata_parent": None,
+                                           "gleif_children": {"direct": 0, "ultimate": 0}},
+                         "corporate_group": {"parent_in_investedia": False, "size": 1, "ultimate_parent": None},
+                         "registered_office": {"country": iso2}, "status": "publication_ready", "tier": "F: GEM ownership ID + Wikidata",
+                         "lifecycle": {"code": "active", "text": "Active (Wikidata, GEM Nov 2026 owner)"},
+                         "rights": {"identity": "CC0 (Wikidata) + CC BY 4.0 (GEM)", "coordinates": "Wikidata (CC0)"},
+                         "release": {"lane": "ready", "flags": [], "wikidata_checked": "snapshot"}})
+    json.dump({"schema": "investedia.release-batch/v1", "name": "release-batch-4-facility-owners", "count": len(rows), "companies": rows},
+              open(out, "w"), ensure_ascii=False)
+    import collections
+    rep = collections.Counter(v.split(":")[0] for v in lanes.values())
+    json.dump({"lanes": dict(rep), "by_id": lanes}, open(Path(out).with_name("release-batch-4-report.json"), "w"), ensure_ascii=False, indent=1)
+    print(len(rows), dict(rep))
+
+
+if __name__ == "__main__":
+    main(*sys.argv[1:6])
