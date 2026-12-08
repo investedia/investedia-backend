@@ -130,3 +130,28 @@ test('a run stuck without a usage report is recovered at its full reservation', 
   assert.equal(ok.body.provisional_microusd, 50_000);
   assert.equal((await reserve(call, 'next-run', t0 + 1, H('8'))).status, 201);
 });
+
+test('credit snapshot renews automatically only while spend is explained, and never past 14 days', async () => {
+  const t0 = Date.UTC(2026, 11, 1, 10);
+  const {call, db} = await ready(t0);
+  const body = (day, cost) => ({through_day: day, subscription_cost_microeur: cost, evidence_sha256: H('e')});
+  // a final day is needed
+  assert.equal((await call('POST /reconciler/roll', body('2026-12-03', 0), t0 + 2 * DAY)).body.error, 'billing_day_not_final');
+  const rolled = await call('POST /reconciler/roll', body('2026-12-01', 0), t0 + 4 * DAY - 3600_000);
+  assert.equal(rolled.status, 409);  // snapshot (24h) already expired: owner must re-attest, nothing is extended
+  assert.equal(rolled.body.error, 'snapshot_already_expired');
+  // fresh snapshot: renewal extends the expiry by up to 48h, never the balance
+  const second = await call('POST /admin/credit', {balance_microeur: 20_000_000, max_eur_per_usd_micros: 1_000_000,
+    expires_at: new Date(t0 + 5 * DAY + 2 * 3600_000).toISOString(), evidence: 'test2'}, t0 + 4 * DAY);
+  assert.equal(second.status, 200);
+  const ok = await call('POST /reconciler/roll', body('2026-12-01', 0), t0 + 5 * DAY);
+  assert.equal(ok.status, 200);
+  assert.equal(ok.body.credit_expires_at, new Date(t0 + 7 * DAY).toISOString());
+  // spend the ledger does not know about blocks renewal
+  assert.equal((await call('POST /reconciler/roll', body('2026-12-01', 900_000), t0 + 5 * DAY + 1000)).body.error,
+    'unexplained_subscription_spend');
+  // never beyond 14 days after the attestation
+  db.prepare('UPDATE credit_snapshot SET expires_at = ?').run(t0 + 18 * DAY);
+  assert.equal((await call('POST /reconciler/roll', body('2026-12-01', 0), t0 + 4 * DAY + 15 * DAY)).body.error,
+    'owner_reattestation_required');
+});

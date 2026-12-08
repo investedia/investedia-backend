@@ -118,6 +118,56 @@ def query(token, resource_id, start, end):
     return data
 
 
+def subscription_cost(token, subscription, start, end):
+    """Whole-subscription actual cost (EUR millionths) from `start` through `end`, with an evidence digest.
+    Fails closed on an unexpected shape or currency."""
+    body = {"type": "ActualCost", "timeframe": "Custom",
+            "timePeriod": {"from": f"{start}T00:00:00Z", "to": f"{end}T23:59:59Z"},
+            "dataset": {"granularity": "None",
+                        "aggregation": {"Cost": {"name": "Cost", "function": "Sum"}},
+                        "grouping": [{"type": "Dimension", "name": "Currency"}]}}
+    status, data = post(f"{API}/subscriptions/{subscription}/providers/Microsoft.CostManagement/query"
+                        f"?api-version={QUERY_VERSION}", body, {"Authorization": "Bearer " + token}, timeout=60)
+    if status != 200:
+        raise RuntimeError(f"subscription cost query failed: HTTP {status}")
+    props = data.get("properties") or {}
+    cols = [c.get("name") for c in props.get("columns") or []]
+    if not {"Cost", "Currency"} <= set(cols) or props.get("nextLink"):
+        raise ValueError(f"unexpected subscription cost shape: {cols}")
+    total = decimal.Decimal(0)
+    for row in props.get("rows") or []:
+        item = dict(zip(cols, row))
+        if item["Currency"] != "EUR":
+            raise ValueError(f"billing currency {item['Currency']} is not EUR")
+        total += decimal.Decimal(str(item["Cost"]))
+    if total < 0:
+        raise ValueError("negative subscription cost: credit or refund rows need an operator")
+    return micro(total), hashlib.sha256(json.dumps(props.get("rows") or [], sort_keys=True).encode()).hexdigest()
+
+
+def renew_credit(token, azure, resource, days, dry_run):
+    """Extend (never raise) the ledger's credit snapshot when the whole subscription's spend since the owner's
+    attestation is fully explained by the ledger. Refused by the ledger otherwise; the owner then re-attests."""
+    auth = {"Authorization": "Bearer " + token, "User-Agent": "Investedia-Billing-Reconcile/1.0"}
+    status, probe = post(LEDGER + "/reconciler/roll", {"probe": True}, auth)
+    if status != 200 or not probe.get("attested_day"):
+        print("credit renewal: no snapshot to renew;", status, json.dumps(probe))
+        return
+    through = days[-1]
+    start = min(probe["attested_day"], through)
+    cost, evidence = subscription_cost(azure, resource.split("/")[2], start, through)
+    line = f"credit renewal: subscription spent {cost} micro-EUR from {start} through {through}"
+    if dry_run:
+        print(line, "(dry run)")
+        return
+    status, body = post(LEDGER + "/reconciler/roll", {"through_day": through, "subscription_cost_microeur": cost,
+                                                      "evidence_sha256": evidence}, auth)
+    print(line, "->", status, json.dumps(body))
+    if status != 200:
+        print("::warning::credit snapshot not renewed (" + str((body or {}).get("error")) + "); the owner must "
+              "re-attest the balance before it expires")
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--days", type=int, default=14)
@@ -127,7 +177,8 @@ def main():
     if not resource.lower().endswith("/providers/microsoft.cognitiveservices/accounts/investedia-openai-resource"):
         sys.exit("AZURE_OPENAI_RESOURCE_ID must be the dedicated OpenAI resource")
     days = final_days(dt.datetime.now(dt.timezone.utc).date(), args.days)
-    costs = daily_costs(query(azure_token(), resource, days[0], days[-1]))
+    azure = azure_token()
+    costs = daily_costs(query(azure, resource, days[0], days[-1]))
     token = os.environ.get("AZURE_LEDGER_RECONCILER", "")
     failed = 0
     for day in days:
@@ -150,6 +201,8 @@ def main():
             failed += 1
         if error == "day_already_reconciled":
             print(f"::warning::{day} was settled with different figures; an operator should check the adjustment")
+    # Renew only after the day settlements above, so the ledger's known spend already includes them.
+    renew_credit(token, azure, resource, days, args.dry_run)
     sys.exit(1 if failed else 0)
 
 

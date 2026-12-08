@@ -100,3 +100,24 @@ class AzureRetry(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class CreditRenewal(unittest.TestCase):
+    def test_subscription_cost_fails_closed_and_rounds_up(self):
+        props = lambda rows, cur="EUR": {"properties": {"columns": [{"name": "Cost"}, {"name": "Currency"}],
+                                                        "rows": [[c, cur] for c in rows]}}
+        original = R.post
+        try:
+            R.post = lambda *a, **k: (200, props([0.0000011, 1.5]))
+            self.assertEqual(R.subscription_cost("t", "sub", "2026-12-01", "2026-12-05")[0], 1500002)
+            R.post = lambda *a, **k: (200, props([1], "USD"))
+            with self.assertRaises(ValueError):
+                R.subscription_cost("t", "sub", "2026-12-01", "2026-12-05")
+            R.post = lambda *a, **k: (200, props([-1]))
+            with self.assertRaises(ValueError):
+                R.subscription_cost("t", "sub", "2026-12-01", "2026-12-05")
+            R.post = lambda *a, **k: (500, None)
+            with self.assertRaises(RuntimeError):
+                R.subscription_cost("t", "sub", "2026-12-01", "2026-12-05")
+        finally:
+            R.post = original
