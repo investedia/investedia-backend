@@ -32,7 +32,7 @@ from pathlib import Path
 from historical_v3_common import MONTHS, numbers_in, read_jsonl, render_deterministic, to_article, write_jsonl
 
 ROOT = Path(__file__).resolve().parents[1]
-PROMPT_VERSION = "historical-v3.7"
+PROMPT_VERSION = "historical-v3.8"
 MIN_WORDS, MAX_WORDS = 110, 380
 MIN_FACT_SHARE = 0.7
 BANNED = re.compile(
@@ -107,7 +107,8 @@ def prompt_for(rec):
         plan = (f"Paragraph plan: paragraph 1 uses only F1; paragraph 2 uses {' and '.join(ids[1:])}. "
                 "Do not mention any fact in more than one paragraph.")
     else:
-        plan = "Do not mention any fact in more than one paragraph."
+        plan = (f"Use every fact ({', '.join(ids)}) exactly once, each in the paragraph that cites it; do not drop "
+                "any fact. Do not mention any fact in more than one paragraph.")
     return INSTRUCTIONS.replace("{plan}", plan).replace("3 to 5 paragraphs, 130 to 330 words in total.",
                                 f"{first} to {last} paragraphs, {low} to {high} words in total; do not pad.").replace("{first}", str(first)).format(date=rec["date"], precision=rec["date_precision"], country=rec["location"]["country"],
                                theme=rec["theme"], facts=facts)
