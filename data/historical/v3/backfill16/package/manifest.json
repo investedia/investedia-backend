@@ -2,7 +2,7 @@
  "schema": "investedia.historical-package-candidate/v1",
  "status": "CANDIDATE - not published; publication needs separate owner approval (release ledger)",
  "inputs": {
-  "backend_commit": "aa8b3c004bd695f63fada08719a2c26d2e137e39",
+  "backend_commit": "340ca95aec960fa412f742c52c89e0ce27d864a2",
   "frontend_commit": "3fddd19996ae07f77ad52e39c709e0c14a06e91a",
   "news_archive_rows": 105065,
   "historical_rows": 36000,
@@ -12,7 +12,7 @@
    "sec-revenue-surge-1318742-2016-02-29"
   ]
  },
- "articles": 433,
+ "articles": 495,
  "rejected": 147,
  "by_packet": {
   "v3-batch-0300": 59,
@@ -21,6 +21,7 @@
   "v3-batch-0304": 20,
   "v3-batch-0305": 34,
   "v3-batch-0306": 45,
+  "v3-batch-0307": 62,
   "v3-batch-0314": 38,
   "v3-batch-0315": 14,
   "v3-batch-0316": 17,
@@ -30,7 +31,7 @@
  },
  "by_year": {
   "2016": 230,
-  "2017": 40,
+  "2017": 102,
   "2018": 105,
   "2019": 58
  },
@@ -99,12 +100,12 @@
   "Federal Register document 2019-02656": 1,
   "Federal Register document 2019-02657": 1,
   "Federal Register document 2019-02783": 1,
-  "SEC EDGAR": 365
+  "SEC EDGAR": 427
  },
  "stats": {
-  "articles seen": 580,
-  "packets with articles": 12,
-  "packets without ingested articles": 70,
+  "articles seen": 642,
+  "packets with articles": 13,
+  "packets without ingested articles": 69,
   "rejected:editorial:EDGAR": 8,
   "rejected:editorial:deterministic": 76,
   "rejected:editorial:rule-built": 76,
@@ -116,5 +117,5 @@
   "rejected:hold:name-at-filing-generated.jsonl.gz": 30,
   "rejected:machine": 76
  },
- "candidate_sha256": "7673df7d9fa5d60cb07963a8d7047f2aba4d7775307fb188593c4c415dde9017"
+ "candidate_sha256": "a0b78cbf73493c3a0e8e1d989dd6c395a74407f3ce7cbd8b2a9c77f989a9d8c9"
 }
