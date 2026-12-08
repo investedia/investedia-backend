@@ -17,7 +17,7 @@ def title_key(title):
 def audit(directory):
     counts, lanes, headlines = Counter(), Counter(), {}
     findings = []
-    sources, evidence_by_url = {}, {}
+    sources, evidence_by_url, prior_titles = {}, {}, {}
     expanded = []
     digest = sha256()
     for path in sorted(directory.glob('????-??-??.json')):
@@ -42,6 +42,18 @@ def audit(directory):
             if row.get('id') != key:
                 flags.append('id_mismatch')
             title = title_key(row.get('headline') or '')
+            earlier = prior_titles.get(title) if title else None
+            if earlier and earlier['date'] != path.stem:
+                delta = (datetime.fromisoformat(path.stem) - datetime.fromisoformat(earlier['date'])).days
+                if 0 < delta <= 14:
+                    expanded.append({'id': key, 'related_id': earlier['id'], 'bundle': path.stem,
+                                     'severity': 'optional', 'lane': 'editorial_review',
+                                     'flags': ['repeated_headline_across_nearby_dates'],
+                                     'headline': row.get('headline'), 'source': source,
+                                     'peer_source': earlier['source'], 'peer_date': earlier['date'],
+                                     'action': 'Compare underlying event dates and distinguish follow-up coverage from duplicate publication.'})
+            if title:
+                prior_titles[title] = {'id': key, 'date': path.stem, 'source': source}
             canonical_source = source.get('url')
             peer = evidence_by_url.get(canonical_source) if has_source else None
             if peer and peer['id'] != key:
