@@ -1,0 +1,370 @@
+{
+ "schema": "investedia.company-intel-release/v1",
+ "gleif_publish": "investedia.gleif-l1/v1",
+ "records": 3599,
+ "lanes": {
+  "ready": 2743,
+  "hold-issuer-only": 573,
+  "hold-vehicle": 280,
+  "hold-review": 2,
+  "hold-registry": 1
+ },
+ "flags_by_lane": {
+  "hold-issuer-only|needs-latin-name": 9,
+  "hold-issuer-only|sector-missing": 359,
+  "hold-issuer-only|single-source-hq": 573,
+  "hold-registry|sector-inherited": 1,
+  "hold-registry|single-source-hq": 1,
+  "hold-review|sector-missing": 1,
+  "hold-review|single-source-hq": 2,
+  "hold-vehicle|latin-name-available": 2,
+  "hold-vehicle|needs-latin-name": 8,
+  "hold-vehicle|not-reproduced-3dec": 1,
+  "hold-vehicle|sector-inherited": 192,
+  "hold-vehicle|sector-missing": 36,
+  "hold-vehicle|single-source-hq": 280,
+  "ready|latin-name-available": 7,
+  "ready|logo-licence-pending": 140,
+  "ready|needs-latin-name": 188,
+  "ready|not-reproduced-3dec": 63,
+  "ready|sector-inherited": 1250,
+  "ready|sector-missing": 592,
+  "ready|single-source-hq": 2047
+ },
+ "countries_ready": 85,
+ "by_country": {
+  "AE": {
+   "ready": 27,
+   "hold-issuer-only": 3,
+   "hold-vehicle": 7
+  },
+  "AL": {
+   "ready": 3
+  },
+  "AM": {
+   "ready": 1
+  },
+  "AO": {
+   "ready": 1
+  },
+  "AR": {
+   "hold-issuer-only": 1,
+   "ready": 14,
+   "hold-vehicle": 4
+  },
+  "AU": {
+   "ready": 165,
+   "hold-vehicle": 43,
+   "hold-issuer-only": 43
+  },
+  "AZ": {
+   "ready": 1
+  },
+  "BA": {
+   "ready": 4,
+   "hold-issuer-only": 6
+  },
+  "BB": {
+   "ready": 8
+  },
+  "BG": {
+   "ready": 37,
+   "hold-vehicle": 2
+  },
+  "BH": {
+   "ready": 4,
+   "hold-issuer-only": 3
+  },
+  "BN": {
+   "hold-vehicle": 1
+  },
+  "BR": {
+   "hold-issuer-only": 1,
+   "ready": 91,
+   "hold-vehicle": 4
+  },
+  "BW": {
+   "ready": 3,
+   "hold-vehicle": 1
+  },
+  "BY": {
+   "ready": 9,
+   "hold-issuer-only": 1
+  },
+  "CI": {
+   "ready": 1
+  },
+  "CL": {
+   "ready": 17,
+   "hold-issuer-only": 3,
+   "hold-vehicle": 2
+  },
+  "CM": {
+   "ready": 1
+  },
+  "CN": {
+   "ready": 80,
+   "hold-issuer-only": 4,
+   "hold-vehicle": 8
+  },
+  "CO": {
+   "ready": 14,
+   "hold-issuer-only": 2,
+   "hold-vehicle": 1
+  },
+  "CR": {
+   "ready": 6
+  },
+  "CW": {
+   "ready": 2
+  },
+  "CZ": {
+   "ready": 92
+  },
+  "DO": {
+   "ready": 4
+  },
+  "EC": {
+   "ready": 3
+  },
+  "EE": {
+   "ready": 84,
+   "hold-vehicle": 1,
+   "hold-issuer-only": 7
+  },
+  "EG": {
+   "ready": 1
+  },
+  "GA": {
+   "ready": 1
+  },
+  "HK": {
+   "ready": 101,
+   "hold-issuer-only": 4,
+   "hold-vehicle": 31,
+   "hold-registry": 1
+  },
+  "HR": {
+   "ready": 25,
+   "hold-vehicle": 19
+  },
+  "HU": {
+   "ready": 51,
+   "hold-issuer-only": 1,
+   "hold-vehicle": 2
+  },
+  "ID": {
+   "hold-issuer-only": 1,
+   "ready": 25,
+   "hold-vehicle": 3
+  },
+  "IL": {
+   "ready": 48,
+   "hold-vehicle": 3,
+   "hold-issuer-only": 1
+  },
+  "IN": {
+   "ready": 232,
+   "hold-issuer-only": 57,
+   "hold-vehicle": 6
+  },
+  "IQ": {
+   "hold-issuer-only": 4,
+   "ready": 1
+  },
+  "JM": {
+   "ready": 1,
+   "hold-vehicle": 1
+  },
+  "JP": {
+   "ready": 196,
+   "hold-vehicle": 9
+  },
+  "KE": {
+   "ready": 1
+  },
+  "KH": {
+   "ready": 1
+  },
+  "KR": {
+   "ready": 45,
+   "hold-vehicle": 6,
+   "hold-issuer-only": 4
+  },
+  "LK": {
+   "ready": 1
+  },
+  "LT": {
+   "ready": 63,
+   "hold-vehicle": 1,
+   "hold-issuer-only": 18
+  },
+  "LV": {
+   "ready": 85,
+   "hold-issuer-only": 7
+  },
+  "MA": {
+   "ready": 1
+  },
+  "MD": {
+   "ready": 1
+  },
+  "ME": {
+   "ready": 1
+  },
+  "MK": {
+   "ready": 1
+  },
+  "MO": {
+   "ready": 6,
+   "hold-issuer-only": 1
+  },
+  "MU": {
+   "hold-issuer-only": 3,
+   "ready": 18,
+   "hold-vehicle": 10
+  },
+  "MX": {
+   "hold-issuer-only": 10,
+   "hold-vehicle": 9,
+   "ready": 92
+  },
+  "MY": {
+   "ready": 60,
+   "hold-vehicle": 7
+  },
+  "NA": {
+   "ready": 2
+  },
+  "NC": {
+   "ready": 5
+  },
+  "NG": {
+   "ready": 7,
+   "hold-issuer-only": 16,
+   "hold-review": 1
+  },
+  "NP": {
+   "ready": 1
+  },
+  "NZ": {
+   "ready": 47,
+   "hold-issuer-only": 3,
+   "hold-vehicle": 6
+  },
+  "OM": {
+   "hold-issuer-only": 1,
+   "ready": 2
+  },
+  "PA": {
+   "ready": 2
+  },
+  "PE": {
+   "ready": 18,
+   "hold-issuer-only": 2
+  },
+  "PF": {
+   "ready": 3
+  },
+  "PH": {
+   "ready": 30,
+   "hold-issuer-only": 13,
+   "hold-vehicle": 1
+  },
+  "PK": {
+   "ready": 2
+  },
+  "PL": {
+   "ready": 92
+  },
+  "PR": {
+   "ready": 8,
+   "hold-vehicle": 1,
+   "hold-review": 1
+  },
+  "PY": {
+   "ready": 2
+  },
+  "QA": {
+   "ready": 4
+  },
+  "RO": {
+   "ready": 90,
+   "hold-issuer-only": 2
+  },
+  "RS": {
+   "ready": 14,
+   "hold-vehicle": 3
+  },
+  "RU": {
+   "ready": 22,
+   "hold-vehicle": 5
+  },
+  "RW": {
+   "ready": 1
+  },
+  "SA": {
+   "ready": 14,
+   "hold-vehicle": 2
+  },
+  "SG": {
+   "ready": 195,
+   "hold-issuer-only": 8,
+   "hold-vehicle": 61
+  },
+  "SI": {
+   "ready": 59,
+   "hold-vehicle": 2,
+   "hold-issuer-only": 31
+  },
+  "SK": {
+   "ready": 84
+  },
+  "TH": {
+   "ready": 72,
+   "hold-issuer-only": 3,
+   "hold-vehicle": 5
+  },
+  "TN": {
+   "hold-issuer-only": 1,
+   "ready": 1
+  },
+  "TR": {
+   "ready": 114,
+   "hold-issuer-only": 286
+  },
+  "TT": {
+   "ready": 5
+  },
+  "TW": {
+   "ready": 25,
+   "hold-issuer-only": 4,
+   "hold-vehicle": 2
+  },
+  "TZ": {
+   "ready": 1
+  },
+  "UA": {
+   "ready": 7,
+   "hold-vehicle": 1
+  },
+  "UG": {
+   "hold-issuer-only": 2,
+   "ready": 1
+  },
+  "UY": {
+   "ready": 9
+  },
+  "VN": {
+   "ready": 18
+  },
+  "XK": {
+   "ready": 1
+  },
+  "ZA": {
+   "ready": 55,
+   "hold-vehicle": 10,
+   "hold-issuer-only": 16
+  }
+ }
+}

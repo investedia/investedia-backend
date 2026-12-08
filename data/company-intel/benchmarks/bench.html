@@ -1,0 +1,18 @@
+<!DOCTYPE html><html><body style="margin:0;background:#000"><canvas id="c" width="1440" height="900"></canvas><script>
+const q=new URLSearchParams(location.search),N=+q.get('n'),MODE=q.get('m');
+function rows(n){const a=[];let s=1;const r=()=>(s=(s*16807)%2147483647)/2147483647;for(let i=0;i<n;i++)a.push(['lei:'+i.toString(36).padStart(20,'0'),'Company '+i,'local_entity',+(r()*140-60).toFixed(4),+(r()*360-180).toFixed(4),'XX']);return a;}
+const t0=performance.now();const txt=JSON.stringify({m:rows(N)});const t1=performance.now();const D=JSON.parse(txt).m;const t2=performance.now();
+const cv=document.getElementById('c');const R=380,cx=720,cy=450,rad=Math.PI/180;
+const lat=new Float32Array(N),lon=new Float32Array(N);D.forEach((r,i)=>{lat[i]=r[3]*rad;lon[i]=r[4]*rad});
+let frame;
+if(MODE==='2d'){const ctx=cv.getContext('2d');frame=(l0)=>{ctx.fillStyle='#000';ctx.fillRect(0,0,1440,900);ctx.fillStyle='rgba(255,255,255,.7)';for(let i=0;i<N;i++){const l=lon[i]-l0,cp=Math.cos(lat[i]),z=cp*Math.cos(l);if(z<0)continue;ctx.fillRect(cx+cp*Math.sin(l)*R,cy-Math.sin(lat[i])*R,2,2);}};}
+else{const gl=cv.getContext('webgl',{preserveDrawingBuffer:true});const vs=`attribute vec2 p;uniform float l0;void main(){float l=p.y-l0;float cp=cos(p.x);float z=cp*cos(l);gl_Position=vec4(cp*sin(l)*${(R/720).toFixed(4)},sin(p.x)*${(R/450).toFixed(4)},z<0.0?2.0:0.0,1.0);gl_PointSize=2.0;}`;
+ const fs='precision mediump float;void main(){gl_FragColor=vec4(1.,1.,1.,.7);}';const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);return o};
+ const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,vs));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,fs));gl.linkProgram(pr);gl.useProgram(pr);
+ const buf=new Float32Array(N*2);for(let i=0;i<N;i++){buf[2*i]=lat[i];buf[2*i+1]=lon[i];}const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,buf,gl.STATIC_DRAW);
+ const loc=gl.getAttribLocation(pr,'p');gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);const ul=gl.getUniformLocation(pr,'l0');
+ frame=(l0)=>{gl.clearColor(0,0,0,1);gl.clear(gl.COLOR_BUFFER_BIT);gl.uniform1f(ul,l0);gl.drawArrays(gl.POINTS,0,N);gl.finish();};}
+const ft=[];for(let k=0;k<40;k++){const a=performance.now();frame(k*0.02);ft.push(performance.now()-a);}
+let lit=0;if(MODE==='webgl'){const gl=cv.getContext('webgl',{preserveDrawingBuffer:true});const px=new Uint8Array(1440*900*4);gl.readPixels(0,0,1440,900,gl.RGBA,gl.UNSIGNED_BYTE,px);for(let i=0;i<px.length;i+=4)if(px[i]>0)lit++;}else{const d=cv.getContext('2d').getImageData(0,0,1440,900).data;for(let i=0;i<d.length;i+=4)if(d[i]>0)lit++;}
+ft.sort((a,b)=>a-b);window.R={n:N,mode:MODE,json_mb:+(txt.length/1e6).toFixed(2),parse_ms:+(t2-t1).toFixed(1),frame_median_ms:+ft[20].toFixed(2),frame_p95_ms:+ft[38].toFixed(2),lit_px:lit};document.title='done';
+</script></body></html>

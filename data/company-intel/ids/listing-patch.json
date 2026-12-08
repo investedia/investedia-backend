@@ -1,0 +1,438 @@
+{
+ "schema": "investedia.listing-patch/v1",
+ "target": "investedia-frontend data/companies.json",
+ "rule": "only exchange/filer fields; one entry per listing",
+ "items": [
+  {
+   "slug": "airbus",
+   "symbol": "AIR",
+   "field": "exchange",
+   "old": "US listing",
+   "new": "Euronext Paris",
+   "mic": "XPAR",
+   "source": "SEC company_tickers_exchange.json: collision: SEC ticker AIR belongs to AAR CORP (CIK 0000001750); listing is in EUR -> home-market symbol"
+  },
+  {
+   "slug": "al-rajhi-bank",
+   "symbol": "RJHI",
+   "field": "exchange",
+   "old": "US listing",
+   "new": "Saudi Exchange (Tadawul)",
+   "mic": "XSAU",
+   "source": "SEC company_tickers_exchange.json has no such US ticker; listing currency is the home currency"
+  },
+  {
+   "slug": "allianz",
+   "symbol": "ALV",
+   "field": "exchange",
+   "old": "US listing",
+   "new": "Xetra",
+   "mic": "XETR",
+   "source": "SEC company_tickers_exchange.json: collision: SEC ticker ALV belongs to AUTOLIV INC (CIK 0001034670); listing is in EUR -> home-market symbol"
+  },
+  {
+   "slug": "anglogold-ashanti",
+   "symbol": "ANG",
+   "field": "exchange",
+   "old": "US listing",
+   "new": "JSE",
+   "mic": "XJSE",
+   "source": "SEC company_tickers_exchange.json has no such US ticker; listing currency is the home currency"
+  },
+  {
+   "slug": "banco-santander",
+   "symbol": "SAN",
+   "field": "exchange",
+   "old": "US listing",
+   "new": "BME Madrid",
+   "mic": "XMAD",
+   "source": "SEC company_tickers_exchange.json: collision: SEC ticker SAN belongs to Banco Santander, S.A. (CIK 0000891478); listing is in EUR -> home-market symbol"
+  },
+  {
+   "slug": "bhp",
+   "symbol": "BHP",
+   "field": "exchange",
+   "old": "US listing",
+   "new": "ASX",
+   "mic": "XASX",
+   "source": "SEC company_tickers_exchange.json: collision: SEC ticker BHP belongs to BHP Group Ltd (CIK 0000811809); listing is in AUD -> home-market symbol"
+  },
+  {
+   "slug": "bnp-paribas",
+   "symbol": "BNP",
+   "field": "exchange",
+   "old": "US listing",
+   "new": "Euronext Paris",
+   "mic": "XPAR",
+   "source": "SEC company_tickers_exchange.json has no such US ticker; listing currency is the home currency"
+  },
+  {
+   "slug": "canadian-natural-resources",
+   "symbol": "CNQ",
+   "field": "exchange",
+   "old": "US listing",
+   "new": "Toronto Stock Exchange",
+   "mic": "XTSE",
+   "source": "SEC company_tickers_exchange.json: collision: SEC ticker CNQ belongs to CANADIAN NATURAL RESOURCES Ltd (CIK 0001017413); listing is in CAD -> home-market symbol"
+  },
+  {
+   "slug": "capitec-bank",
+   "symbol": "CPI",
+   "field": "exchange",
+   "old": "US listing",
+   "new": "JSE",
+   "mic": "XJSE",
+   "source": "SEC company_tickers_exchange.json has no such US ticker; listing currency is the home currency"
+  },
+  {
+   "slug": "commercial-international-bank",
+   "symbol": "COMI",
+   "field": "exchange",
+   "old": "US listing",
+   "new": "Egyptian Exchange",
+   "mic": "XCAI",
+   "source": "SEC company_tickers_exchange.json has no such US ticker; listing currency is the home currency"
+  },
+  {
+   "slug": "commonwealth-bank",
+   "symbol": "CBA",
+   "field": "exchange",
+   "old": "US listing",
+   "new": "ASX",
+   "mic": "XASX",
+   "source": "SEC company_tickers_exchange.json has no such US ticker; listing currency is the home currency"
+  },
+  {
+   "slug": "csl",
+   "symbol": "CSL",
+   "field": "exchange",
+   "old": "US listing",
+   "new": "ASX",
+   "mic": "XASX",
+   "source": "SEC company_tickers_exchange.json: collision: SEC ticker CSL belongs to CARLISLE COMPANIES INC (CIK 0000790051); listing is in AUD -> home-market symbol"
+  },
+  {
+   "slug": "dbs",
+   "symbol": "DBS",
+   "field": "exchange",
+   "old": "US listing",
+   "new": "SGX",
+   "mic": "XSES",
+   "source": "SEC company_tickers_exchange.json has no such US ticker; listing currency is the home currency"
+  },
+  {
+   "slug": "emaar-properties",
+   "symbol": "EMAAR",
+   "field": "exchange",
+   "old": "US listing",
+   "new": "Dubai Financial Market",
+   "mic": "XDFM",
+   "source": "SEC company_tickers_exchange.json has no such US ticker; listing currency is the home currency"
+  },
+  {
+   "slug": "emirates-nbd",
+   "symbol": "ENBD",
+   "field": "exchange",
+   "old": "US listing",
+   "new": "Dubai Financial Market",
+   "mic": "XDFM",
+   "source": "SEC company_tickers_exchange.json has no such US ticker; listing currency is the home currency"
+  },
+  {
+   "slug": "enel",
+   "symbol": "ENEL",
+   "field": "exchange",
+   "old": "US listing",
+   "new": "Borsa Italiana",
+   "mic": "XMIL",
+   "source": "SEC company_tickers_exchange.json has no such US ticker; listing currency is the home currency"
+  },
+  {
+   "slug": "exxon-mobil",
+   "symbol": "XOM",
+   "field": "filer",
+   "old": null,
+   "new": "ExxonMobil Holdings Corp (SEC CIK 0002115436)",
+   "source": "https://data.sec.gov/submissions/CIK0002115436.json (tickers XOM, NYSE)"
+  },
+  {
+   "slug": "ferrari",
+   "symbol": "RACE",
+   "field": "exchange",
+   "old": "US listing",
+   "new": "Borsa Italiana",
+   "mic": "XMIL",
+   "source": "SEC company_tickers_exchange.json: collision: SEC ticker RACE belongs to Ferrari N.V. (CIK 0001648416); listing is in EUR -> home-market symbol"
+  },
+  {
+   "slug": "firstrand",
+   "symbol": "FSR",
+   "field": "exchange",
+   "old": "US listing",
+   "new": "JSE",
+   "mic": "XJSE",
+   "source": "SEC company_tickers_exchange.json has no such US ticker; listing currency is the home currency"
+  },
+  {
+   "slug": "fisher-and-paykel-healthcare",
+   "symbol": "FPH",
+   "field": "exchange",
+   "old": "US listing",
+   "new": "NZX",
+   "mic": "XNZE",
+   "source": "SEC company_tickers_exchange.json: collision: SEC ticker FPH belongs to Five Point Holdings, LLC (CIK 0001574197); listing is in NZD -> home-market symbol"
+  },
+  {
+   "slug": "fortescue",
+   "symbol": "FMG",
+   "field": "exchange",
+   "old": "US listing",
+   "new": "ASX",
+   "mic": "XASX",
+   "source": "SEC company_tickers_exchange.json has no such US ticker; listing currency is the home currency"
+  },
+  {
+   "slug": "gold-fields",
+   "symbol": "GFI",
+   "field": "exchange",
+   "old": "US listing",
+   "new": "JSE",
+   "mic": "XJSE",
+   "source": "SEC company_tickers_exchange.json: collision: SEC ticker GFI belongs to GOLD FIELDS LTD (CIK 0001172724); listing is in ZAR -> home-market symbol"
+  },
+  {
+   "slug": "hsbc",
+   "symbol": "HSBA",
+   "field": "exchange",
+   "old": "US listing",
+   "new": "London Stock Exchange",
+   "mic": "XLON",
+   "source": "SEC company_tickers_exchange.json has no such US ticker; listing currency is the home currency"
+  },
+  {
+   "slug": "inditex",
+   "symbol": "ITX",
+   "field": "exchange",
+   "old": "US listing",
+   "new": "BME Madrid",
+   "mic": "XMAD",
+   "source": "SEC company_tickers_exchange.json has no such US ticker; listing currency is the home currency"
+  },
+  {
+   "slug": "l-oreal",
+   "symbol": "OR",
+   "field": "exchange",
+   "old": "US listing",
+   "new": "Euronext Paris",
+   "mic": "XPAR",
+   "source": "SEC company_tickers_exchange.json: collision: SEC ticker OR belongs to OR Royalties Inc. (CIK 0001627272); listing is in EUR -> home-market symbol"
+  },
+  {
+   "slug": "lvmh",
+   "symbol": "MC",
+   "field": "exchange",
+   "old": "US listing",
+   "new": "Euronext Paris",
+   "mic": "XPAR",
+   "source": "SEC company_tickers_exchange.json: collision: SEC ticker MC belongs to Moelis & Co (CIK 0001596967); listing is in EUR -> home-market symbol"
+  },
+  {
+   "slug": "macquarie",
+   "symbol": "MQG",
+   "field": "exchange",
+   "old": "US listing",
+   "new": "ASX",
+   "mic": "XASX",
+   "source": "SEC company_tickers_exchange.json has no such US ticker; listing currency is the home currency"
+  },
+  {
+   "slug": "meridian-energy",
+   "symbol": "MEL",
+   "field": "exchange",
+   "old": "US listing",
+   "new": "NZX",
+   "mic": "XNZE",
+   "source": "SEC company_tickers_exchange.json has no such US ticker; listing currency is the home currency"
+  },
+  {
+   "slug": "mtn",
+   "symbol": "MTN",
+   "field": "exchange",
+   "old": "US listing",
+   "new": "JSE",
+   "mic": "XJSE",
+   "source": "SEC company_tickers_exchange.json: collision: SEC ticker MTN belongs to VAIL RESORTS INC (CIK 0000812011); listing is in ZAR -> home-market symbol"
+  },
+  {
+   "slug": "naspers",
+   "symbol": "NPN",
+   "field": "exchange",
+   "old": "US listing",
+   "new": "JSE",
+   "mic": "XJSE",
+   "source": "SEC company_tickers_exchange.json has no such US ticker; listing currency is the home currency"
+  },
+  {
+   "slug": "national-australia-bank",
+   "symbol": "NAB",
+   "field": "exchange",
+   "old": "US listing",
+   "new": "ASX",
+   "mic": "XASX",
+   "source": "SEC company_tickers_exchange.json has no such US ticker; listing currency is the home currency"
+  },
+  {
+   "slug": "nestle",
+   "symbol": "NESN",
+   "field": "exchange",
+   "old": "US listing",
+   "new": "SIX Swiss Exchange",
+   "mic": "XSWX",
+   "source": "SEC company_tickers_exchange.json has no such US ticker; listing currency is the home currency"
+  },
+  {
+   "slug": "novartis",
+   "symbol": "NOVN",
+   "field": "exchange",
+   "old": "US listing",
+   "new": "SIX Swiss Exchange",
+   "mic": "XSWX",
+   "source": "SEC company_tickers_exchange.json has no such US ticker; listing currency is the home currency"
+  },
+  {
+   "slug": "qatar-national-bank",
+   "symbol": "QNBK",
+   "field": "exchange",
+   "old": "US listing",
+   "new": "Qatar Stock Exchange",
+   "mic": "DSMD",
+   "source": "SEC company_tickers_exchange.json has no such US ticker; listing currency is the home currency"
+  },
+  {
+   "slug": "rheinmetall",
+   "symbol": "RHM",
+   "field": "exchange",
+   "old": "US listing",
+   "new": "Xetra",
+   "mic": "XETR",
+   "source": "SEC company_tickers_exchange.json has no such US ticker; listing currency is the home currency"
+  },
+  {
+   "slug": "rio-tinto",
+   "symbol": "RIO",
+   "field": "exchange",
+   "old": "US listing",
+   "new": "ASX",
+   "mic": "XASX",
+   "source": "SEC company_tickers_exchange.json: collision: SEC ticker RIO belongs to RIO TINTO PLC (CIK 0000863064); listing is in AUD -> home-market symbol"
+  },
+  {
+   "slug": "roche",
+   "symbol": "ROG",
+   "field": "exchange",
+   "old": "US listing",
+   "new": "SIX Swiss Exchange",
+   "mic": "XSWX",
+   "source": "SEC company_tickers_exchange.json: collision: SEC ticker ROG belongs to ROGERS CORP (CIK 0000084748); listing is in CHF -> home-market symbol"
+  },
+  {
+   "slug": "sabic",
+   "symbol": "SABIC",
+   "field": "exchange",
+   "old": "US listing",
+   "new": "Saudi Exchange (Tadawul)",
+   "mic": "XSAU",
+   "source": "SEC company_tickers_exchange.json has no such US ticker; listing currency is the home currency"
+  },
+  {
+   "slug": "sasol",
+   "symbol": "SSL",
+   "field": "exchange",
+   "old": "US listing",
+   "new": "JSE",
+   "mic": "XJSE",
+   "source": "SEC company_tickers_exchange.json: collision: SEC ticker SSL belongs to SASOL LTD (CIK 0000314590); listing is in ZAR -> home-market symbol"
+  },
+  {
+   "slug": "saudi-aramco",
+   "symbol": "ARMCO",
+   "field": "exchange",
+   "old": "US listing",
+   "new": "Saudi Exchange (Tadawul)",
+   "mic": "XSAU",
+   "source": "SEC company_tickers_exchange.json has no such US ticker; listing currency is the home currency"
+  },
+  {
+   "slug": "saudi-telecom",
+   "symbol": "STC",
+   "field": "exchange",
+   "old": "US listing",
+   "new": "Saudi Exchange (Tadawul)",
+   "mic": "XSAU",
+   "source": "SEC company_tickers_exchange.json: collision: SEC ticker STC belongs to STEWART INFORMATION SERVICES CORP (CIK 0000094344); listing is in SAR -> home-market symbol"
+  },
+  {
+   "slug": "shoprite",
+   "symbol": "SHP",
+   "field": "exchange",
+   "old": "US listing",
+   "new": "JSE",
+   "mic": "XJSE",
+   "source": "SEC company_tickers_exchange.json has no such US ticker; listing currency is the home currency"
+  },
+  {
+   "slug": "siemens",
+   "symbol": "SIE",
+   "field": "exchange",
+   "old": "US listing",
+   "new": "Xetra",
+   "mic": "XETR",
+   "source": "SEC company_tickers_exchange.json has no such US ticker; listing currency is the home currency"
+  },
+  {
+   "slug": "standard-bank",
+   "symbol": "SBK",
+   "field": "exchange",
+   "old": "US listing",
+   "new": "JSE",
+   "mic": "XJSE",
+   "source": "SEC company_tickers_exchange.json has no such US ticker; listing currency is the home currency"
+  },
+  {
+   "slug": "totalenergies",
+   "symbol": "TTE",
+   "field": "exchange",
+   "old": "US listing",
+   "new": "Euronext Paris",
+   "mic": "XPAR",
+   "source": "SEC company_tickers_exchange.json: collision: SEC ticker TTE belongs to TotalEnergies SE (CIK 0000879764); listing is in EUR -> home-market symbol"
+  },
+  {
+   "slug": "unilever",
+   "symbol": "ULVR",
+   "field": "exchange",
+   "old": "US listing",
+   "new": "London Stock Exchange",
+   "mic": "XLON",
+   "source": "SEC company_tickers_exchange.json has no such US ticker; listing currency is the home currency"
+  },
+  {
+   "slug": "wesfarmers",
+   "symbol": "WES",
+   "field": "exchange",
+   "old": "US listing",
+   "new": "ASX",
+   "mic": "XASX",
+   "source": "SEC company_tickers_exchange.json: collision: SEC ticker WES belongs to Western Midstream Partners, LP (CIK 0001423902); listing is in AUD -> home-market symbol"
+  },
+  {
+   "slug": "westpac",
+   "symbol": "WBC",
+   "field": "exchange",
+   "old": "US listing",
+   "new": "ASX",
+   "mic": "XASX",
+   "source": "SEC company_tickers_exchange.json has no such US ticker; listing currency is the home currency"
+  }
+ ]
+}
