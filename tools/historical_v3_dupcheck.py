@@ -277,6 +277,21 @@ PUB_FAMILY = {"earnings": "earnings", "ipo": "ipo", "bankruptcy": "bankruptcy", 
 RE_ACCESSION = re.compile(r"edgar/data/(\d+)/(\d{18})")
 RE_FR = re.compile(r"federalregister\.gov/(?:documents|d)/(?:\d{4}/\d\d/\d\d/)?(\d{2,4}-\d{4,6})")
 RE_WB = re.compile(r"worldbank\.org/\S*?\b(P\d{6})\b")
+# Event-level keys (Final Review, 8 Dec 2026): eight batch-15 drafts repeated published events under other source
+# ids (bis-cbpol-XM vs xm-cbpol; a later 8-K on a bankruptcy already published from an earlier one).
+BANKRUPTCY_WINDOW = 180          # days: one Chapter 11 case per company is one event, whatever 8-K reports it
+POLICY_WINDOW = 31               # days: same area and same policy-rate level
+AREA = {"EU": "XM", "EA": "XM", "EZ": "XM"}
+RE_LEVEL = re.compile(r"(-?\d{1,2}(?:\.\d{1,3})?)\s?(?:%|per ?cent)")
+
+
+def area(code):
+    return AREA.get((code or "").upper(), (code or "").upper())
+
+
+def rate_levels(text):
+    """Every percentage in the text, as floats rounded to 3 places (the new level is among them)."""
+    return {round(float(x), 3) for x in RE_LEVEL.findall(text or "")}
 
 
 def source_ids(sources):
@@ -294,6 +309,7 @@ class Historical:
 
     def __init__(self, data_dir):
         self.by_id, self.by_cik, self.by_country_day = defaultdict(list), defaultdict(list), defaultdict(list)
+        self.policy = defaultdict(list)
         self.rows = 0
         for path in sorted(Path(data_dir).glob("batch-*/articles.json")):
             rows = json.loads(path.read_text())
@@ -309,6 +325,10 @@ class Historical:
                         self.by_cik[cik.lstrip("0")].append(ref)
                 for c in r.get("countries") or []:
                     self.by_country_day[(c, r["date"][:10])].append(ref)
+                if r.get("event_type") in ("central-bank-meeting", "policy-rate-change"):
+                    text = " ".join(str(r.get(k) or "") for k in ("headline", "summary", "dek"))
+                    for c in r.get("countries") or []:
+                        self.policy[area(c)].append(dict(ref, levels=rate_levels(text)))
 
     def check(self, rec):
         """('duplicate'|'possible'|'related'|'distinct', [refs])."""
@@ -325,11 +345,24 @@ class Historical:
         if rec.get("event_type") == "policy-rate-change":
             same = [x for x in self.by_country_day.get((rec["countries"][0], rec["date"]), [])
                     if x["type"] in ("central-bank-meeting", "policy-rate-change")]
+            if same:
+                return "duplicate", same[:5]
+            # same area (XM/EU normalised) and same level within 31 days, under any source id
+            d0 = date.fromisoformat(rec["date"])
+            mine = rate_levels(" ".join(f["text"] for f in rec.get("facts", [])[:1]) + " " + rec.get("headline_seed", ""))
+            same = [x for c in rec.get("countries") or [] for x in self.policy.get(area(c), [])
+                    if abs((date.fromisoformat(x["date"]) - d0).days) <= POLICY_WINDOW and mine & x["levels"]]
             return ("duplicate", same[:5]) if same else ("distinct", [])
         if rec.get("source_key") == "sec":
             cik = str((rec.get("entity") or {}).get("cik") or "").lstrip("0")
             fam = SEC_FAMILY.get(rec["event_type"])
             d0 = date.fromisoformat(rec["date"])
+            if fam == "bankruptcy":
+                # one case per company: a later 8-K re-reporting the petition is the same event
+                case = [x for x in self.by_cik.get(cik, []) if PUB_FAMILY.get(x["type"]) == "bankruptcy"
+                        and abs((date.fromisoformat(x["date"]) - d0).days) <= BANKRUPTCY_WINDOW]
+                if case:
+                    return "duplicate", case[:5]
             near = [x for x in self.by_cik.get(cik, []) if abs((date.fromisoformat(x["date"]) - d0).days) <= 10]
             same = [x for x in near if PUB_FAMILY.get(x["type"]) == fam]
             if same:

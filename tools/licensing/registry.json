@@ -1,0 +1,19 @@
+{
+ "schema": "investedia.licensing-registry/v1",
+ "as_of": "2026-12-08",
+ "rule": "A source family enters the generation queue only with status 'cleared' (commercial reuse with attribution confirmed from the publisher's terms). Anything else is held, never deleted.",
+ "sources": [
+  {"source": "World Bank World Development Indicators", "licence": "CC BY 4.0", "status": "cleared",
+   "terms_url": "https://datacatalog.worldbank.org/public-licenses", "exceptions": "Series in tools/historical_v3_audit.py LICENCE_HOLD (IMF, UN Tourism, Bloomberg, WFE origin) and any series whose source note names a restricted publisher are held."},
+  {"source": "US Energy Information Administration, International Energy Statistics", "licence": "US government work (public domain)", "status": "cleared", "terms_url": "https://www.eia.gov/about/copyrights_reuse.php"},
+  {"source": "FAOSTAT", "licence": "CC BY 4.0 (as recorded on each record)", "status": "cleared", "terms_url": "https://www.fao.org/contact-us/terms/db-terms-of-use/en/"},
+  {"source": "Ember electricity data", "licence": "CC BY 4.0 (as recorded on each record)", "status": "cleared", "terms_url": "https://ember-energy.org/creative-commons/"},
+  {"source": "Bank for International Settlements statistics", "licence": "BIS terms of permitted use", "status": "cleared", "terms_url": "https://www.bis.org/terms_conditions.htm"},
+  {"source": "OECD data, incl. DAC aid statistics (WDI DT.ODA.* series)", "licence": "unconfirmed", "status": "held",
+   "terms_url": "https://www.oecd.org/en/about/terms-conditions.html",
+   "checked": "2026-12-08: terms page not reachable from the build environment (www.oecd.org not on the network allowlist). Not verified; 108 records held in backfill16/holds/wdi-xp2-licence-uncertain.jsonl.gz."},
+  {"source": "UNHCR refugee statistics", "licence": "unconfirmed", "status": "held",
+   "terms_url": "https://www.unhcr.org/refugee-statistics/",
+   "checked": "2026-12-08: terms page not reachable from the build environment (www.unhcr.org not on the allowlist); the WDI API does not serve the UNHCR series either. Not used."}
+ ]
+}
