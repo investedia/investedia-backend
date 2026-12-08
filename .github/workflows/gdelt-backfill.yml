@@ -324,6 +324,12 @@ jobs:
               chunks = [data[i:i + 48000] for i in range(0, len(data), 48000)][:9]
               for index, chunk in enumerate(chunks):
                   print(f"::notice title=v3:{name}:{index + 1}/{len(chunks)}::{chunk}")
+              # Full copy in the job log, in lines short enough not to be truncated (log lines are cut near 4 KB),
+              # so a reviewing session that cannot reach the artifact store can rebuild the file exactly.
+              small = [data[i:i + 3000] for i in range(0, len(data), 3000)]
+              digest = __import__("hashlib").sha256(path.read_bytes()).hexdigest()
+              for index, chunk in enumerate(small):
+                  print(f"V3LOG {name} {index + 1}/{len(small)} {digest} {chunk}")
           PYTHON
       - name: Upload review artifact
         if: always()
