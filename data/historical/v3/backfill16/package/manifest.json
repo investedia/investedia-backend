@@ -2,7 +2,7 @@
  "schema": "investedia.historical-package-candidate/v1",
  "status": "CANDIDATE - not published; publication needs separate owner approval (release ledger)",
  "inputs": {
-  "backend_commit": "ad6b190076a1f725b548b39eb537b804b03de5cc",
+  "backend_commit": "721fa8da48110f15dbe8441bbc1aaba348879720",
   "frontend_commit": "3fddd19996ae07f77ad52e39c709e0c14a06e91a",
   "news_archive_rows": 105065,
   "historical_rows": 36000,
@@ -12,7 +12,7 @@
    "sec-revenue-surge-1318742-2016-02-29"
   ]
  },
- "articles": 633,
+ "articles": 674,
  "rejected": 161,
  "by_packet": {
   "v3-batch-0300": 59,
@@ -26,6 +26,7 @@
   "v3-batch-0309": 31,
   "v3-batch-0310": 30,
   "v3-batch-0311": 39,
+  "v3-batch-0312": 41,
   "v3-batch-0314": 38,
   "v3-batch-0315": 14,
   "v3-batch-0316": 17,
@@ -36,7 +37,7 @@
  "by_year": {
   "2016": 230,
   "2017": 235,
-  "2018": 110,
+  "2018": 151,
   "2019": 58
  },
  "by_source": {
@@ -109,6 +110,10 @@
   "Federal Register document 2017-26597": 1,
   "Federal Register document 2017-27037": 1,
   "Federal Register document 2017-28480": 1,
+  "Federal Register document 2018-00756": 1,
+  "Federal Register document 2018-01592": 1,
+  "Federal Register document 2018-01604": 1,
+  "Federal Register document 2018-02045": 1,
   "Federal Register document 2018-04113": 1,
   "Federal Register document 2018-05373": 1,
   "Federal Register document 2018-06304": 1,
@@ -138,12 +143,12 @@
   "Federal Register document 2019-02656": 1,
   "Federal Register document 2019-02657": 1,
   "Federal Register document 2019-02783": 1,
-  "SEC EDGAR": 527
+  "SEC EDGAR": 564
  },
  "stats": {
-  "articles seen": 794,
-  "packets with articles": 17,
-  "packets without ingested articles": 65,
+  "articles seen": 835,
+  "packets with articles": 18,
+  "packets without ingested articles": 64,
   "rejected:editorial:EDGAR": 10,
   "rejected:editorial:deterministic": 88,
   "rejected:editorial:rule-built": 88,
@@ -155,5 +160,5 @@
   "rejected:hold:name-at-filing-generated.jsonl.gz": 30,
   "rejected:machine": 88
  },
- "candidate_sha256": "79c2672f534e4bd102b792cbab6970e49d8b9a4f397dd8fbf788e94f37ea3234"
+ "candidate_sha256": "568dcbd27a45ae8818c4398d2e19e8ae43fcdd4ba4f01883daa2a25c563d6787"
 }
