@@ -2,7 +2,7 @@
  "schema": "investedia.historical-package-candidate/v1",
  "status": "CANDIDATE - not published; publication needs separate owner approval (release ledger)",
  "inputs": {
-  "backend_commit": "51920be6fe49b7183c3645da744dd59ac32501c9",
+  "backend_commit": "f91080d51beaa419786d7048a6f0920302290048",
   "frontend_commit": "3fddd19996ae07f77ad52e39c709e0c14a06e91a",
   "news_archive_rows": 105065,
   "historical_rows": 36000,
@@ -12,7 +12,7 @@
    "sec-revenue-surge-1318742-2016-02-29"
   ]
  },
- "articles": 1052,
+ "articles": 1127,
  "rejected": 178,
  "by_packet": {
   "v3-batch-0300": 59,
@@ -40,14 +40,15 @@
   "v3-batch-0404": 29,
   "v3-batch-0405": 31,
   "v3-batch-0406": 31,
-  "v3-batch-0407": 51
+  "v3-batch-0407": 51,
+  "v3-batch-0408": 75
  },
  "by_year": {
   "2016": 230,
   "2017": 235,
   "2018": 214,
   "2019": 317,
-  "2020": 56
+  "2020": 131
  },
  "by_source": {
   "BIS central bank policy rates": 13,
@@ -211,12 +212,13 @@
   "Federal Register document 2020-00904": 1,
   "Federal Register document 2020-01650": 1,
   "Federal Register document 2020-02441": 1,
-  "SEC EDGAR": 879
+  "Federal Register document 2020-04220": 1,
+  "SEC EDGAR": 953
  },
  "stats": {
-  "articles seen": 1230,
-  "packets with articles": 26,
-  "packets without ingested articles": 56,
+  "articles seen": 1305,
+  "packets with articles": 27,
+  "packets without ingested articles": 55,
   "rejected:editorial:EDGAR": 11,
   "rejected:editorial:deterministic": 104,
   "rejected:editorial:rule-built": 104,
@@ -228,5 +230,5 @@
   "rejected:hold:name-at-filing-generated.jsonl.gz": 30,
   "rejected:machine": 104
  },
- "candidate_sha256": "12cb61333a9b8ed079496a5719740da1418e7916fb47a6efc6367cec9c23f1cb"
+ "candidate_sha256": "1ef71cfe9e2a61b7d977578759e2864cd6b9730b03e03938d30c4811aa224b21"
 }
