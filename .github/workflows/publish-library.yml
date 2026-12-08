@@ -11,7 +11,7 @@ on:
   workflow_dispatch:
     inputs:
       backfill_run:
-        description: 'Optional GDELT backfill run id whose articles to add (the backfill chain passes it)'
+        description: 'Optional GDELT backfill or news outage recovery run id whose articles to add'
         default: ''
 permissions:
   contents: read
@@ -66,7 +66,11 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           mkdir -p extra
-          gh run download ${{ inputs.backfill_run || github.event.workflow_run.id }} -R ${{ github.repository }} -n gdelt-backfill-ingested -D extra || echo 'No ingested articles in this run.'
+          # GDELT months-back runs name their artifact gdelt-backfill-ingested; the December outage recovery names it news-outage-ingested.
+          for name in gdelt-backfill-ingested news-outage-ingested; do
+            gh run download ${{ inputs.backfill_run || github.event.workflow_run.id }} -R ${{ github.repository }} -n "$name" -D extra && break
+          done
+          [ -f extra/new-articles.json ] || echo 'No ingested articles in this run.'
       - name: Add new articles and rebuild the library index
         working-directory: backend
         run: |
