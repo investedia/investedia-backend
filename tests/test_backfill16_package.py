@@ -188,7 +188,7 @@ class PublishedEventDedupe(unittest.TestCase):
     def test_same_rate_level_same_area_within_31_days(self):
         rec = {"event_id": "bis-cbpol-XM-2022-07-27", "event_type": "policy-rate-hike", "date": "2022-07-27", "countries": ["XM"],
                "facts": [{"text": "The European Central Bank raised its policy rate from 0% to 0.5%, effective 27 July 2022."}]}
-        self.assertIn("EA", P.published_event_match(rec, self.pub()))
+        self.assertIn("policy rate, XM, 2022-07-27", P.published_event_match(rec, self.pub()))
 
     def test_different_level_is_a_different_move(self):
         rec = {"event_id": "bis-cbpol-TH-2020-05-06", "event_type": "policy-rate-cut", "date": "2020-05-06", "countries": ["TH"],
