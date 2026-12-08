@@ -13,6 +13,9 @@ CONCEPTS = {
     'PaymentsForRepurchaseOfCommonStock', 'LongTermDebtCurrent', 'LongTermDebtNoncurrent',
 }
 FORMS = {'10-K', '10-K/A', '10-Q', '10-Q/A', '20-F', '20-F/A', '40-F', '40-F/A'}
+IFRS = {'Revenue', 'ProfitLoss', 'ProfitLossFromOperatingActivities', 'Assets', 'Liabilities',
+        'CashFlowsFromUsedInOperatingActivities', 'PurchaseOfPropertyPlantAndEquipmentClassifiedAsInvestingActivities',
+        'DividendsPaidClassifiedAsFinancingActivities', 'PaymentsForRepurchaseOfOwnShares'}
 
 
 def build(snapshot, entity_id, expected_cik):
@@ -20,9 +23,9 @@ def build(snapshot, entity_id, expected_cik):
     if str(int(snapshot['cik'])) != cik or not entity_id:
         raise ValueError('SEC entity identity mismatch')
     output = {}
-    for concept, field in sorted(snapshot['facts'].get('us-gaap', {}).items()):
-        if concept not in CONCEPTS:
-            continue
+    fields = [(taxonomy, concept, field) for taxonomy, allowed in [('us-gaap', CONCEPTS), ('ifrs-full', IFRS)]
+              for concept, field in sorted(snapshot['facts'].get(taxonomy, {}).items()) if concept in allowed]
+    for taxonomy, concept, field in fields:
         for unit, rows in sorted(field['units'].items()):
             if not re.fullmatch(r'[A-Z]{3}', unit):
                 continue
@@ -35,7 +38,7 @@ def build(snapshot, entity_id, expected_cik):
                 value = Decimal(str(row['val']))
                 if not value.is_finite() or (start and start > end) or end > filed:
                     raise ValueError('Invalid SEC fact')
-                fact = {'company_id': entity_id, 'cik': cik.zfill(10), 'concept': 'us-gaap:' + concept,
+                fact = {'company_id': entity_id, 'cik': cik.zfill(10), 'concept': taxonomy + ':' + concept,
                         'definition': field.get('description'), 'value': str(value), 'currency': unit,
                         'start': start.isoformat() if start else None, 'end': end.isoformat(),
                         'filed': filed.isoformat(), 'form': row['form'], 'accession': accession,
