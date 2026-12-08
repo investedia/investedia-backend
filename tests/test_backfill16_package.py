@@ -110,3 +110,33 @@ class SupersededRuns(unittest.TestCase):
             if (V3 / f"articles/{s['packet']}.jsonl.gz").exists():
                 run = P.article_run(s["packet"])
                 self.assertNotEqual(run, str(s["run"]).rsplit("/", 1)[-1], s["packet"])
+
+
+class Rankings(unittest.TestCase):
+    """energy2-markets (EIA) records state rankings; the gates must read them (8 Dec 2026)."""
+    def rec(self, rank_text):
+        return {"facts": [{"id": "F1", "text": "EIA data show that X's coal imports were 5.0 million metric tons in 2012."},
+                          {"id": "F2", "text": rank_text}], "date": "2012", "date_precision": "year",
+                "event_type": "energy-shift-top10-in", "source_key": "eia", "entity": {}}
+
+    def art(self, headline):
+        return {"headline": headline, "body": [], "date": "2012", "date_precision": "year", "attribution": "EIA",
+                "sources": [{"url": "https://www.eia.gov/"}], "writer": "azure-openai", "ai_written": True}
+
+    def test_top10_moves_supported_by_ranks(self):
+        rec = self.rec("On EIA figures for coal imports, X ranked 9th among countries in 2012, against 11th in 2011.")
+        self.assertEqual(P.editorial_and_factual(rec, self.art("X enters the global top 10 for coal imports in 2012")), [])
+        rec = self.rec("On EIA figures for coal imports, X ranked 11th among countries in 2012, against 9th in 2011.")
+        self.assertEqual(P.editorial_and_factual(rec, self.art("X drops out of the global top 10 for coal imports in 2012")), [])
+
+    def test_largest_needs_ranked_first(self):
+        ok = self.rec("On EIA figures for coal imports, X ranked 1st among countries in 2012, against 3rd in 2011.")
+        self.assertEqual(P.editorial_and_factual(ok, self.art("X becomes the world's largest coal importer in 2012")), [])
+        was = self.rec("On EIA figures for coal imports, X ranked 2nd among countries in 2012, against 1st in 2011.")
+        self.assertIn("editorial:unsupported 'largest'",
+                      P.editorial_and_factual(was, self.art("X becomes the world's largest coal importer in 2012")))
+
+    def test_top10_not_supported_without_crossing(self):
+        rec = self.rec("On EIA figures for coal imports, X ranked 4th among countries in 2012, against 6th in 2011.")
+        self.assertTrue(any(r.startswith("factual:number not in evidence")
+                            for r in P.editorial_and_factual(rec, self.art("X enters the global top 10 in 2012"))))

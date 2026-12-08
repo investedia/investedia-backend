@@ -2,19 +2,20 @@
  "schema": "investedia.historical-package-candidate/v1",
  "status": "CANDIDATE - not published; publication needs separate owner approval (release ledger)",
  "inputs": {
-  "backend_commit": "e922ddc18cfb99edf688a4da5f6b3debff5f490f",
+  "backend_commit": "e66c23652a316f66ba86c10949e32f8853fbc092",
   "frontend_commit": "3fddd19996ae07f77ad52e39c709e0c14a06e91a",
   "news_archive_rows": 105065,
   "historical_rows": 36000,
   "published_bundle_ids": 36000,
-  "holds": 3660,
+  "holds": 3763,
   "export_exclusions": [
    "sec-revenue-surge-1318742-2016-02-29"
   ]
  },
- "articles": 2389,
- "rejected": 250,
+ "articles": 2610,
+ "rejected": 266,
  "by_packet": {
+  "v3-batch-0290": 62,
   "v3-batch-0300": 59,
   "v3-batch-0301": 77,
   "v3-batch-0303": 35,
@@ -68,9 +69,16 @@
   "v3-batch-0508": 35,
   "v3-batch-0509": 36,
   "v3-batch-0510": 66,
-  "v3-batch-0511": 77
+  "v3-batch-0511": 77,
+  "v3-batch-0512": 82,
+  "v3-batch-0513": 77
  },
  "by_year": {
+  "2000": 21,
+  "2001": 10,
+  "2002": 12,
+  "2003": 12,
+  "2004": 7,
   "2016": 230,
   "2017": 235,
   "2018": 214,
@@ -78,10 +86,11 @@
   "2020": 282,
   "2021": 456,
   "2022": 508,
-  "2023": 147
+  "2023": 306
  },
  "by_source": {
   "BIS central bank policy rates": 33,
+  "EIA International Energy Statistics": 40,
   "Federal Register document 2016-00088": 1,
   "Federal Register document 2016-00437": 1,
   "Federal Register document 2016-00856": 1,
@@ -407,22 +416,29 @@
   "Federal Register document 2023-03193": 1,
   "Federal Register document 2023-03272": 1,
   "Federal Register document 2023-03282": 1,
-  "SEC EDGAR": 2031
+  "Federal Register document 2023-03929": 1,
+  "Federal Register document 2023-03930": 1,
+  "Federal Register document 2023-03934": 1,
+  "Federal Register document 2023-04099": 1,
+  "Federal Register document 2023-04470": 1,
+  "Federal Register document 2023-04471": 1,
+  "SEC EDGAR": 2184,
+  "World Bank": 22
  },
  "stats": {
-  "articles seen": 2639,
-  "packets with articles": 54,
-  "packets without ingested articles": 28,
+  "articles seen": 2876,
+  "packets with articles": 57,
+  "packets without ingested articles": 30,
   "rejected:editorial:EDGAR": 11,
-  "rejected:editorial:deterministic": 176,
-  "rejected:editorial:rule-built": 176,
+  "rejected:editorial:deterministic": 192,
+  "rejected:editorial:rule-built": 192,
   "rejected:editorial:sentence": 1,
   "rejected:editorial:title-case": 61,
   "rejected:factual:bankruptcy": 9,
   "rejected:factual:direction": 1,
   "rejected:factual:number": 2,
   "rejected:hold:name-at-filing-generated.jsonl.gz": 30,
-  "rejected:machine": 176
+  "rejected:machine": 192
  },
- "candidate_sha256": "a3bf0e17851d61585d15a679efa422fa741462eddd2fc5d5dae947dd6c2b58ec"
+ "candidate_sha256": "9408ef5e43ff1fe9f25e6e9dcd39cc3bba95b7f69529ef9bf3abc054d8ecf997"
 }

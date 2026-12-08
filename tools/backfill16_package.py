@@ -51,6 +51,9 @@ B16 = V3 / "backfill16"
 OUT = B16 / "package"
 NOT_REVIEWED = "editorial:rule-built (not reviewed)"
 BANNED = [(re.compile(r"\bstor(y|ies)\b", re.I), "wording:story"), (re.compile(r"for beginners", re.I), "wording:for beginners")]
+RANK = re.compile(r"\b(?:ranked|against) (\d+)(?:st|nd|rd|th)\b", re.I)
+TOP10 = re.compile(r"\btop[ -]10\b", re.I)
+RANK_MOVE = re.compile(r"\b(?:drops?|dropped|falls?|fell|slips?|slipped|moves?|moved|climbs?|climbed|rises?|rose)\s+(?:out of|into|to|from)\s+(?:the\s+)?(?:world'?s?\s+|global\s+)?(?:top[ -]10|\d+(?:st|nd|rd|th)\b(?:\s+place)?)", re.I)
 SUPERLATIVE = re.compile(r"\b(record|first|highest|lowest|biggest|largest|smallest|best|worst|unprecedented)\b", re.I)
 NUMBER = re.compile(r"(?<![\w.])\$?(\d{1,3}(?:,\d{3})+|\d+)(?:\.(\d+))?")
 
@@ -132,10 +135,15 @@ def editorial_and_factual(rec, art, check_names=False):
             reasons.append(why)
     if len(art.get("headline", "")) > 120:
         reasons.append("editorial:headline over 120 characters")
+    # Rankings (EIA energy shifts, 8 Dec 2026): "ranked 1st among countries" supports "largest"/"biggest"/"first";
+    # "ranked 11th ... against 10th" supports "top 10". Rank moves ("drops out of the top 10") are not value moves.
+    ranks = {int(n) for n in RANK.findall(facts)}
     for word in {w.lower() for w in SUPERLATIVE.findall(text)}:
+        if word in ("largest", "biggest", "first") and re.search(r"\branked 1st\b", facts, re.I):
+            continue
         if not re.search(rf"\b{word}\b", facts, re.I):
             reasons.append(f"editorial:unsupported '{word}'")
-    fnums = numbers(facts + " " + rec.get("date", ""))
+    fnums = numbers(facts + " " + rec.get("date", "") + (" 10" if ranks and min(ranks) <= 10 < max(ranks) and TOP10.search(text) else ""))
     missing = sorted({"".join((w, "." + d if d else "")) for w, d in numbers(text) if not number_supported((w, d), fnums)})
     if missing:
         reasons.append("factual:number not in evidence " + ",".join(missing[:5]))
@@ -149,7 +157,7 @@ def editorial_and_factual(rec, art, check_names=False):
     # filing says 31.7% higher).
     fu, fd = direction(facts)
     for part in [art.get("headline", "")] + list(art.get("body", [])):
-        pu, pd = direction(part)
+        pu, pd = direction(RANK_MOVE.sub(" ", part))
         if (pu and not pd and fd and not fu) or (pd and not pu and fu and not fd):
             reasons.append("factual:direction contradicts evidence")
             break
@@ -191,6 +199,9 @@ def editorial_and_factual(rec, art, check_names=False):
     return reasons
 
 
+PACKAGE_SEGMENTS = ("backfill16-2016-2026", "energy2-markets")
+
+
 def article_run(packet):
     """Workflow run id named by the commit that last wrote articles/<packet>.jsonl.gz ("... (run 48052117391) ...")."""
     msg = subprocess.run(["git", "log", "-1", "--format=%B", "--", f"data/historical/v3/articles/{packet}.jsonl.gz"],
@@ -213,8 +224,9 @@ def main():
         for f in idx.get("library", []):
             published |= {r["id"] for r in json.loads((front / "assets/history" / f["file"]).read_text())}
     queue = json.loads((V3 / "AZURE-QUEUE.json").read_text())
-    seg = next(s for s in queue["segments"] if s["name"] == "backfill16-2016-2026")
-    packets = sorted(seg["packets"])
+    # Segments whose drafts go into the package: the 2016-2026 backfill and, since 8 Dec 2026, energy2-markets
+    # (EIA public domain + World Bank WDI national-accounts series, CC BY 4.0; 0290-0294).
+    packets = sorted(p for s in queue["segments"] if s["name"] in PACKAGE_SEGMENTS for p in (s.get("packets") or {}))
     held = {r["event_id"]: p.name for p in sorted((B16 / "holds").glob("*.jsonl.gz")) for r in rows(p)}
     excl = json.loads((B16 / "EXPORT-EXCLUSIONS.json").read_text())
     excluded = {e["event_id"]: e["reason"] for e in excl["events"]}
