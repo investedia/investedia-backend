@@ -2680,6 +2680,80 @@
     "related_links": 0
    }
   },
+  "v3-batch-0292": {
+   "articles": 77,
+   "counts": {
+    "claude_accepted": 66,
+    "deterministic": 11
+   },
+   "editorial_review": null,
+   "fallback_reasons": {
+    "headline_banned_wording": 1,
+    "length": 7,
+    "number_not_in_cited_facts": 1,
+    "paragraph_count": 1,
+    "sentence_not_in_facts": 3,
+    "too_few_facts_used": 3
+   },
+   "ingested_at": "2026-12-08T13:19:42Z",
+   "screen": {
+    "at": "2026-12-08T13:19:42Z",
+    "duplicates": [],
+    "epoch": 1796735982.4747536,
+    "records": 77,
+    "registry_rows": 27468,
+    "related_links": 0
+   }
+  },
+  "v3-batch-0293": {
+   "articles": 77,
+   "counts": {
+    "claude_accepted": 70,
+    "deterministic": 7
+   },
+   "editorial_review": null,
+   "fallback_reasons": {
+    "banned_wording": 1,
+    "headline_number_not_in_evidence": 1,
+    "length": 3,
+    "number_not_in_cited_facts": 1,
+    "sentence_not_in_facts": 2,
+    "too_few_facts_used": 1
+   },
+   "ingested_at": "2026-12-08T13:21:48Z",
+   "screen": {
+    "at": "2026-12-08T13:21:48Z",
+    "duplicates": [],
+    "epoch": 1796736108.034487,
+    "records": 77,
+    "registry_rows": 27468,
+    "related_links": 0
+   }
+  },
+  "v3-batch-0294": {
+   "articles": 73,
+   "counts": {
+    "claude_accepted": 65,
+    "deterministic": 8
+   },
+   "editorial_review": null,
+   "fallback_reasons": {
+    "direction_contradicts_facts": 1,
+    "headline_number_not_in_evidence": 1,
+    "length": 3,
+    "paragraph_count": 1,
+    "sentence_not_in_facts": 3
+   },
+   "ingested_at": "2026-12-08T13:23:53Z",
+   "screen": {
+    "at": "2026-12-08T13:23:53Z",
+    "duplicates": [],
+    "epoch": 1796736233.5119953,
+    "records": 73,
+    "registry_rows": 27468,
+    "related_links": 0
+   }
+  },
   "v3-batch-0300": {
    "articles": 62,
    "counts": {
@@ -3875,7 +3949,78 @@
     "registry_rows": 27468,
     "related_links": 0
    }
+  },
+  "v3-batch-0704": {
+   "articles": 64,
+   "counts": {
+    "claude_accepted": 40,
+    "deterministic": 24
+   },
+   "editorial_review": null,
+   "fallback_reasons": {
+    "banned_wording": 1,
+    "headline_number_not_in_evidence": 2,
+    "length": 18,
+    "number_not_in_cited_facts": 1,
+    "sentence_not_in_facts": 2,
+    "too_few_facts_used": 16
+   },
+   "ingested_at": "2026-12-08T13:25:58Z",
+   "screen": {
+    "at": "2026-12-08T13:25:58Z",
+    "duplicates": [],
+    "epoch": 1796736358.8363078,
+    "records": 64,
+    "registry_rows": 27468,
+    "related_links": 0
+   }
+  },
+  "v3-batch-0705": {
+   "articles": 64,
+   "counts": {
+    "claude_accepted": 46,
+    "deterministic": 18
+   },
+   "editorial_review": null,
+   "fallback_reasons": {
+    "headline_number_not_in_evidence": 1,
+    "length": 15,
+    "number_not_in_cited_facts": 1,
+    "paragraph_count": 1,
+    "sentence_not_in_facts": 3,
+    "too_few_facts_used": 13
+   },
+   "ingested_at": "2026-12-08T13:28:31Z",
+   "screen": {
+    "at": "2026-12-08T13:28:31Z",
+    "duplicates": [],
+    "epoch": 1796736511.7797751,
+    "records": 64,
+    "registry_rows": 27468,
+    "related_links": 0
+   }
+  },
+  "v3-batch-0706": {
+   "articles": 64,
+   "counts": {
+    "claude_accepted": 56,
+    "deterministic": 8
+   },
+   "editorial_review": null,
+   "fallback_reasons": {
+    "length": 8,
+    "too_few_facts_used": 4
+   },
+   "ingested_at": "2026-12-08T13:31:37Z",
+   "screen": {
+    "at": "2026-12-08T13:31:37Z",
+    "duplicates": [],
+    "epoch": 1796736697.4750419,
+    "records": 64,
+    "registry_rows": 27468,
+    "related_links": 0
+   }
   }
  },
- "total_articles": 14535
+ "total_articles": 14954
 }
