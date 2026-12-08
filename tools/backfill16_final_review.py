@@ -130,6 +130,11 @@ class Linker:
 
 # ---------------------------------------------------------------- main
 def main():
+    # Superseded on 8 Dec 2026 by the dispatch fixes (SEC original-filing rebuild, same-source fact splits, new holds).
+    # Re-running restores held events into the packets with their old figures.
+    idx = HOLDS / "index.json"
+    if idx.exists() and "holds_8dec" in json.loads(idx.read_text()):
+        raise SystemExit("backfill16_final_review.py is superseded by the 8 Dec 2026 dispatch fixes; do not re-run")
     archive = D.Archive(FRONT / "assets/globe/library-index")
     hist = D.Historical(FRONT / "data/historical-articles")
     lic = Licence()
