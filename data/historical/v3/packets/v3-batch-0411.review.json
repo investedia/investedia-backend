@@ -1,0 +1,71 @@
+{
+ "packet": "v3-batch-0411.jsonl.gz",
+ "packet_sha256": "05dc8c1f87fb7d82e609ca9324edd0e99e03ffe6da4eaa1c8ece3f54dd235845",
+ "records": 33,
+ "prompt_version": "historical-v3.3",
+ "event_ids": [
+  "sec-bankruptcy-1056386-2020-05-08",
+  "sec-bankruptcy-320575-2020-05-12",
+  "sec-bankruptcy-6885-2020-05-12",
+  "sec-bankruptcy-1525773-2020-05-14",
+  "fedreg-2020-10491",
+  "sec-acquisition-40211-2020-05-18",
+  "fedreg-2020-10715",
+  "sec-bankruptcy-1022646-2020-05-21",
+  "sec-earnings-turnaround-90896-2020-05-21",
+  "fedreg-2020-11093",
+  "sec-earnings-loss-1724670-2020-05-22",
+  "fedreg-2020-11144",
+  "sec-bankruptcy-1657853-2020-05-26",
+  "sec-bankruptcy-47129-2020-05-26",
+  "fedreg-2020-11325",
+  "sec-acquisition-1042773-2020-06-01",
+  "sec-acquisition-1130310-2020-06-01",
+  "sec-bankruptcy-902274-2020-06-01",
+  "sec-earnings-loss-1504461-2020-06-01",
+  "sec-earnings-loss-1604028-2020-06-01",
+  "sec-earnings-loss-1688568-2020-06-01",
+  "fedreg-2020-11926",
+  "fedreg-2020-10869",
+  "fedreg-2020-12200",
+  "fedreg-2020-12216",
+  "fedreg-2020-12445",
+  "fedreg-2020-12446",
+  "sec-bankruptcy-724571-2020-06-10",
+  "fedreg-2020-12745",
+  "fedreg-2020-12759",
+  "sec-bankruptcy-1655020-2020-06-15",
+  "sec-ipo-1802768-2020-06-17",
+  "sec-bankruptcy-724571-2020-06-22"
+ ],
+ "themes": {
+  "corporate": 20,
+  "geopolitics": 13
+ },
+ "regions": {
+  "na": 23,
+  "eu": 5,
+  "af": 1,
+  "asia": 3,
+  "me": 1
+ },
+ "years": {
+  "2020": 33
+ },
+ "countries": 13,
+ "all_eligible_after_dedupe": true,
+ "review": "Backfill16 2016-2026, 8 Dec 2026: unified library final review + SEC original-filing rebuild + same-source fact split + duplicate re-check against frontend main (39,052 historical rows)",
+ "estimate": {
+  "records": 33,
+  "expected_input_tokens": 20160,
+  "expected_output_tokens": 13860,
+  "gpt-4.1-nano": {
+   "expected_usd": 0.00756,
+   "ceiling_microusd": 19950
+  },
+  "gpt-4.1-mini": {
+   "expected_usd": 0.03024,
+   "ceiling_microusd": 79797
+  }
+ }
+}

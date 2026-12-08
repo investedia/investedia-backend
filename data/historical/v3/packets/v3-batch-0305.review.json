@@ -1,0 +1,82 @@
+{
+ "packet": "v3-batch-0305.jsonl.gz",
+ "packet_sha256": "80279cc30111fc8919b98e08af74907691b22fa58cfe4b577f2134083e518eda",
+ "records": 44,
+ "prompt_version": "historical-v3.3",
+ "event_ids": [
+  "sec-acquisition-1567683-2016-09-06",
+  "sec-acquisition-1637757-2016-09-06",
+  "sec-revenue-surge-1327567-2016-09-08",
+  "sec-bankruptcy-874841-2016-09-12",
+  "fedreg-2016-22000",
+  "fedreg-2016-22003",
+  "sec-bankruptcy-1037676-2016-09-15",
+  "sec-bankruptcy-1385544-2016-09-15",
+  "fedreg-2016-22507",
+  "sec-ipo-1671933-2016-09-21",
+  "fedreg-2016-23835",
+  "sec-acquisition-1227654-2016-10-03",
+  "sec-bankruptcy-1533924-2016-10-04",
+  "fedreg-2016-24847",
+  "fedreg-2016-25032",
+  "fedreg-2016-25636",
+  "sec-revenue-slump-912603-2016-10-25",
+  "fedreg-2016-25882",
+  "sec-earnings-loss-723125-2016-10-28",
+  "sec-acquisition-1124804-2016-11-01",
+  "sec-acquisition-1524472-2016-11-01",
+  "fedreg-2016-26717",
+  "fedreg-2016-26985",
+  "sec-revenue-slump-8411-2016-11-15",
+  "fedreg-2016-27542",
+  "sec-revenue-surge-310568-2016-11-16",
+  "sec-revenue-surge-47518-2016-11-17",
+  "fedreg-2016-27917",
+  "sec-acquisition-1024305-2016-11-22",
+  "sec-earnings-turnaround-1140859-2016-11-22",
+  "sec-revenue-slump-100548-2016-11-22",
+  "sec-revenue-surge-1124941-2016-11-22",
+  "sec-earnings-loss-53669-2016-11-23",
+  "sec-earnings-loss-833444-2016-11-23",
+  "sec-earnings-turnaround-16040-2016-11-23",
+  "sec-revenue-slump-46765-2016-11-23",
+  "sec-earnings-loss-1636023-2016-11-25",
+  "sec-acquisition-1571283-2016-11-29",
+  "sec-acquisition-32604-2016-12-01",
+  "fedreg-2016-29200",
+  "fedreg-2016-29057",
+  "fedreg-2016-29519",
+  "sec-revenue-slump-913760-2016-12-14",
+  "bis-cbpol-HK-2016-12-15"
+ ],
+ "themes": {
+  "corporate": 28,
+  "geopolitics": 15,
+  "monetary-policy": 1
+ },
+ "regions": {
+  "na": 34,
+  "eu": 2,
+  "asia": 5,
+  "latam": 3
+ },
+ "years": {
+  "2016": 44
+ },
+ "countries": 12,
+ "all_eligible_after_dedupe": true,
+ "review": "Backfill16 2016-2026, 8 Dec 2026: unified library final review + SEC original-filing rebuild + same-source fact split + duplicate re-check against frontend main (39,052 historical rows)",
+ "estimate": {
+  "records": 44,
+  "expected_input_tokens": 26656,
+  "expected_output_tokens": 18480,
+  "gpt-4.1-nano": {
+   "expected_usd": 0.010058,
+   "ceiling_microusd": 26510
+  },
+  "gpt-4.1-mini": {
+   "expected_usd": 0.04023,
+   "ceiling_microusd": 106038
+  }
+ }
+}

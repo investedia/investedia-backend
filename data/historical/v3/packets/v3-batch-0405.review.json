@@ -1,0 +1,77 @@
+{
+ "packet": "v3-batch-0405.jsonl.gz",
+ "packet_sha256": "b4150fabdd5017004f80be6890dfc4b5170a94fa1b5e645f29b560af4245b376",
+ "records": 38,
+ "prompt_version": "historical-v3.3",
+ "event_ids": [
+  "sec-earnings-turnaround-1564708-2019-08-13",
+  "fedreg-2019-17865",
+  "sec-acquisition-882835-2019-08-22",
+  "sec-earnings-loss-106040-2019-08-27",
+  "sec-revenue-surge-912093-2019-08-27",
+  "fedreg-2019-18838",
+  "fedreg-2019-18937",
+  "fedreg-2019-18946",
+  "sec-acquisition-1674862-2019-09-03",
+  "fedreg-2019-19049",
+  "sec-revenue-surge-866273-2019-09-04",
+  "fedreg-2019-19411",
+  "sec-bankruptcy-724571-2019-09-09",
+  "sec-acquisition-743238-2019-09-12",
+  "sec-bankruptcy-1518403-2019-09-12",
+  "sec-bankruptcy-1690769-2019-09-12",
+  "sec-bankruptcy-1603923-2019-09-13",
+  "sec-acquisition-76334-2019-09-16",
+  "sec-revenue-slump-1591588-2019-09-16",
+  "sec-acquisition-19584-2019-09-17",
+  "sec-bankruptcy-1690769-2019-09-17",
+  "sec-ipo-1561550-2019-09-19",
+  "bis-cbpol-CN-2019-09-20",
+  "sec-acquisition-1662972-2019-09-26",
+  "sec-bankruptcy-1282648-2019-09-26",
+  "sec-ipo-1538716-2019-09-27",
+  "sec-acquisition-7431-2019-09-30",
+  "sec-acquisition-1504461-2019-10-04",
+  "sec-bankruptcy-1441849-2019-10-08",
+  "fedreg-2019-22056",
+  "fedreg-2019-22849",
+  "fedreg-2019-22902",
+  "sec-bankruptcy-1310067-2019-10-21",
+  "fedreg-2019-23181",
+  "fedreg-2019-23190",
+  "sec-acquisition-76334-2019-10-29",
+  "sec-bankruptcy-1441849-2019-10-29",
+  "sec-acquisition-1070081-2019-10-30"
+ ],
+ "themes": {
+  "corporate": 26,
+  "geopolitics": 11,
+  "monetary-policy": 1
+ },
+ "regions": {
+  "na": 27,
+  "asia": 6,
+  "latam": 2,
+  "eu": 2,
+  "me": 1
+ },
+ "years": {
+  "2019": 38
+ },
+ "countries": 6,
+ "all_eligible_after_dedupe": true,
+ "review": "Backfill16 2016-2026, 8 Dec 2026: unified library final review + SEC original-filing rebuild + same-source fact split + duplicate re-check against frontend main (39,052 historical rows)",
+ "estimate": {
+  "records": 38,
+  "expected_input_tokens": 22511,
+  "expected_output_tokens": 15960,
+  "gpt-4.1-nano": {
+   "expected_usd": 0.008635,
+   "ceiling_microusd": 22690
+  },
+  "gpt-4.1-mini": {
+   "expected_usd": 0.03454,
+   "ceiling_microusd": 90758
+  }
+ }
+}

@@ -1,0 +1,81 @@
+{
+ "packet": "v3-batch-0509.jsonl.gz",
+ "packet_sha256": "9be969f10248ffb52c66f19d6b726e8c625eb1b1d72ad2ea322317e029c0fa0e",
+ "records": 41,
+ "prompt_version": "historical-v3.3",
+ "event_ids": [
+  "sec-acquisition-318833-2022-11-07",
+  "sec-earnings-loss-1632790-2022-11-15",
+  "sec-revenue-surge-356309-2022-11-17",
+  "sec-revenue-surge-46765-2022-11-17",
+  "fedreg-2022-25200",
+  "sec-revenue-surge-1666138-2022-11-18",
+  "sec-revenue-surge-50725-2022-11-18",
+  "sec-revenue-surge-70145-2022-11-18",
+  "fedreg-2022-25402",
+  "sec-revenue-surge-884614-2022-11-21",
+  "sec-revenue-surge-1718227-2022-11-22",
+  "sec-revenue-surge-6281-2022-11-22",
+  "sec-revenue-surge-807882-2022-11-22",
+  "sec-revenue-surge-16040-2022-11-23",
+  "sec-earnings-loss-825542-2022-11-28",
+  "sec-revenue-surge-913760-2022-11-29",
+  "sec-acquisition-71829-2022-12-01",
+  "bis-cbpol-HK-2022-12-06",
+  "sec-revenue-surge-1048268-2022-12-06",
+  "bis-cbpol-HK-2022-12-07",
+  "sec-revenue-surge-1002590-2022-12-07",
+  "bis-cbpol-HK-2022-12-08",
+  "fedreg-2022-26622",
+  "sec-revenue-surge-1868941-2022-12-14",
+  "bis-cbpol-HK-2022-12-15",
+  "sec-revenue-surge-1772921-2022-12-15",
+  "bis-cbpol-CH-2022-12-16",
+  "fedreg-2022-27466",
+  "bis-cbpol-XM-2022-12-21",
+  "fedreg-2022-27564",
+  "fedreg-2022-27639",
+  "sec-bankruptcy-1839341-2022-12-21",
+  "sec-revenue-surge-1005276-2022-12-21",
+  "sec-revenue-surge-771497-2022-12-21",
+  "fedreg-2022-27839",
+  "fedreg-2022-28153",
+  "fedreg-2022-28512",
+  "sec-acquisition-1108109-2023-01-03",
+  "sec-acquisition-797721-2023-01-09",
+  "sec-revenue-surge-1177394-2023-01-24",
+  "fedreg-2023-02085"
+ ],
+ "themes": {
+  "corporate": 25,
+  "geopolitics": 10,
+  "monetary-policy": 6
+ },
+ "regions": {
+  "na": 28,
+  "me": 2,
+  "asia": 5,
+  "eu": 4,
+  "oc": 2
+ },
+ "years": {
+  "2022": 36,
+  "2023": 5
+ },
+ "countries": 15,
+ "all_eligible_after_dedupe": true,
+ "review": "Backfill16 2016-2026, 8 Dec 2026: unified library final review + SEC original-filing rebuild + same-source fact split + duplicate re-check against frontend main (39,052 historical rows)",
+ "estimate": {
+  "records": 41,
+  "expected_input_tokens": 25101,
+  "expected_output_tokens": 17220,
+  "gpt-4.1-nano": {
+   "expected_usd": 0.009398,
+   "ceiling_microusd": 24808
+  },
+  "gpt-4.1-mini": {
+   "expected_usd": 0.037592,
+   "ceiling_microusd": 99230
+  }
+ }
+}

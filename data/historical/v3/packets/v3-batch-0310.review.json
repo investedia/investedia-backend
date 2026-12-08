@@ -1,0 +1,77 @@
+{
+ "packet": "v3-batch-0310.jsonl.gz",
+ "packet_sha256": "83a00cd561385e73a788043bfbd8acb44c235080ac79788f0ec9adbff573faae",
+ "records": 40,
+ "prompt_version": "historical-v3.3",
+ "event_ids": [
+  "sec-acquisition-95521-2017-06-26",
+  "fedreg-2017-13610",
+  "fedreg-2017-14063",
+  "sec-acquisition-72207-2017-06-30",
+  "sec-bankruptcy-278041-2017-07-03",
+  "sec-acquisition-1590976-2017-07-07",
+  "fedreg-2017-14369",
+  "sec-acquisition-1477449-2017-07-18",
+  "sec-bankruptcy-98222-2017-07-18",
+  "sec-bankruptcy-1384072-2017-07-19",
+  "sec-earnings-turnaround-23217-2017-07-21",
+  "sec-earnings-loss-16160-2017-07-24",
+  "sec-acquisition-817720-2017-07-26",
+  "fedreg-2017-15944",
+  "sec-acquisition-918965-2017-07-31",
+  "sec-bankruptcy-18172-2017-08-03",
+  "sec-revenue-surge-1383312-2017-08-10",
+  "sec-earnings-loss-1262976-2017-08-11",
+  "sec-revenue-surge-1502756-2017-08-22",
+  "sec-revenue-surge-1608249-2017-08-22",
+  "sec-earnings-loss-1024305-2017-08-23",
+  "fedreg-2017-18056",
+  "fedreg-2017-18468",
+  "sec-acquisition-1230276-2017-09-05",
+  "sec-acquisition-1530804-2017-09-07",
+  "sec-revenue-surge-1327567-2017-09-07",
+  "sec-acquisition-1282648-2017-09-11",
+  "sec-acquisition-1012100-2017-09-12",
+  "sec-acquisition-56047-2017-09-14",
+  "sec-acquisition-1440024-2017-09-19",
+  "sec-acquisition-892553-2017-09-21",
+  "fedreg-2017-20647",
+  "fedreg-2017-20526",
+  "sec-bankruptcy-1166365-2017-10-02",
+  "sec-bankruptcy-1602367-2017-10-02",
+  "sec-acquisition-1159167-2017-10-03",
+  "sec-acquisition-1367644-2017-10-03",
+  "fedreg-2017-21460",
+  "fedreg-2017-21582",
+  "sec-acquisition-1367644-2017-10-06"
+ ],
+ "themes": {
+  "corporate": 30,
+  "geopolitics": 10
+ },
+ "regions": {
+  "na": 32,
+  "latam": 2,
+  "asia": 4,
+  "eu": 2
+ },
+ "years": {
+  "2017": 40
+ },
+ "countries": 12,
+ "all_eligible_after_dedupe": true,
+ "review": "Backfill16 2016-2026, 8 Dec 2026: unified library final review + SEC original-filing rebuild + same-source fact split + duplicate re-check against frontend main (39,052 historical rows)",
+ "estimate": {
+  "records": 40,
+  "expected_input_tokens": 24081,
+  "expected_output_tokens": 16800,
+  "gpt-4.1-nano": {
+   "expected_usd": 0.009128,
+   "ceiling_microusd": 24039
+  },
+  "gpt-4.1-mini": {
+   "expected_usd": 0.036512,
+   "ceiling_microusd": 96155
+  }
+ }
+}

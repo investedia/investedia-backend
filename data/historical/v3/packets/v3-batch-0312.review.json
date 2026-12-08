@@ -1,0 +1,82 @@
+{
+ "packet": "v3-batch-0312.jsonl.gz",
+ "packet_sha256": "a365912b2be2a4e2d825dcb3af31d56bf516dbe7085c03ab0de714d6217518b5",
+ "records": 46,
+ "prompt_version": "historical-v3.3",
+ "event_ids": [
+  "fedreg-2018-00756",
+  "sec-bankruptcy-38984-2018-01-23",
+  "sec-acquisition-1552275-2018-01-24",
+  "fedreg-2018-01592",
+  "fedreg-2018-01604",
+  "sec-acquisition-1011570-2018-01-25",
+  "sec-revenue-surge-1084580-2018-01-26",
+  "sec-bankruptcy-1126294-2018-01-30",
+  "sec-acquisition-47111-2018-01-31",
+  "sec-bankruptcy-1126294-2018-01-31",
+  "fedreg-2018-02045",
+  "sec-acquisition-1320414-2018-02-02",
+  "sec-revenue-surge-1091667-2018-02-02",
+  "sec-bankruptcy-38984-2018-02-05",
+  "sec-bankruptcy-878079-2018-02-05",
+  "sec-earnings-loss-1065088-2018-02-05",
+  "sec-earnings-loss-1467858-2018-02-06",
+  "sec-revenue-surge-804269-2018-02-06",
+  "sec-revenue-surge-1070412-2018-02-07",
+  "sec-revenue-surge-45012-2018-02-09",
+  "sec-acquisition-50725-2018-02-12",
+  "sec-revenue-surge-1411494-2018-02-12",
+  "sec-revenue-surge-1271833-2018-02-13",
+  "sec-revenue-surge-1599617-2018-02-14",
+  "sec-revenue-surge-1681689-2018-02-14",
+  "sec-earnings-loss-1122976-2018-02-15",
+  "sec-earnings-loss-24741-2018-02-15",
+  "sec-earnings-turnaround-1539838-2018-02-15",
+  "sec-revenue-slump-867773-2018-02-15",
+  "sec-revenue-surge-1048286-2018-02-15",
+  "sec-revenue-surge-1054905-2018-02-15",
+  "sec-revenue-surge-1318220-2018-02-15",
+  "sec-revenue-surge-1527166-2018-02-15",
+  "sec-revenue-surge-1617640-2018-02-15",
+  "sec-revenue-surge-773910-2018-02-15",
+  "sec-revenue-surge-875320-2018-02-15",
+  "sec-revenue-surge-879169-2018-02-15",
+  "sec-acquisition-56047-2018-02-16",
+  "sec-earnings-loss-1578845-2018-02-16",
+  "sec-earnings-loss-68505-2018-02-16",
+  "sec-earnings-turnaround-1439095-2018-02-16",
+  "sec-earnings-turnaround-880285-2018-02-16",
+  "sec-earnings-turnaround-97216-2018-02-16",
+  "sec-revenue-surge-1333274-2018-02-16",
+  "sec-revenue-surge-1478242-2018-02-16",
+  "sec-revenue-surge-1800-2018-02-16"
+ ],
+ "themes": {
+  "geopolitics": 4,
+  "corporate": 42
+ },
+ "regions": {
+  "asia": 2,
+  "na": 43,
+  "eu": 1
+ },
+ "years": {
+  "2018": 46
+ },
+ "countries": 5,
+ "all_eligible_after_dedupe": true,
+ "review": "Backfill16 2016-2026, 8 Dec 2026: unified library final review + SEC original-filing rebuild + same-source fact split + duplicate re-check against frontend main (39,052 historical rows)",
+ "estimate": {
+  "records": 46,
+  "expected_input_tokens": 27248,
+  "expected_output_tokens": 19320,
+  "gpt-4.1-nano": {
+   "expected_usd": 0.010453,
+   "ceiling_microusd": 27467
+  },
+  "gpt-4.1-mini": {
+   "expected_usd": 0.041811,
+   "ceiling_microusd": 109866
+  }
+ }
+}

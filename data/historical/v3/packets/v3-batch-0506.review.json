@@ -1,0 +1,73 @@
+{
+ "packet": "v3-batch-0506.jsonl.gz",
+ "packet_sha256": "2e3a4bb08ef22baff4ac0e6fe53bd5ebf62c1874135b6c80b0a6559b032ffb3c",
+ "records": 35,
+ "prompt_version": "historical-v3.3",
+ "event_ids": [
+  "fedreg-2022-07284",
+  "sec-revenue-surge-1474432-2022-04-07",
+  "fedreg-2022-07757",
+  "sec-acquisition-1374535-2022-04-14",
+  "sec-revenue-surge-1170010-2022-04-14",
+  "fedreg-2022-08872",
+  "sec-earnings-loss-1530238-2022-04-29",
+  "sec-revenue-surge-1508478-2022-04-29",
+  "fedreg-2022-09371",
+  "sec-acquisition-1585364-2022-05-02",
+  "sec-acquisition-1599489-2022-05-02",
+  "bis-cbpol-HK-2022-05-05",
+  "bis-cbpol-US-2022-05-05",
+  "sec-earnings-turnaround-927653-2022-05-09",
+  "sec-revenue-surge-1304280-2022-05-11",
+  "sec-revenue-surge-1610250-2022-05-12",
+  "fedreg-2022-10789",
+  "sec-revenue-surge-1604028-2022-05-19",
+  "sec-revenue-surge-772406-2022-05-20",
+  "sec-revenue-surge-827054-2022-05-20",
+  "sec-revenue-surge-1037038-2022-05-24",
+  "sec-revenue-surge-1616318-2022-05-24",
+  "sec-revenue-surge-90896-2022-05-24",
+  "sec-revenue-surge-4457-2022-05-25",
+  "sec-earnings-turnaround-1688568-2022-05-26",
+  "sec-earnings-turnaround-67347-2022-05-26",
+  "sec-revenue-surge-103379-2022-05-26",
+  "sec-revenue-surge-1302215-2022-05-27",
+  "sec-revenue-surge-1796022-2022-05-31",
+  "sec-revenue-surge-278166-2022-05-31",
+  "fedreg-2022-11991",
+  "fedreg-2022-12097",
+  "fedreg-2022-12108",
+  "fedreg-2022-12144",
+  "sec-revenue-surge-1504461-2022-06-06"
+ ],
+ "themes": {
+  "geopolitics": 9,
+  "corporate": 24,
+  "monetary-policy": 2
+ },
+ "regions": {
+  "eu": 6,
+  "na": 25,
+  "asia": 3,
+  "latam": 1
+ },
+ "years": {
+  "2022": 35
+ },
+ "countries": 9,
+ "all_eligible_after_dedupe": true,
+ "review": "Backfill16 2016-2026, 8 Dec 2026: unified library final review + SEC original-filing rebuild + same-source fact split + duplicate re-check against frontend main (39,052 historical rows)",
+ "estimate": {
+  "records": 35,
+  "expected_input_tokens": 20867,
+  "expected_output_tokens": 14700,
+  "gpt-4.1-nano": {
+   "expected_usd": 0.007967,
+   "ceiling_microusd": 20952
+  },
+  "gpt-4.1-mini": {
+   "expected_usd": 0.031867,
+   "ceiling_microusd": 83807
+  }
+ }
+}

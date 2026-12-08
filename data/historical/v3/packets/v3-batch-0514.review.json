@@ -1,0 +1,82 @@
+{
+ "packet": "v3-batch-0514.jsonl.gz",
+ "packet_sha256": "da2ee3fc84e69bfa802abc6265e567ff1728537b7a378077e1640f68ff1149ae",
+ "records": 44,
+ "prompt_version": "historical-v3.3",
+ "event_ids": [
+  "sec-earnings-loss-914748-2023-03-10",
+  "sec-revenue-surge-1232582-2023-03-10",
+  "sec-revenue-surge-867773-2023-03-10",
+  "sec-revenue-slump-1828962-2023-03-13",
+  "sec-acquisition-719739-2023-03-14",
+  "sec-earnings-loss-39911-2023-03-14",
+  "sec-revenue-surge-1006837-2023-03-14",
+  "sec-revenue-surge-1709682-2023-03-14",
+  "sec-revenue-surge-885568-2023-03-14",
+  "sec-earnings-loss-77543-2023-03-15",
+  "sec-revenue-surge-1340122-2023-03-15",
+  "sec-revenue-surge-1464343-2023-03-15",
+  "sec-revenue-surge-1874944-2023-03-15",
+  "sec-revenue-slump-1464790-2023-03-16",
+  "sec-revenue-surge-2178-2023-03-16",
+  "sec-revenue-surge-1441816-2023-03-17",
+  "sec-revenue-surge-1632970-2023-03-17",
+  "bis-cbpol-XM-2023-03-22",
+  "sec-revenue-surge-1820721-2023-03-22",
+  "bis-cbpol-HK-2023-03-23",
+  "bis-cbpol-US-2023-03-23",
+  "sec-revenue-surge-1353283-2023-03-23",
+  "bis-cbpol-CH-2023-03-24",
+  "fedreg-2023-06170",
+  "sec-revenue-surge-788816-2023-03-27",
+  "sec-earnings-loss-768835-2023-03-28",
+  "sec-revenue-surge-1525769-2023-03-28",
+  "sec-revenue-surge-1856525-2023-03-28",
+  "sec-earnings-loss-1223389-2023-03-29",
+  "sec-revenue-surge-1640147-2023-03-29",
+  "sec-revenue-surge-1813756-2023-03-29",
+  "sec-revenue-surge-1839839-2023-03-29",
+  "fedreg-2023-06663",
+  "sec-revenue-surge-1409171-2023-03-30",
+  "sec-revenue-surge-1819516-2023-03-31",
+  "sec-acquisition-1108109-2023-04-03",
+  "sec-acquisition-1504461-2023-04-03",
+  "sec-revenue-surge-1474432-2023-04-03",
+  "sec-earnings-loss-1834585-2023-04-04",
+  "sec-revenue-surge-1703399-2023-04-06",
+  "sec-revenue-surge-1020710-2023-04-17",
+  "sec-revenue-slump-1474627-2023-04-27",
+  "sec-revenue-surge-1508478-2023-04-28",
+  "fedreg-2023-09318"
+ ],
+ "themes": {
+  "corporate": 37,
+  "monetary-policy": 4,
+  "geopolitics": 3
+ },
+ "regions": {
+  "na": 37,
+  "eu": 3,
+  "asia": 3,
+  "latam": 1
+ },
+ "years": {
+  "2023": 44
+ },
+ "countries": 10,
+ "all_eligible_after_dedupe": true,
+ "review": "Backfill16 2016-2026, 8 Dec 2026: unified library final review + SEC original-filing rebuild + same-source fact split + duplicate re-check against frontend main (39,052 historical rows)",
+ "estimate": {
+  "records": 44,
+  "expected_input_tokens": 26464,
+  "expected_output_tokens": 18480,
+  "gpt-4.1-nano": {
+   "expected_usd": 0.010038,
+   "ceiling_microusd": 26432
+  },
+  "gpt-4.1-mini": {
+   "expected_usd": 0.040154,
+   "ceiling_microusd": 105727
+  }
+ }
+}

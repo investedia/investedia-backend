@@ -1,0 +1,79 @@
+{
+ "packet": "v3-batch-0315.jsonl.gz",
+ "packet_sha256": "4f1600c27423b786bca5aba0421d95af1eed2cd3d8aac9097256ef3f88de1682",
+ "records": 39,
+ "prompt_version": "historical-v3.3",
+ "event_ids": [
+  "sec-earnings-loss-1365555-2018-03-16",
+  "sec-ipo-1713683-2018-03-16",
+  "sec-revenue-slump-836658-2018-03-16",
+  "sec-revenue-surge-1620179-2018-03-16",
+  "bis-cbpol-HK-2018-03-22",
+  "bis-cbpol-US-2018-03-22",
+  "sec-revenue-surge-790703-2018-03-22",
+  "sec-revenue-surge-1474432-2018-03-26",
+  "fedreg-2018-06304",
+  "fedreg-2018-06420",
+  "fedreg-2018-06425",
+  "sec-bankruptcy-1357371-2018-03-28",
+  "sec-earnings-loss-1067428-2018-03-29",
+  "sec-revenue-surge-1571996-2018-03-29",
+  "sec-revenue-surge-313807-2018-03-29",
+  "sec-acquisition-1518832-2018-03-30",
+  "sec-revenue-surge-1003935-2018-03-30",
+  "sec-revenue-surge-1353283-2018-03-30",
+  "sec-acquisition-1125920-2018-04-02",
+  "sec-acquisition-1468174-2018-04-02",
+  "sec-revenue-surge-1681459-2018-04-02",
+  "sec-acquisition-1045309-2018-04-03",
+  "sec-acquisition-1100682-2018-04-03",
+  "fedreg-2018-06783",
+  "sec-earnings-loss-18498-2018-04-04",
+  "sec-acquisition-1282648-2018-04-05",
+  "sec-bankruptcy-1031296-2018-04-05",
+  "fedreg-2018-07119",
+  "fedreg-2018-07220",
+  "sec-revenue-surge-727920-2018-04-11",
+  "sec-acquisition-1038074-2018-04-18",
+  "sec-revenue-surge-95521-2018-04-24",
+  "fedreg-2018-08775",
+  "sec-revenue-surge-1094005-2018-04-26",
+  "sec-earnings-turnaround-1013131-2018-04-30",
+  "sec-earnings-loss-1334978-2018-05-03",
+  "fedreg-2018-09840",
+  "fedreg-2018-09841",
+  "fedreg-2018-10644"
+ ],
+ "themes": {
+  "corporate": 27,
+  "monetary-policy": 2,
+  "geopolitics": 10
+ },
+ "regions": {
+  "na": 28,
+  "asia": 5,
+  "af": 1,
+  "eu": 2,
+  "me": 1,
+  "latam": 2
+ },
+ "years": {
+  "2018": 39
+ },
+ "countries": 11,
+ "all_eligible_after_dedupe": true,
+ "review": "Backfill16 2016-2026, 8 Dec 2026: unified library final review + SEC original-filing rebuild + same-source fact split + duplicate re-check against frontend main (39,052 historical rows)",
+ "estimate": {
+  "records": 39,
+  "expected_input_tokens": 23278,
+  "expected_output_tokens": 16380,
+  "gpt-4.1-nano": {
+   "expected_usd": 0.00888,
+   "ceiling_microusd": 23357
+  },
+  "gpt-4.1-mini": {
+   "expected_usd": 0.035519,
+   "ceiling_microusd": 93428
+  }
+ }
+}

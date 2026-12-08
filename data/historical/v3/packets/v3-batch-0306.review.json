@@ -1,0 +1,93 @@
+{
+ "packet": "v3-batch-0306.jsonl.gz",
+ "packet_sha256": "4881ae92276e8456cc38ad48800f6ec60772181a0dca06b01d7209c822ebe74e",
+ "records": 53,
+ "prompt_version": "historical-v3.3",
+ "event_ids": [
+  "sec-revenue-slump-801898-2016-12-16",
+  "sec-revenue-surge-357294-2016-12-20",
+  "fedreg-2016-30968",
+  "sec-revenue-surge-1649338-2016-12-23",
+  "sec-revenue-surge-1649345-2016-12-23",
+  "sec-acquisition-1176334-2016-12-28",
+  "fedreg-2016-31719",
+  "sec-acquisition-1054905-2017-01-03",
+  "sec-acquisition-1307954-2017-01-04",
+  "sec-acquisition-743238-2017-01-05",
+  "sec-acquisition-2969-2017-01-06",
+  "sec-acquisition-1315255-2017-01-13",
+  "fedreg-2017-00844",
+  "fedreg-2017-01197",
+  "sec-acquisition-1142417-2017-01-20",
+  "fedreg-2017-01362",
+  "fedreg-2017-01638",
+  "sec-acquisition-949157-2017-01-27",
+  "sec-bankruptcy-1326428-2017-01-31",
+  "fedreg-2017-02204",
+  "sec-acquisition-712034-2017-02-01",
+  "sec-revenue-surge-822416-2017-02-01",
+  "sec-bankruptcy-1384072-2017-02-02",
+  "sec-acquisition-4904-2017-02-03",
+  "fedreg-2017-02656",
+  "sec-revenue-slump-45012-2017-02-07",
+  "sec-revenue-surge-1571949-2017-02-07",
+  "sec-revenue-surge-804269-2017-02-07",
+  "sec-earnings-loss-1641991-2017-02-08",
+  "sec-earnings-loss-33213-2017-02-09",
+  "sec-earnings-turnaround-764065-2017-02-09",
+  "sec-revenue-surge-1324424-2017-02-10",
+  "sec-earnings-turnaround-765880-2017-02-13",
+  "sec-revenue-surge-1411494-2017-02-13",
+  "sec-revenue-slump-1267238-2017-02-14",
+  "sec-revenue-surge-879169-2017-02-14",
+  "sec-bankruptcy-904080-2017-02-15",
+  "sec-earnings-loss-858339-2017-02-15",
+  "sec-earnings-turnaround-60519-2017-02-15",
+  "sec-revenue-slump-1599617-2017-02-15",
+  "sec-earnings-loss-1320695-2017-02-16",
+  "sec-earnings-loss-1502034-2017-02-16",
+  "sec-revenue-slump-1441849-2017-02-16",
+  "sec-revenue-slump-1500435-2017-02-16",
+  "sec-revenue-slump-1578685-2017-02-16",
+  "sec-revenue-slump-949039-2017-02-16",
+  "sec-earnings-loss-880285-2017-02-17",
+  "sec-revenue-slump-1121484-2017-02-17",
+  "sec-revenue-surge-1142750-2017-02-17",
+  "sec-earnings-loss-1108109-2017-02-21",
+  "sec-earnings-loss-1164727-2017-02-21",
+  "sec-earnings-loss-1389170-2017-02-21",
+  "sec-earnings-turnaround-1289790-2017-02-21"
+ ],
+ "themes": {
+  "corporate": 45,
+  "geopolitics": 8
+ },
+ "regions": {
+  "na": 44,
+  "me": 1,
+  "asia": 2,
+  "eu": 2,
+  "af": 3,
+  "latam": 1
+ },
+ "years": {
+  "2016": 7,
+  "2017": 46
+ },
+ "countries": 11,
+ "all_eligible_after_dedupe": true,
+ "review": "Backfill16 2016-2026, 8 Dec 2026: unified library final review + SEC original-filing rebuild + same-source fact split + duplicate re-check against frontend main (39,052 historical rows)",
+ "estimate": {
+  "records": 53,
+  "expected_input_tokens": 31653,
+  "expected_output_tokens": 22260,
+  "gpt-4.1-nano": {
+   "expected_usd": 0.012069,
+   "ceiling_microusd": 31749
+  },
+  "gpt-4.1-mini": {
+   "expected_usd": 0.048277,
+   "ceiling_microusd": 126995
+  }
+ }
+}

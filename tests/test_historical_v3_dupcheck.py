@@ -96,9 +96,14 @@ class QueueSplit(unittest.TestCase):
         cls.holds = {}
         for name in ("editorial-review", "licence-pending-worldbank", "duplicates-to-confirm"):
             cls.holds[name] = [json.loads(line) for line in gzip.open(V3 / f"backfill16/holds/{name}.jsonl.gz", "rt")]
+        # holds added on 8 Dec 2026 (SEC original-filing rebuild, Federal Register corrections, fiscal-year duplicates)
+        cls.holds_8dec = {}
+        for name in cls.index.get("holds_8dec", {}).get("files", {}):
+            cls.holds_8dec[name] = [json.loads(line) for line in gzip.open(V3 / f"backfill16/holds/{name}.jsonl.gz", "rt")]
 
     def test_every_event_is_accounted_for_once(self):
-        ids = [r["event_id"] for r in self.ready] + [r["event_id"] for v in self.holds.values() for r in v]
+        ids = [r["event_id"] for r in self.ready] + [r["event_id"] for v in self.holds.values() for r in v] + \
+            [r["event_id"] for v in self.holds_8dec.values() for r in v]
         self.assertEqual(len(ids), len(set(ids)))
         self.assertEqual(len(ids), self.index["inputs"]["queued_events"] + self.index["inputs"]["previously_dropped"])
 
@@ -126,6 +131,8 @@ class QueueSplit(unittest.TestCase):
         c = Counter(r["queue"]["status"] for v in self.holds.values() for r in v)
         self.assertEqual(dict(c), {k: v for k, v in self.index["holds"].items() if v})
         self.assertEqual(len(self.ready), self.index["generation_ready"]["events"])
+        for name, rows in self.holds_8dec.items():
+            self.assertEqual(len(rows), self.index["holds_8dec"]["files"][name])
 
 
 if __name__ == "__main__":

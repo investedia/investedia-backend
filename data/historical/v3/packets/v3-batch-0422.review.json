@@ -1,0 +1,88 @@
+{
+ "packet": "v3-batch-0422.jsonl.gz",
+ "packet_sha256": "8a5223c8b66abcfd4bfc3c68fd8876708e935aed191cbebded0309bf86a6a07e",
+ "records": 49,
+ "prompt_version": "historical-v3.3",
+ "event_ids": [
+  "sec-acquisition-1486159-2021-10-22",
+  "fedreg-2021-23173",
+  "sec-revenue-slump-923120-2021-10-26",
+  "sec-revenue-surge-320193-2021-10-29",
+  "sec-acquisition-894405-2021-11-01",
+  "sec-bankruptcy-1315255-2021-11-01",
+  "sec-revenue-surge-823277-2021-11-04",
+  "fedreg-2021-24858",
+  "fedreg-2021-24859",
+  "sec-earnings-loss-1102934-2021-11-12",
+  "sec-earnings-turnaround-1632790-2021-11-16",
+  "sec-revenue-surge-859737-2021-11-16",
+  "sec-earnings-turnaround-868857-2021-11-17",
+  "sec-revenue-surge-1113256-2021-11-17",
+  "fedreg-2021-25199",
+  "sec-revenue-slump-46765-2021-11-18",
+  "sec-revenue-surge-1406587-2021-11-18",
+  "sec-revenue-surge-1666138-2021-11-18",
+  "sec-revenue-surge-882184-2021-11-18",
+  "fedreg-2021-25548",
+  "sec-earnings-turnaround-1732845-2021-11-19",
+  "sec-earnings-turnaround-70145-2021-11-19",
+  "sec-revenue-surge-1057060-2021-11-19",
+  "sec-revenue-surge-1674910-2021-11-19",
+  "sec-revenue-surge-1772016-2021-11-19",
+  "sec-revenue-surge-38777-2021-11-19",
+  "fedreg-2021-25365",
+  "sec-revenue-surge-1314727-2021-11-22",
+  "sec-earnings-turnaround-1140859-2021-11-23",
+  "sec-earnings-turnaround-1319161-2021-11-23",
+  "sec-revenue-surge-1782754-2021-11-23",
+  "sec-earnings-turnaround-1744489-2021-11-24",
+  "sec-revenue-surge-4127-2021-11-24",
+  "fedreg-2021-25802",
+  "fedreg-2021-25821",
+  "sec-revenue-surge-16040-2021-11-29",
+  "fedreg-2021-26116",
+  "sec-acquisition-817720-2021-12-02",
+  "sec-revenue-surge-1048268-2021-12-03",
+  "sec-revenue-surge-6281-2021-12-03",
+  "fedreg-2021-26404",
+  "sec-acquisition-1144980-2021-12-07",
+  "sec-earnings-turnaround-1645590-2021-12-10",
+  "fedreg-2021-27003",
+  "sec-acquisition-1012019-2021-12-14",
+  "sec-revenue-surge-1857951-2021-12-14",
+  "fedreg-2021-27326",
+  "fedreg-2021-27505",
+  "sec-acquisition-1653653-2021-12-17"
+ ],
+ "themes": {
+  "corporate": 36,
+  "geopolitics": 13
+ },
+ "regions": {
+  "na": 38,
+  "latam": 1,
+  "me": 2,
+  "eu": 4,
+  "af": 1,
+  "asia": 3
+ },
+ "years": {
+  "2021": 49
+ },
+ "countries": 24,
+ "all_eligible_after_dedupe": true,
+ "review": "Backfill16 2016-2026, 8 Dec 2026: unified library final review + SEC original-filing rebuild + same-source fact split + duplicate re-check against frontend main (39,052 historical rows)",
+ "estimate": {
+  "records": 49,
+  "expected_input_tokens": 29551,
+  "expected_output_tokens": 20580,
+  "gpt-4.1-nano": {
+   "expected_usd": 0.011187,
+   "ceiling_microusd": 29469
+  },
+  "gpt-4.1-mini": {
+   "expected_usd": 0.044748,
+   "ceiling_microusd": 117874
+  }
+ }
+}
