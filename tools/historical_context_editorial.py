@@ -1,0 +1,402 @@
+"""Build a stratified, offline before-and-after review of archive enrichment."""
+
+import argparse
+from bisect import bisect_left
+from collections import Counter, defaultdict
+from csv import DictWriter
+from datetime import date
+from hashlib import sha256
+from pathlib import Path
+import json
+import re
+from urllib.parse import urlsplit
+
+from historical_context import checked_claims, digest, normalized, atomic_lines
+from historical_context_sources import (
+    archive_rows, article_period, asset_ids, company_ids, eligible, links, MONTHS, period,
+)
+
+
+ERAS = (2000, 2005, 2010, 2015, 2020)
+FAMILIES = ("company", "monetary policy", "markets", "trade and economy", "investment and projects")
+PER_CELL = 4
+BACKGROUND_LIMIT = 50
+LINK_LIMIT = 3
+DATE_SUFFIX = re.compile(r"\s+\((?:(?P<month>" + "|".join(MONTHS) + r") )?(?P<year>\d{4})\)$")
+HYPE = re.compile(r"\b(?:soars?|plunges?|skyrockets?|crashes?|slams?|rocks?|braces?|eyes?|mulls?|amid)\b", re.I)
+
+
+def family(row):
+    if row["event_type"] in {"project-finance", "private-investment"}:
+        return "investment and projects"
+    if row["event_type"] == "central-bank-meeting":
+        return "monetary policy"
+    if row["category"] == "companies":
+        return "company"
+    if row["category"] == "markets" or row["event_type"] == "commodity-price-episode":
+        return "markets"
+    return "trade and economy"
+
+
+def background_text(row):
+    background = row.get("background")
+    return background.get("text", "") if isinstance(background, dict) else background or ""
+
+
+def background_sentences(text):
+    return [sentence for sentence in re.split(
+        r"(?<!\b[A-Za-z]\.)(?<!\bInc\.)(?<!\bLtd\.)(?<=[.!?])\s+(?=[A-Z“])", text)
+            if normalized(sentence)]
+
+
+def exact_thread_keys(row):
+    keys = company_ids(row) | links(row, "projects", "project")
+    keys |= {key for key in asset_ids(row) if key.startswith(("asset:FX:", "asset:commodity:"))}
+    # Mapped commodity futures can differ from the benchmark in an article.
+    # Only the source-series or published benchmark identifier links those rows.
+    chart = row.get("chart") or {}
+    if chart.get("kind") == "commodity-monthly" and chart.get("title"):
+        keys.add("benchmark:" + normalized(chart["title"]))
+    for ref in row["sources"]:
+        url = urlsplit(ref["url"])
+        if row["event_type"] == "central-bank-meeting" and url.hostname == "data.bis.org":
+            series = re.fullmatch(r"/topics/CBPOL/BIS,WS_CBPOL,[0-9.]+/[DM]\.([A-Z0-9]+)", url.path)
+            if series:
+                keys.add(f"policy:{series[1]}")
+        if row["event_type"] == "trade-dispute" and url.hostname == "docs.wto.org":
+            case = re.match(r"wto-ds([0-9]+)-", row["draft_id"])
+            document = re.search(r"\bWT/DS([0-9]+)", ref["name"])
+            if case and document and case[1] == document[1]:
+                keys.add(f"wto:DS{case[1]}")
+    return keys
+
+
+RELATION = {
+    "company": "Same issuer", "project": "Same project", "asset": "Same market series",
+    "benchmark": "Same commodity benchmark", "policy": "Same central-bank policy-rate series",
+    "wto": "Same WTO dispute",
+}
+
+
+def article_date(row):
+    return date.fromisoformat(row["date"])
+
+
+def headline_key(row):
+    return (row["date"], normalized(DATE_SUFFIX.sub("", row["headline"])))
+
+
+def template_key(row):
+    return row["event_type"], re.sub(r"\b\d+\b", "#", headline_key(row)[1])
+
+
+def headline_flags(headline, *, repeat=False, repeated_template=False):
+    flags = []
+    if DATE_SUFFIX.search(headline):
+        flags.append("H1")
+    if re.match(r"(the|on|in)\b", headline, re.I):
+        flags.append("H2")
+    if len(re.findall(r"(?<!\w)\d+(?:[.,]\d+)*", DATE_SUFFIX.sub("", headline))) > 2 or ";" in headline:
+        flags.append("H3")
+    if len(headline) < 40 or len(headline) > 110:
+        flags.append("H4")
+    unquoted = re.sub(r'“[^”]*”|"[^"]*"', "", headline)
+    if re.search(r"[!?]", unquoted) or len(unquoted) > 12 and unquoted.isupper():
+        flags.append("H5")
+    if repeat:
+        flags.append("H6")
+    if repeated_template:
+        flags.append("H7")
+    if HYPE.search(unquoted):
+        flags.append("H8")
+    return flags
+
+
+def investor_context(row, package):
+    """Choose one article-specific statement for the editorial comparison."""
+    article_family = family(row)
+    for item in package["evidence"]:
+        kind = item["kind"]
+        subjects = set(item["subjects"])
+        if article_family == "company":
+            relevant = kind == "company" and bool(subjects & company_ids(row))
+        elif article_family == "markets":
+            relevant = kind == "market" and (bool(subjects & asset_ids(row))
+                                            or item["event_family"] == row["event_type"])
+        elif article_family == "monetary policy":
+            relevant = (kind == "event" and item["event_family"] == row["event_type"]
+                        or kind == "economic" and "WS_CBPOL" in item["metric"])
+        elif article_family == "investment and projects":
+            relevant = bool(subjects & links(row, "projects", "project"))
+        else:
+            relevant = kind in {"economic", "event"} and bool(subjects & exact_thread_keys(row)
+                       or subjects & {f"country:{code}" for code in row["countries"]})
+        if relevant:
+            return [item["id"]]
+    return []
+
+
+class EditorialArchive:
+    """Reuse the released catalog for prevalence and exact-identifier links."""
+
+    def __init__(self, rows):
+        self.by_id = {row["id"]: row for row in rows}
+        self.backgrounds = Counter(
+            key for row in rows for key in {normalized(sentence) for sentence in background_sentences(background_text(row))})
+        self.headlines = Counter(headline_key(row) for row in rows)
+        self.templates = Counter(template_key(row) for row in rows)
+        self.keys = {}
+        buckets = defaultdict(list)
+        for row in rows:
+            if eligible(row):
+                keys = exact_thread_keys(row)
+                self.keys[row["id"]] = keys
+                for key in keys:
+                    buckets[key].append((article_date(row), row["id"]))
+        self.threads = {key: sorted(items) for key, items in buckets.items()}
+
+    def related(self, row):
+        when = article_date(row)
+        candidates = defaultdict(set)
+        for key in sorted(self.keys.get(row["id"], set())):
+            members = self.threads[key]
+            pivot = bisect_left(members, (when, row["id"]))
+            for _, peer_id in members[max(0, pivot - 12):pivot + 13]:
+                if peer_id != row["id"]:
+                    candidates[peer_id].add(key)
+        ranked = sorted(candidates, key=lambda peer_id: (
+            abs((article_date(self.by_id[peer_id]) - when).days),
+            -len(candidates[peer_id]), peer_id))
+        links_out = []
+        seen = {headline_key(row)}
+        for peer_id in ranked:
+            other = self.by_id[peer_id]
+            key = headline_key(other)
+            if key in seen or other["draft_id"] == row["draft_id"]:
+                continue
+            seen.add(key)
+            keys = sorted(candidates[peer_id])
+            own_start, own_end = period(article_period(row))
+            peer_period = article_period(other)
+            peer_start, peer_end = period(peer_period)
+            sequence = ("earlier" if peer_end < own_start else
+                        "later" if peer_start > own_end else "overlapping period")
+            exact_days = (article_date(other) - when).days if len(peer_period) == len(article_period(row)) == 10 else None
+            links_out.append({"id": peer_id, "url": other["canonical"], "date": other["date"],
+                              "period": peer_period, "time_relation": sequence,
+                              "headline": other["headline"], "shared_ids": keys,
+                              "reasons": sorted({RELATION[k.split(":", 1)[0]] for k in keys}),
+                              "days_from_article": exact_days})
+            if len(links_out) == LINK_LIMIT:
+                break
+        return sorted(links_out, key=lambda item: (item["date"], item["id"]))
+
+    def preview(self, row, package, proposal):
+        if package["article_sha256"] != digest(row):
+            raise ValueError(f"{row['id']}: evidence package and article revision differ")
+        existing = row["headline"]
+        period = article_date(row)
+        match = DATE_SUFFIX.search(existing)
+        repeat = self.headlines[headline_key(row)] > 1
+        series = row["event_type"] in {"central-bank-meeting", "commodity-price-episode", "currency-move"}
+        repeated = series and self.templates[template_key(row)] >= 10
+        before_flags = headline_flags(existing, repeat=repeat, repeated_template=repeated)
+        headline = existing
+        # The only automatic headline proposal removes an exact redundant label.
+        if (match and int(match["year"]) == period.year and match["month"] in (None, MONTHS[period.month - 1])
+                and not repeat and "H5" not in before_flags):
+            headline = existing[:match.start()].rstrip()
+        after_flags = headline_flags(headline, repeat=repeat, repeated_template=repeated)
+        background = background_text(row)
+        sentences = background_sentences(background)
+        prevalence = max((self.backgrounds[normalized(sentence)] for sentence in sentences), default=0)
+        background_preview = " ".join(sentence for sentence in sentences
+                                      if self.backgrounds[normalized(sentence)] <= BACKGROUND_LIMIT)
+        links_before = row.get("related", [])
+        keys = self.keys[row["id"]]
+        weak_before = sum(not bool(keys & self.keys.get(link["id"], set())) for link in links_before)
+        ids = [claim["evidence_ids"][0] for claim in proposal["claims"]]
+        context = checked_claims(package, {"claim_ids": ids})
+        if context != proposal["claims"]:
+            raise ValueError(f"{row['id']}: draft context differs from verified claim text")
+        evidence = {item["id"]: item for item in package["evidence"]}
+        ids = investor_context(row, package)
+        context = checked_claims(package, {"claim_ids": ids})
+        return {
+            "id": row["id"], "url": row["canonical"], "date": row["date"], "countries": row["countries"],
+            "companies": sorted(company_ids(row)), "event_type": row["event_type"], "family": family(row),
+            "sources": row["sources"], "attribution": row["attribution"],
+            "before": {"headline": existing, "body": row["body"], "context": row.get("context"),
+                       "background": background, "related": links_before, "headline_rules": before_flags,
+                       "weak_related_count": weak_before},
+            "after": {"headline": headline, "body": row["body"], "context": row.get("context"),
+                      "candidate_context": context[:1], "background": background_preview if prevalence > BACKGROUND_LIMIT else background,
+                      "related": self.related(row), "headline_rules": after_flags},
+            "cited_evidence": [evidence[key] for key in ids[:1]], "background_archive_occurrences": prevalence,
+            "editorial_status": "awaiting_final_review",
+        }
+
+
+def read_packages(path):
+    with path.open(encoding="utf-8") as file:
+        for line in file:
+            item = json.loads(line)
+            yield item["package"]["article"]["id"], item
+
+
+def time_band(day):
+    year = article_date(day).year
+    return next((start for start in reversed(ERAS) if start <= year <= 2025), None)
+
+
+def select_pilot(rows, baseline):
+    bins = defaultdict(list)
+    for row in rows:
+        band = time_band(row)
+        if band is not None and row["id"] in baseline:
+            bins[band, family(row), baseline[row["id"]]].append(row)
+    cells = [(era, article_family) for era in ERAS for article_family in FAMILIES]
+    quotas = {cell: min(1, len(bins[cell + (False,)])) for cell in cells}
+    for empty in [cell for cell in cells if not quotas[cell]]:
+        alternatives = [cell for cell in cells
+                        if quotas[cell] < min(PER_CELL - 1, len(bins[cell + (False,)]))]
+        if not alternatives:
+            raise ValueError("Too few original abstentions for the review strata")
+        closest = min(alternatives, key=lambda cell: (
+            cell[1] != empty[1], quotas[cell], abs(cell[0] - empty[0]), cell))
+        quotas[closest] += 1
+    result, countries, years, issuers = [], Counter(), Counter(), Counter()
+    for era, article_family in cells:
+        abstentions = quotas[era, article_family]
+        for was_ready in [False] * abstentions + [True] * (PER_CELL - abstentions):
+            candidates = bins[era, article_family, was_ready]
+            if not candidates:
+                raise ValueError(f"Pilot cell is underfilled: {era}, {article_family}, ready={was_ready}")
+
+            def order(row):
+                places = row["countries"]
+                entity_ids = company_ids(row)
+                return (max((countries[code] for code in places), default=0),
+                        max((issuers[key] for key in entity_ids), default=0),
+                        years[row["date"][:4]], sha256(row["id"].encode()).hexdigest())
+
+            row = min(candidates, key=order)
+            candidates.remove(row)
+            result.append((row, era, was_ready))
+            countries.update(row["countries"])
+            years.update([row["date"][:4]])
+            issuers.update(company_ids(row))
+    return result
+
+
+def gap_reason(row):
+    return {
+        "company": "dated issuer disclosure or exchange notice",
+        "monetary policy": "dated prior same-bank decision or approved matching economic series",
+        "markets": "verified exact benchmark or currency-pair history",
+        "trade and economy": "matched official country series or trade-case record",
+        "investment and projects": "verified project milestone, financing term or prior country baseline",
+    }[family(row)]
+
+
+def scorecard(path, comparisons):
+    fields = ("headline", "context", "background", "related")
+    columns = ["article_id", "country", "year", "family"]
+    columns.extend(f"{variant}_{field}" for variant in "AB" for field in fields)
+    scoring = ("investor_relevance_0_2", "article_specificity_0_2", "historical_context_0_2",
+               "headline_naturalness_0_2", "related_relevance_0_2", "factual_integrity_pass_fail",
+               "duplicate_or_filler_pass_fail")
+    columns.extend(f"{variant}_{field}" for variant in "AB" for field in scoring)
+    columns.extend(["preferred_version", "disposition", "review_notes"])
+
+    def text_fields(version):
+        previous = version.get("context") or {}
+        context = previous.get("text", "") if isinstance(previous, dict) else previous
+        candidate = " ".join(item["text"] for item in version.get("candidate_context", []))
+        return {"headline": version["headline"], "context": " ".join(filter(None, [context, candidate])),
+                "background": version["background"],
+                "related": " | ".join(item["headline"] for item in version["related"])}
+
+    with path.open("w", encoding="utf-8", newline="") as file:
+        writer = DictWriter(file, fieldnames=columns)
+        writer.writeheader()
+        for row in comparisons:
+            values = {"article_id": row["id"], "country": " ".join(row["countries"]),
+                      "year": row["date"][:4], "family": row["family"]}
+            proposed = row["proposal_variant"]
+            for variant in "AB":
+                version = row["after"] if variant == proposed else row["before"]
+                values.update({f"{variant}_{key}": value for key, value in text_fields(version).items()})
+            writer.writerow({key: "'" + value if value.startswith(("=", "+", "-", "@")) else value
+                             for key, value in values.items()})
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    for name in ("frontend", "baseline", "current", "output"):
+        parser.add_argument(f"--{name}", type=Path, required=True)
+    args = parser.parse_args()
+    args.output.mkdir(parents=True, exist_ok=True)
+    rows = list(archive_rows(args.frontend))
+    archive = EditorialArchive(rows)
+    baseline = {key: bool(item["package"]["evidence"]) for key, item in read_packages(args.baseline)}
+    roster = select_pilot(rows, baseline)
+    selected = {row["id"] for row, _, _ in roster}
+    pilot, ready, gaps = {}, set(), []
+    for key, item in read_packages(args.current):
+        row = archive.by_id[key]
+        if item["package"]["evidence"]:
+            ready.add(key)
+        else:
+            gaps.append({"id": key, "url": row["canonical"], "countries": row["countries"], "date": row["date"],
+                         "family": family(row), "event_type": row["event_type"], "evidence_needed": gap_reason(row),
+                         "companies": sorted(company_ids(row)), "market_ids": sorted(asset_ids(row)),
+                         "project_ids": sorted(links(row, "projects", "project")), "sources": row["sources"],
+                         "initial_abstention": key in baseline and not baseline[key]})
+        if key in selected:
+            pilot[key] = item
+    comparisons = []
+    for row, start, was_ready in roster:
+        item = pilot[row["id"]]
+        preview = archive.preview(row, item["package"], item["proposal"])
+        variant = "A" if int(digest([row["id"], "pilot-variant"])[-1], 16) % 2 == 0 else "B"
+        comparisons.append({**preview, "time_band_start": start, "initial_abstention": not was_ready,
+                            "proposal_variant": variant})
+    scorecard(args.output / "scorecard.csv", comparisons)
+    atomic_lines(args.output / "comparisons.jsonl", comparisons)
+    atomic_lines(args.output / "evidence-gaps.jsonl", gaps)
+    grouped_gaps = Counter((code, row["family"], row["evidence_needed"]) for row in gaps
+                           for code in row["countries"] or ["global benchmark"])
+    atomic_lines(args.output / "research-priorities.jsonl", (
+        {"country_or_scope": code, "family": group, "evidence_needed": need, "articles": count}
+        for (code, group, need), count in grouped_gaps.most_common(25)))
+    atomic_lines(args.output / "pilot-packages.jsonl", (pilot[row["id"]] for row, _, _ in roster))
+    initial_gaps = {key for key, was_ready in baseline.items() if not was_ready}
+    result = {
+        "pilot_size": len(comparisons),
+        "countries": len({code for row in comparisons for code in row["countries"]}),
+        "years": len({row["date"][:4] for row in comparisons}),
+        "company_articles": sum(row["family"] == "company" for row in comparisons),
+        "initial_abstentions_in_pilot": sum(row["initial_abstention"] for row in comparisons),
+        "packages_with_evidence_in_pilot": sum(bool(item["package"]["evidence"]) for item in pilot.values()),
+        "context_candidates_in_pilot": sum(bool(row["after"]["candidate_context"]) for row in comparisons),
+        "headline_date_labels_removed": sum(row["before"]["headline"] != row["after"]["headline"] for row in comparisons),
+        "headline_rule_flags_before": dict(Counter(flag for row in comparisons for flag in row["before"]["headline_rules"])),
+        "headline_rule_flags_after": dict(Counter(flag for row in comparisons for flag in row["after"]["headline_rules"])),
+        "generic_backgrounds_suppressed": sum(row["before"]["background"] != row["after"]["background"]
+                                              for row in comparisons),
+        "weak_links_before": sum(row["before"]["weak_related_count"] for row in comparisons),
+        "proposed_exact_links": sum(len(row["after"]["related"]) for row in comparisons),
+        "articles_with_proposed_links": sum(bool(row["after"]["related"]) for row in comparisons),
+        "initial_abstentions_with_evidence_now": len(initial_gaps & ready),
+        "remaining_initial_abstentions": len(initial_gaps - ready),
+        "previously_ready_now_held": sum(was_ready and key not in ready for key, was_ready in baseline.items()),
+        "recovered_by_family": dict(Counter(family(archive.by_id[key]) for key in initial_gaps & ready)),
+        "remaining_gaps_by_family": dict(Counter(row["family"] for row in gaps)),
+    }
+    atomic_lines(args.output / "results.json", [result])
+    print(json.dumps(result, indent=2))
+
+
+if __name__ == "__main__":
+    main()

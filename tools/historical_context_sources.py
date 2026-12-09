@@ -5,9 +5,11 @@ from datetime import date
 from hashlib import sha256
 import json
 import re
-from urllib.parse import quote, urlsplit
+from urllib.parse import parse_qs, quote, urlsplit
 
 from historical_draft_validation import amount, format_value
+from historical_v3_common import read_jsonl
+from historical_v3_commodities import MONTHS, SERIES
 
 
 KINDS = ("event", "economic", "company", "market")
@@ -306,3 +308,93 @@ def archive_evidence(row):
                    source(ref["name"], ref["url"], row["attribution"], row["rights"], **artifact),
                    label=row["headline"], text=statement, article_id=row["id"], family=event_type,
                    retrospective=True)
+
+
+def released_growth(rows, baseline):
+    """Fill missing country-years from the released WDI chart receipts."""
+    metric = "NY.GDP.MKTP.KD.ZG"
+    present = {(subject, item["period"]) for item in baseline if item["metric"] == metric
+               for subject in item["subjects"]}
+    observations = {}
+    for row in rows:
+        if not eligible(row) or len(row["countries"]) != 1:
+            continue
+        country, = row["countries"]
+        subject = f"country:{country}"
+        for chart in row.get("macro_charts", []):
+            if (chart.get("indicator") != metric or chart.get("unit") != "%"
+                    or not public_url(chart.get("url"))):
+                continue
+            url = urlsplit(chart["url"])
+            if (url.hostname != "data.worldbank.org" or url.path != f"/indicator/{metric}"
+                    or parse_qs(url.query).get("locations") != [country]
+                    or chart.get("credit") != "Source: World Bank WDI (CC BY 4.0)"):
+                continue
+            ref = source(chart["source"], chart["url"], chart["credit"], "CC BY 4.0",
+                         archive_article_id=row["id"], archive_url=row["canonical"], series_id=metric,
+                         archive_chart_sha256=digest(chart))
+            for year, value in chart["points"]:
+                if value is None or not re.fullmatch(r"[0-9]{4}", str(year)) or (subject, str(year)) in present:
+                    continue
+                number = format_value(amount(value))
+                observations.setdefault((subject, str(year)), {}).setdefault(number, (row["id"], ref))
+    for (subject, year), values in observations.items():
+        # Keep competing values as distinct receipts so the common index holds
+        # the slot. There is no precedence between conflicting archive charts.
+        for value, (article_id, ref) in values.items():
+            country = subject.split(":", 1)[1]
+            yield fact("economic", {subject}, metric, year, ref, label=f"annual GDP growth ({country})",
+                       value=value, unit="%", article_id=article_id, retrospective=True)
+
+
+def released_commodity_receipts(rows, receipt_paths):
+    """Recover exact monthly benchmarks from the pinned archive source packets."""
+    published = {row["draft_id"]: row for row in rows
+                 if row["event_type"] == "commodity-price-episode" and eligible(row)}
+    label_units = {asset: (label, unit.removeprefix("a "))
+                   for label, unit, _, _, asset, _ in SERIES.values()}
+    for path in receipt_paths:
+        for record in read_jsonl(path):
+            archive = published.get(record.get("event_id"))
+            if not archive or record.get("schema") != "investedia.historical-evidence/v3":
+                continue
+            if (record.get("date_precision") != "month" or record.get("date") != archive["date"]
+                    or record.get("confidence") != "high" or len(record.get("sources", [])) != 1):
+                continue
+            upstream, = record["sources"]
+            assets = record.get("links", {}).get("assets", [])
+            if (len(assets) != 1 or assets[0] not in label_units
+                    or asset_ids(archive) != {f"asset:{assets[0]}"}):
+                continue
+            publisher = "World Bank Commodity Price Data (The Pink Sheet), monthly prices"
+            rights = upstream.get("rights", {})
+            if (upstream.get("name") != publisher or upstream.get("id") != "S1"
+                    or upstream.get("url") != "https://www.worldbank.org/en/research/commodity-markets"
+                    or not any(ref["url"] == upstream["url"] and ref["name"] == publisher for ref in archive["sources"])
+                    or rights.get("licence") != "CC BY 4.0" or rights.get("commercial_reuse") is not True
+                    or not re.fullmatch(r"[a-f0-9]{64}", upstream.get("sha256", ""))):
+                continue
+            stamp = archive["date"][:7]
+            year, month = stamp.split("-")
+            label, unit = label_units[assets[0]]
+            month_name = MONTHS[int(month) - 1]
+            # Read only the producer's lead observation. Companion sentences may
+            # describe forecasts, later periods or unrelated comparisons.
+            matching = [item["text"] for item in record.get("facts", [])
+                        if item.get("id") == "F1" and item.get("source") == "S1" and item.get("kind") == "event"]
+            if len(matching) != 1:
+                continue
+            statement = re.match(
+                r"The World Bank's monthly commodity price data put the average price of " + re.escape(label)
+                + r" at \$([0-9][0-9,]*(?:\.[0-9]+)?) a " + re.escape(unit)
+                + rf" in {month_name} {year}, compared with ", matching[0])
+            if not statement:
+                continue
+            ref = source(publisher, upstream["url"], rights["attribution"], rights,
+                         archive_article_id=archive["id"], archive_url=archive["canonical"],
+                         snapshot_sha256=upstream["sha256"], retrieved_at=upstream["retrieved_at"],
+                         source_fact_id="F1", source_event_id=record["event_id"])
+            yield fact("market", {f"asset:{assets[0]}"}, f"pink-sheet:{assets[0]}", stamp, ref,
+                       label=f"the monthly average price of {label}", value=statement[1].replace(",", ""),
+                       unit=f"USD per {unit}", article_id=archive["id"], family=archive["event_type"],
+                       retrospective=True)

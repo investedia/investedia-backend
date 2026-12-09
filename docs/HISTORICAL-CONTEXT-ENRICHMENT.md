@@ -56,3 +56,44 @@ python -m unittest discover -s tests -p test_historical_context.py
 python -m unittest discover -s tests -p test_azure_budget_ledger.py
 node --test tests/azure-ledger-recovery.test.mjs
 ```
+
+## Run the 100-article editorial pilot
+
+Keep the original dry-run JSONL as a baseline for comparing which articles gained evidence. Generate the current JSONL from the same frontend revision.
+
+```bash
+python tools/historical_context_editorial.py \
+  --frontend ../investedia-frontend \
+  --baseline ../historical-context/baseline/review.jsonl \
+  --current ../historical-context/current/review.jsonl \
+  --output ../historical-context/editorial
+
+python tools/historical_context_cost_audit.py \
+  --plan ../historical-context/editorial/pilot-packages.jsonl \
+  --output ../historical-context/editorial/cost-audit.json
+```
+
+The proposed Final Review roster has four articles in each of 25 cells. The time bands begin in 2000, 2005, 2010, 2015 and 2020 and end in 2025. The families are companies, monetary policy, markets, trade and economy, and investment and projects. It includes 25 original abstentions. If a cell has none, the nearest suitable cell of the same family supplies an extra abstention. Selection favors country, year and issuer diversity. This is a coverage pilot with intentional stratification.
+
+- `scorecard.csv` presents the two versions in deterministic, mixed A/B order. Review each pair before consulting the version key.
+- `comparisons.jsonl` contains the key, original and proposed fields, the article link, provenance and any proposed context. Reviewers retain control of the final wording and placement.
+- `evidence-gaps.jsonl` identifies the individual cases still missing corroborated context. `research-priorities.jsonl` groups the largest remaining needs for Historical Evidence & Research.
+- `cost-audit.json` separates the estimated tokens, the current reservation and a counterfactual bound for the checker that sees only up to two validated IDs. Its monetary figures use millionths of a US dollar. The audit makes no Azure or ledger requests.
+
+The editorial preview removes only a matching redundant date suffix from a headline. Other headline signals go to review. It suppresses background sentences appearing in over 50 archive rows, while retaining article-specific sentences. Related links require a shared issuer, project, market series, benchmark, central-bank rate series or WTO dispute. Exact day intervals appear only for day-precision articles. An article receives up to one additional context proposal. Company and project records require entity-specific evidence, and market and policy records look for the matching market or rate series. The candidates are derived from pre-generation evidence.
+
+The coverage pass reuses dated WDI growth readings from published charts only for missing series periods. A chart must match the country, indicator, units and credit. It also recovers the first monthly commodity observation from retained Pink Sheet evidence packets corresponding to released articles. Each recovery requires an exact article and benchmark match and retains the producer's source hash and fact ID. Candidate-only events and held series stay outside these additions.
+
+### Proposed acceptance criteria for Final Review
+
+Score each version 0, 1 or 2 for investor relevance, article specificity, historical context, headline naturalness and related-link relevance. Score 2 when the field is clear and changes the reader's understanding of this article, 1 when partly useful or in need of an edit, and 0 when absent, misleading or generic. Record which version is preferable, ties included, and use an explicit abstention when suitable evidence is unavailable.
+
+| Check | Proposed threshold |
+|---|---|
+| Factual integrity | Zero incorrect figures, units, dates or citations, unsupported causal statements, or altered article IDs, URLs or attribution across all 100 comparisons. Each added factual statement has source evidence. |
+| Investor relevance and historical context | At least 80% of proposed additions score 2 for both investor relevance and article specificity, and at least 1 for historical context. Report the denominator and count by family. |
+| Headline and background | At least 90% of altered headlines score 2 for naturalness. Zero repeated background sentences from the >50 occurrence list in the edited field, or filler added to compensate. |
+| Related articles | Every proposed link shares a retained stable identifier. At least 90% of proposed links explain a useful connection in reviewer judgment. No self-links, duplicates or category-only links. |
+| Overall preference | At least 75% of materially changed pairs favor the proposal among non-tied scored pairs. Report unchanged, tied, revised and abstained cases separately. |
+
+Any factual-integrity failure holds the affected article. Final Review records acceptance in the shared V3 tracker. Paid generation requires the existing owner's approval and confirmed Azure recovery. Edition and publication remain with the release gate.
