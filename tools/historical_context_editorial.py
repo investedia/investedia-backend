@@ -22,6 +22,9 @@ FAMILIES = ("company", "monetary policy", "markets", "trade and economy", "inves
 PER_CELL = 4
 BACKGROUND_LIMIT = 50
 LINK_LIMIT = 3
+NEARBY_DAYS = {"company": 4 * 366, "asset": 3 * 366, "benchmark": 3 * 366, "policy": 3 * 366}
+MACRO_FAMILIES = ("export-", "import-", "trade-", "gdp-", "corporate-credit-", "private-debt-",
+                  "public-debt-", "current-account-", "fiscal-", "macro-")
 DATE_SUFFIX = re.compile(r"\s+\((?:(?P<month>" + "|".join(MONTHS) + r") )?(?P<year>\d{4})\)$")
 HYPE = re.compile(r"\b(?:soars?|plunges?|skyrockets?|crashes?|slams?|rocks?|braces?|eyes?|mulls?|amid)\b", re.I)
 
@@ -129,8 +132,10 @@ def investor_context(row, package):
         elif article_family == "investment and projects":
             relevant = bool(subjects & links(row, "projects", "project"))
         else:
-            relevant = kind in {"economic", "event"} and bool(subjects & exact_thread_keys(row)
-                       or subjects & {f"country:{code}" for code in row["countries"]})
+            exact = subjects & exact_thread_keys(row)
+            macro = row["event_type"].startswith(MACRO_FAMILIES) or row.get("theme") == "economic-crisis"
+            same_country = subjects & {f"country:{code}" for code in row["countries"]}
+            relevant = kind in {"economic", "event"} and bool(exact or macro and same_country)
         if relevant:
             return [item["id"]]
     return []
@@ -168,8 +173,9 @@ class EditorialArchive:
         for key in sorted(self.keys.get(row["id"], set())):
             members = self.threads[key]
             pivot = bisect_left(members, (when, row["id"]))
-            for _, peer_id in members[max(0, pivot - 12):pivot + 13]:
-                if peer_id != row["id"]:
+            max_days = NEARBY_DAYS.get(key.split(":", 1)[0])
+            for peer_date, peer_id in members[max(0, pivot - 12):pivot + 13]:
+                if peer_id != row["id"] and (max_days is None or abs((peer_date - when).days) <= max_days):
                     candidates[peer_id].add(key)
         ranked = sorted(candidates, key=lambda peer_id: (
             abs((article_date(self.by_id[peer_id]) - when).days),
@@ -332,7 +338,7 @@ def scorecard(path, comparisons):
                 "related": " | ".join(item["headline"] for item in version["related"])}
 
     with path.open("w", encoding="utf-8", newline="") as file:
-        writer = DictWriter(file, fieldnames=columns)
+        writer = DictWriter(file, fieldnames=columns, lineterminator="\n")
         writer.writeheader()
         for row in comparisons:
             values = {"article_id": row["id"], "country": " ".join(row["countries"]),

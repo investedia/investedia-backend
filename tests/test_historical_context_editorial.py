@@ -59,7 +59,9 @@ class HistoricalContextEditorialTest(unittest.TestCase):
         country_only = row("country-only", companies=["cik999"], assets=[], headline="Another issuer files")
         flagged = row("flagged", companies=["cik123"], review_flags=["hold"], headline="Held record")
         duplicate = row("duplicate", companies=["cik123"], headline=base["headline"])
-        related, = EditorialArchive([base, linked, country_only, flagged, duplicate]).related(base)
+        distant = row("distant", companies=["cik123"], headline="The issuer reports in another decade",
+                      date="2000-01-03")
+        related, = EditorialArchive([base, linked, country_only, flagged, duplicate, distant]).related(base)
         self.assertEqual(related["id"], "linked")
         self.assertEqual(related["time_relation"], "earlier")
         self.assertIsNone(related["days_from_article"])
@@ -95,6 +97,12 @@ class HistoricalContextEditorialTest(unittest.TestCase):
         self.assertEqual(EditorialArchive([base]).preview(
             base, only_country, proposal(only_country, [], "deterministic_preview")
         )["after"]["candidate_context"], [])
+
+    def test_nonmacro_articles_do_not_get_generic_country_statistics(self):
+        base = row("transport", event_type="transport-asset", companies=[], assets=[])
+        package = prepare_package(base, [observation()])
+        difference = EditorialArchive([base]).preview(base, package, proposal(package, [], "deterministic_preview"))
+        self.assertEqual(difference["after"]["candidate_context"], [])
 
     def test_pilot_reallocates_missing_abstentions_and_keeps_four_per_cell(self):
         targets = [
