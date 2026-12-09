@@ -1,0 +1,169 @@
+name: Backfill context enrichment
+
+# Historical context for the ~90k backfilled ("n") articles. See docs/BACKFILL-CONTEXT-ENRICHMENT.md.
+# Free by default (mode=dry). Paid runs (mode=azure) go through the shared Azure budget ledger, are capped by
+# max_usd and refuse to start while a ledger batch is unreconciled. Azure dispatch for V3 is owned by Codex
+# (docs V3 tracker); nothing here publishes: the job only uploads sidecar shards + a review queue as an artifact.
+
+on:
+  workflow_dispatch:
+    inputs:
+      task:
+        description: 'run = process articles; bench = same sample through nano and mini'
+        type: choice
+        options: [run, bench]
+        default: run
+      mode:
+        description: 'dry = free (deterministic drafts, no network); azure = paid, shared ledger'
+        type: choice
+        options: [dry, azure]
+        default: dry
+      model:
+        description: 'run only: writer model'
+        type: choice
+        options: [gpt-4.1-nano, gpt-4.1-mini]
+        default: gpt-4.1-nano
+      max_usd:
+        description: 'paid cap for this dispatch (hard limit 2.00 without a workflow change)'
+        default: '0'
+      limit:
+        description: 'run only: max articles (0 = all pending)'
+        default: '0'
+      sample:
+        description: 'bench only: articles in the stratified sample'
+        default: '60'
+      tiers:
+        description: 'run only: comma list (blank = T1, T2, T3)'
+        default: ''
+      allocation:
+        description: 'ledger allocation (must be owner-authorized)'
+        default: 'historical-context-backfill-pilot'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: backfill-context
+  cancel-in-progress: false
+
+jobs:
+  enrich:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    env:
+      STATE: .bc/state.sqlite
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check out frontend data (read only)
+        uses: actions/checkout@v4
+        with:
+          repository: investedia/investedia-frontend
+          ref: main
+          path: frontend
+          token: ${{ secrets.FRONTEND_PUSH_TOKEN }}
+          sparse-checkout: |
+            assets/globe/library-days
+            assets/history/articles
+            assets/globe/iso.json
+            assets/globe/companies-wd.json
+            assets/globe/economy-history
+            assets/hist
+            data/companies.json
+            data/registry.json
+          sparse-checkout-cone-mode: false
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Restore checkpoint state
+        uses: actions/cache/restore@v4
+        with:
+          path: .bc
+          key: backfill-context-${{ github.run_id }}
+          restore-keys: backfill-context-
+
+      - name: Paid-run guards
+        if: inputs.mode == 'azure'
+        env:
+          MAX_USD: ${{ inputs.max_usd }}
+          LEDGER_URL: ${{ vars.AZURE_BUDGET_LEDGER_URL }}
+          LEDGER_TOKEN: ${{ secrets.AZURE_LEDGER_PILOT }}
+          AZURE_OPENAI_ENDPOINT: ${{ secrets.AZURE_OPENAI_ENDPOINT }}
+          AZURE_OPENAI_API_KEY: ${{ secrets.AZURE_OPENAI_API_KEY }}
+        run: |
+          python3 - <<'PY'
+          import os, sys
+          usd = float(os.environ["MAX_USD"] or 0)
+          if not 0 < usd <= 2.0:
+              sys.exit("max_usd must be > 0 and <= 2.00 (raising the cap is an owner decision)")
+          if os.environ["LEDGER_URL"].rstrip("/") != "https://investedia-azure-budget-ledger.adonaykabeya10.workers.dev":
+              sys.exit("shared ledger URL missing or unexpected")
+          if os.environ["AZURE_OPENAI_ENDPOINT"].rstrip("/") != "https://investedia-openai-resource.openai.azure.com":
+              sys.exit("Azure endpoint missing or unexpected")
+          if not os.environ["LEDGER_TOKEN"] or not os.environ["AZURE_OPENAI_API_KEY"]:
+              sys.exit("ledger token or Azure key missing")
+          PY
+
+      - name: Prepare evidence packs (reuses unchanged packs)
+        run: python3 tools/backfill-context.py prepare --frontend frontend --state "$STATE" --cache .bc/cache --workers 4
+
+      - name: Enrich
+        id: enrich
+        continue-on-error: true
+        env:
+          LEDGER_URL: ${{ inputs.mode == 'azure' && vars.AZURE_BUDGET_LEDGER_URL || '' }}
+          LEDGER_TOKEN: ${{ inputs.mode == 'azure' && secrets.AZURE_LEDGER_PILOT || '' }}
+          AZURE_OPENAI_ENDPOINT: ${{ inputs.mode == 'azure' && secrets.AZURE_OPENAI_ENDPOINT || '' }}
+          AZURE_OPENAI_API_KEY: ${{ inputs.mode == 'azure' && secrets.AZURE_OPENAI_API_KEY || '' }}
+          AZURE_OPENAI_DEPLOYMENT_MINI: ${{ secrets.AZURE_OPENAI_DEPLOYMENT }}
+          AZURE_OPENAI_DEPLOYMENT_NANO: ${{ vars.AZURE_VERIFIED_NANO_DEPLOYMENT }}
+          TASK: ${{ inputs.task }}
+          MODE: ${{ inputs.mode }}
+          MODEL: ${{ inputs.model }}
+          MAX_USD: ${{ inputs.max_usd }}
+          LIMIT: ${{ inputs.limit }}
+          SAMPLE: ${{ inputs.sample }}
+          TIERS: ${{ inputs.tiers }}
+          ALLOCATION: ${{ inputs.allocation }}
+        run: |
+          common=(--state "$STATE" --mode "$MODE" --max-usd "${MAX_USD:-0}" --allocation "$ALLOCATION"
+                  --run-id "backfill-context/${TASK}/${GITHUB_RUN_ID}")
+          if [ "$TASK" = bench ]; then
+            python3 tools/backfill-context.py bench "${common[@]}" --models gpt-4.1-nano,gpt-4.1-mini --sample "$SAMPLE" | tee report.txt
+          else
+            extra=()
+            [ "${LIMIT:-0}" != 0 ] && extra+=(--limit "$LIMIT")
+            [ -n "$TIERS" ] && extra+=(--tiers "$TIERS")
+            python3 tools/backfill-context.py run "${common[@]}" --model "$MODEL" "${extra[@]}" | tee report.txt
+          fi
+
+      - name: Export shards and review queue
+        if: always()
+        run: |
+          models=gpt-4.1-mini,gpt-4.1-nano
+          python3 tools/backfill-context.py export --state "$STATE" --out out --models "$models" --gzip
+          python3 tools/backfill-context.py status --state "$STATE" > out/status.json
+          cp report.txt out/ 2>/dev/null || true
+          python3 tools/backfill-context.py prune --state "$STATE"
+
+      - name: Save checkpoint state
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: .bc
+          key: backfill-context-${{ github.run_id }}
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: backfill-context-${{ github.run_id }}
+          path: out
+          retention-days: 14
+
+      - name: Fail if the run halted
+        if: steps.enrich.outcome == 'failure'
+        run: |
+          echo "Run halted (ledger refusal, unconfirmed usage or error). State and partial results were saved."
+          exit 1
