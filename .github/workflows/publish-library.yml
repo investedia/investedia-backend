@@ -77,17 +77,22 @@ jobs:
           extra=''; [ -f ../extra/new-articles.json ] && extra='--extra ../extra/new-articles.json'
           python tools/publish_library.py --frontend ../frontend $extra | tee -a "$GITHUB_STEP_SUMMARY"
       # Globe history archive (owner 8 Dec 2026): the Globe page's 2000-to-now timeline reads assets/globe/archive. The builder is deterministic
-      # and writes only the files whose content changed (the current month and meta.json on a normal run). It never blocks the library:
-      # if it fails, the archive files are left as they were and the library is still published.
+      # and writes only the files whose content changed (the current month and meta.json on a normal run). Owner rule (9 Dec): it never stops
+      # updating silently. If it fails, the archive files are left as they were, the library is still published, and the job then FAILS
+      # with the builder's reason (missing or short input, an article lost without a listed withdrawal), so the robot run shows red.
       - name: Rebuild the Globe history archive (only files that changed)
         id: archive
         continue-on-error: true
         working-directory: frontend
         shell: bash  # -eo pipefail: a builder error fails the step even though its output goes through tee
         run: |
-          # only the month-file builder (it has --allow-shrink); an older one on the website would rewrite whole years and skip the docs mirror
-          if ! grep -q -- '--allow-shrink' tools/globe-news/build_globe_archive.py 2>/dev/null; then echo 'Month-file archive builder not on the website yet; skipped.' | tee -a "$GITHUB_STEP_SUMMARY"; exit 0; fi
-          python3 tools/globe-news/build_globe_archive.py | tee -a "$GITHUB_STEP_SUMMARY"
+          B=tools/globe-news/build_globe_archive.py
+          # before the month-file builder is merged (it has the safeguards: --allow-shrink, archive-withdrawals.json) there is nothing to run
+          if ! grep -q -- 'archive-withdrawals.json' "$B" 2>/dev/null; then
+            if [ -f "$B" ] && grep -q -- '--allow-shrink' "$B"; then echo "::error::$B is present but lacks the withdrawal-list safeguard; not run."; exit 1; fi
+            echo 'Archive builder with safeguards not on the website yet; skipped.' | tee -a "$GITHUB_STEP_SUMMARY"; exit 0
+          fi
+          python3 "$B" | tee -a "$GITHUB_STEP_SUMMARY" || { echo "::error::Globe archive not updated: see the builder's message above (exit ${PIPESTATUS[0]})."; exit 1; }
       - name: Commit and push to the website
         working-directory: frontend
         env:
@@ -102,16 +107,25 @@ jobs:
           # the library and the archive go in separate commits, so an archive clash with another commit can never hold back the library
           git add -A assets/globe/library assets/globe/library-days assets/globe/library-index assets/globe/site-stats.json docs/assets/globe ':!docs/assets/globe/archive' 2>/dev/null || true
           if git diff --cached --quiet; then echo 'No new articles.' >> "$GITHUB_STEP_SUMMARY"; else git commit -q -m "Article library: add new articles from the news robot"; made=1; fi
-          archive_commit() {  # rebuild on top of what is checked out and commit it; nothing if the builder is missing, fails or changes nothing
-            [ "$ARCHIVE_OUTCOME" = success ] && grep -q -- '--allow-shrink' tools/globe-news/build_globe_archive.py 2>/dev/null || return 0
-            python3 tools/globe-news/build_globe_archive.py >/dev/null || { git checkout -- assets/globe/archive docs/assets/globe/archive; git clean -fdq assets/globe/archive docs/assets/globe/archive; return 0; }
+          archive_failed=''; [ "$ARCHIVE_OUTCOME" = success ] || archive_failed=1
+          archive_commit() {  # rebuild on top of what is checked out and commit it; nothing if the builder is not merged yet, failed or changes nothing
+            [ -z "$archive_failed" ] && grep -q -- 'archive-withdrawals.json' tools/globe-news/build_globe_archive.py 2>/dev/null || return 0
+            if ! python3 tools/globe-news/build_globe_archive.py >> "$GITHUB_STEP_SUMMARY"; then
+              archive_failed=1; echo '::error::Globe archive rebuild after the rebase failed; archive left unchanged.'
+              git checkout -- assets/globe/archive docs/assets/globe/archive 2>/dev/null || true; git clean -fdq assets/globe/archive docs/assets/globe/archive 2>/dev/null || true
+              return 0
+            fi
             git add -A assets/globe/archive docs/assets/globe/archive
             git diff --cached --quiet || { git commit -q -m "Globe archive: refresh for new library articles"; made=1; }
           }
           archive_commit
-          if [ -z "${made:-}" ]; then echo 'Nothing to publish.' >> "$GITHUB_STEP_SUMMARY"; exit 0; fi
+          finish() {  # the library is published (or had nothing new); a failed archive still turns the run red, visibly
+            if [ -n "$archive_failed" ]; then echo '::error::The Globe history archive was NOT updated in this run (library published). See the archive step.'; exit 1; fi
+            exit 0
+          }
+          if [ -z "${made:-}" ]; then echo 'Nothing to publish.' >> "$GITHUB_STEP_SUMMARY"; finish; fi
           for i in 1 2 3 4; do
-            git push -q origin HEAD:main && exit 0
+            git push -q origin HEAD:main && finish
             sleep $((i * 10))
             # drop our archive commit (if any), take the website's latest, then rebuild the archive on top of it
             if [ "$(git log -1 --format=%s)" = "Globe archive: refresh for new library articles" ]; then git reset -q --hard HEAD~1; fi
