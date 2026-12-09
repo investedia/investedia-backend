@@ -1,8 +1,22 @@
 import unittest
-from tools.company_v3_financial_facts import build
+from tools.company_v3_financial_facts import build, reconcile
 
 
 class FactsTest(unittest.TestCase):
+    def test_bad_row_is_quarantined_and_reconciliation_detects_changed_values(self):
+        good = dict(accn='0000000001-25-000001', end='2024-12-31', filed='2025-03-01',
+                    form='10-K', val=100, fy=2024, fp='FY')
+        bad = dict(good, end='2026-01-01')
+        snapshot = dict(cik=1, facts={'us-gaap': {'Assets': {
+            'description': 'Assets', 'units': {'USD': [good, bad]}}}})
+        extracted = build(snapshot, 'issuer', '1', quarantine_invalid=True)
+        self.assertEqual(len(extracted['facts']), 1)
+        self.assertEqual(extracted['rejected_facts'][0]['source_pointer'], '/facts/us-gaap/Assets/units/USD/1')
+        self.assertEqual(reconcile(snapshot, extracted)['quarantined_rows'], 1)
+        extracted['facts'][0]['value'] = '101'
+        with self.assertRaisesRegex(ValueError, 'reconciliation mismatch'):
+            reconcile(snapshot, extracted)
+
     def test_ifrs_context_and_conflicting_dates_remain_explicit(self):
         row = dict(accn='0000000001-25-000001', start='2024-01-01', end='2024-12-31',
                    filed='2025-03-01', form='20-F', val=0)
