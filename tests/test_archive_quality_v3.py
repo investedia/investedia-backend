@@ -19,6 +19,7 @@ class ArchiveAuditTest(unittest.TestCase):
         self.assertEqual(quantities('EUR 1,2 billion'), {})
         self.assertEqual(quantities('EUR 1,200 million'), {'EUR': ['1200000000']})
         self.assertEqual(quantities('$440 mn'), quantities('$440 million'))
+        self.assertEqual(quantities('$400 Mln'), quantities('$400 million'))
         self.assertEqual(quantities('$4.6mil'), quantities('$4.6 million'))
         self.assertEqual(quantities('$1.4 bln'), quantities('$1.4 billion'))
         self.assertEqual(accuracy_signals({'headline': 'Production falls 5%', 'summary': 'Production falls 4.8 percent.'}), [])

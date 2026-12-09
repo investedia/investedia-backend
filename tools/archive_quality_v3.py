@@ -19,12 +19,12 @@ def title_key(title):
 def quantity_intervals(text):
     """Retain displayed precision so a rounded headline does not imply a mismatch."""
     values = {}
-    money = r'(?<![\w$])(?P<currency>US\$|AU\$|A\$|CA\$|C\$|HK\$|NZ\$|SG\$|S\$|USD|EUR|GBP|JPY|INR|CNY|\$|€|£|¥)\s*(?P<number>-?\d[\d,]*(?:\.\d+)?)\s*(?P<scale>trillion|billion|million|trn|bln|bn|mil|mn|[bm])?(?!\w)'
+    money = r'(?<![\w$])(?P<currency>US\$|AU\$|A\$|CA\$|C\$|HK\$|NZ\$|SG\$|S\$|USD|EUR|GBP|JPY|INR|CNY|\$|€|£|¥)\s*(?P<number>-?\d[\d,]*(?:\.\d+)?)\s*(?P<scale>trillion|billion|million|trn|bln|bn|mln|mil|mn|[bm])?(?!\w)'
     currencies = {'us$': 'USD', 'au$': 'AUD', 'a$': 'AUD', 'ca$': 'CAD', 'c$': 'CAD',
                   'hk$': 'HKD', 'nz$': 'NZD', 'sg$': 'SGD', 's$': 'SGD', '$': 'dollar_unspecified',
                   '€': 'EUR', '£': 'GBP', '¥': 'yen_or_yuan_unspecified'}
     scales = {'trillion': 10**12, 'trn': 10**12, 'billion': 10**9, 'bln': 10**9, 'bn': 10**9, 'b': 10**9,
-              'million': 10**6, 'mil': 10**6, 'mn': 10**6, 'm': 10**6}
+              'million': 10**6, 'mln': 10**6, 'mil': 10**6, 'mn': 10**6, 'm': 10**6}
     for match in re.finditer(money, text, re.I):
         if ',' in match['number'] and not re.fullmatch(r'-?\d{1,3}(?:,\d{3})+(?:\.\d+)?', match['number']):
             continue
