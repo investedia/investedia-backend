@@ -77,14 +77,16 @@ jobs:
           extra=''; [ -f ../extra/new-articles.json ] && extra='--extra ../extra/new-articles.json'
           python tools/publish_library.py --frontend ../frontend $extra | tee -a "$GITHUB_STEP_SUMMARY"
       # Globe history archive (owner 8 Dec 2026): the Globe page's 2000-to-now timeline reads assets/globe/archive. The builder is deterministic
-      # and writes only the month files whose content changed, so a robot run adds about 100-400 KB, not a whole year. It never blocks the library:
+      # and writes only the files whose content changed (the current month and meta.json on a normal run). It never blocks the library:
       # if it fails, the archive files are left as they were and the library is still published.
       - name: Rebuild the Globe history archive (only files that changed)
         id: archive
         continue-on-error: true
         working-directory: frontend
+        shell: bash  # -eo pipefail: a builder error fails the step even though its output goes through tee
         run: |
-          if [ ! -f tools/globe-news/build_globe_archive.py ]; then echo 'Archive builder not on the website yet; skipped.' | tee -a "$GITHUB_STEP_SUMMARY"; exit 0; fi
+          # only the month-file builder (it has --allow-shrink); an older one on the website would rewrite whole years and skip the docs mirror
+          if ! grep -q -- '--allow-shrink' tools/globe-news/build_globe_archive.py 2>/dev/null; then echo 'Month-file archive builder not on the website yet; skipped.' | tee -a "$GITHUB_STEP_SUMMARY"; exit 0; fi
           python3 tools/globe-news/build_globe_archive.py | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Commit and push to the website
         working-directory: frontend
@@ -93,17 +95,27 @@ jobs:
         run: |
           git config user.name 'Investedia news robot'
           git config user.email 'robot@investedia.com'
-          if [ "$ARCHIVE_OUTCOME" = success ]; then
-            git add -A assets/globe/archive docs/assets/globe/archive 2>/dev/null || true
-          else
+          if [ "$ARCHIVE_OUTCOME" != success ]; then
             echo 'Archive step did not succeed; archive files left unchanged.' >> "$GITHUB_STEP_SUMMARY"
             git checkout -- assets/globe/archive docs/assets/globe/archive 2>/dev/null || true; git clean -fdq assets/globe/archive docs/assets/globe/archive 2>/dev/null || true
           fi
-          git add -A assets/globe/library assets/globe/library-days assets/globe/library-index assets/globe/site-stats.json docs/assets/globe 2>/dev/null || true
-          if git diff --cached --quiet; then echo 'No new articles.' >> "$GITHUB_STEP_SUMMARY"; exit 0; fi
-          git commit -q -m "Article library: add new articles from the news robot"
+          # the library and the archive go in separate commits, so an archive clash with another commit can never hold back the library
+          git add -A assets/globe/library assets/globe/library-days assets/globe/library-index assets/globe/site-stats.json docs/assets/globe ':!docs/assets/globe/archive' 2>/dev/null || true
+          if git diff --cached --quiet; then echo 'No new articles.' >> "$GITHUB_STEP_SUMMARY"; else git commit -q -m "Article library: add new articles from the news robot"; made=1; fi
+          archive_commit() {  # rebuild on top of what is checked out and commit it; nothing if the builder is missing, fails or changes nothing
+            [ "$ARCHIVE_OUTCOME" = success ] && grep -q -- '--allow-shrink' tools/globe-news/build_globe_archive.py 2>/dev/null || return 0
+            python3 tools/globe-news/build_globe_archive.py >/dev/null || { git checkout -- assets/globe/archive docs/assets/globe/archive; git clean -fdq assets/globe/archive docs/assets/globe/archive; return 0; }
+            git add -A assets/globe/archive docs/assets/globe/archive
+            git diff --cached --quiet || { git commit -q -m "Globe archive: refresh for new library articles"; made=1; }
+          }
+          archive_commit
+          if [ -z "${made:-}" ]; then echo 'Nothing to publish.' >> "$GITHUB_STEP_SUMMARY"; exit 0; fi
           for i in 1 2 3 4; do
             git push -q origin HEAD:main && exit 0
-            sleep $((i * 10)); git pull -q --rebase origin main || exit 1
+            sleep $((i * 10))
+            # drop our archive commit (if any), take the website's latest, then rebuild the archive on top of it
+            if [ "$(git log -1 --format=%s)" = "Globe archive: refresh for new library articles" ]; then git reset -q --hard HEAD~1; fi
+            git pull -q --rebase origin main || { git rebase --abort; exit 1; }
+            archive_commit
           done
           echo '::error::Could not push the article library to the website.'; exit 1
