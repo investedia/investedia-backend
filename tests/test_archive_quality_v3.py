@@ -18,6 +18,12 @@ class ArchiveAuditTest(unittest.TestCase):
         self.assertEqual(accuracy_signals({'headline': 'EUR 5 billion deal', 'summary': 'USD 5 billion deal'}), [])
         self.assertEqual(quantities('EUR 1,2 billion'), {})
         self.assertEqual(quantities('EUR 1,200 million'), {'EUR': ['1200000000']})
+        self.assertEqual(quantities('$440 mn'), quantities('$440 million'))
+        self.assertEqual(quantities('$4.6mil'), quantities('$4.6 million'))
+        self.assertEqual(quantities('$1.4 bln'), quantities('$1.4 billion'))
+        self.assertEqual(accuracy_signals({'headline': 'Production falls 5%', 'summary': 'Production falls 4.8 percent.'}), [])
+        self.assertEqual(accuracy_signals({'headline': 'Deal worth $6 billion', 'summary': 'Deal worth $6.2 billion.'}), [])
+        self.assertEqual(accuracy_signals({'headline': '$269 million profit', 'summary': 'A$352 million profit'}), [])
 
     def test_timestamp_equivalence_and_saved_attribution_conflicts(self):
         row = {'published_at': '2024-01-01T10:00:00Z',
@@ -30,13 +36,16 @@ class ArchiveAuditTest(unittest.TestCase):
             'original_publication_timestamp_disagreement', 'primary_source_absent_from_source_list'])
 
     def test_explicit_entity_link_and_coordinate_conflicts(self):
-        row = {'entities': [{'kind': 'company', 'ticker': 'ABC', 'asset': {'px': 'XYZ'}}],
+        row = {'entities': [{'kind': 'company', 'ticker': 'ABC', 'asset': {'px': 'XYZ', 'c': 'equity'}}],
                'location': {'lat': 91, 'lon': 0}}
         self.assertEqual([x[0] for x in accuracy_signals(row)], [
             'invalid_location_coordinates', 'company_ticker_link_disagreement'])
         row['entities'][0]['asset']['site'] = 'ABC'
         row['location']['lat'] = 0
         self.assertEqual(accuracy_signals(row), [])
+        self.assertEqual(accuracy_signals({'entities': [
+            {'kind': 'company', 'ticker': 'BRK.B', 'asset': {'px': 'BRK-B', 'c': 'equity'}},
+            {'kind': 'company', 'ticker': 'CAD=X', 'asset': {'px': 'USDCAD', 'c': 'fx'}}]}), [])
 
     def test_duplicates_are_proposals_and_holds_take_precedence(self):
         source = {'name': 'Fixture', 'url': 'https://example.test/a'}

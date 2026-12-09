@@ -16,21 +16,38 @@ def title_key(title):
     return ' '.join(re.findall(r'[^\W_]+', unicodedata.normalize('NFKC', title).casefold()))
 
 
-def quantities(text):
-    """Extract explicit units only. A bare dollar sign retains its ambiguous currency."""
+def quantity_intervals(text):
+    """Retain displayed precision so a rounded headline does not imply a mismatch."""
     values = {}
-    money = r'(?P<currency>US\$|USD|EUR|GBP|JPY|INR|CNY|\$|€|£|¥)\s*(?P<number>-?\d[\d,]*(?:\.\d+)?)\s*(?P<scale>trillion|billion|million|bn|[bm])?(?!\w)'
-    currencies = {'us$': 'USD', '$': 'dollar_unspecified', '€': 'EUR', '£': 'GBP', '¥': 'yen_or_yuan_unspecified'}
-    scales = {'trillion': 10**12, 'billion': 10**9, 'bn': 10**9, 'b': 10**9, 'million': 10**6, 'm': 10**6}
+    money = r'(?<![\w$])(?P<currency>US\$|AU\$|A\$|CA\$|C\$|HK\$|NZ\$|SG\$|S\$|USD|EUR|GBP|JPY|INR|CNY|\$|€|£|¥)\s*(?P<number>-?\d[\d,]*(?:\.\d+)?)\s*(?P<scale>trillion|billion|million|trn|bln|bn|mil|mn|[bm])?(?!\w)'
+    currencies = {'us$': 'USD', 'au$': 'AUD', 'a$': 'AUD', 'ca$': 'CAD', 'c$': 'CAD',
+                  'hk$': 'HKD', 'nz$': 'NZD', 'sg$': 'SGD', 's$': 'SGD', '$': 'dollar_unspecified',
+                  '€': 'EUR', '£': 'GBP', '¥': 'yen_or_yuan_unspecified'}
+    scales = {'trillion': 10**12, 'trn': 10**12, 'billion': 10**9, 'bln': 10**9, 'bn': 10**9, 'b': 10**9,
+              'million': 10**6, 'mil': 10**6, 'mn': 10**6, 'm': 10**6}
     for match in re.finditer(money, text, re.I):
         if ',' in match['number'] and not re.fullmatch(r'-?\d{1,3}(?:,\d{3})+(?:\.\d+)?', match['number']):
             continue
         unit = currencies.get(match['currency'].lower(), match['currency'].upper())
-        number = Decimal(match['number'].replace(',', '')) * scales.get((match['scale'] or '').lower(), 1)
-        values.setdefault(unit, set()).add(number)
+        raw_number = Decimal(match['number'].replace(',', ''))
+        scale = scales.get((match['scale'] or '').lower(), 1)
+        number = raw_number * scale
+        precision = Decimal(10) ** raw_number.as_tuple().exponent * scale / 2
+        values.setdefault(unit, []).append((number, precision))
     for match in re.finditer(r'(?<!\w)(-?\d+(?:\.\d+)?)\s*(?:%|percent\b|per cent\b)', text, re.I):
-        values.setdefault('percent', set()).add(Decimal(match[1]))
-    return {unit: sorted(format(value.normalize(), 'f') for value in numbers) for unit, numbers in sorted(values.items())}
+        number = Decimal(match[1])
+        values.setdefault('percent', []).append((number, Decimal(10) ** number.as_tuple().exponent / 2))
+    return values
+
+
+def quantities(text):
+    """Extract explicit units only. A bare dollar sign retains its ambiguous currency."""
+    return {unit: sorted({format(value.normalize(), 'f') for value, precision in numbers})
+            for unit, numbers in sorted(quantity_intervals(text).items())}
+
+
+def ticker_key(value):
+    return re.sub(r'[.-]', '', value.upper()) if isinstance(value, str) else None
 
 
 def accuracy_signals(row):
@@ -38,8 +55,11 @@ def accuracy_signals(row):
     signals = []
     headline, summary = row.get('headline') or '', row.get('summary') or ''
     head_quantities, summary_quantities = quantities(headline), quantities(summary)
+    headline_intervals, summary_intervals = quantity_intervals(headline), quantity_intervals(summary)
     differing = [unit for unit in head_quantities.keys() & summary_quantities.keys()
-                 if set(head_quantities[unit]).isdisjoint(summary_quantities[unit])]
+                 if not any(abs(head - summary) <= max(head_precision, summary_precision)
+                            for head, head_precision in headline_intervals[unit]
+                            for summary, summary_precision in summary_intervals[unit])]
     if differing:
         signals.append(('headline_summary_quantity_disagreement', 'important', 'source_verification',
                         {'headline_quantities': head_quantities, 'summary_quantities': summary_quantities},
@@ -73,7 +93,8 @@ def accuracy_signals(row):
     for entity in row.get('entities') or []:
         asset = entity.get('asset') or {}
         ticker, linked = entity.get('ticker'), asset.get('px')
-        if entity.get('kind') == 'company' and ticker and linked and ticker != linked and ticker != asset.get('site'):
+        if entity.get('kind') == 'company' and asset.get('c') == 'equity' and ticker and linked and ticker_key(ticker) not in (
+                ticker_key(linked), ticker_key(asset.get('site'))):
             signals.append(('company_ticker_link_disagreement', 'important', 'source_verification',
                             {'entity': entity},
                             'Check the registry alias, exchange, ADR and parent/subsidiary mapping before changing the linked company.'))
