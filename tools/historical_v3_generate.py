@@ -267,6 +267,10 @@ def main():
                       usage_confirmed=bool(editor) and editor.budget.calls == editor.budget.usage_known_calls
                       and not any(c.get("usage_unconfirmed") for c in editor.budget.call_log),
                       calls=editor.budget.calls if editor else 0,
+                      usage_receipts=[{key: call[key] for key in (
+                          "call", "provider_request_id", "input_tokens", "output_tokens",
+                          "usage_unconfirmed", "http_status", "model_mismatch") if key in call}
+                          for call in editor.budget.call_log] if editor else [],
                       stop=[r for r in results if "stopped" in r])
         (output / "report.json").write_text(json.dumps(report, indent=2) + "\n")
         write_jsonl(output / "results.jsonl.gz", done)

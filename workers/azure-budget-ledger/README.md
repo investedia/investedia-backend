@@ -112,10 +112,20 @@ curl -fsS "$ledger_url/admin/reconcile" \
 
 ## Scoped automatic allocations
 
-Automatic allocations are disabled until an operator installs a policy after a successful, reconciled, blinded comparison. The first Kenya/Mexico comparison produced no eligible drafts, so keep the policy disabled. The existing active ledger is unaffected until this Worker revision is deployed.
+Automatic allocations require an operator policy after a successful, reconciled, blinded comparison. Check the current authenticated policy status during integration. This draft requires the normal approval and release gate before activation.
 
-Set a new, distinct Worker secret `AZURE_LEDGER_AUTOMATION` and give that token only to the reviewed historical generation runner. Keep the administrator token in the operator terminal. The automatic token can call only `POST /automatic/reserve` and `POST /automatic/complete`. It cannot grant allocations, change the EUR snapshot, record billed usage or access manual reservations.
+The reviewed historical generation runner uses the distinct `AZURE_LEDGER_AUTOMATION` token. Keep the administrator token with the operator. The automatic token is scoped to `POST /automatic/reserve`, `POST /automatic/complete` and `POST /automatic/hold`. Policy, credit snapshots and billed charges remain admin operations.
 
 One-time operator policy `POST /admin/automation` requires `enabled: true`, the selected pinned `model`, a per-batch `microusd` ceiling of at most 250,000, the `nano_run` and `mini_run` IDs of a settled comparison, nonzero `accepted_articles`, and the digest `comparison_review_sha256` of the reviewed result. The operator verifies the review. The Worker verifies the two settled, confirmed run identities and matching model grants. Disable any time with `{"enabled":false}`; disabling never clears existing holds.
 
 Reserve with a unique run ID, `microusd`, the policy `model`, `evidence_sha256`, and `packet_review_sha256`. Supply only reviewed, archive-screened evidence. The evidence digest is a one-time reservation key across automatic runs. The runner must verify the packet review before dispatch. The ledger records the digest and prevents replay. It also checks the $5.50 cumulative cap, EUR reserve, current snapshot, outstanding holds, and unknown or conflicting usage. Confirm usage with the same model and token counts on `/automatic/complete`. Periodic admin billing still applies.
+
+## Recovery of transient unknown usage
+
+The runner persists completion receipts before posting them and retries only receipt delivery. Exact completion and settlement replays are idempotent. Conflicting receipts fail closed. Provider request identifiers and safe status metadata are retained for billing attribution.
+
+For an unknown request with HTTP 408, 429, 500, 502, 503 or 504, the automatic runner may post `run`, `http_status` and the SHA-256 of its saved report as `evidence_sha256` to `/automatic/hold`. The report must have no model mismatch. The same receipt can be replayed. A different digest requires investigation. The original run and packet remain claimed.
+
+The full USD and EUR ceilings remain in pending exposure. A later distinct reviewed packet can reserve the remaining permitted balance, subject to the existing policy, expiry, settled pilot, overrun and aggregate checks. The chain stops on the original failure. Holds remain in `held_unknown_usage` until attributable billing permits admin settlement. Credit snapshot refresh continues to require reconciliation. A model mismatch, usage conflict or unsupported error stays blocking.
+
+Run `node --test tests/azure-ledger-recovery.test.mjs` on Node 22 or later. CI includes this regression. Integration must verify the migrated Durable Object state and exact candidate before owner-approved activation.

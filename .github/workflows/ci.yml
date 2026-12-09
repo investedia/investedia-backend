@@ -19,6 +19,7 @@ jobs:
           node-version: '22'
       - run: node --test workers/live/test/*.test.mjs
       - run: node --test workers/news-trial/*.test.mjs
+      - run: node --test tests/azure-ledger-recovery.test.mjs
   java:
     runs-on: ubuntu-latest
     timeout-minutes: 15

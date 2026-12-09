@@ -143,7 +143,8 @@ class RecoveryIntegrationTests(unittest.TestCase):
     if url.endswith('/capabilities'):return json.dumps({'regional_backfill_version':1,'history_connections_version':1,'history_count':0,'history_capacity':240,'history_ids':[]})
     raise AssertionError('unexpected HTTP request: '+url)
    with patch.object(m,'ROOT',root),patch.object(m,'request',side_effect=request),patch.object(m.robot,'gemini',return_value=[{'id':original['id'],'impacts':[]}]),patch.object(m.uploader,'push') as upload:
-    with patch.object(m,'feed_sources',return_value=([],[])):
+    with patch.object(m,'feed_sources',return_value=([],[])),patch.object(m,'datetime',wraps=datetime) as clock:
+     clock.now.return_value=NOW
      result=m.run(7,True,False,{},root/'review','https://fixture.invalid',gemini_model='gemini-fixture')
     self.assertEqual(result['repair_sources']['news-48h.json']['articles'],1)
     self.assertEqual(result['repair_missing_impacts_scanned'],1)
