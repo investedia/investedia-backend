@@ -45,7 +45,9 @@ def build(snapshot, entity_id, expected_cik, *, quarantine_invalid=False):
                         raise ValueError('Invalid SEC fact') from error
                     rejected.append({'source_pointer': pointer, 'accession': accession,
                                      'concept': taxonomy + ':' + concept, 'currency': unit,
-                                     'source_row': row, 'reason': 'invalid_value_or_reporting_dates'})
+                                     'source_row': {key: str(value) if isinstance(value, Decimal) else value
+                                                    for key, value in row.items()},
+                                     'reason': 'invalid_value_or_reporting_dates'})
                     continue
                 fact = {'company_id': entity_id, 'cik': cik.zfill(10), 'concept': taxonomy + ':' + concept,
                         'definition': field.get('description'), 'value': str(value), 'currency': unit,
