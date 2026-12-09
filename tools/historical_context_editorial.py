@@ -136,6 +136,13 @@ def investor_context(row, package):
     return []
 
 
+def ownership_wording_requires_review(row):
+    # A reported ownership interest can be a partial holding. These headlines
+    # require a reviewed source for control or full ownership.
+    return (row["event_type"] == "ownership-change"
+            and bool(re.search(r"\bbecame the owner of\b", row["headline"], re.I)))
+
+
 class EditorialArchive:
     """Reuse the released catalog for prevalence and exact-identifier links."""
 
@@ -172,7 +179,7 @@ class EditorialArchive:
         for peer_id in ranked:
             other = self.by_id[peer_id]
             key = headline_key(other)
-            if key in seen or other["draft_id"] == row["draft_id"]:
+            if key in seen or other["draft_id"] == row["draft_id"] or ownership_wording_requires_review(other):
                 continue
             seen.add(key)
             keys = sorted(candidates[peer_id])
@@ -201,12 +208,17 @@ class EditorialArchive:
         series = row["event_type"] in {"central-bank-meeting", "commodity-price-episode", "currency-move"}
         repeated = series and self.templates[template_key(row)] >= 10
         before_flags = headline_flags(existing, repeat=repeat, repeated_template=repeated)
+        ownership_hold = ownership_wording_requires_review(row)
+        if ownership_hold:
+            before_flags.append("ownership_wording_review")
         headline = existing
         # The only automatic headline proposal removes an exact redundant label.
         if (match and int(match["year"]) == period.year and match["month"] in (None, MONTHS[period.month - 1])
-                and not repeat and "H5" not in before_flags):
+                and not repeat and not ownership_hold and "H5" not in before_flags):
             headline = existing[:match.start()].rstrip()
         after_flags = headline_flags(headline, repeat=repeat, repeated_template=repeated)
+        if ownership_hold:
+            after_flags.append("ownership_wording_review")
         background = background_text(row)
         sentences = background_sentences(background)
         prevalence = max((self.backgrounds[normalized(sentence)] for sentence in sentences), default=0)
@@ -215,6 +227,8 @@ class EditorialArchive:
         links_before = row.get("related", [])
         keys = self.keys[row["id"]]
         weak_before = sum(not bool(keys & self.keys.get(link["id"], set())) for link in links_before)
+        blocked_before = sum(ownership_wording_requires_review(self.by_id[link["id"]])
+                             for link in links_before if link["id"] in self.by_id)
         ids = [claim["evidence_ids"][0] for claim in proposal["claims"]]
         context = checked_claims(package, {"claim_ids": ids})
         if context != proposal["claims"]:
@@ -228,7 +242,7 @@ class EditorialArchive:
             "sources": row["sources"], "attribution": row["attribution"],
             "before": {"headline": existing, "body": row["body"], "context": row.get("context"),
                        "background": background, "related": links_before, "headline_rules": before_flags,
-                       "weak_related_count": weak_before},
+                       "weak_related_count": weak_before, "ownership_link_holds": blocked_before},
             "after": {"headline": headline, "body": row["body"], "context": row.get("context"),
                       "candidate_context": context[:1], "background": background_preview if prevalence > BACKGROUND_LIMIT else background,
                       "related": self.related(row), "headline_rules": after_flags},
@@ -386,6 +400,8 @@ def main():
         "generic_backgrounds_suppressed": sum(row["before"]["background"] != row["after"]["background"]
                                               for row in comparisons),
         "weak_links_before": sum(row["before"]["weak_related_count"] for row in comparisons),
+        "ownership_wording_holds": sum("ownership_wording_review" in row["after"]["headline_rules"]
+                                       for row in comparisons),
         "proposed_exact_links": sum(len(row["after"]["related"]) for row in comparisons),
         "articles_with_proposed_links": sum(bool(row["after"]["related"]) for row in comparisons),
         "initial_abstentions_with_evidence_now": len(initial_gaps & ready),

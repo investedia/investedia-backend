@@ -66,6 +66,17 @@ class HistoricalContextEditorialTest(unittest.TestCase):
         self.assertEqual(related["shared_ids"], ["company:cik123"])
         self.assertEqual(related["url"], linked["canonical"])
 
+    def test_ownership_interest_requires_review_before_headline_or_link_reuse(self):
+        wording = "A fund became the owner of the issuer (June 2021)"
+        change = row("stake", event_type="ownership-change", headline=wording)
+        peer = row("peer", headline="The issuer reports annual results", date="2021-08-01")
+        archive = EditorialArchive([change, peer])
+        package = prepare_package(change, [])
+        comparison = archive.preview(change, package, proposal(package, [], "deterministic_preview"))
+        self.assertIn("ownership_wording_review", comparison["after"]["headline_rules"])
+        self.assertEqual(comparison["after"]["headline"], wording)
+        self.assertEqual(archive.related(peer), [])
+
     def test_mapped_futures_and_broad_country_are_not_thread_keys(self):
         asset = {"id": "CM:OJ", "method": "mapping only"}
         candidate = row("commodity", assets=[asset], companies=[], chart={
