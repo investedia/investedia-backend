@@ -1,29 +1,83 @@
 name: Company pages enrichment (Azure)
 # Owner, 25 Nov 2026: descriptions, sectors and facts for company pages from Wikipedia/Wikidata; review artifact only.
+# Owner, 10 Dec 2026: no automatic paid execution. This workflow runs only when a person starts it on main, types the
+# confirmation word and names an allocation the Azure budget ledger has already authorised. Azure credentials are
+# not exposed to any step until the ledger has accepted the reservation, and a denied or unreachable ledger stops the run.
 on:
-  push:
-    branches: [claude/company-enrich]
-    paths: [tools/company-enrich.py, .github/workflows/company-enrich.yml]
   workflow_dispatch:
     inputs:
-      max_usd: {description: 'Spending cap in US dollars', default: '3'}
+      confirm:
+        description: 'Type ENRICH to spend Azure money on this run'
+        required: true
+        default: ''
+      allocation:
+        description: 'Ledger allocation already authorised by the owner for this run (historical-company-<name>, one run each)'
+        required: true
+        default: ''
+      max_usd:
+        description: 'Spending cap in US dollars; the ledger reservation is this amount and cannot exceed the authorised ceiling'
+        required: true
+        default: '1'
 permissions: {contents: read}
 concurrency: {group: company-enrich, cancel-in-progress: false}
 jobs:
   build:
+    if: inputs.confirm == 'ENRICH' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 180
     steps:
       - uses: actions/checkout@v4
+        with: {persist-credentials: false}
       - uses: actions/setup-python@v5
         with: {python-version: '3.12'}
+      - name: Reserve the spend in the Azure budget ledger (fails closed)
+        env:
+          LEDGER_URL: ${{ vars.AZURE_BUDGET_LEDGER_URL }}
+          LEDGER_TOKEN: ${{ secrets.AZURE_LEDGER_PILOT }}
+          ALLOCATION: ${{ inputs.allocation }}
+          MAX_USD: ${{ inputs.max_usd }}
+        run: |
+          set -euo pipefail
+          [[ "${LEDGER_URL%/}" == https://investedia-azure-budget-ledger.adonaykabeya10.workers.dev && -n "$LEDGER_TOKEN" ]] \
+            || { echo "::error::The Azure budget ledger is not configured; no Azure spend was made."; exit 1; }
+          [[ "$ALLOCATION" =~ ^historical-company-[a-z0-9][a-z0-9-]{0,24}$ ]] \
+            || { echo "::error::allocation must look like historical-company-<name>."; exit 1; }
+          [[ "$MAX_USD" =~ ^[0-9]+(\.[0-9]{1,6})?$ ]] \
+            || { echo "::error::max_usd must be a plain dollar amount."; exit 1; }
+          microusd="$(python3 -c 'import sys; from decimal import Decimal; print(int(Decimal(sys.argv[1]) * 1000000))' "$MAX_USD")"
+          [[ "$microusd" -gt 0 ]] || { echo "::error::max_usd must be above zero."; exit 1; }
+          run="$GITHUB_REPOSITORY/$GITHUB_RUN_ID/$GITHUB_RUN_ATTEMPT"
+          payload="$(jq -cn --arg run "$run" --arg allocation "$ALLOCATION" --argjson microusd "$microusd" '{run:$run,microusd:$microusd,allocation:$allocation}')"
+          status="$(curl --silent --show-error --user-agent 'Investedia-Company-Enrich/1.0' --max-time 30 --proto '=https' \
+              --output "$RUNNER_TEMP/reservation.json" --write-out '%{http_code}' \
+              --header "Authorization: Bearer $LEDGER_TOKEN" --header 'Content-Type: application/json' \
+              --data-binary "$payload" "${LEDGER_URL%/}/reserve")"
+          if [[ "$status" != 201 ]]; then
+            echo "::error::Spend not authorised by the ledger (HTTP $status). No Azure call was made."
+            exit 1
+          fi
+          echo "RESERVED_MICROUSD=$microusd" >> "$GITHUB_ENV"
       - name: Enrich companies
         env:
           AZURE_OPENAI_ENDPOINT: ${{ secrets.AZURE_OPENAI_ENDPOINT }}
           AZURE_OPENAI_API_KEY: ${{ secrets.AZURE_OPENAI_API_KEY }}
           AZURE_DEPLOYMENT: gpt-4.1-mini
-          MAX_USD: ${{ inputs.max_usd || '3' }}
+          MAX_USD: ${{ inputs.max_usd }}
         run: python tools/company-enrich.py --out out --max-usd "$MAX_USD"
+      - name: Report confirmed usage to the ledger (the reservation stays held until an operator settles it)
+        if: always()
+        env:
+          LEDGER_URL: ${{ vars.AZURE_BUDGET_LEDGER_URL }}
+          LEDGER_TOKEN: ${{ secrets.AZURE_LEDGER_PILOT }}
+        run: |
+          set -euo pipefail
+          [[ -n "${RESERVED_MICROUSD:-}" && -f out/report.json ]] || exit 0
+          jq -e '(.calls // 0) >= 1 and (.input_tokens // 0) >= 1' out/report.json >/dev/null || exit 0
+          run="$GITHUB_REPOSITORY/$GITHUB_RUN_ID/$GITHUB_RUN_ATTEMPT"
+          completion="$(jq -c --arg run "$run" '{run:$run,model:"gpt-4.1-mini-2025-04-14",known_calls:.calls,input_tokens:.input_tokens,output_tokens:.output_tokens}' out/report.json)"
+          curl --fail-with-body --silent --show-error --user-agent 'Investedia-Company-Enrich/1.0' --max-time 30 --proto '=https' \
+            --header "Authorization: Bearer $LEDGER_TOKEN" --header 'Content-Type: application/json' \
+            --data-binary "$completion" "${LEDGER_URL%/}/complete" || echo "::warning::Usage not recorded; the full reservation stays held until an operator settles it."
       - uses: actions/upload-artifact@v4
         if: always()
-        with: {name: company-enrich, path: out/, retention-days: 30}
+        with: {name: company-enrich, path: out/, retention-days: 30, if-no-files-found: ignore}

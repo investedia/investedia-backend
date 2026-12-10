@@ -76,7 +76,7 @@ class Azure:
     def __init__(s, model, max_usd):
         ep = '/'.join(os.environ['AZURE_OPENAI_ENDPOINT'].strip().split('/')[:3])
         s.url = f'{ep}/openai/deployments/{os.environ.get("AZURE_DEPLOYMENT", model)}/chat/completions?api-version=2024-10-21'
-        s.key, s.model, s.max = os.environ['AZURE_OPENAI_API_KEY'], model, max_usd; s.tin = s.tout = 0
+        s.key, s.model, s.max = os.environ['AZURE_OPENAI_API_KEY'], model, max_usd; s.tin = s.tout = s.calls = 0
 
     @property
     def usd(s): pi, po = PRICES.get(s.model, PRICES['gpt-4.1-mini']); return (s.tin * pi + s.tout * po) / 1e6
@@ -95,7 +95,7 @@ class Azure:
             except Exception:
                 if a < 4: time.sleep(3 * 2 ** a); continue
                 raise
-        u = res.get('usage') or {}; s.tin += u.get('prompt_tokens', 0); s.tout += u.get('completion_tokens', 0)
+        s.calls += 1; u = res.get('usage') or {}; s.tin += u.get('prompt_tokens', 0); s.tout += u.get('completion_tokens', 0)
         try: return json.loads(res['choices'][0]['message']['content'])
         except Exception: return {}
 
@@ -137,7 +137,7 @@ def main():
                         'sources': [s for s in [w.get('url'), w.get('qid') and 'https://www.wikidata.org/wiki/' + w['qid']] if s]})
         print(f'written {len(out)} skipped {len(skipped)} ${az.usd:.3f}', flush=True)
     rep.update(wikipedia_found=len(found), written=len(out), skipped=len(skipped), skipped_slugs=skipped[:200], not_found=[c['slug'] for c in cos if c['slug'] not in found][:300],
-               with_city=sum(1 for x in out if x['hq_city']), with_logo_file=sum(1 for x in out if x['logo_file']), cost_usd=round(az.usd, 4), model=a.model)
+               with_city=sum(1 for x in out if x['hq_city']), with_logo_file=sum(1 for x in out if x['logo_file']), cost_usd=round(az.usd, 4), model=a.model, calls=az.calls, input_tokens=az.tin, output_tokens=az.tout)
     json.dump({'schema': 'investedia.company-enrich.v1', 'count': len(out), 'companies': out}, open(f'{a.out}/companies-enrich.json', 'w'), ensure_ascii=False, indent=1)
     json.dump(rep, open(f'{a.out}/report.json', 'w'), indent=1)
     print(json.dumps({k: rep[k] for k in ('companies', 'wikipedia_found', 'written', 'skipped', 'with_city', 'with_logo_file', 'cost_usd')}))
