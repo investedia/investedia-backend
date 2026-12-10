@@ -11,9 +11,10 @@ import json
 import re
 from urllib.parse import urlsplit
 
-from historical_context import checked_claims, digest, normalized, atomic_lines
+from historical_context import atomic_lines, checked_claims, digest, guarded_file, normalized, preexisting
+from historical_context_timing import TIME_LABELS, policy_review_holds, time_review_candidates
 from historical_context_sources import (
-    archive_rows, article_period, asset_ids, company_ids, eligible, links, MONTHS, period,
+    archive_rows, article_period, asset_ids, company_ids, eligible, links, MONTHS, period, read, reviewed_facts,
 )
 
 
@@ -115,6 +116,20 @@ def headline_flags(headline, *, repeat=False, repeated_template=False):
     return flags
 
 
+def quality_headline_flags(headline, row):
+    # Inline dates can denote the measured period. Flag them for review and
+    # keep the wording until the underlying period / fact is available.
+    date_end = re.search(r"\bin (?:(?:Q[1-4]|" + "|".join(MONTHS) + r") )?(\d{4})$", headline)
+    if date_end and date_end[1] == row["date"][:4]:
+        yield "H1"
+    if re.search(r"\b(?:falls?|rises?|averages?|climbs?|surges?|reaches|passes|drops)\b", headline):
+        yield "H9"
+    if re.search(r"\b(?:PE Optimization|TSP|Sao Paulo)\b", headline):
+        yield "H10"
+    if re.search(r"\b(?:rose|fell|strengthened|weakened|rises|falls) [0-9]{2,}\.[0-9]+%", headline):
+        yield "C1"
+
+
 def investor_context(row, package, related=()):
     """Choose one article-specific statement for the editorial comparison."""
     article_family = family(row)
@@ -166,7 +181,10 @@ def ownership_wording_requires_review(row):
 class EditorialArchive:
     """Reuse the released catalog for prevalence and exact-identifier links."""
 
-    def __init__(self, rows):
+    def __init__(self, rows, *, policy_holds=None, timed_evidence=None):
+        self.temporal_review = policy_holds is not None
+        self.policy_holds = policy_holds or set()
+        self.timed_evidence = timed_evidence or {}
         self.by_id = {row["id"]: row for row in rows}
         self.backgrounds = Counter(
             key for row in rows for key in {normalized(sentence) for sentence in background_sentences(background_text(row))})
@@ -183,6 +201,8 @@ class EditorialArchive:
         self.threads = {key: sorted(items) for key, items in buckets.items()}
 
     def related(self, row):
+        if row["id"] in self.policy_holds:
+            return []
         when = article_date(row)
         candidates = defaultdict(set)
         for key in sorted(self.keys.get(row["id"], set())):
@@ -200,7 +220,11 @@ class EditorialArchive:
         for peer_id in ranked:
             other = self.by_id[peer_id]
             key = headline_key(other)
-            if key in seen or other["draft_id"] == row["draft_id"] or ownership_wording_requires_review(other):
+            if (key in seen or other["draft_id"] == row["draft_id"]
+                    or peer_id in self.policy_holds or ownership_wording_requires_review(other)):
+                continue
+            if (self.temporal_review and other["event_type"] == "central-bank-meeting"
+                    and all(urlsplit(ref["url"]).hostname == "data.bis.org" for ref in other["sources"])):
                 continue
             seen.add(key)
             keys = sorted(candidates[peer_id])
@@ -230,16 +254,21 @@ class EditorialArchive:
         repeated = series and self.templates[template_key(row)] >= 10
         before_flags = headline_flags(existing, repeat=repeat, repeated_template=repeated)
         ownership_hold = ownership_wording_requires_review(row)
+        policy_hold = row["id"] in self.policy_holds
         if ownership_hold:
             before_flags.append("ownership_wording_review")
         headline = existing
         # The only automatic headline proposal removes an exact redundant label.
         if (match and int(match["year"]) == period.year and match["month"] in (None, MONTHS[period.month - 1])
-                and not repeat and not ownership_hold and "H5" not in before_flags):
+                and not repeat and not ownership_hold and not policy_hold and "H5" not in before_flags):
             headline = existing[:match.start()].rstrip()
         after_flags = headline_flags(headline, repeat=repeat, repeated_template=repeated)
         if ownership_hold:
             after_flags.append("ownership_wording_review")
+        if self.temporal_review:
+            if row["event_type"] == "central-bank-meeting":
+                after_flags.append("H13")
+            after_flags.extend(quality_headline_flags(headline, row))
         background = background_text(row)
         sentences = background_sentences(background)
         prevalence = max((self.backgrounds[normalized(sentence)] for sentence in sentences), default=0)
@@ -256,8 +285,31 @@ class EditorialArchive:
             raise ValueError(f"{row['id']}: draft context differs from verified claim text")
         evidence = {item["id"]: item for item in package["evidence"]}
         related = self.related(row)
-        ids = investor_context(row, package, related)
-        context = checked_claims(package, {"claim_ids": ids})
+        saved_context = editor_context(row)
+        holds = []
+        if not self.temporal_review:
+            ids = investor_context(row, package, related)
+            context = checked_claims(package, {"claim_ids": ids})
+            cited = [evidence[key] for key in ids]
+        else:
+            if row["event_type"] == "central-bank-meeting" and saved_context:
+                holds.append("prior policy context needs an independently verified announcement")
+                saved_context = None
+            if policy_hold:
+                holds.append("Final Review policy-rate hold")
+            if ownership_hold:
+                holds.append("ownership wording requires primary evidence")
+            existing_text, displayed, numbers = preexisting(row)
+
+            def already_in_article(item):
+                statement = normalized(item["statement"])
+                return (statement in existing_text or
+                        item["value"] is not None and
+                        ((item["period"], item["value"], item["unit"]) in displayed or
+                         item["value"] in numbers and item["period"][:4] in numbers))
+
+            context, cited = ([], []) if policy_hold or ownership_hold else time_review_candidates(
+                row, package, related, self.timed_evidence.get(row["id"], ()), already_in_article)
         return {
             "id": row["id"], "url": row["canonical"], "date": row["date"], "countries": row["countries"],
             "companies": sorted(company_ids(row)), "event_type": row["event_type"], "family": family(row),
@@ -265,11 +317,12 @@ class EditorialArchive:
             "before": {"headline": existing, "body": row["body"], "context": row.get("context"),
                        "background": background, "related": links_before, "headline_rules": before_flags,
                        "weak_related_count": weak_before, "ownership_link_holds": blocked_before},
-            "after": {"headline": headline, "body": row["body"], "context": editor_context(row),
-                      "candidate_context": context[:1], "background": background_preview if prevalence > BACKGROUND_LIMIT else background,
+            "after": {"headline": headline, "body": row["body"], "context": saved_context,
+                      "candidate_context": context, "background": background_preview if prevalence > BACKGROUND_LIMIT else background,
                       "related": related, "headline_rules": after_flags},
-            "cited_evidence": [evidence[key] for key in ids[:1]], "background_archive_occurrences": prevalence,
-            "editorial_status": "awaiting_final_review",
+            "cited_evidence": cited, "background_archive_occurrences": prevalence,
+            "editorial_status": "held_for_final_review" if policy_hold or ownership_hold else "awaiting_final_review",
+            **({"review_holds": holds} if self.temporal_review else {}),
         }
 
 
@@ -348,7 +401,9 @@ def scorecard(path, comparisons):
     def text_fields(version):
         previous = version.get("context") or {}
         context = previous.get("text", "") if isinstance(previous, dict) else previous
-        candidate = " ".join(item["text"] for item in version.get("candidate_context", []))
+        candidate = " ".join(
+            f"[{TIME_LABELS[item['timing']]}] {item['text']}" if "timing" in item else item["text"]
+            for item in version.get("candidate_context", []))
         return {"headline": version["headline"], "context": " ".join(filter(None, [context, candidate])),
                 "background": version["background"],
                 "related": " | ".join(item["headline"] for item in version["related"])}
@@ -404,10 +459,23 @@ def main():
     for name in ("frontend", "baseline", "current", "output"):
         parser.add_argument(f"--{name}", type=Path, required=True)
     parser.add_argument("--prioritize-only", action="store_true", help="Rank newly useful review work without choosing a pilot")
+    parser.add_argument("--policy-decisions", metavar="PATH@SHA256",
+                        help="Use the strict dated-evidence review with pinned Final Review holds")
+    parser.add_argument("--timed-evidence", nargs=2, action="append", default=[],
+                        metavar=("ARTICLE_ID", "PATH@SHA256"),
+                        help="Attach an approved, dated evidence packet to one exact review article")
     args = parser.parse_args()
+    if args.timed_evidence and not args.policy_decisions:
+        parser.error("--timed-evidence requires --policy-decisions")
+    if args.policy_decisions and args.prioritize_only:
+        parser.error("Dated evidence is a fixed-pilot review mode")
     args.output.mkdir(parents=True, exist_ok=True)
     rows = list(archive_rows(args.frontend))
-    archive = EditorialArchive(rows)
+    targets = defaultdict(list)
+    for article_id, spec in args.timed_evidence:
+        targets[article_id].extend(reviewed_facts(*guarded_file(spec)))
+    holds = policy_review_holds(read(*guarded_file(args.policy_decisions))) if args.policy_decisions else None
+    archive = EditorialArchive(rows, policy_holds=holds, timed_evidence=targets)
     baseline = {key: bool(item["package"]["evidence"]) for key, item in read_packages(args.baseline)}
     if args.prioritize_only:
         queue = priority_queue(archive, read_packages(args.current), baseline)
@@ -420,6 +488,8 @@ def main():
         return
     roster = select_pilot(rows, baseline)
     selected = {row["id"] for row, _, _ in roster}
+    if set(targets) - selected:
+        parser.error("Timed evidence must target an ID in the fixed pilot roster")
     pilot, ready, gaps = {}, set(), []
     for key, item in read_packages(args.current):
         row = archive.by_id[key]
@@ -437,18 +507,20 @@ def main():
     for row, start, was_ready in roster:
         item = pilot[row["id"]]
         preview = archive.preview(row, item["package"], item["proposal"])
-        variant = "A" if int(digest([row["id"], "pilot-variant"])[-1], 16) % 2 == 0 else "B"
+        mask = "dated-pilot-variant" if holds is not None else "pilot-variant"
+        variant = "A" if int(digest([row["id"], mask])[-1], 16) % 2 == 0 else "B"
         comparisons.append({**preview, "time_band_start": start, "initial_abstention": not was_ready,
                             "proposal_variant": variant})
     scorecard(args.output / "scorecard.csv", comparisons)
     atomic_lines(args.output / "comparisons.jsonl", comparisons)
-    atomic_lines(args.output / "evidence-gaps.jsonl", gaps)
-    grouped_gaps = Counter((code, row["family"], row["evidence_needed"]) for row in gaps
-                           for code in row["countries"] or ["global benchmark"])
-    atomic_lines(args.output / "research-priorities.jsonl", (
-        {"country_or_scope": code, "family": group, "evidence_needed": need, "articles": count}
-        for (code, group, need), count in grouped_gaps.most_common(25)))
-    atomic_lines(args.output / "pilot-packages.jsonl", (pilot[row["id"]] for row, _, _ in roster))
+    if holds is None:
+        atomic_lines(args.output / "evidence-gaps.jsonl", gaps)
+        grouped_gaps = Counter((code, row["family"], row["evidence_needed"]) for row in gaps
+                               for code in row["countries"] or ["global benchmark"])
+        atomic_lines(args.output / "research-priorities.jsonl", (
+            {"country_or_scope": code, "family": group, "evidence_needed": need, "articles": count}
+            for (code, group, need), count in grouped_gaps.most_common(25)))
+        atomic_lines(args.output / "pilot-packages.jsonl", (pilot[row["id"]] for row, _, _ in roster))
     initial_gaps = {key for key, was_ready in baseline.items() if not was_ready}
     result = {
         "pilot_size": len(comparisons),
@@ -474,6 +546,16 @@ def main():
         "recovered_by_family": dict(Counter(family(archive.by_id[key]) for key in initial_gaps & ready)),
         "remaining_gaps_by_family": dict(Counter(row["family"] for row in gaps)),
     }
+    if holds is not None:
+        result.update(
+            archive_policy_holds=len(holds),
+            held_pilot_articles=sum(row["editorial_status"] == "held_for_final_review" for row in comparisons),
+            withheld_legacy_policy_contexts=sum(
+                row["event_type"] == "central-bank-meeting" and bool(row["before"]["context"])
+                and not row["after"]["context"] for row in comparisons),
+            timed_proposals=dict(Counter(claim["timing"] for row in comparisons
+                                         for claim in row["after"]["candidate_context"])),
+        )
     atomic_lines(args.output / "results.json", [result])
     print(json.dumps(result, indent=2))
 

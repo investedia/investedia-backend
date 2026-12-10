@@ -111,3 +111,14 @@ Only after Final Review accepts the 100-article pilot should the next 1,000-row 
 `historical_context_project_research.py` accepts a pinned roster, source receipts and their local response files. It checks exact World Bank IDs, rejects conflicting IDs embedded in same-source filenames, hashes responses and retains both document and disclosure dates. Later and uncertain disclosure stays earmarked for Research. The queue is a discovery artifact. Approved facts still enter through the existing Research approval contract.
 
 For the optional `--tokenized-projection` audit, use `tiktoken==0.12.0` and a locally cached, SHA-256 verified `o200k_base` dictionary. Pass the full review JSONL through `--plan`. The output shows writer-only abstention, 50% checker use and every article using the checker. It conservatively includes framing and output-format allowances. The compact rendering is an offline serialization comparison with the same evidence fields. Its model behavior and live billing remain unmeasured, and it does not change the runner or ledger.
+
+## Dated evidence in the fixed editorial pilot
+
+Use `--policy-decisions PATH@SHA256` with the pinned Final Review policy-rate decisions to prepare an offline comparison of the original 100 articles. The comparison keeps source articles intact and marks candidate changes for review. It excludes held policy articles from enrichment and holds legacy BIS-only decision prose for a central-bank announcement. The optional selector consumes the existing local reviewed evidence format with `--timed-evidence ARTICLE_ID PATH@SHA256`. Supply a precise source locator, actual retrieval date, rights decision and public availability date. It binds follow-up material to one article in the fixed cohort.
+
+- **Known at the time** requires the observation and its public release to precede the earliest possible date of the anchor.
+- **Later development** requires the observed period to begin after the anchor period. The source disclosure date is retained.
+- **Reported later about an earlier period** applies where the observation ends within or before the anchor period and the information only becomes public afterward.
+- Timing with an unknown release date, same-day ambiguity or an observation spanning the anchor's end stays outside the proposed prose.
+
+Company and project candidates must match a stable issuer or project ID. The market review requires an explicit comparison or documented outcome tied to an exact benchmark. A later market move does not on its own establish a causal consequence. The pilot comparison cannot be used as an Azure plan. Final Review owns independent assessment of the exact 100-row set and the subsequent scale decision. The established shared-source interface decisions stay in the tracker.
