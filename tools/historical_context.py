@@ -21,7 +21,7 @@ from historical_context_sources import (
 from historical_draft_validation import MODEL_CONFIG, amount, format_value
 
 
-SCHEMA = "investedia.historical-context/v2"
+SCHEMA = "investedia.historical-context/v3"
 ROOT = Path(__file__).resolve().parents[1]
 WINDOW = {"event": 730, "economic": 1096, "company": 1096, "market": 370}
 CAP_PER_KIND = 2
@@ -313,7 +313,39 @@ def guarded_file(spec):
     return path, content
 
 
-def prepare(frontend, output, state, *, research=(), approved=(), article_ids=(), limit=None):
+def sidecar_fingerprint(item):
+    package, draft = item["package"], item["proposal"]
+    return digest([package["article_sha256"], package["article_period"], package["evidence"],
+                   draft["status"], draft["claims"]])
+
+
+def changes_since(baseline, output_review):
+    """Emit semantic sidecar changes and removals from the full local corpus."""
+    previous = {}
+    with baseline.open(encoding="utf-8") as file:
+        for line in file:
+            item = json.loads(line)
+            package = item["package"]
+            key = package["article"]["id"]
+            if key in previous:
+                raise ValueError(f"Duplicate article in baseline: {key}")
+            previous[key] = (package["package_sha256"], sidecar_fingerprint(item))
+    with output_review.open(encoding="utf-8") as file:
+        for line in file:
+            item = json.loads(line)
+            key = item["package"]["article"]["id"]
+            saved = previous.pop(key, None)
+            if saved is None or saved[1] != sidecar_fingerprint(item):
+                yield {"operation": "upsert", **item}
+    for key in sorted(previous):
+        yield {"operation": "remove", "article_id": key, "previous_package_sha256": previous[key][0]}
+
+
+def prepare(frontend, output, state, *, research=(), approved=(), article_ids=(), limit=None, baseline=None):
+    if baseline is not None and (article_ids or limit is not None):
+        raise ValueError("A change export requires a full eligible snapshot")
+    if baseline is not None and baseline.resolve() == (output / "review.jsonl").resolve():
+        raise ValueError("The baseline must be separate from the current review output")
     rows = sorted(archive_rows(frontend), key=lambda row: row["id"])
     by_id = {row["id"]: row for row in rows}
     missing = set(article_ids) - by_id.keys()
@@ -362,6 +394,17 @@ def prepare(frontend, output, state, *, research=(), approved=(), article_ids=()
                "costs": costs(len(eligible_rows), **price_scope), "model_calls": 0, "azure_usd": 0, **count}
     if len(selected) == len(eligible_rows):
         summary["costs_for_evidence_ready_articles"] = costs(price_scope["count"], **price_scope)
+    if baseline is not None:
+        delta_counts = Counter()
+
+        def delta():
+            for record in changes_since(baseline, output / "review.jsonl"):
+                delta_counts[record["operation"]] += 1
+                yield record
+
+        atomic_lines(output / "changes.jsonl", delta())
+        summary["changed_sidecars"] = delta_counts["upsert"]
+        summary["removed_sidecars"] = delta_counts["remove"]
     atomic_lines(output / "summary.json", [summary])
     return summary
 
@@ -375,6 +418,7 @@ def main():
     parser.add_argument("--approved-evidence", action="append", default=[], metavar="PATH@SHA256")
     parser.add_argument("--article-id", action="append", default=[])
     parser.add_argument("--limit", type=int)
+    parser.add_argument("--baseline-review", type=Path, help="Emit sidecar changes against a prior full run")
     parser.add_argument("--dry-run", action="store_true", help="No provider or ledger requests (the only prepare mode)")
     args = parser.parse_args()
     if args.limit is not None and args.limit < 1:
@@ -383,7 +427,7 @@ def main():
         summary = prepare(args.frontend, args.output, args.state,
                           research=[guarded_file(spec) for spec in args.research_packet],
                           approved=[guarded_file(spec) for spec in args.approved_evidence],
-                          article_ids=args.article_id, limit=args.limit)
+                          article_ids=args.article_id, limit=args.limit, baseline=args.baseline_review)
     except ValueError as error:
         parser.error(str(error))
     print(json.dumps(summary, indent=2))

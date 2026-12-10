@@ -55,6 +55,11 @@ def period(value):
     """Return the full observation interval, including the end of partial dates."""
     if re.fullmatch(r"\d{4}", value):
         return date(int(value), 1, 1), date(int(value), 12, 31)
+    quarter = re.fullmatch(r"([0-9]{4})-Q([1-4])", value)
+    if quarter:
+        year, number = map(int, quarter.groups())
+        end_month = number * 3
+        return date(year, end_month - 2, 1), date(year, end_month, monthrange(year, end_month)[1])
     if re.fullmatch(r"\d{4}-\d{2}", value):
         year, month = map(int, value.split("-"))
         return date(year, month, 1), date(year, month, monthrange(year, month)[1])
@@ -70,6 +75,14 @@ def article_period(row):
     stamp = row["date"]
     period(stamp)
     precision = row.get("date_precision")
+    # BIS credit and debt-service feeds encode quarters as the final month.
+    # Require the known producer, quarter label and anchored period end.
+    if precision == "month" and re.match(r"bis-(?:corporate-credit|private-debt-service|household-credit|total-credit|property-prices)-", row.get("draft_id", "")):
+        quarter = re.search(r"\bQ([1-4]) ([0-9]{4})\b", row.get("headline", ""))
+        if quarter:
+            quarter_period = f"{quarter[2]}-Q{quarter[1]}"
+            if period(quarter_period)[1].isoformat() == stamp:
+                return quarter_period
     if precision == "year" or (precision is None and stamp.endswith("-12-31")):
         return stamp[:4]
     if precision == "month" or (precision is None and row["event_type"] == "currency-move"):
@@ -157,9 +170,7 @@ def fact(kind, keys, metric, stamp, ref, *, label, value=None, unit=None, text=N
         if not unit:
             raise ValueError("A measurement requires a unit")
         value = format_value(amount(value))
-        if stamp == str(first.year):
-            text = f"For {stamp}, {label} was {value} {unit}."
-        elif len(stamp) == 7:
+        if len(stamp) in (4, 7):
             text = f"For {stamp}, {label} was {value} {unit}."
         else:
             text = f"On {stamp}, {label} was {value} {unit}."
