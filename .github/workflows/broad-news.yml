@@ -1,7 +1,22 @@
 # Owner must approve merge and separately enable BROAD_NEWS_ENABLED; no deploy step.
 name: Broad news (every 2 hours)
+run-name: ${{ github.event_name == 'workflow_dispatch' && inputs.source == 'cloudflare' && format('Broad news (Cloudflare scheduler, slot {0})', inputs.slot) || 'Broad news (every 2 hours)' }}
 on:
   workflow_dispatch: # owner can run once by hand (Actions > Run workflow); still gated by BROAD_NEWS_ENABLED
+    inputs:
+      source:
+        description: 'Set by the Cloudflare scheduler. Leave empty for a manual run.'
+        required: false
+        default: ''
+      slot:
+        description: 'Set by the Cloudflare scheduler (label only).'
+        required: false
+        default: ''
+      azure_fallback:
+        description: 'May this run use the metered Azure backup writer if every Gemini model fails? Default off; the scheduler never turns it on.'
+        type: choice
+        options: ['off', 'on']
+        default: 'off'
   schedule:
     - cron: '47 */2 * * *' # every 2 hours, off the priority run's minute
 permissions:
@@ -10,8 +25,30 @@ concurrency:
   group: news-production
   cancel-in-progress: false
 jobs:
-  broad-news:
+  guard:
+    # Cancels this run if an earlier run of the same robot (GitHub timer or Cloudflare scheduler) already covers this slot.
     if: vars.BROAD_NEWS_ENABLED == 'true' && github.ref == 'refs/heads/main' && (github.event_name != 'schedule' || vars.CLOUDFLARE_BROAD_NEWS_ENABLED != 'true')
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    permissions:
+      actions: write # only used to cancel THIS run when it is a duplicate
+      contents: read
+    outputs:
+      skip: ${{ steps.guard.outputs.skip }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: tools/news_run_guard.py
+          persist-credentials: false
+      - id: guard
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EVENT: ${{ github.event_name }}
+          SOURCE: ${{ inputs.source }}
+        run: python3 tools/news_run_guard.py --workflow broad-news.yml --window-min 115 --event "$EVENT" --source "$SOURCE"
+  broad-news:
+    needs: guard
+    if: needs.guard.outputs.skip != 'true' && vars.BROAD_NEWS_ENABLED == 'true' && github.ref == 'refs/heads/main' && (github.event_name != 'schedule' || vars.CLOUDFLARE_BROAD_NEWS_ENABLED != 'true')
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
@@ -54,10 +91,11 @@ jobs:
         working-directory: backend
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          # Backup writer when every Gemini model is overloaded (owner 24 Nov 2026)
-          AZURE_OPENAI_ENDPOINT: ${{ secrets.AZURE_OPENAI_ENDPOINT }}
-          AZURE_OPENAI_API_KEY: ${{ secrets.AZURE_OPENAI_API_KEY }}
-          AZURE_OPENAI_DEPLOYMENT: ${{ secrets.AZURE_OPENAI_DEPLOYMENT }}
+          # Azure backup writer (added 24 Nov 2026) is OFF for every automatic run: GitHub's timer and the Cloudflare scheduler.
+          # Owner 10 Dec 2026: no unapproved metered use. A person can allow it for one manual run with azure_fallback=on.
+          AZURE_OPENAI_ENDPOINT: ${{ (github.event_name == 'workflow_dispatch' && inputs.azure_fallback == 'on') && secrets.AZURE_OPENAI_ENDPOINT || '' }}
+          AZURE_OPENAI_API_KEY: ${{ (github.event_name == 'workflow_dispatch' && inputs.azure_fallback == 'on') && secrets.AZURE_OPENAI_API_KEY || '' }}
+          AZURE_OPENAI_DEPLOYMENT: ${{ (github.event_name == 'workflow_dispatch' && inputs.azure_fallback == 'on') && secrets.AZURE_OPENAI_DEPLOYMENT || '' }}
           WORKER_URL: ${{ secrets.WORKER_URL }}
           NEWS_INGEST_TOKEN: ${{ secrets.NEWS_INGEST_TOKEN }}
           # Reuse the saved photo pool; API updates cannot publish new Pages assets.

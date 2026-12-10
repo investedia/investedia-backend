@@ -1,0 +1,29 @@
+name = "investedia-scheduler"
+main = "index.js"
+compatibility_date = "2026-10-01"
+# Not on a public route: only the cron trigger and an optional token-protected /status on workers.dev.
+workers_dev = true
+preview_urls = false
+
+[triggers]
+# Every five minutes. Each pass reads GitHub's run history and starts a robot only if it is overdue.
+crons = ["*/5 * * * *"]
+
+[[durable_objects.bindings]]
+name = "SCHEDULER"
+class_name = "SchedulerState"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["SchedulerState"]
+
+[observability]
+enabled = true
+
+[vars]
+# Ships OFF and in observe-only mode. Order of turning on is in README.md.
+SCHEDULER_ENABLED = "false"
+DISPATCH_ENABLED = "false"
+TARGET_REPO = "investedia/investedia-backend"
+# Alert mail (optional): set as SECRETS, never in this public file: ALERT_EMAIL_TO, BREVO_SENDER_EMAIL, BREVO_API_KEY.
+# Secrets (never in this file): GITHUB_DISPATCH_TOKEN, ALERT_EMAIL_TO, BREVO_SENDER_EMAIL, BREVO_API_KEY, STATUS_TOKEN (optional)
