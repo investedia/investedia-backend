@@ -1,0 +1,13 @@
+name = "investedia-azure-budget-ledger"
+main = "index.mjs"
+compatibility_date = "2026-11-21"
+workers_dev = true
+preview_urls = false
+
+[[durable_objects.bindings]]
+name = "LEDGER"
+class_name = "AzureBudgetLedger"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["AzureBudgetLedger"]
