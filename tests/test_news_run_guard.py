@@ -61,11 +61,11 @@ class WorkflowShapeTests(unittest.TestCase):
     def test_window_stays_below_the_scheduler_due_time(self):
         self.assertLess(25, 28); self.assertLess(115, 118)  # core.mjs dueAfterMin: priority 28, broad 118
 
-    def test_azure_is_off_for_manual_and_scheduler_runs_unless_selected(self):
+    def test_azure_is_off_for_every_automatic_run_and_only_a_manual_choice_turns_it_on(self):
         for name in ('priority-news.yml', 'broad-news.yml'):
             text, _ = self.load(name)
             for var in ('ENDPOINT', 'API_KEY', 'DEPLOYMENT'):
-                self.assertIn("AZURE_OPENAI_%s: ${{ (github.event_name != 'workflow_dispatch' || inputs.azure_fallback == 'on') && secrets.AZURE_OPENAI_%s || '' }}" % (var, var), text)
+                self.assertIn("AZURE_OPENAI_%s: ${{ (github.event_name == 'workflow_dispatch' && inputs.azure_fallback == 'on') && secrets.AZURE_OPENAI_%s || '' }}" % (var, var), text)
 
     def test_library_publisher_still_waits_for_a_successful_robot_run(self):
         text, doc = self.load('publish-library.yml')

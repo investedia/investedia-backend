@@ -25,7 +25,5 @@ enabled = true
 SCHEDULER_ENABLED = "false"
 DISPATCH_ENABLED = "false"
 TARGET_REPO = "investedia/investedia-backend"
-# Alert mail (optional): the same Brevo account the live Worker already uses. The key itself is a secret, not set here.
-ALERT_EMAIL_TO = ""
-BREVO_SENDER_EMAIL = ""
-# Secrets (never in this file): GITHUB_DISPATCH_TOKEN, BREVO_API_KEY, STATUS_TOKEN (optional)
+# Alert mail (optional): set as SECRETS, never in this public file: ALERT_EMAIL_TO, BREVO_SENDER_EMAIL, BREVO_API_KEY.
+# Secrets (never in this file): GITHUB_DISPATCH_TOKEN, ALERT_EMAIL_TO, BREVO_SENDER_EMAIL, BREVO_API_KEY, STATUS_TOKEN (optional)

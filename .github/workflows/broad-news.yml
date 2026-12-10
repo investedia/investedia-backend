@@ -91,11 +91,11 @@ jobs:
         working-directory: backend
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          # Backup writer when every Gemini model is overloaded (owner 24 Nov 2026). GitHub's own timer keeps it as approved;
-          # manual and Cloudflare-started runs have it OFF unless a person selects azure_fallback=on (no unapproved metered use).
-          AZURE_OPENAI_ENDPOINT: ${{ (github.event_name != 'workflow_dispatch' || inputs.azure_fallback == 'on') && secrets.AZURE_OPENAI_ENDPOINT || '' }}
-          AZURE_OPENAI_API_KEY: ${{ (github.event_name != 'workflow_dispatch' || inputs.azure_fallback == 'on') && secrets.AZURE_OPENAI_API_KEY || '' }}
-          AZURE_OPENAI_DEPLOYMENT: ${{ (github.event_name != 'workflow_dispatch' || inputs.azure_fallback == 'on') && secrets.AZURE_OPENAI_DEPLOYMENT || '' }}
+          # Azure backup writer (added 24 Nov 2026) is OFF for every automatic run: GitHub's timer and the Cloudflare scheduler.
+          # Owner 10 Dec 2026: no unapproved metered use. A person can allow it for one manual run with azure_fallback=on.
+          AZURE_OPENAI_ENDPOINT: ${{ (github.event_name == 'workflow_dispatch' && inputs.azure_fallback == 'on') && secrets.AZURE_OPENAI_ENDPOINT || '' }}
+          AZURE_OPENAI_API_KEY: ${{ (github.event_name == 'workflow_dispatch' && inputs.azure_fallback == 'on') && secrets.AZURE_OPENAI_API_KEY || '' }}
+          AZURE_OPENAI_DEPLOYMENT: ${{ (github.event_name == 'workflow_dispatch' && inputs.azure_fallback == 'on') && secrets.AZURE_OPENAI_DEPLOYMENT || '' }}
           WORKER_URL: ${{ secrets.WORKER_URL }}
           NEWS_INGEST_TOKEN: ${{ secrets.NEWS_INGEST_TOKEN }}
           # Reuse the saved photo pool; API updates cannot publish new Pages assets.
