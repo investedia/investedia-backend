@@ -4,7 +4,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 
-from tools.economic_history_v3 import build
+from tools.economic_history_v3 import build, rights_gate
 
 
 SERIES = 'NE.EXP.GNFS.CD'
@@ -21,10 +21,11 @@ def cached(root, url, data, retrieved='2026-12-04'):
     return root / key
 
 
-def licensing(root, source='World Bank and national statistical offices', licence='CC BY-4.0'):
+def licensing(root, source='World Bank and national statistical offices', licence='CC BY-4.0', frequency='Annual'):
     cached(root, PREFIX + f'sources/2/series/{SERIES}/metadata?format=json', {
         'source': [{'concept': [{'variable': [{'metatype': [
             {'id': 'License_Type', 'value': licence}, {'id': 'Source', 'value': source},
+            {'id': 'Periodicity', 'value': frequency},
         ]}]}]}],
     })
     cached(root, PREFIX + f'indicator/{SERIES}?format=json', [{}, [
@@ -110,3 +111,29 @@ class CachedHistoryTest(unittest.TestCase):
         self.assertEqual(coverage['US', 'NY.GDP.MKTP.CD']['status'], 'licensing_hold')
         with self.assertRaisesRegex(ValueError, 'country scope'):
             build(self.root, ['US', 'US'])
+
+    def test_annual_frequency_and_exact_period_are_checked(self):
+        self.source([observation()])
+        licensing(self.root, frequency='Quarterly')
+        with self.assertRaisesRegex(ValueError, 'frequency'):
+            build(self.root)
+        licensing(self.root)
+        for year in ['02000', '2000-01', '2000Q1']:
+            with self.subTest(year=year):
+                self.source([observation(year=year)])
+                with self.assertRaisesRegex(ValueError, 'annual observation period'):
+                    build(self.root)
+
+    def test_rights_gate_binds_the_dataset_and_requires_owner_clearance(self):
+        self.source([observation()])
+        dataset = build(self.root, ['US'])
+        gate = rights_gate(dataset)
+        expected = sha256(json.dumps(dataset, sort_keys=True, separators=(',', ':')).encode()).hexdigest()
+        self.assertEqual(gate['canonical_dataset_sha256'], expected)
+        self.assertFalse(gate['publication_authorized'])
+        exported = next(row for row in gate['series'] if row['series_id'] == SERIES)
+        self.assertEqual(exported['publication_status'], 'rights_owner_review_required')
+        self.assertEqual(len(exported['metadata_evidence']), 2)
+        self.assertEqual(len(exported['data_evidence']), 1)
+        self.assertEqual(exported['observations'], 1)
+        self.assertTrue(all(row['publication_status'] != 'authorized' for row in gate['series']))

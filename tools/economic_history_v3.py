@@ -1,5 +1,6 @@
 """Replay attributable cached WDI observations with explicit series licensing gates."""
 import argparse
+from datetime import date
 from hashlib import sha256
 import json
 import math
@@ -82,6 +83,8 @@ def licensing(series, entries):
                 for entry in (metadata, description)]
     return {'status': 'licensing_hold' if reason else 'series_metadata_checked',
             'reason': reason, 'license': licence, 'publisher': publisher.strip(),
+            'source_frequency': fields.get('Periodicity'),
+            'source_license_url': fields.get('License_URL'),
             'attribution': f'The World Bank, World Development Indicators ({series}), CC BY 4.0.',
             'terms_url': LICENSE_URL, 'evidence': evidence}
 
@@ -103,6 +106,11 @@ def build(cache, countries=None):
         data = entry['data']
         if not isinstance(data, list) or len(data) != 2 or not isinstance(data[1], list):
             continue
+        if licences[series]['source_frequency'] not in (None, 'Annual'):
+            raise ValueError('Annual series contract conflicts with source frequency')
+        updated = data[0].get('lastupdated')
+        if updated is not None:
+            date.fromisoformat(updated)
         versions.append({key: entry[key] for key in ('url', 'sha256', 'retrieved_at')})
         name, units, price_basis, currency = SERIES[series]
         seen = set()
@@ -111,7 +119,11 @@ def build(cache, countries=None):
                 raise ValueError('Observation series identity mismatch')
             country = (row.get('country') or {}).get('id')
             year = row.get('date', '')
-            if country not in countries or not year.isdigit() or not 2000 <= int(year) <= 2026:
+            if country not in countries:
+                continue
+            if not isinstance(year, str) or not re.fullmatch(r'\d{4}', year):
+                raise ValueError('Invalid annual observation period')
+            if not 2000 <= int(year) <= 2026:
                 continue
             if (country, year) in seen:
                 raise ValueError('Duplicate country-period in one source snapshot')
@@ -150,14 +162,48 @@ def build(cache, countries=None):
             'observations': observations}
 
 
+def rights_gate(dataset):
+    """Create the rights owner's review input. Screening alone never authorizes publication."""
+    inventory = []
+    for series, licence in dataset['licensing'].items():
+        rows = [row for row in dataset['observations'] if row['series_id'] == series]
+        sources = {row['source_sha256']: row['source_url'] for row in rows}
+        inventory.append({
+            'series_id': series, 'screening_status': licence['status'],
+            'publication_status': 'held' if licence['status'] == 'licensing_hold' else 'rights_owner_review_required',
+            'reason': licence.get('reason'), 'license': licence.get('license'),
+            'publisher': licence.get('publisher'), 'attribution': licence.get('attribution'),
+            'terms_url': licence.get('terms_url'), 'source_license_url': licence.get('source_license_url'),
+            'metadata_evidence': licence.get('evidence', []),
+            'data_evidence': [{'sha256': checksum, 'url': url} for checksum, url in sorted(sources.items())],
+            'observations': len(rows), 'nonmissing': sum(not row['missing'] for row in rows),
+            'data_status': 'source_rows' if rows else 'source_unavailable',
+            'country_count': len({row['country'] for row in rows}),
+            'period_from': min((row['period'] for row in rows), default=None),
+            'period_to': max((row['period'] for row in rows), default=None),
+            'requested_uses': ['website_display', 'search_index', 'download_or_api_redistribution'],
+        })
+    return {
+        'schema': 'investedia.economic-rights-gate/v1',
+        'canonical_dataset_sha256': sha256(json.dumps(dataset, sort_keys=True, separators=(',', ':')).encode()).hexdigest(),
+        'dataset_digest_format': 'json-sort-keys-compact-ascii-v1',
+        'publication_authorized': False, 'review_owner': 'Data Licensing & Provenance',
+        'series': inventory,
+    }
+
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('cache', type=Path)
     parser.add_argument('output', type=Path)
+    parser.add_argument('--rights-output', type=Path)
     args = parser.parse_args()
     result = build(args.cache)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(result), encoding='utf-8')
+    if args.rights_output:
+        args.rights_output.parent.mkdir(parents=True, exist_ok=True)
+        args.rights_output.write_text(json.dumps(rights_gate(result), indent=2), encoding='utf-8')
     print(json.dumps({'sources': len(result['sources']), 'observations': len(result['observations']),
                       'countries': len({row['country'] for row in result['observations']}),
                       'series': len({row['series_id'] for row in result['observations']}),
