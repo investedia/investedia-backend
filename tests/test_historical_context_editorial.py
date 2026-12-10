@@ -68,6 +68,21 @@ class HistoricalContextEditorialTest(unittest.TestCase):
         self.assertEqual(related["shared_ids"], ["company:cik123"])
         self.assertEqual(related["url"], linked["canonical"])
 
+    def test_shared_edges_replace_the_local_selector_and_require_snapshot_provenance(self):
+        cited = [{"name": "WTO", "url": "https://docs.wto.org/evidence"}]
+        base = row("base", companies=["cik123"], sources=cited, batch="historical/test", headline="Original event")
+        peer = row("peer", companies=[], sources=cited, batch="historical/test", headline="A related event", date="2021-08-01")
+        weak = row("weak", companies=["cik123"], sources=cited, batch="historical/test", headline="Locally inferred")
+        proposed = {"id": "peer", "date": peer["date"], "batch": peer["batch"], "shared_id": "wto:DS123",
+                    "source": cited[0]["url"], "related_source": cited[0]["url"]}
+        entry = {"date": base["date"], "batch": base["batch"], "rows": [proposed]}
+        actual, = EditorialArchive([base, peer, weak], relationships={"base": entry}).related(base)
+        self.assertEqual(actual["id"], "peer")
+        self.assertEqual(actual["shared_ids"], ["wto:DS123"])
+        self.assertEqual(actual["relationship_sources"], [cited[0]["url"]] * 2)
+        proposed["batch"] = "historical/stale"
+        self.assertEqual(EditorialArchive([base, peer, weak], relationships={"base": entry}).related(base), [])
+
     def test_ownership_interest_requires_review_before_headline_or_link_reuse(self):
         wording = "A fund became the owner of the issuer (June 2021)"
         change = row("stake", event_type="ownership-change", headline=wording)

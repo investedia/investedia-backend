@@ -11,9 +11,9 @@ import json
 import re
 from urllib.parse import urlsplit
 
-from historical_context import checked_claims, digest, normalized, atomic_lines
+from historical_context import checked_claims, digest, guarded_file, normalized, atomic_lines
 from historical_context_sources import (
-    archive_rows, article_period, asset_ids, company_ids, eligible, links, MONTHS, period,
+    archive_rows, article_period, asset_ids, company_ids, eligible, links, MONTHS, period, read,
 )
 
 
@@ -77,7 +77,8 @@ def exact_thread_keys(row):
 RELATION = {
     "company": "Same issuer", "project": "Same project", "asset": "Same market series",
     "benchmark": "Same commodity benchmark", "policy": "Same central-bank policy-rate series",
-    "wto": "Same WTO dispute",
+    "wto": "Same WTO dispute", "cik": "Same SEC registrant",
+    "wb": "Same World Bank project", "iati": "Same IATI activity",
 }
 
 
@@ -151,7 +152,8 @@ def ownership_wording_requires_review(row):
 class EditorialArchive:
     """Reuse the released catalog for prevalence and exact-identifier links."""
 
-    def __init__(self, rows):
+    def __init__(self, rows, relationships=None):
+        self.relationships = relationships
         self.by_id = {row["id"]: row for row in rows}
         self.backgrounds = Counter(
             key for row in rows for key in {normalized(sentence) for sentence in background_sentences(background_text(row))})
@@ -159,7 +161,7 @@ class EditorialArchive:
         self.templates = Counter(template_key(row) for row in rows)
         self.keys = {}
         buckets = defaultdict(list)
-        for row in rows:
+        for row in rows if relationships is None else []:
             if eligible(row):
                 keys = exact_thread_keys(row)
                 self.keys[row["id"]] = keys
@@ -167,9 +169,29 @@ class EditorialArchive:
                     buckets[key].append((article_date(row), row["id"]))
         self.threads = {key: sorted(items) for key, items in buckets.items()}
 
+    def shared_edges(self, row):
+        if self.relationships is None or not eligible(row):
+            return {}
+        entry = self.relationships.get(row["id"]) or {}
+        if entry.get("date") != row["date"] or entry.get("batch") != row.get("batch"):
+            return {}
+        found = {}
+        for edge in entry.get("rows", []):
+            other = self.by_id.get(edge.get("id"))
+            key = edge.get("shared_id") or ""
+            if (not other or other["id"] == row["id"] or not eligible(other)
+                    or edge.get("date") != other["date"] or edge.get("batch") != other.get("batch")
+                    or key.split(":", 1)[0] not in {"cik", "wb", "iati", "wto"}
+                    or edge.get("source") not in {source["url"] for source in row["sources"]}
+                    or edge.get("related_source") not in {source["url"] for source in other["sources"]}):
+                continue
+            found[other["id"]] = edge
+        return found
+
     def related(self, row):
         when = article_date(row)
-        candidates = defaultdict(set)
+        shared = self.shared_edges(row)
+        candidates = defaultdict(set, {peer: {edge["shared_id"]} for peer, edge in shared.items()})
         for key in sorted(self.keys.get(row["id"], set())):
             members = self.threads[key]
             pivot = bisect_left(members, (when, row["id"]))
@@ -199,7 +221,9 @@ class EditorialArchive:
                               "period": peer_period, "time_relation": sequence,
                               "headline": other["headline"], "shared_ids": keys,
                               "reasons": sorted({RELATION[k.split(":", 1)[0]] for k in keys}),
-                              "days_from_article": exact_days})
+                              "days_from_article": exact_days,
+                              **({"relationship_sources": [shared[peer_id]["source"], shared[peer_id]["related_source"]]}
+                                 if peer_id in shared else {})})
             if len(links_out) == LINK_LIMIT:
                 break
         return sorted(links_out, key=lambda item: (item["date"], item["id"]))
@@ -355,10 +379,12 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ("frontend", "baseline", "current", "output"):
         parser.add_argument(f"--{name}", type=Path, required=True)
+    parser.add_argument("--relationships", metavar="PATH@SHA256", help="Pinned frontend related.json")
     args = parser.parse_args()
     args.output.mkdir(parents=True, exist_ok=True)
     rows = list(archive_rows(args.frontend))
-    archive = EditorialArchive(rows)
+    relationships = read(*guarded_file(args.relationships)) if args.relationships else None
+    archive = EditorialArchive(rows, relationships=relationships)
     baseline = {key: bool(item["package"]["evidence"]) for key, item in read_packages(args.baseline)}
     roster = select_pilot(rows, baseline)
     selected = {row["id"] for row, _, _ in roster}
