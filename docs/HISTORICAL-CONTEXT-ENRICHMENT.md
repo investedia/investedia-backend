@@ -97,3 +97,17 @@ Score each version 0, 1 or 2 for investor relevance, article specificity, histor
 | Overall preference | At least 75% of materially changed pairs favor the proposal among non-tied scored pairs. Report unchanged, tied, revised and abstained cases separately. |
 
 Any factual-integrity failure holds the affected article. Final Review records acceptance in the shared V3 tracker. Paid generation requires the existing owner's approval and confirmed Azure recovery. Edition and publication remain with the release gate.
+
+## Incremental editorial preparation
+
+Pass `--baseline-review` on a full dry run to emit `changes.jsonl`. Article revisions, dated evidence and selected claims determine the semantic comparison. Wrapper revisions do not produce edits by themselves. A removed row produces a tombstone for the local review sidecar. Retain the prior review export and SQLite state for checkpoint reuse.
+
+Run the editorial tool with `--prioritize-only` for a source-bound work queue across the complete archive. Exact issuer, project, market and event matches rank ahead of general economic context. Rows without existing context rank higher within those groups. Filing date alone, isolated foreign-exchange observations and context already supplied by an included related article are withheld from the editorial preview. BIS quarter-end source dates use the start of the actual quarter as the enrichment cutoff. The presentation, imagery and source attribution remain at the released article.
+
+Only after Final Review accepts the 100-article pilot should the next 1,000-row cohort be prepared. Use the same time and topic strata, track case-level changes against the validated baseline, and include original abstentions and underserved markets. Record factual holds, useful new context, headline and link quality, duplication and cost separately.
+
+## Research and tariff checks
+
+`historical_context_project_research.py` accepts a pinned roster, source receipts and their local response files. It checks exact World Bank IDs, rejects conflicting IDs embedded in same-source filenames, hashes responses and retains both document and disclosure dates. Later and uncertain disclosure stays earmarked for Research. The queue is a discovery artifact. Approved facts still enter through the existing Research approval contract.
+
+For the optional `--tokenized-projection` audit, use `tiktoken==0.12.0` and a locally cached, SHA-256 verified `o200k_base` dictionary. Pass the full review JSONL through `--plan`. The output shows writer-only abstention, 50% checker use and every article using the checker. It conservatively includes framing and output-format allowances. The compact rendering is an offline serialization comparison with the same evidence fields. Its model behavior and live billing remain unmeasured, and it does not change the runner or ledger.

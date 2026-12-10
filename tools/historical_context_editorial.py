@@ -115,17 +115,21 @@ def headline_flags(headline, *, repeat=False, repeated_template=False):
     return flags
 
 
-def investor_context(row, package):
+def investor_context(row, package, related=()):
     """Choose one article-specific statement for the editorial comparison."""
     article_family = family(row)
+    related_ids = {peer["id"] for peer in related}
     for item in package["evidence"]:
+        if item["article_id"] in related_ids or item["source"].get("archive_article_id") in related_ids:
+            continue
         kind = item["kind"]
         subjects = set(item["subjects"])
         if article_family == "company":
-            relevant = kind == "company" and bool(subjects & company_ids(row))
+            relevant = (kind == "company" and bool(subjects & company_ids(row))
+                        and not item["metric"].startswith("sec-filing:"))
         elif article_family == "markets":
-            relevant = kind == "market" and (bool(subjects & asset_ids(row))
-                                            or item["event_family"] == row["event_type"])
+            relevant = (kind == "market" and item["event_family"] != "currency-move"
+                        and (bool(subjects & asset_ids(row)) or item["event_family"] == row["event_type"]))
         elif article_family == "monetary policy":
             relevant = (kind == "event" and item["event_family"] == row["event_type"]
                         or kind == "economic" and "WS_CBPOL" in item["metric"])
@@ -139,6 +143,17 @@ def investor_context(row, package):
         if relevant:
             return [item["id"]]
     return []
+
+
+def editor_context(row):
+    saved = row.get("context")
+    if row["event_type"] != "central-bank-meeting" or not isinstance(saved, dict):
+        return saved
+    cleaned = re.sub(r"(?:^|\s+)The rate then stayed at [0-9]+(?:\.[0-9]+)?% for the remaining 0 months shown\.$",
+                     "", saved.get("text", "")).strip()
+    if cleaned == saved.get("text", ""):
+        return saved
+    return {**saved, "text": cleaned} if cleaned else None
 
 
 def ownership_wording_requires_review(row):
@@ -240,7 +255,8 @@ class EditorialArchive:
         if context != proposal["claims"]:
             raise ValueError(f"{row['id']}: draft context differs from verified claim text")
         evidence = {item["id"]: item for item in package["evidence"]}
-        ids = investor_context(row, package)
+        related = self.related(row)
+        ids = investor_context(row, package, related)
         context = checked_claims(package, {"claim_ids": ids})
         return {
             "id": row["id"], "url": row["canonical"], "date": row["date"], "countries": row["countries"],
@@ -249,9 +265,9 @@ class EditorialArchive:
             "before": {"headline": existing, "body": row["body"], "context": row.get("context"),
                        "background": background, "related": links_before, "headline_rules": before_flags,
                        "weak_related_count": weak_before, "ownership_link_holds": blocked_before},
-            "after": {"headline": headline, "body": row["body"], "context": row.get("context"),
+            "after": {"headline": headline, "body": row["body"], "context": editor_context(row),
                       "candidate_context": context[:1], "background": background_preview if prevalence > BACKGROUND_LIMIT else background,
-                      "related": self.related(row), "headline_rules": after_flags},
+                      "related": related, "headline_rules": after_flags},
             "cited_evidence": [evidence[key] for key in ids[:1]], "background_archive_occurrences": prevalence,
             "editorial_status": "awaiting_final_review",
         }
@@ -351,15 +367,57 @@ def scorecard(path, comparisons):
                              for key, value in values.items()})
 
 
+def priority_queue(archive, reviews, former):
+    """Rank distinct context by how directly its evidence bears on the article."""
+    ranked = []
+    for key, review in reviews:
+        package = review["package"]
+        if not package["evidence"]:
+            continue
+        row = archive.by_id[key]
+        if ownership_wording_requires_review(row):
+            continue
+        selected = investor_context(row, package, archive.related(row))
+        if not selected:
+            continue
+        checked_claims(package, {"claim_ids": selected})
+        evidence = next(item for item in package["evidence"] if item["id"] == selected[0])
+        direct = evidence["kind"] in {"company", "market", "event"}
+        if family(row) == "investment and projects":
+            direct = True  # Context must already share an exact project ID.
+        existing = editor_context(row)
+        no_existing_context = not (existing.get("text") if isinstance(existing, dict) else existing)
+        recovered = key in former and not former[key]
+        score = (direct, no_existing_context, recovered)
+        ranked.append((score, key, {
+            "article_id": key, "url": row["canonical"], "date": row["date"], "family": family(row),
+            "countries": row["countries"], "evidence_id": evidence["id"],
+            "package_sha256": package["package_sha256"], "direct_connection": direct,
+            "adds_context_to_empty_slot": no_existing_context, "former_abstention": recovered,
+            "status": "needs_editorial_review",
+        }))
+    return [row for _, _, row in sorted(ranked, key=lambda x: (tuple(not bit for bit in x[0]), x[1]))]
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ("frontend", "baseline", "current", "output"):
         parser.add_argument(f"--{name}", type=Path, required=True)
+    parser.add_argument("--prioritize-only", action="store_true", help="Rank newly useful review work without choosing a pilot")
     args = parser.parse_args()
     args.output.mkdir(parents=True, exist_ok=True)
     rows = list(archive_rows(args.frontend))
     archive = EditorialArchive(rows)
     baseline = {key: bool(item["package"]["evidence"]) for key, item in read_packages(args.baseline)}
+    if args.prioritize_only:
+        queue = priority_queue(archive, read_packages(args.current), baseline)
+        atomic_lines(args.output / "priority-review.jsonl", queue)
+        summary = {"prioritized": len(queue), "by_family": dict(Counter(row["family"] for row in queue)),
+                   "direct_connections": sum(row["direct_connection"] for row in queue),
+                   "former_abstentions": sum(row["former_abstention"] for row in queue)}
+        atomic_lines(args.output / "priority-summary.json", [summary])
+        print(json.dumps(summary, indent=2))
+        return
     roster = select_pilot(rows, baseline)
     selected = {row["id"] for row, _, _ in roster}
     pilot, ready, gaps = {}, set(), []
