@@ -63,6 +63,12 @@ The backend change (guard job + inputs) must be merged **before** step 4, so Clo
 * **Token compromise**: delete the token in GitHub (Settings → Developer settings). The scheduler then reports "token rejected" and does nothing else.
 * **Code**: revert the backend PR; the workflows return to their previous form (the inputs and guard job disappear; GitHub timers unchanged).
 
+## Things to know
+
+* **Treat the GitHub token as a secret that can spend money.** Whoever holds it can start a robot with `azure_fallback=on` (metered Azure) or cancel runs. It cannot read code or secrets. Delete it in GitHub to revoke instantly.
+* **Observe-only still emails alerts** if Brevo is configured. Leave `ALERT_EMAIL_TO` empty until you want mail.
+* **Manual runs from the Actions page now default to Azure off** (choose `on` in the form to allow it). GitHub's own timer runs are unchanged.
+
 ## Not covered / limits
 
 * If GitHub suspends the account or Actions again, no outside scheduler can run the robots. Check GitHub → Settings → Billing and any GitHub email about restrictions.
