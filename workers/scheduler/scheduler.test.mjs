@@ -121,6 +121,14 @@ test('robot switched off in GitHub: the dispatched run is skipped, so the schedu
   assert.ok(w.mails.some(m => /switched off/.test(m.subject)));
 });
 
+test('a skipped GitHub timer run right after our dispatch is NOT read as "robot switched off"', () => {
+  const ledger = { attempts: 1, lastAttemptAt: T0 - 2 * MIN, lastResult: 'accepted' };
+  const runs = [{ id: 2, status: 'completed', conclusion: 'skipped', event: 'schedule', created_at: iso(T0 - MIN) }, { id: 1, status: 'completed', conclusion: 'success', event: 'schedule', created_at: iso(T0 - 60 * MIN) }];
+  assert.notEqual(decide(JOBS.priority, { now: T0, runs, jobState: { ledger } }).action, 'pause');
+  runs[0].event = 'workflow_dispatch';
+  assert.equal(decide(JOBS.priority, { now: T0, runs, jobState: { ledger } }).action, 'pause');
+});
+
 test('cancelled or skipped runs never reset the clock', () => {
   const runs = [{ id: 1, status: 'completed', conclusion: 'cancelled', created_at: iso(T0 - 2 * MIN) }, { id: 2, status: 'completed', conclusion: 'skipped', created_at: iso(T0 - 3 * MIN) }, { id: 3, status: 'completed', conclusion: 'success', created_at: iso(T0 - 45 * MIN) }];
   assert.equal(decide(JOBS.priority, { now: T0, runs, jobState: {} }).action, 'dispatch');

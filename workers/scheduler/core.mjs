@@ -40,7 +40,7 @@ export function decide(job, { now, runs, otherRuns = [], jobState }) {
   const newestAt = done.length ? Math.max(...done.map(r => ts(r.created_at))) : -Infinity;
   let ledger = jobState.ledger || null;
   if (ledger && ledger.lastResult === 'accepted' && newestAt < ledger.lastAttemptAt - MIN
-      && runs.some(r => r.status === 'completed' && r.conclusion === 'skipped' && ts(r.created_at) >= ledger.lastAttemptAt - MIN))
+      && runs.some(r => r.status === 'completed' && r.conclusion === 'skipped' && r.event === 'workflow_dispatch' && ts(r.created_at) >= ledger.lastAttemptAt - MIN)) // only OUR kind of run: GitHub's own timer runs are skipped by design when a handoff variable is set
     return { action: 'pause', reason: 'gated-off', ledger: null, pausedUntil: now + LIMITS.pauseMin * MIN };
   if (ledger && newestAt >= ledger.lastAttemptAt - MIN) ledger = null; // the dispatch worked: a new run exists
   if (now - newestAt < job.dueAfterMin * MIN) return out('wait', 'fresh', { ledger });
