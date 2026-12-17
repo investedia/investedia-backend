@@ -1,0 +1,176 @@
+# Read-only capacity probe (17 Dec 2026). Runs only on a push to branch claude/azure-readiness that changes this file.
+# It makes NO completion, chat or embedding call and consumes no tokens: it only lists metadata that is free to read.
+#   Azure OpenAI : GET /openai/deployments and GET /openai/models  (deployment, model, version, sku/capacity, x-ms-region)
+#   Gemini       : GET v1beta/models                               (model names, input/output token limits)
+#   Azure prices : public Retail Prices API, no auth               (per-1M input/output prices, USD and EUR)
+# This repository is PUBLIC: the endpoint host is masked before any request, and the key, host and full URLs are never
+# printed. Keys travel in request headers only (never on a command line).
+name: Azure capacity probe (read-only)
+on:
+  push:
+    branches: ['claude/azure-readiness']
+    paths: ['.github/workflows/azure-capacity-probe.yml']
+permissions:
+  contents: read
+concurrency:
+  group: azure-capacity-probe
+  cancel-in-progress: false
+jobs:
+  probe:
+    if: github.ref == 'refs/heads/claude/azure-readiness'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Probe deployments, models and prices (metadata only)
+        env:
+          AZURE_OPENAI_ENDPOINT: ${{ secrets.AZURE_OPENAI_ENDPOINT }}
+          AZURE_OPENAI_API_KEY: ${{ secrets.AZURE_OPENAI_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          python3 - <<'PY'
+          import json, os, re, urllib.error, urllib.parse, urllib.request
+
+          out = []
+          def say(line=''):
+              print(line, flush=True)
+              out.append(line)
+
+          raw = (os.environ.get('AZURE_OPENAI_ENDPOINT') or '').strip()
+          host = urllib.parse.urlsplit(raw if '://' in raw else 'https://' + raw).hostname or ''
+          for secret in {raw, raw.rstrip('/'), host, host.split('.')[0]}:
+              if len(secret) >= 4:
+                  print('::add-mask::' + secret, flush=True)
+
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self, *args):
+                  return None
+          opener = urllib.request.build_opener(NoRedirect())
+
+          def get(url, headers=None):
+              req = urllib.request.Request(url, headers={'User-Agent': 'Investedia-Capacity-Probe/1.0', **(headers or {})})
+              try:
+                  with opener.open(req, timeout=30) as r:
+                      return r.status, dict(r.headers), json.loads(r.read().decode() or 'null')
+              except urllib.error.HTTPError as e:
+                  try:
+                      body = json.loads(e.read().decode() or 'null')
+                  except Exception:
+                      body = None
+                  return e.code, dict(e.headers or {}), body
+              except Exception as e:
+                  return None, {}, {'error': type(e).__name__}
+
+          def err(body):
+              if isinstance(body, dict):
+                  e = body.get('error')
+                  if isinstance(e, dict):
+                      return str(e.get('code') or e.get('status') or '')[:60]
+                  return str(e or '')[:60]
+              return ''
+
+          # ---------------- Azure OpenAI (metadata only) ----------------
+          say('## Azure OpenAI (read-only metadata)')
+          say()
+          region, deployed = None, []
+          if not host or not os.environ.get('AZURE_OPENAI_API_KEY'):
+              say('Azure secrets are not available to this run.')
+          else:
+              key = {'api-key': os.environ['AZURE_OPENAI_API_KEY']}
+              base = 'https://' + host
+              for version in ('2022-12-01', '2023-05-15', '2023-03-15-preview'):
+                  status, headers, body = get(f'{base}/openai/deployments?api-version={version}', key)
+                  hdr = {k.lower(): v for k, v in headers.items()}
+                  region = region or hdr.get('x-ms-region')
+                  say(f'- `GET /openai/deployments?api-version={version}`: HTTP {status} {err(body)}'.rstrip()
+                      + f"; x-ms-region: {hdr.get('x-ms-region', 'not returned')}")
+                  if status == 200 and isinstance(body, dict):
+                      deployed = body.get('data') or body.get('value') or []
+                      break
+              if deployed:
+                  say()
+                  say('| deployment | model | version | sku | capacity | scale type | status |')
+                  say('|---|---|---|---|---|---|---|')
+                  for d in deployed:
+                      props = d.get('properties') or {}
+                      model = d.get('model') if isinstance(d.get('model'), str) else (props.get('model') or {}).get('name')
+                      version = d.get('model_version') or (props.get('model') or {}).get('version') or ''
+                      sku = d.get('sku') or {}
+                      scale = (d.get('scale_settings') or {}).get('scale_type', '')
+                      say(f"| {d.get('id') or d.get('name')} | {model} | {version} | {sku.get('name', '')} | "
+                          f"{sku.get('capacity', (d.get('scale_settings') or {}).get('capacity', ''))} | {scale} | {d.get('status', '')} |")
+              say()
+              status, headers, body = get(f'{base}/openai/models?api-version=2024-10-21', key)
+              hdr = {k.lower(): v for k, v in headers.items()}
+              region = region or hdr.get('x-ms-region')
+              models = (body or {}).get('data') or [] if isinstance(body, dict) else []
+              say(f'- `GET /openai/models?api-version=2024-10-21`: HTTP {status} {err(body)}'.rstrip()
+                  + f"; x-ms-region: {hdr.get('x-ms-region', 'not returned')}; {len(models)} base models listed")
+              wanted = {str(d.get('model') or '') for d in deployed}
+              shown = [m for m in models if (m.get('capabilities') or {}).get('chat_completion')
+                       and (not wanted or any(str(m.get('id', '')).startswith(w) for w in wanted if w)
+                            or re.match(r'gpt-(4\.1|4o|5)', str(m.get('id', ''))))]
+              if shown:
+                  say()
+                  say('| model id | lifecycle | inference retirement |')
+                  say('|---|---|---|')
+                  for m in sorted(shown, key=lambda m: m.get('id', ''))[:40]:
+                      dep = (m.get('deprecation') or {}).get('inference')
+                      say(f"| {m.get('id')} | {m.get('lifecycle_status', '')} | {dep or ''} |")
+          say()
+          say(f'**Region (x-ms-region):** {region or "not returned"}')
+          say()
+
+          # ---------------- Gemini (metadata only) ----------------
+          say('## Gemini (read-only model list)')
+          say()
+          if not os.environ.get('GEMINI_API_KEY'):
+              say('GEMINI_API_KEY is not available to this run.')
+          else:
+              status, _, body = get('https://generativelanguage.googleapis.com/v1beta/models?pageSize=1000',
+                                    {'x-goog-api-key': os.environ['GEMINI_API_KEY']})
+              gm = (body or {}).get('models') or [] if isinstance(body, dict) else []
+              say(f'HTTP {status} {err(body)}; {len(gm)} models. Rate limits (requests/tokens per minute or day) are not part of this response.')
+              say()
+              say('| model | input token limit | output token limit |')
+              say('|---|---|---|')
+              for m in gm:
+                  say(f"| {str(m.get('name', '')).removeprefix('models/')} | {m.get('inputTokenLimit', '')} | {m.get('outputTokenLimit', '')} |")
+          say()
+
+          # ---------------- Public Azure Retail Prices API ----------------
+          say('## Azure retail prices (public API, per 1M tokens)')
+          say()
+          arm = re.sub(r'[^a-z0-9]', '', (region or '').lower())
+          families = sorted({re.sub(r'-\d{4}-\d{2}-\d{2}$', '', str(d.get('model') or '')) for d in deployed} - {''}) \
+              or ['gpt-4.1-nano', 'gpt-4.1-mini']
+          norm = lambda s: re.sub(r'[\s._-]+', ' ', s.lower()).strip()
+          say(f"Region filter: `{arm or 'none (region not returned)'}`; model families: {', '.join(families)}")
+          say()
+          say('| currency | region | product | sku | meter | unit | retail price | per 1M tokens |')
+          say('|---|---|---|---|---|---|---|---|')
+          for currency in ('USD', 'EUR'):
+              for service in ('Foundry Models', 'Cognitive Services'):
+                  flt = f"serviceName eq '{service}'" + (f" and armRegionName eq '{arm}'" if arm else '')
+                  url = 'https://prices.azure.com/api/retail/prices?' + urllib.parse.urlencode(
+                      {'currencyCode': currency, '$filter': flt})
+                  rows, pages = [], 0
+                  while url and pages < 40:
+                      status, _, body = get(url)
+                      pages += 1
+                      if status != 200 or not isinstance(body, dict):
+                          say(f'| {currency} | {arm} | {service}: HTTP {status} | | | | | |')
+                          break
+                      rows += body.get('Items') or []
+                      url = body.get('NextPageLink')
+                  for r in rows:
+                      text = norm(' '.join(str(r.get(k, '')) for k in ('productName', 'skuName', 'meterName')))
+                      if not any(norm(f) in text for f in families):
+                          continue
+                      unit = str(r.get('unitOfMeasure', ''))
+                      factor = {'1K': 1000, '1M': 1, '1': 1_000_000, '1 Million': 1, '1000': 1000}.get(unit.strip())
+                      per = '' if factor is None else f"{r.get('retailPrice', 0) * factor:.4f}"
+                      say(f"| {currency} | {r.get('armRegionName', '')} | {r.get('productName', '')} | {r.get('skuName', '')} | "
+                          f"{r.get('meterName', '')} | {unit} | {r.get('retailPrice', '')} | {per} |")
+          with open(os.environ['GITHUB_STEP_SUMMARY'], 'a') as f:
+              f.write('\n'.join(out) + '\n')
+          PY
