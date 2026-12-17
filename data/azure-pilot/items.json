@@ -1,0 +1,147 @@
+{
+ "schema": "investedia.azure-pilot-items.v1",
+ "selected": "2026-12-17",
+ "notes": "Four licence-cleared, rule-written historical records (ai_written false, unpublished). Counts refer to the 39,967 records in data/historical-articles at the pinned frontend commit. Facts are the record body sentences verbatim; the model may use nothing else. Upstream note: the World Bank record carries location.country \"United States of America\" for St. Lucia (frontend data bug); it is not passed to the model.",
+ "items": [
+  {
+   "key": "P1",
+   "source_family": "World Bank Projects & Operations",
+   "draft_id": "wb-P070244-2001-12-20",
+   "article_id": "h844c51493d",
+   "origin": {
+    "repository": "investedia/investedia-frontend",
+    "commit": "58e9392fca83217d567d8dba5a7247b20e91c000",
+    "path": "data/historical-articles/batch-6-worldbank-2000-2025/articles.json",
+    "record_sha256": "7d64ff69d0f1d289b70a4cdad01138e468e2ccd05ca9aaaa98618f0b1faed054"
+   },
+   "why_chosen": "2001 (942 articles; 2000-2003 are the four thinnest years in the historical corpus); St. Lucia has 23 articles",
+   "date": "2001-12-20",
+   "country_codes": [
+    "LC"
+   ],
+   "country_name": "St. Lucia",
+   "event_type": "project-finance",
+   "facts": {
+    "F1": "On 20 December 2001, the World Bank's Board of Executive Directors approved $2.6 million in financing for the project “Water Sector Reform Technical Assistance Project” in St. Lucia.",
+    "F2": "The stated development objective is: “To prepare and transit the water company to private sector management within a sound legal and regulatory framework.”",
+    "F3": "Its largest sector allocation is sanitation (30% of the financing).",
+    "F4": "The financing instrument is Technical Assistance Loan."
+   },
+   "sources": [
+    {
+     "name": "World Bank, Projects & Operations",
+     "url": "https://projects.worldbank.org/en/projects-operations/project-detail/P070244"
+    }
+   ],
+   "attribution": "World Bank Projects & Operations (CC BY 4.0)",
+   "rights_tier": "A",
+   "no_paywall": true
+  },
+  {
+   "key": "P2",
+   "source_family": "IATI",
+   "draft_id": "iati-afdb-46002-P-ER-KZ0-001-2001-05-30",
+   "article_id": "h0f9469982e",
+   "origin": {
+    "repository": "investedia/investedia-frontend",
+    "commit": "58e9392fca83217d567d8dba5a7247b20e91c000",
+    "path": "data/historical-articles/batch-10-iati-2000-2025/articles.json",
+    "record_sha256": "d2e873e4672e93abc3c2dae8addb27a6ecd9caa0afd56c19eb9e3b6971ebad76"
+   },
+   "why_chosen": "2001 (942 articles); Eritrea has 31 articles",
+   "date": "2001-05-30",
+   "country_codes": [
+    "ER"
+   ],
+   "country_name": "Eritrea",
+   "event_type": "project-finance",
+   "facts": {
+    "F1": "On 30 May 2001, the African Development Bank's published IATI record for “Emergency Reconstruction Program” in Eritrea lists this as the actual start date, with commitments of about $55 million.",
+    "F2": "The record describes it as follows: “The objective is to revive agricultural production and restore social services to poor communities in the war affected areas of Eritrea thereby alleviating poverty.”",
+    "F3": "The commitment figure is the record's total commitments converted to US dollars by d-portal; the start date is the record's 'actual start' date, which is not necessarily the board approval date."
+   },
+   "sources": [
+    {
+     "name": "African Development Bank (IATI record via d-portal)",
+     "url": "https://d-portal.org/ctrack.html#view=act&aid=46002-P-ER-KZ0-001"
+    }
+   ],
+   "attribution": "African Development Bank, IATI data (CC BY)",
+   "rights_tier": "A",
+   "no_paywall": false
+  },
+  {
+   "key": "P3",
+   "source_family": "Federal Register",
+   "draft_id": "us-anorder-03-24900-2003-10-01",
+   "article_id": "h75607143c9",
+   "origin": {
+    "repository": "investedia/investedia-frontend",
+    "commit": "58e9392fca83217d567d8dba5a7247b20e91c000",
+    "path": "data/historical-articles/batch-11-us-trade-remedies/articles.json",
+    "record_sha256": "903ab609cc81e6a4043bf0f2baf1c6a883bd86b9649182da316e03fafb83e825"
+   },
+   "why_chosen": "2003 (906 articles); South Korea (218 articles) is the least-covered country among the 2001-2003 Federal Register orders",
+   "date": "2003-10-01",
+   "country_codes": [
+    "US",
+    "KR"
+   ],
+   "country_name": "South Korea",
+   "event_type": "trade-remedy",
+   "facts": {
+    "F1": "On 1 October 2003, the U.S. Department of Commerce published an antidumping duty order on polyvinyl alcohol from South Korea in the Federal Register.",
+    "F2": "The Federal Register notice states: “Pursuant to section 736(a) of the Tariff Act of 1930, as amended, the Department of Commerce is issuing an antidumping duty order on polyvinyl alcohol from the Republic of Korea.”",
+    "F3": "An antidumping order targets imports found to be sold in the United States below fair value and found to injure a U.S. industry.",
+    "F4": "Importers of the covered goods must generally post cash deposits at the rates set in the order, which can be revised in later administrative reviews."
+   },
+   "sources": [
+    {
+     "name": "Federal Register (U.S. Department of Commerce, International Trade Administration)",
+     "url": "https://www.federalregister.gov/documents/2003/10/01/03-24900/antidumping-duty-order-polyvinyl-alcohol-from-the-republic-of-korea"
+    }
+   ],
+   "attribution": "US Government (public domain)",
+   "rights_tier": "A",
+   "no_paywall": false
+  },
+  {
+   "key": "P4",
+   "source_family": "SEC EDGAR",
+   "draft_id": "sec-buyback-cik1559865-2015-12-31",
+   "article_id": "h246d96dcbc",
+   "origin": {
+    "repository": "investedia/investedia-frontend",
+    "commit": "58e9392fca83217d567d8dba5a7247b20e91c000",
+    "path": "data/historical-articles/batch-5-sec-corporate/articles.json",
+    "record_sha256": "e36dd567f72b96608f0f94fab9521ccbe44fa15414d0484ae8fde17c696e2394"
+   },
+   "why_chosen": "filed 2016, the first full year of SEC EDGAR records in the corpus; Puerto Rico (37 articles) is the least-covered non-US filer location among that year's SEC records",
+   "date": "2016-05-26",
+   "country_codes": [
+    "PR"
+   ],
+   "country_name": "Puerto Rico",
+   "event_type": "buyback",
+   "facts": {
+    "F1": "Evertec spent $55 million repurchasing its own shares in the fiscal year ended 31 December 2015, compared with $26 million a year earlier, according to the cash flow statement in its annual report (10-K) filed with the SEC on 26 May 2016.",
+    "F2": "The repurchases equalled 14.7% of the year's revenue of $374 million.",
+    "F3": "The company's next annual report (10-K, filed 24 February 2017) reports the same figure for that year.",
+    "F4": "Figures are as reported in the filings, in the currency of the filing."
+   },
+   "sources": [
+    {
+     "name": "US SEC EDGAR, 10-K (XBRL us-gaap:PaymentsForRepurchaseOfCommonStock)",
+     "url": "https://www.sec.gov/Archives/edgar/data/1559865/000119312516604225/"
+    },
+    {
+     "name": "US SEC EDGAR, next 10-K",
+     "url": "https://www.sec.gov/Archives/edgar/data/1559865/000119312517056193/"
+    }
+   ],
+   "attribution": "Facts from company filings on SEC EDGAR (free reuse; no filing text reproduced); Wikidata (CC0)",
+   "rights_tier": "A",
+   "no_paywall": false
+  }
+ ]
+}

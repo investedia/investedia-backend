@@ -1,0 +1,1494 @@
+{
+ "schema": "investedia.azure-reconcile-proposal.v1",
+ "prepared": "2026-12-17",
+ "status": "PROPOSED - not sent. The owner checks the 8 Dec 2026 usage CSV first (see docs/AZURE-RECONCILE-48084630425.md).",
+ "method": "Per run: API usage tokens from the run report (public check-run annotations) x the higher Data Zone list price for gpt-4.1-nano in Germany West Central ($0.11 in / $0.44 out per 1M tokens), rounded up to whole micro-USD; EUR at the ledger bound of 1.0 EUR per USD.",
+ "excludes": "investedia/investedia-backend/48084630425/1 (settled separately with /admin/settle)",
+ "runs": 133,
+ "calls": 7611,
+ "input_tokens": 5936874,
+ "output_tokens": 1030262,
+ "total_billed_microusd": 1106434,
+ "total_billed_microeur": 1106434,
+ "batches": [
+  [
+   {
+    "run": "investedia/investedia-backend/48040069775/1",
+    "billed_microusd": 8308,
+    "billed_microeur": 8308
+   },
+   {
+    "run": "investedia/investedia-backend/48041319661/1",
+    "billed_microusd": 10965,
+    "billed_microeur": 10965
+   },
+   {
+    "run": "investedia/investedia-backend/48044184346/1",
+    "billed_microusd": 9300,
+    "billed_microeur": 9300
+   },
+   {
+    "run": "investedia/investedia-backend/48045508118/1",
+    "billed_microusd": 9019,
+    "billed_microeur": 9019
+   },
+   {
+    "run": "investedia/investedia-backend/48045883952/1",
+    "billed_microusd": 10615,
+    "billed_microeur": 10615
+   },
+   {
+    "run": "investedia/investedia-backend/48046311186/1",
+    "billed_microusd": 5778,
+    "billed_microeur": 5778
+   },
+   {
+    "run": "investedia/investedia-backend/48046616589/1",
+    "billed_microusd": 4589,
+    "billed_microeur": 4589
+   },
+   {
+    "run": "investedia/investedia-backend/48046816065/1",
+    "billed_microusd": 6127,
+    "billed_microeur": 6127
+   },
+   {
+    "run": "investedia/investedia-backend/48047059906/1",
+    "billed_microusd": 7098,
+    "billed_microeur": 7098
+   },
+   {
+    "run": "investedia/investedia-backend/48047349302/1",
+    "billed_microusd": 8354,
+    "billed_microeur": 8354
+   },
+   {
+    "run": "investedia/investedia-backend/48047673189/1",
+    "billed_microusd": 6107,
+    "billed_microeur": 6107
+   },
+   {
+    "run": "investedia/investedia-backend/48048008990/1",
+    "billed_microusd": 5514,
+    "billed_microeur": 5514
+   },
+   {
+    "run": "investedia/investedia-backend/48048249917/1",
+    "billed_microusd": 5410,
+    "billed_microeur": 5410
+   },
+   {
+    "run": "investedia/investedia-backend/48048487349/1",
+    "billed_microusd": 6485,
+    "billed_microeur": 6485
+   },
+   {
+    "run": "investedia/investedia-backend/48048789152/1",
+    "billed_microusd": 6337,
+    "billed_microeur": 6337
+   },
+   {
+    "run": "investedia/investedia-backend/48049172363/1",
+    "billed_microusd": 9137,
+    "billed_microeur": 9137
+   },
+   {
+    "run": "investedia/investedia-backend/48049493805/1",
+    "billed_microusd": 9692,
+    "billed_microeur": 9692
+   },
+   {
+    "run": "investedia/investedia-backend/48049853507/1",
+    "billed_microusd": 5552,
+    "billed_microeur": 5552
+   },
+   {
+    "run": "investedia/investedia-backend/48050054243/1",
+    "billed_microusd": 6122,
+    "billed_microeur": 6122
+   },
+   {
+    "run": "investedia/investedia-backend/48050317512/1",
+    "billed_microusd": 6240,
+    "billed_microeur": 6240
+   }
+  ],
+  [
+   {
+    "run": "investedia/investedia-backend/48050764289/1",
+    "billed_microusd": 5821,
+    "billed_microeur": 5821
+   },
+   {
+    "run": "investedia/investedia-backend/48051454231/1",
+    "billed_microusd": 8839,
+    "billed_microeur": 8839
+   },
+   {
+    "run": "investedia/investedia-backend/48052117391/1",
+    "billed_microusd": 9236,
+    "billed_microeur": 9236
+   },
+   {
+    "run": "investedia/investedia-backend/48052434418/1",
+    "billed_microusd": 11470,
+    "billed_microeur": 11470
+   },
+   {
+    "run": "investedia/investedia-backend/48052836658/1",
+    "billed_microusd": 5566,
+    "billed_microeur": 5566
+   },
+   {
+    "run": "investedia/investedia-backend/48053070499/1",
+    "billed_microusd": 3677,
+    "billed_microeur": 3677
+   },
+   {
+    "run": "investedia/investedia-backend/48053219693/1",
+    "billed_microusd": 5816,
+    "billed_microeur": 5816
+   },
+   {
+    "run": "investedia/investedia-backend/48053454190/1",
+    "billed_microusd": 7194,
+    "billed_microeur": 7194
+   },
+   {
+    "run": "investedia/investedia-backend/48053773786/1",
+    "billed_microusd": 9109,
+    "billed_microeur": 9109
+   },
+   {
+    "run": "investedia/investedia-backend/48054094389/1",
+    "billed_microusd": 5961,
+    "billed_microeur": 5961
+   },
+   {
+    "run": "investedia/investedia-backend/48054324749/1",
+    "billed_microusd": 5056,
+    "billed_microeur": 5056
+   },
+   {
+    "run": "investedia/investedia-backend/48054517662/1",
+    "billed_microusd": 4866,
+    "billed_microeur": 4866
+   },
+   {
+    "run": "investedia/investedia-backend/48054742928/1",
+    "billed_microusd": 6635,
+    "billed_microeur": 6635
+   },
+   {
+    "run": "investedia/investedia-backend/48055007605/1",
+    "billed_microusd": 6003,
+    "billed_microeur": 6003
+   },
+   {
+    "run": "investedia/investedia-backend/48055285694/1",
+    "billed_microusd": 9507,
+    "billed_microeur": 9507
+   },
+   {
+    "run": "investedia/investedia-backend/48055657924/1",
+    "billed_microusd": 10683,
+    "billed_microeur": 10683
+   },
+   {
+    "run": "investedia/investedia-backend/48056077322/1",
+    "billed_microusd": 8839,
+    "billed_microeur": 8839
+   },
+   {
+    "run": "investedia/investedia-backend/48056408199/1",
+    "billed_microusd": 6637,
+    "billed_microeur": 6637
+   },
+   {
+    "run": "investedia/investedia-backend/48056690606/1",
+    "billed_microusd": 4322,
+    "billed_microeur": 4322
+   },
+   {
+    "run": "investedia/investedia-backend/48056894229/1",
+    "billed_microusd": 4530,
+    "billed_microeur": 4530
+   }
+  ],
+  [
+   {
+    "run": "investedia/investedia-backend/48057096227/1",
+    "billed_microusd": 4980,
+    "billed_microeur": 4980
+   },
+   {
+    "run": "investedia/investedia-backend/48057337239/1",
+    "billed_microusd": 8281,
+    "billed_microeur": 8281
+   },
+   {
+    "run": "investedia/investedia-backend/48057666979/1",
+    "billed_microusd": 11153,
+    "billed_microeur": 11153
+   },
+   {
+    "run": "investedia/investedia-backend/48058049085/1",
+    "billed_microusd": 4673,
+    "billed_microeur": 4673
+   },
+   {
+    "run": "investedia/investedia-backend/48058298130/1",
+    "billed_microusd": 4327,
+    "billed_microeur": 4327
+   },
+   {
+    "run": "investedia/investedia-backend/48058474693/1",
+    "billed_microusd": 4105,
+    "billed_microeur": 4105
+   },
+   {
+    "run": "investedia/investedia-backend/48058704607/1",
+    "billed_microusd": 4240,
+    "billed_microeur": 4240
+   },
+   {
+    "run": "investedia/investedia-backend/48058929027/1",
+    "billed_microusd": 5181,
+    "billed_microeur": 5181
+   },
+   {
+    "run": "investedia/investedia-backend/48059179962/1",
+    "billed_microusd": 5808,
+    "billed_microeur": 5808
+   },
+   {
+    "run": "investedia/investedia-backend/48059471186/1",
+    "billed_microusd": 10667,
+    "billed_microeur": 10667
+   },
+   {
+    "run": "investedia/investedia-backend/48059839566/1",
+    "billed_microusd": 12507,
+    "billed_microeur": 12507
+   },
+   {
+    "run": "investedia/investedia-backend/48060303340/1",
+    "billed_microusd": 11207,
+    "billed_microeur": 11207
+   },
+   {
+    "run": "investedia/investedia-backend/48060744895/1",
+    "billed_microusd": 8469,
+    "billed_microeur": 8469
+   },
+   {
+    "run": "investedia/investedia-backend/48061083213/1",
+    "billed_microusd": 6199,
+    "billed_microeur": 6199
+   },
+   {
+    "run": "investedia/investedia-backend/48061332715/1",
+    "billed_microusd": 6281,
+    "billed_microeur": 6281
+   },
+   {
+    "run": "investedia/investedia-backend/48061624515/1",
+    "billed_microusd": 4993,
+    "billed_microeur": 4993
+   },
+   {
+    "run": "investedia/investedia-backend/48061871352/1",
+    "billed_microusd": 7152,
+    "billed_microeur": 7152
+   },
+   {
+    "run": "investedia/investedia-backend/48062164018/1",
+    "billed_microusd": 764,
+    "billed_microeur": 764
+   },
+   {
+    "run": "investedia/investedia-backend/48062254113/1",
+    "billed_microusd": 9876,
+    "billed_microeur": 9876
+   },
+   {
+    "run": "investedia/investedia-backend/48062634136/1",
+    "billed_microusd": 6459,
+    "billed_microeur": 6459
+   }
+  ],
+  [
+   {
+    "run": "investedia/investedia-backend/48062906099/1",
+    "billed_microusd": 11526,
+    "billed_microeur": 11526
+   },
+   {
+    "run": "investedia/investedia-backend/48063332822/1",
+    "billed_microusd": 10529,
+    "billed_microeur": 10529
+   },
+   {
+    "run": "investedia/investedia-backend/48063706761/1",
+    "billed_microusd": 11167,
+    "billed_microeur": 11167
+   },
+   {
+    "run": "investedia/investedia-backend/48064135934/1",
+    "billed_microusd": 8637,
+    "billed_microeur": 8637
+   },
+   {
+    "run": "investedia/investedia-backend/48064476380/1",
+    "billed_microusd": 5175,
+    "billed_microeur": 5175
+   },
+   {
+    "run": "investedia/investedia-backend/48064726213/1",
+    "billed_microusd": 4579,
+    "billed_microeur": 4579
+   },
+   {
+    "run": "investedia/investedia-backend/48064967031/1",
+    "billed_microusd": 5671,
+    "billed_microeur": 5671
+   },
+   {
+    "run": "investedia/investedia-backend/48065205109/1",
+    "billed_microusd": 6300,
+    "billed_microeur": 6300
+   },
+   {
+    "run": "investedia/investedia-backend/48065498989/1",
+    "billed_microusd": 10538,
+    "billed_microeur": 10538
+   },
+   {
+    "run": "investedia/investedia-backend/48065949390/1",
+    "billed_microusd": 11703,
+    "billed_microeur": 11703
+   },
+   {
+    "run": "investedia/investedia-backend/48066417582/1",
+    "billed_microusd": 12363,
+    "billed_microeur": 12363
+   },
+   {
+    "run": "investedia/investedia-backend/48066947350/1",
+    "billed_microusd": 11537,
+    "billed_microeur": 11537
+   },
+   {
+    "run": "investedia/investedia-backend/48067415282/1",
+    "billed_microusd": 13430,
+    "billed_microeur": 13430
+   },
+   {
+    "run": "investedia/investedia-backend/48067859194/1",
+    "billed_microusd": 12863,
+    "billed_microeur": 12863
+   },
+   {
+    "run": "investedia/investedia-backend/48068310085/1",
+    "billed_microusd": 13071,
+    "billed_microeur": 13071
+   },
+   {
+    "run": "investedia/investedia-backend/48068754092/1",
+    "billed_microusd": 13210,
+    "billed_microeur": 13210
+   },
+   {
+    "run": "investedia/investedia-backend/48069201639/1",
+    "billed_microusd": 12331,
+    "billed_microeur": 12331
+   },
+   {
+    "run": "investedia/investedia-backend/48069650371/1",
+    "billed_microusd": 11292,
+    "billed_microeur": 11292
+   },
+   {
+    "run": "investedia/investedia-backend/48070056810/1",
+    "billed_microusd": 11346,
+    "billed_microeur": 11346
+   },
+   {
+    "run": "investedia/investedia-backend/48070505939/1",
+    "billed_microusd": 11974,
+    "billed_microeur": 11974
+   }
+  ],
+  [
+   {
+    "run": "investedia/investedia-backend/48070957396/1",
+    "billed_microusd": 11620,
+    "billed_microeur": 11620
+   },
+   {
+    "run": "investedia/investedia-backend/48073635506/1",
+    "billed_microusd": 9606,
+    "billed_microeur": 9606
+   },
+   {
+    "run": "investedia/investedia-backend/48074179211/1",
+    "billed_microusd": 9646,
+    "billed_microeur": 9646
+   },
+   {
+    "run": "investedia/investedia-backend/48074724296/1",
+    "billed_microusd": 9640,
+    "billed_microeur": 9640
+   },
+   {
+    "run": "investedia/investedia-backend/48075176849/1",
+    "billed_microusd": 6678,
+    "billed_microeur": 6678
+   },
+   {
+    "run": "investedia/investedia-backend/48075489536/1",
+    "billed_microusd": 9635,
+    "billed_microeur": 9635
+   },
+   {
+    "run": "investedia/investedia-backend/48075845159/1",
+    "billed_microusd": 9702,
+    "billed_microeur": 9702
+   },
+   {
+    "run": "investedia/investedia-backend/48076241381/1",
+    "billed_microusd": 9663,
+    "billed_microeur": 9663
+   },
+   {
+    "run": "investedia/investedia-backend/48076735487/1",
+    "billed_microusd": 4908,
+    "billed_microeur": 4908
+   },
+   {
+    "run": "investedia/investedia-backend/48076963359/1",
+    "billed_microusd": 9657,
+    "billed_microeur": 9657
+   },
+   {
+    "run": "investedia/investedia-backend/48077397545/1",
+    "billed_microusd": 9766,
+    "billed_microeur": 9766
+   },
+   {
+    "run": "investedia/investedia-backend/48077820230/1",
+    "billed_microusd": 9784,
+    "billed_microeur": 9784
+   },
+   {
+    "run": "investedia/investedia-backend/48078342769/1",
+    "billed_microusd": 5516,
+    "billed_microeur": 5516
+   },
+   {
+    "run": "investedia/investedia-backend/48078623458/1",
+    "billed_microusd": 9850,
+    "billed_microeur": 9850
+   },
+   {
+    "run": "investedia/investedia-backend/48079105387/1",
+    "billed_microusd": 9711,
+    "billed_microeur": 9711
+   },
+   {
+    "run": "investedia/investedia-backend/48079548366/1",
+    "billed_microusd": 9569,
+    "billed_microeur": 9569
+   },
+   {
+    "run": "investedia/investedia-backend/48079926912/1",
+    "billed_microusd": 9510,
+    "billed_microeur": 9510
+   },
+   {
+    "run": "investedia/investedia-backend/48080367476/1",
+    "billed_microusd": 6466,
+    "billed_microeur": 6466
+   },
+   {
+    "run": "investedia/investedia-backend/48080698869/1",
+    "billed_microusd": 9794,
+    "billed_microeur": 9794
+   },
+   {
+    "run": "investedia/investedia-backend/48081172143/1",
+    "billed_microusd": 9590,
+    "billed_microeur": 9590
+   }
+  ],
+  [
+   {
+    "run": "investedia/investedia-backend/48081611764/1",
+    "billed_microusd": 9573,
+    "billed_microeur": 9573
+   },
+   {
+    "run": "investedia/investedia-backend/48081991917/1",
+    "billed_microusd": 9567,
+    "billed_microeur": 9567
+   },
+   {
+    "run": "investedia/investedia-backend/48082447603/1",
+    "billed_microusd": 11687,
+    "billed_microeur": 11687
+   },
+   {
+    "run": "investedia/investedia-backend/48082991743/1",
+    "billed_microusd": 9422,
+    "billed_microeur": 9422
+   },
+   {
+    "run": "investedia/investedia-backend/48083434080/1",
+    "billed_microusd": 9572,
+    "billed_microeur": 9572
+   },
+   {
+    "run": "investedia/investedia-backend/48083800566/1",
+    "billed_microusd": 9651,
+    "billed_microeur": 9651
+   },
+   {
+    "run": "investedia/investedia-backend/48084185377/1",
+    "billed_microusd": 10262,
+    "billed_microeur": 10262
+   },
+   {
+    "run": "investedia/investedia-backend/48179332598/1",
+    "billed_microusd": 9327,
+    "billed_microeur": 9327
+   },
+   {
+    "run": "investedia/investedia-backend/48179627968/1",
+    "billed_microusd": 9012,
+    "billed_microeur": 9012
+   },
+   {
+    "run": "investedia/investedia-backend/48179930071/1",
+    "billed_microusd": 8702,
+    "billed_microeur": 8702
+   },
+   {
+    "run": "investedia/investedia-backend/48180264765/1",
+    "billed_microusd": 8191,
+    "billed_microeur": 8191
+   },
+   {
+    "run": "investedia/investedia-backend/48180550253/1",
+    "billed_microusd": 9173,
+    "billed_microeur": 9173
+   },
+   {
+    "run": "investedia/investedia-backend/48180890378/1",
+    "billed_microusd": 8964,
+    "billed_microeur": 8964
+   },
+   {
+    "run": "investedia/investedia-backend/48181228188/1",
+    "billed_microusd": 9222,
+    "billed_microeur": 9222
+   },
+   {
+    "run": "investedia/investedia-backend/48181514788/1",
+    "billed_microusd": 4567,
+    "billed_microeur": 4567
+   },
+   {
+    "run": "investedia/investedia-backend/48181711547/1",
+    "billed_microusd": 9394,
+    "billed_microeur": 9394
+   },
+   {
+    "run": "investedia/investedia-backend/48182030524/1",
+    "billed_microusd": 9024,
+    "billed_microeur": 9024
+   },
+   {
+    "run": "investedia/investedia-backend/48182357142/1",
+    "billed_microusd": 8760,
+    "billed_microeur": 8760
+   },
+   {
+    "run": "investedia/investedia-backend/48182655653/1",
+    "billed_microusd": 5845,
+    "billed_microeur": 5845
+   },
+   {
+    "run": "investedia/investedia-backend/48182903654/1",
+    "billed_microusd": 8827,
+    "billed_microeur": 8827
+   }
+  ],
+  [
+   {
+    "run": "investedia/investedia-backend/48183205592/1",
+    "billed_microusd": 8941,
+    "billed_microeur": 8941
+   },
+   {
+    "run": "investedia/investedia-backend/48183539567/1",
+    "billed_microusd": 9136,
+    "billed_microeur": 9136
+   },
+   {
+    "run": "investedia/investedia-backend/48183829184/1",
+    "billed_microusd": 1041,
+    "billed_microeur": 1041
+   },
+   {
+    "run": "investedia/investedia-backend/48183945702/1",
+    "billed_microusd": 9006,
+    "billed_microeur": 9006
+   },
+   {
+    "run": "investedia/investedia-backend/48184284266/1",
+    "billed_microusd": 9144,
+    "billed_microeur": 9144
+   },
+   {
+    "run": "investedia/investedia-backend/48184580860/1",
+    "billed_microusd": 8723,
+    "billed_microeur": 8723
+   },
+   {
+    "run": "investedia/investedia-backend/48184957178/1",
+    "billed_microusd": 9857,
+    "billed_microeur": 9857
+   },
+   {
+    "run": "investedia/investedia-backend/48185383097/1",
+    "billed_microusd": 8843,
+    "billed_microeur": 8843
+   },
+   {
+    "run": "investedia/investedia-backend/48185709901/1",
+    "billed_microusd": 9092,
+    "billed_microeur": 9092
+   },
+   {
+    "run": "investedia/investedia-backend/48185989138/1",
+    "billed_microusd": 9155,
+    "billed_microeur": 9155
+   },
+   {
+    "run": "investedia/investedia-backend/48186357769/1",
+    "billed_microusd": 12633,
+    "billed_microeur": 12633
+   },
+   {
+    "run": "investedia/investedia-backend/48186805341/1",
+    "billed_microusd": 9082,
+    "billed_microeur": 9082
+   },
+   {
+    "run": "investedia/investedia-backend/48187068806/1",
+    "billed_microusd": 9648,
+    "billed_microeur": 9648
+   }
+  ]
+ ],
+ "audit": [
+  {
+   "run": "investedia/investedia-backend/48040069775/1",
+   "calls": 65,
+   "input_tokens": 35167,
+   "output_tokens": 10089
+  },
+  {
+   "run": "investedia/investedia-backend/48041319661/1",
+   "calls": 80,
+   "input_tokens": 54645,
+   "output_tokens": 11259
+  },
+  {
+   "run": "investedia/investedia-backend/48044184346/1",
+   "calls": 67,
+   "input_tokens": 45859,
+   "output_tokens": 9670
+  },
+  {
+   "run": "investedia/investedia-backend/48045508118/1",
+   "calls": 64,
+   "input_tokens": 43826,
+   "output_tokens": 9539
+  },
+  {
+   "run": "investedia/investedia-backend/48045883952/1",
+   "calls": 77,
+   "input_tokens": 52583,
+   "output_tokens": 10978
+  },
+  {
+   "run": "investedia/investedia-backend/48046311186/1",
+   "calls": 42,
+   "input_tokens": 28541,
+   "output_tokens": 5995
+  },
+  {
+   "run": "investedia/investedia-backend/48046616589/1",
+   "calls": 33,
+   "input_tokens": 22372,
+   "output_tokens": 4835
+  },
+  {
+   "run": "investedia/investedia-backend/48046816065/1",
+   "calls": 43,
+   "input_tokens": 29462,
+   "output_tokens": 6559
+  },
+  {
+   "run": "investedia/investedia-backend/48047059906/1",
+   "calls": 51,
+   "input_tokens": 34728,
+   "output_tokens": 7449
+  },
+  {
+   "run": "investedia/investedia-backend/48047349302/1",
+   "calls": 62,
+   "input_tokens": 42120,
+   "output_tokens": 8456
+  },
+  {
+   "run": "investedia/investedia-backend/48047673189/1",
+   "calls": 43,
+   "input_tokens": 29496,
+   "output_tokens": 6504
+  },
+  {
+   "run": "investedia/investedia-backend/48048008990/1",
+   "calls": 39,
+   "input_tokens": 26779,
+   "output_tokens": 5837
+  },
+  {
+   "run": "investedia/investedia-backend/48048249917/1",
+   "calls": 38,
+   "input_tokens": 25869,
+   "output_tokens": 5828
+  },
+  {
+   "run": "investedia/investedia-backend/48048487349/1",
+   "calls": 45,
+   "input_tokens": 30888,
+   "output_tokens": 7015
+  },
+  {
+   "run": "investedia/investedia-backend/48048789152/1",
+   "calls": 46,
+   "input_tokens": 31183,
+   "output_tokens": 6606
+  },
+  {
+   "run": "investedia/investedia-backend/48049172363/1",
+   "calls": 64,
+   "input_tokens": 46937,
+   "output_tokens": 9031
+  },
+  {
+   "run": "investedia/investedia-backend/48049493805/1",
+   "calls": 68,
+   "input_tokens": 49789,
+   "output_tokens": 9579
+  },
+  {
+   "run": "investedia/investedia-backend/48049853507/1",
+   "calls": 39,
+   "input_tokens": 28486,
+   "output_tokens": 5496
+  },
+  {
+   "run": "investedia/investedia-backend/48050054243/1",
+   "calls": 41,
+   "input_tokens": 30451,
+   "output_tokens": 6300
+  },
+  {
+   "run": "investedia/investedia-backend/48050317512/1",
+   "calls": 42,
+   "input_tokens": 30875,
+   "output_tokens": 6463
+  },
+  {
+   "run": "investedia/investedia-backend/48050764289/1",
+   "calls": 40,
+   "input_tokens": 30705,
+   "output_tokens": 5553
+  },
+  {
+   "run": "investedia/investedia-backend/48051454231/1",
+   "calls": 60,
+   "input_tokens": 48028,
+   "output_tokens": 8081
+  },
+  {
+   "run": "investedia/investedia-backend/48052117391/1",
+   "calls": 62,
+   "input_tokens": 49804,
+   "output_tokens": 8538
+  },
+  {
+   "run": "investedia/investedia-backend/48052434418/1",
+   "calls": 77,
+   "input_tokens": 61653,
+   "output_tokens": 10654
+  },
+  {
+   "run": "investedia/investedia-backend/48052836658/1",
+   "calls": 38,
+   "input_tokens": 30387,
+   "output_tokens": 5051
+  },
+  {
+   "run": "investedia/investedia-backend/48053070499/1",
+   "calls": 25,
+   "input_tokens": 20047,
+   "output_tokens": 3343
+  },
+  {
+   "run": "investedia/investedia-backend/48053219693/1",
+   "calls": 39,
+   "input_tokens": 31370,
+   "output_tokens": 5375
+  },
+  {
+   "run": "investedia/investedia-backend/48053454190/1",
+   "calls": 49,
+   "input_tokens": 39166,
+   "output_tokens": 6558
+  },
+  {
+   "run": "investedia/investedia-backend/48053773786/1",
+   "calls": 62,
+   "input_tokens": 49417,
+   "output_tokens": 8348
+  },
+  {
+   "run": "investedia/investedia-backend/48054094389/1",
+   "calls": 40,
+   "input_tokens": 32167,
+   "output_tokens": 5505
+  },
+  {
+   "run": "investedia/investedia-backend/48054324749/1",
+   "calls": 34,
+   "input_tokens": 27406,
+   "output_tokens": 4639
+  },
+  {
+   "run": "investedia/investedia-backend/48054517662/1",
+   "calls": 33,
+   "input_tokens": 26439,
+   "output_tokens": 4449
+  },
+  {
+   "run": "investedia/investedia-backend/48054742928/1",
+   "calls": 45,
+   "input_tokens": 36098,
+   "output_tokens": 6053
+  },
+  {
+   "run": "investedia/investedia-backend/48055007605/1",
+   "calls": 41,
+   "input_tokens": 32701,
+   "output_tokens": 5467
+  },
+  {
+   "run": "investedia/investedia-backend/48055285694/1",
+   "calls": 64,
+   "input_tokens": 51214,
+   "output_tokens": 8802
+  },
+  {
+   "run": "investedia/investedia-backend/48055657924/1",
+   "calls": 72,
+   "input_tokens": 57588,
+   "output_tokens": 9881
+  },
+  {
+   "run": "investedia/investedia-backend/48056077322/1",
+   "calls": 60,
+   "input_tokens": 47879,
+   "output_tokens": 8118
+  },
+  {
+   "run": "investedia/investedia-backend/48056408199/1",
+   "calls": 47,
+   "input_tokens": 37086,
+   "output_tokens": 5811
+  },
+  {
+   "run": "investedia/investedia-backend/48056690606/1",
+   "calls": 30,
+   "input_tokens": 23911,
+   "output_tokens": 3844
+  },
+  {
+   "run": "investedia/investedia-backend/48056894229/1",
+   "calls": 32,
+   "input_tokens": 25340,
+   "output_tokens": 3960
+  },
+  {
+   "run": "investedia/investedia-backend/48057096227/1",
+   "calls": 34,
+   "input_tokens": 27181,
+   "output_tokens": 4522
+  },
+  {
+   "run": "investedia/investedia-backend/48057337239/1",
+   "calls": 56,
+   "input_tokens": 44762,
+   "output_tokens": 7629
+  },
+  {
+   "run": "investedia/investedia-backend/48057666979/1",
+   "calls": 75,
+   "input_tokens": 60003,
+   "output_tokens": 10345
+  },
+  {
+   "run": "investedia/investedia-backend/48058049085/1",
+   "calls": 32,
+   "input_tokens": 25438,
+   "output_tokens": 4259
+  },
+  {
+   "run": "investedia/investedia-backend/48058298130/1",
+   "calls": 29,
+   "input_tokens": 23354,
+   "output_tokens": 3994
+  },
+  {
+   "run": "investedia/investedia-backend/48058474693/1",
+   "calls": 27,
+   "input_tokens": 21804,
+   "output_tokens": 3877
+  },
+  {
+   "run": "investedia/investedia-backend/48058704607/1",
+   "calls": 30,
+   "input_tokens": 23634,
+   "output_tokens": 3727
+  },
+  {
+   "run": "investedia/investedia-backend/48058929027/1",
+   "calls": 36,
+   "input_tokens": 28570,
+   "output_tokens": 4632
+  },
+  {
+   "run": "investedia/investedia-backend/48059179962/1",
+   "calls": 40,
+   "input_tokens": 31804,
+   "output_tokens": 5247
+  },
+  {
+   "run": "investedia/investedia-backend/48059471186/1",
+   "calls": 72,
+   "input_tokens": 57587,
+   "output_tokens": 9846
+  },
+  {
+   "run": "investedia/investedia-backend/48059839566/1",
+   "calls": 84,
+   "input_tokens": 67244,
+   "output_tokens": 11614
+  },
+  {
+   "run": "investedia/investedia-backend/48060303340/1",
+   "calls": 75,
+   "input_tokens": 60120,
+   "output_tokens": 10440
+  },
+  {
+   "run": "investedia/investedia-backend/48060744895/1",
+   "calls": 57,
+   "input_tokens": 45612,
+   "output_tokens": 7844
+  },
+  {
+   "run": "investedia/investedia-backend/48061083213/1",
+   "calls": 42,
+   "input_tokens": 33646,
+   "output_tokens": 5675
+  },
+  {
+   "run": "investedia/investedia-backend/48061332715/1",
+   "calls": 43,
+   "input_tokens": 34302,
+   "output_tokens": 5698
+  },
+  {
+   "run": "investedia/investedia-backend/48061624515/1",
+   "calls": 34,
+   "input_tokens": 27078,
+   "output_tokens": 4576
+  },
+  {
+   "run": "investedia/investedia-backend/48061871352/1",
+   "calls": 48,
+   "input_tokens": 38550,
+   "output_tokens": 6616
+  },
+  {
+   "run": "investedia/investedia-backend/48062164018/1",
+   "calls": 5,
+   "input_tokens": 4042,
+   "output_tokens": 725
+  },
+  {
+   "run": "investedia/investedia-backend/48062254113/1",
+   "calls": 66,
+   "input_tokens": 52949,
+   "output_tokens": 9206
+  },
+  {
+   "run": "investedia/investedia-backend/48062634136/1",
+   "calls": 43,
+   "input_tokens": 34495,
+   "output_tokens": 6054
+  },
+  {
+   "run": "investedia/investedia-backend/48062906099/1",
+   "calls": 77,
+   "input_tokens": 61748,
+   "output_tokens": 10758
+  },
+  {
+   "run": "investedia/investedia-backend/48063332822/1",
+   "calls": 70,
+   "input_tokens": 56214,
+   "output_tokens": 9876
+  },
+  {
+   "run": "investedia/investedia-backend/48063706761/1",
+   "calls": 75,
+   "input_tokens": 60015,
+   "output_tokens": 10375
+  },
+  {
+   "run": "investedia/investedia-backend/48064135934/1",
+   "calls": 58,
+   "input_tokens": 46513,
+   "output_tokens": 8001
+  },
+  {
+   "run": "investedia/investedia-backend/48064476380/1",
+   "calls": 35,
+   "input_tokens": 27967,
+   "output_tokens": 4769
+  },
+  {
+   "run": "investedia/investedia-backend/48064726213/1",
+   "calls": 30,
+   "input_tokens": 24257,
+   "output_tokens": 4341
+  },
+  {
+   "run": "investedia/investedia-backend/48064967031/1",
+   "calls": 37,
+   "input_tokens": 30019,
+   "output_tokens": 5383
+  },
+  {
+   "run": "investedia/investedia-backend/48065205109/1",
+   "calls": 41,
+   "input_tokens": 33275,
+   "output_tokens": 5999
+  },
+  {
+   "run": "investedia/investedia-backend/48065498989/1",
+   "calls": 70,
+   "input_tokens": 56205,
+   "output_tokens": 9897
+  },
+  {
+   "run": "investedia/investedia-backend/48065949390/1",
+   "calls": 78,
+   "input_tokens": 62590,
+   "output_tokens": 10950
+  },
+  {
+   "run": "investedia/investedia-backend/48066417582/1",
+   "calls": 83,
+   "input_tokens": 66457,
+   "output_tokens": 11482
+  },
+  {
+   "run": "investedia/investedia-backend/48066947350/1",
+   "calls": 77,
+   "input_tokens": 61725,
+   "output_tokens": 10787
+  },
+  {
+   "run": "investedia/investedia-backend/48067415282/1",
+   "calls": 77,
+   "input_tokens": 64290,
+   "output_tokens": 14450
+  },
+  {
+   "run": "investedia/investedia-backend/48067859194/1",
+   "calls": 77,
+   "input_tokens": 63168,
+   "output_tokens": 13440
+  },
+  {
+   "run": "investedia/investedia-backend/48068310085/1",
+   "calls": 77,
+   "input_tokens": 64009,
+   "output_tokens": 13703
+  },
+  {
+   "run": "investedia/investedia-backend/48068754092/1",
+   "calls": 77,
+   "input_tokens": 63848,
+   "output_tokens": 14060
+  },
+  {
+   "run": "investedia/investedia-backend/48069201639/1",
+   "calls": 73,
+   "input_tokens": 60287,
+   "output_tokens": 12952
+  },
+  {
+   "run": "investedia/investedia-backend/48069650371/1",
+   "calls": 64,
+   "input_tokens": 54747,
+   "output_tokens": 11976
+  },
+  {
+   "run": "investedia/investedia-backend/48070056810/1",
+   "calls": 64,
+   "input_tokens": 54727,
+   "output_tokens": 12104
+  },
+  {
+   "run": "investedia/investedia-backend/48070505939/1",
+   "calls": 64,
+   "input_tokens": 57016,
+   "output_tokens": 12959
+  },
+  {
+   "run": "investedia/investedia-backend/48070957396/1",
+   "calls": 63,
+   "input_tokens": 55753,
+   "output_tokens": 12470
+  },
+  {
+   "run": "investedia/investedia-backend/48073635506/1",
+   "calls": 70,
+   "input_tokens": 54392,
+   "output_tokens": 8232
+  },
+  {
+   "run": "investedia/investedia-backend/48074179211/1",
+   "calls": 70,
+   "input_tokens": 54419,
+   "output_tokens": 8316
+  },
+  {
+   "run": "investedia/investedia-backend/48074724296/1",
+   "calls": 70,
+   "input_tokens": 54417,
+   "output_tokens": 8303
+  },
+  {
+   "run": "investedia/investedia-backend/48075176849/1",
+   "calls": 44,
+   "input_tokens": 35657,
+   "output_tokens": 6261
+  },
+  {
+   "run": "investedia/investedia-backend/48075489536/1",
+   "calls": 70,
+   "input_tokens": 54399,
+   "output_tokens": 8297
+  },
+  {
+   "run": "investedia/investedia-backend/48075845159/1",
+   "calls": 70,
+   "input_tokens": 54570,
+   "output_tokens": 8407
+  },
+  {
+   "run": "investedia/investedia-backend/48076241381/1",
+   "calls": 70,
+   "input_tokens": 54497,
+   "output_tokens": 8336
+  },
+  {
+   "run": "investedia/investedia-backend/48076735487/1",
+   "calls": 32,
+   "input_tokens": 26114,
+   "output_tokens": 4624
+  },
+  {
+   "run": "investedia/investedia-backend/48076963359/1",
+   "calls": 70,
+   "input_tokens": 54509,
+   "output_tokens": 8320
+  },
+  {
+   "run": "investedia/investedia-backend/48077397545/1",
+   "calls": 70,
+   "input_tokens": 54748,
+   "output_tokens": 8508
+  },
+  {
+   "run": "investedia/investedia-backend/48077820230/1",
+   "calls": 70,
+   "input_tokens": 54830,
+   "output_tokens": 8528
+  },
+  {
+   "run": "investedia/investedia-backend/48078342769/1",
+   "calls": 37,
+   "input_tokens": 29774,
+   "output_tokens": 5092
+  },
+  {
+   "run": "investedia/investedia-backend/48078623458/1",
+   "calls": 70,
+   "input_tokens": 54281,
+   "output_tokens": 8816
+  },
+  {
+   "run": "investedia/investedia-backend/48079105387/1",
+   "calls": 70,
+   "input_tokens": 54557,
+   "output_tokens": 8431
+  },
+  {
+   "run": "investedia/investedia-backend/48079548366/1",
+   "calls": 70,
+   "input_tokens": 54442,
+   "output_tokens": 8136
+  },
+  {
+   "run": "investedia/investedia-backend/48079926912/1",
+   "calls": 70,
+   "input_tokens": 54437,
+   "output_tokens": 8004
+  },
+  {
+   "run": "investedia/investedia-backend/48080367476/1",
+   "calls": 44,
+   "input_tokens": 35133,
+   "output_tokens": 5911
+  },
+  {
+   "run": "investedia/investedia-backend/48080698869/1",
+   "calls": 70,
+   "input_tokens": 54174,
+   "output_tokens": 8714
+  },
+  {
+   "run": "investedia/investedia-backend/48081172143/1",
+   "calls": 70,
+   "input_tokens": 54339,
+   "output_tokens": 8209
+  },
+  {
+   "run": "investedia/investedia-backend/48081611764/1",
+   "calls": 70,
+   "input_tokens": 54334,
+   "output_tokens": 8172
+  },
+  {
+   "run": "investedia/investedia-backend/48081991917/1",
+   "calls": 70,
+   "input_tokens": 54397,
+   "output_tokens": 8142
+  },
+  {
+   "run": "investedia/investedia-backend/48082447603/1",
+   "calls": 78,
+   "input_tokens": 62589,
+   "output_tokens": 10912
+  },
+  {
+   "run": "investedia/investedia-backend/48082991743/1",
+   "calls": 70,
+   "input_tokens": 54148,
+   "output_tokens": 7875
+  },
+  {
+   "run": "investedia/investedia-backend/48083434080/1",
+   "calls": 70,
+   "input_tokens": 54277,
+   "output_tokens": 8185
+  },
+  {
+   "run": "investedia/investedia-backend/48083800566/1",
+   "calls": 70,
+   "input_tokens": 54271,
+   "output_tokens": 8366
+  },
+  {
+   "run": "investedia/investedia-backend/48084185377/1",
+   "calls": 69,
+   "input_tokens": 55219,
+   "output_tokens": 9516
+  },
+  {
+   "run": "investedia/investedia-backend/48179332598/1",
+   "calls": 68,
+   "input_tokens": 52740,
+   "output_tokens": 8012
+  },
+  {
+   "run": "investedia/investedia-backend/48179627968/1",
+   "calls": 66,
+   "input_tokens": 51230,
+   "output_tokens": 7673
+  },
+  {
+   "run": "investedia/investedia-backend/48179930071/1",
+   "calls": 63,
+   "input_tokens": 48880,
+   "output_tokens": 7556
+  },
+  {
+   "run": "investedia/investedia-backend/48180264765/1",
+   "calls": 55,
+   "input_tokens": 44086,
+   "output_tokens": 7594
+  },
+  {
+   "run": "investedia/investedia-backend/48180550253/1",
+   "calls": 67,
+   "input_tokens": 52018,
+   "output_tokens": 7843
+  },
+  {
+   "run": "investedia/investedia-backend/48180890378/1",
+   "calls": 66,
+   "input_tokens": 51201,
+   "output_tokens": 7572
+  },
+  {
+   "run": "investedia/investedia-backend/48181228188/1",
+   "calls": 67,
+   "input_tokens": 52036,
+   "output_tokens": 7950
+  },
+  {
+   "run": "investedia/investedia-backend/48181514788/1",
+   "calls": 32,
+   "input_tokens": 25306,
+   "output_tokens": 4053
+  },
+  {
+   "run": "investedia/investedia-backend/48181711547/1",
+   "calls": 69,
+   "input_tokens": 53468,
+   "output_tokens": 7982
+  },
+  {
+   "run": "investedia/investedia-backend/48182030524/1",
+   "calls": 66,
+   "input_tokens": 51277,
+   "output_tokens": 7688
+  },
+  {
+   "run": "investedia/investedia-backend/48182357142/1",
+   "calls": 64,
+   "input_tokens": 49702,
+   "output_tokens": 7482
+  },
+  {
+   "run": "investedia/investedia-backend/48182655653/1",
+   "calls": 39,
+   "input_tokens": 31471,
+   "output_tokens": 5416
+  },
+  {
+   "run": "investedia/investedia-backend/48182903654/1",
+   "calls": 65,
+   "input_tokens": 50330,
+   "output_tokens": 7478
+  },
+  {
+   "run": "investedia/investedia-backend/48183205592/1",
+   "calls": 66,
+   "input_tokens": 51213,
+   "output_tokens": 7515
+  },
+  {
+   "run": "investedia/investedia-backend/48183539567/1",
+   "calls": 67,
+   "input_tokens": 52046,
+   "output_tokens": 7750
+  },
+  {
+   "run": "investedia/investedia-backend/48183829184/1",
+   "calls": 7,
+   "input_tokens": 5636,
+   "output_tokens": 956
+  },
+  {
+   "run": "investedia/investedia-backend/48183945702/1",
+   "calls": 66,
+   "input_tokens": 51248,
+   "output_tokens": 7656
+  },
+  {
+   "run": "investedia/investedia-backend/48184284266/1",
+   "calls": 68,
+   "input_tokens": 52703,
+   "output_tokens": 7606
+  },
+  {
+   "run": "investedia/investedia-backend/48184580860/1",
+   "calls": 64,
+   "input_tokens": 49695,
+   "output_tokens": 7400
+  },
+  {
+   "run": "investedia/investedia-backend/48184957178/1",
+   "calls": 68,
+   "input_tokens": 54020,
+   "output_tokens": 8896
+  },
+  {
+   "run": "investedia/investedia-backend/48185383097/1",
+   "calls": 65,
+   "input_tokens": 50444,
+   "output_tokens": 7486
+  },
+  {
+   "run": "investedia/investedia-backend/48185709901/1",
+   "calls": 67,
+   "input_tokens": 51970,
+   "output_tokens": 7669
+  },
+  {
+   "run": "investedia/investedia-backend/48185989138/1",
+   "calls": 67,
+   "input_tokens": 52058,
+   "output_tokens": 7791
+  },
+  {
+   "run": "investedia/investedia-backend/48186357769/1",
+   "calls": 85,
+   "input_tokens": 68016,
+   "output_tokens": 11706
+  },
+  {
+   "run": "investedia/investedia-backend/48186805341/1",
+   "calls": 66,
+   "input_tokens": 51247,
+   "output_tokens": 7827
+  },
+  {
+   "run": "investedia/investedia-backend/48187068806/1",
+   "calls": 70,
+   "input_tokens": 54442,
+   "output_tokens": 8316
+  }
+ ]
+}

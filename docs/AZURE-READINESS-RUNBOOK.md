@@ -1,0 +1,24 @@
+# Azure readiness: the remaining owner actions, in order
+
+Prepared 17 Dec 2026 on branch `claude/azure-readiness`. Everything technical is ready; what is left needs the owner's
+own accounts or approval. Nothing here has been deployed, seeded, authorised or spent.
+
+| # | Action | Why a session cannot do it |
+|---|---|---|
+| 1 | **Merge** `claude/azure-readiness` (review its draft pull request first). The deploy and pilot workflows only run from main. | Owner rule: nothing goes live without the owner's merge. |
+| 2 | **GitHub secrets** (investedia-backend → Settings → Secrets and variables → Actions): check `AZURE_LEDGER_PILOT` holds the ledger's current runner token; add `AZURE_LEDGER_ADMIN` with the current admin token from your secret store; add `AZURE_LEDGER_AUTOMATION` with the current automation token (or a new `openssl rand -hex 32`, which rotates it). All three must differ. | Sessions cannot read or set secrets, and the admin token is only in the owner's store. |
+| 3 | **Deploy the ledger** if the live Worker is older than main: Actions → *Deploy Azure budget ledger* → Run workflow on main, confirm `DEPLOY-AZURE-LEDGER`. Same Worker name, so the Durable Object and its records stay. It makes no allocation and no seed. | Deployments need the owner's approval; the session has no Cloudflare access. |
+| 4 | **Export the 8 Dec usage**: Azure portal → Cost Management → Cost analysis → resource of the OpenAI deployments, 8–9 Dec 2026, download the usage details CSV. Compare the `gpt 4.1 nano` meter quantities with the totals in [AZURE-RECONCILE-48084630425.md](AZURE-RECONCILE-48084630425.md). Also note the deployment type (Global or Data Zone) under Deployments. | Portal sign-in is the owner's; the API that would read it is billing data the session cannot reach. |
+| 5 | **Approval A1: settle run 48084630425/1** at the upper bound (or the lower CSV figure): `python3 tools/azure_ledger_seed.py settle --run investedia/investedia-backend/48084630425/1 --billed-usd 0.002125 --billed-eur 0.002125 --evidence '<CSV name, rows>' --confirm SETTLE` (try `--dry-run` first). | Financial record; needs the admin token and the owner's evidence. |
+| 6 | **Reconcile the 133 other 8 Dec runs**: `python3 tools/azure_ledger_seed.py reconcile --file docs/azure-reconcile-2026-12-08.json --evidence '<CSV name, rows>' --confirm RECONCILE`. Records about $1.11 and releases the much larger packet holds that currently fill the $5.50 cap. | Same as 5. Until 5 and 6 are done the ledger refuses every new reservation and any balance refresh. |
+| 7 | **Approval A2: seed the verified balance**: read Azure portal → Cost Management → Credits, then within 47 hours `python3 tools/azure_ledger_seed.py credit --balance-eur <exact figure> --evidence-date <YYYY-MM-DD> --evidence 'Azure portal Credits page' --confirm SEED-LEDGER`. The €5 reserve is kept automatically. | Only the owner can read the credit balance. |
+| 8 | **Approval A3: authorise the pilot**: `python3 tools/azure_ledger_seed.py authorize --allocation historical-pilot-4 --model gpt-4.1-mini-2025-04-14 --max-usd 0.015 --evidence 'Owner approval <date>: 4-call pilot' --confirm AUTHORIZE`. The pilot reserves exactly its computed worst case, **10,706 micro-USD (≈ $0.011)** for Mini or 2,678 for Nano. | Financial approval. |
+| 9 | **Run the pilot**: Actions → *Azure history pilot (4 calls, capped)* → Run workflow on main, confirm `RUN-AZURE-PILOT`, model `gpt-4.1-mini`. It stops before any Azure call unless the ledger answers 201. | A spend: owner dispatch only. |
+| 10 | **Score the drafts** with [AZURE-PILOT-RUBRIC.md](AZURE-PILOT-RUBRIC.md) (Final Review or Editorial session), then settle the pilot from the next usage export (step 5 command with the pilot's run id). | Independent review; billing evidence is the owner's. |
+| 11 | **Gemini limit**: Google AI Studio → Usage and limits for the key: requests per day and tier. Then `python3 tools/backfill_capacity.py --credit-eur <balance> --credit-verified --usd-available <ledger figure> --gemini-requests-per-day <limit>`. | Rate limits are not exposed by the API key. |
+
+## Decisions for the owner (no action needed to keep things safe)
+
+- The admin token in GitHub secrets lets the deploy workflow install it; anyone who can change workflows on main could also use it. If you prefer, skip step 2 for the admin token and install it from your own terminal (`workers/azure-budget-ledger/README.md`, section 2); the deploy workflow then stops at its secret check, so run `wrangler deploy` locally too.
+- The regional and GDELT backfill dispatches (twice a day) are set to an Anthropic writer and stop on HTTP 401 without spending. Pointing them at Gemini is a separate change; buying Anthropic credits is not proposed.
+- More Azure capacity than about $4.3 needs raising the $5.50 cap in `workers/azure-budget-ledger/index.mjs`; the credit itself (about €58) is not the limit.
