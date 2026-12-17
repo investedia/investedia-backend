@@ -4,7 +4,7 @@ The news robot only sends its newest articles to the live news service, so the w
 (investedia-frontend assets/globe/library) was a one-time snapshot that stopped at 7 Nov 2026.
 After every robot run, the publish-library workflow calls this script to copy each full article the robot
 holds (news-live, news-48h, news-archive) into the website checkout, rebuild the library index pages and
-refresh the homepage totals in site-stats.json. Existing articles are never changed or removed.
+refresh the news total and sources in site-stats.json. Existing articles are never changed or removed.
 
 Usage: python tools/publish_library.py --frontend ../frontend [--check]
   --check  report what would be added without writing anything.
@@ -51,13 +51,16 @@ def publish(frontend, stories, check=False):
 
 
 def site_stats(frontend, meta):
-    """Homepage totals from the published library (what visitors can open); projects count kept as it was."""
+    """Refresh the news part of the homepage totals: "news" (library total) and "sources". Every other field is kept.
+    "articles" is not written here: the website's one article count is unique published articles (news and history,
+    exact duplicates excluded), computed by the website's build from its Globe archive (frontend COUNTS.md, 17 Dec 2026).
+    Writing the news-only library total into "articles" made the count drop to ~106.7k after every robot run."""
     for base in ('assets/globe', 'docs/assets/globe'):
         p = frontend / base / 'site-stats.json'
         if not p.parent.is_dir(): continue
         try: cur = json.loads(p.read_text(encoding='utf-8'))
         except Exception: cur = {}
-        cur.update({'articles': meta['total'], 'sources': meta['sources']})
+        cur.update({'news': meta['total'], 'sources': meta['sources']})
         p.write_text(json.dumps(cur, separators=(',', ':')), encoding='utf-8')
 
 
