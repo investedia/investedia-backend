@@ -31,38 +31,72 @@ Every 5 minutes, for **priority** (target every 30 min) and **broad** (every 2 h
 | Least privilege | one fine-grained token, **one repository** (investedia-backend), permission **Actions: read and write** only. It cannot read code or secrets and cannot change files |
 | Verification | when new articles appear in the live feed (`api.investedia.com/v1/news`), each is checked in the live Globe feed (`/v1/globe`, within 15 min) and the Library (`/assets/globe/library/<id>.json`, within 60 min). A pattern of misses alerts (one miss in a large batch is tolerated). The history archive end time is compared with the newest article (alert at 6 h) |
 
-## Turn-on order (each step needs the owner)
+## Turn-on order
 
-Run from `workers/scheduler` on your computer after `git pull` of the approved `main`.
+### Path A: GitHub only (preferred; the owner's only task is the token)
 
-1. **Create the GitHub token** (about 3 minutes, on github.com while signed in as the repository owner). Settings → Developer settings → Personal access tokens → *Fine-grained tokens* → Generate new token.
+1. **Owner: create the GitHub token** (about 3 minutes, on github.com while signed in as the repository owner). Settings → Developer settings → Personal access tokens → *Fine-grained tokens* → Generate new token.
    * Token name: `investedia-cloudflare-scheduler`
    * Resource owner: the account that owns `investedia-backend`
-   * Expiration: **90 days** (approved). The Worker emails you 14 days before; also put the date in your calendar.
+   * Expiration: **90 days** (approved). The Worker emails you 14 days before (once Brevo is set); also put the date in your calendar.
    * Repository access: **Only select repositories** → `investedia-backend`. Nothing else.
    * Repository permissions: **Actions → Read and write**. Leave every other permission at *No access* (Metadata: Read-only is added automatically).
-   * Click *Generate token*. GitHub shows it **once**. Keep that page open and go straight to step 3. Do not paste it into chat, email, a document, a screenshot or a commit.
-2. **Deploy switched off** (from `workers/scheduler`): `npx wrangler@4.159.0 deploy`. Creates the Worker and its Durable Object; both switches stay `"false"`.
-3. **Save the secrets.** Each command asks for the value; paste it at the prompt (it is not shown and is not stored in your shell history). The alert address and sender are secrets too, because this repository is public.
-   ```
-   npx wrangler@4.159.0 secret put GITHUB_DISPATCH_TOKEN   # the token from step 1
-   npx wrangler@4.159.0 secret put ALERT_EMAIL_TO          # where alerts go
-   npx wrangler@4.159.0 secret put BREVO_SENDER_EMAIL      # a sender already verified in Brevo
-   npx wrangler@4.159.0 secret put BREVO_API_KEY           # the same Brevo key the live Worker uses
-   npx wrangler@4.159.0 secret put STATUS_TOKEN            # optional: a long random string; enables /status
-   ```
-   After the last paste, close the GitHub token page. If you ever lose or expose the token: delete it under GitHub → Developer settings, create a new one, and re-run the first command.
-   Leave `ALERT_EMAIL_TO` unset until you want mail: without it, alerts are only written to the Worker log.
-4. **Observe-only** (24 h): set `SCHEDULER_ENABLED = "true"`, keep `DISPATCH_ENABLED = "false"`, deploy. It reads GitHub and the site, sends alerts, and logs `would-dispatch`; it starts nothing. Check Cloudflare → Workers → investedia-scheduler → Logs, and `GET /status` with `Authorization: Bearer <STATUS_TOKEN>`.
-5. **Go live**: set `DISPATCH_ENABLED = "true"`, deploy. Expected within 10 minutes: both robots start (they are overdue), then priority about every 30 min and broad about every 2 h. Check the run titles in GitHub Actions: *"Priority news (Cloudflare scheduler, slot …)"*.
-6. **Confirm**: the first run that adds articles shows them in News, Globe and Library; `/status` → `news.lastVerified`.
+   * Click *Generate token*. GitHub shows it **once**. Do not paste it into chat, email, a document, a screenshot or a commit.
+2. **Owner: save it as one GitHub secret** (about 1 minute): github.com/investedia/investedia-backend → Settings → Secrets and variables → Actions → *New repository secret*. Name `SCHEDULER_DISPATCH_TOKEN`, value: the token. Save, then close the token page.
+3. **After owner approval, anyone with write access deploys observe-only**: Actions → *Deploy news scheduler* → Run workflow on `main`, mode `observe`, confirm `DEPLOY-SCHEDULER`.
+   The workflow (`.github/workflows/scheduler-deploy.yml`) runs the scheduler tests, deploys switched off (this first deploy creates the Worker and its
+   Durable Object, migration `v1`), stores the Worker secrets from GitHub secrets through stdin (never printed), then redeploys with
+   `SCHEDULER_ENABLED=true`, `DISPATCH_ENABLED=false`. The committed `wrangler.toml` stays switched off; the mode is passed with `--var`.
+   It never changes the repository variables `CLOUDFLARE_PRIORITY_NEWS_ENABLED` / `CLOUDFLARE_BROAD_NEWS_ENABLED`, so GitHub's timers stay on as backup.
+   Observe for about 24 h: Cloudflare → Workers → investedia-scheduler → Logs shows `would-dispatch`; it starts nothing.
+4. **Go live (separate owner approval)**: same workflow, mode `live`, confirm `GO-LIVE-SCHEDULER` (the plain `DEPLOY-SCHEDULER` is refused for live).
+   Expected within 10 minutes: both robots start (they are overdue), then priority about every 30 min and broad about every 2 h. Run titles in
+   GitHub Actions: *"Priority news (Cloudflare scheduler, slot …)"*.
+5. **Confirm**: the first run that adds articles shows them in News, Globe and Library; `/status` → `news.lastVerified`.
 
-The backend change (guard job + inputs) must be merged **before** step 4, so Cloudflare-started runs are deduplicated and Azure-free.
+Optional GitHub secrets the same workflow copies into the Worker when they exist (each is left unchanged when absent; all are secrets because
+this repository is public):
+
+| GitHub secret | Worker secret | Purpose |
+| --- | --- | --- |
+| `SCHEDULER_STATUS_TOKEN` | `STATUS_TOKEN` | a long random string; enables `GET /status`, which the workflow then reads back (non-secret fields only) |
+| `SCHEDULER_BREVO_API_KEY` | `BREVO_API_KEY` | the Brevo key the live Worker already uses (there is no Brevo secret in GitHub today) |
+| `SCHEDULER_BREVO_SENDER` | `BREVO_SENDER_EMAIL` | a sender already verified in Brevo |
+| `SCHEDULER_ALERT_EMAIL` | `ALERT_EMAIL_TO` | where alerts go; without it alerts are only written to the Worker log |
+
+**Cloudflare permission the deploy needs.** The workflow reuses `CLOUDFLARE_API_TOKEN` / `CLOUDFLARE_ACCOUNT_ID` (as `deploy-worker.yml`). That token
+needs **Account → Workers Scripts: Edit** on the account, which covers creating a new Worker, its Durable Object class and migration, its cron
+trigger, the workers.dev route and its secrets. A token scoped to one existing Worker only (the per-Worker "API token for external CI/CD") cannot
+create `investedia-scheduler`: the first deploy then fails with an authentication error (code 10000) and nothing is deployed. Fix either by giving
+the token that permission in Cloudflare → My Profile → API Tokens, or use Path B once.
+
+### Path B: Windows fallback (only if Path A fails on Cloudflare permission)
+
+From the investedia-backend checkout on a Windows PC with Git and Node.js LTS:
+`powershell -ExecutionPolicy Bypass -File workers\scheduler\install-windows.ps1`
+It pulls `main`, runs `npx wrangler@4.159.0 login` in the browser, deploys switched off, asks for each secret at a hidden prompt (only
+`GITHUB_DISPATCH_TOKEN` is required) and deploys observe-only. It never turns on live. `-Off` switches the scheduler off again.
+
+### Manual commands (any OS, equivalent to Path B)
+
+From `workers/scheduler` after `git pull` of `main`:
+```
+npx wrangler@4.159.0 deploy --var SCHEDULER_ENABLED:false --var DISPATCH_ENABLED:false   # creates Worker + Durable Object
+npx wrangler@4.159.0 secret put GITHUB_DISPATCH_TOKEN   # paste at the prompt; also optional STATUS_TOKEN, BREVO_API_KEY, BREVO_SENDER_EMAIL, ALERT_EMAIL_TO
+npx wrangler@4.159.0 deploy --var SCHEDULER_ENABLED:true --var DISPATCH_ENABLED:false    # observe-only
+npx wrangler@4.159.0 deploy --var SCHEDULER_ENABLED:true --var DISPATCH_ENABLED:true     # live, owner-approved only
+```
+A plain `npx wrangler deploy` without `--var` returns to the committed defaults: switched off.
+
+If you ever lose or expose the token: delete it under GitHub → Developer settings, create a new one, update the GitHub secret and re-run the workflow
+in the current mode (or re-run `secret put GITHUB_DISPATCH_TOKEN`).
+
+The backend change (guard job + inputs) must be merged **before** observe/live, so Cloudflare-started runs are deduplicated and Azure-free (it is).
 
 ## Rollback (any time, in this order of speed)
 
-* **Instant pause**: set `DISPATCH_ENABLED = "false"` and deploy (or in the Cloudflare dashboard: Workers → investedia-scheduler → Settings → Variables). GitHub's own timers were never turned off.
-* **Full stop**: set `SCHEDULER_ENABLED = "false"`, or delete the cron in Settings → Triggers, or `npx wrangler delete`.
+* **Instant pause**: run *Deploy news scheduler* with mode `observe` (or `off`), confirm `DEPLOY-SCHEDULER`; or set `DISPATCH_ENABLED = "false"` in the Cloudflare dashboard (Workers → investedia-scheduler → Settings → Variables). GitHub's own timers were never turned off.
+* **Full stop**: run the workflow with mode `off` (needs no GitHub token), or `install-windows.ps1 -Off`, or delete the cron in Settings → Triggers, or `npx wrangler delete`.
 * **Token compromise**: delete the token in GitHub (Settings → Developer settings). The scheduler then reports "token rejected" and does nothing else.
 * **Code**: revert the backend PR; the workflows return to their previous form (the inputs and guard job disappear; GitHub timers unchanged).
 
@@ -80,4 +114,4 @@ The backend change (guard job + inputs) must be merged **before** step 4, so Clo
 
 ## Tests
 
-`node --test workers/scheduler/*.test.mjs` (26 simulations: a full day with GitHub starting nothing; 3-hour outage → one catch-up; late GitHub run; queued runs; failed/refused/ghost dispatches; switched-off robot; daily cap; Azure never on; alerts; Globe/Library/archive verification; client calls) and `tests/test_news_run_guard.py`.
+`node --test workers/scheduler/*.test.mjs` (26 simulations: a full day with GitHub starting nothing; 3-hour outage → one catch-up; late GitHub run; queued runs; failed/refused/ghost dispatches; switched-off robot; daily cap; Azure never on; alerts; Globe/Library/archive verification; client calls) and `tests/test_news_run_guard.py`; the deploy workflow and Windows installer by `tests/test_scheduler_deploy_workflow.py`.
