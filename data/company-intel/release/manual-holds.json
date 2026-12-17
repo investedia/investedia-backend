@@ -1,0 +1,6 @@
+{"source": "Codex release review, backend PR #153 (3 Dec 2026)",
+ "holds": [
+  {"name": "UAC of Nigeria PLC", "iso2": "NG", "reason": "same name and country as an existing Investedia company"},
+  {"name": "Oriental International Bank Inc.", "iso2": null, "reason": "shares registry authority + identifier with Banco Popular de Puerto Rico; resolve before counting"},
+  {"name": "Banco Popular de Puerto Rico", "iso2": null, "reason": "shares registry authority + identifier with Oriental International Bank Inc.; resolve before counting"}
+ ]}

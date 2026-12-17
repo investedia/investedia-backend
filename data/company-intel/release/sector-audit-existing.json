@@ -1,0 +1,2310 @@
+{
+ "schema": "investedia.sector-audit/v1",
+ "checked": 10269,
+ "flagged": 230,
+ "strong": 72,
+ "applied": true,
+ "rule": "Wikidata industry (P452) and description agree on one other sector = strong; one signal = review",
+ "rows": [
+  {
+   "q": "Q1003813",
+   "name": "China Pacific Insurance",
+   "country": "China",
+   "current": "Banking & fintech",
+   "proposed": "Insurance",
+   "strength": "review",
+   "wd_industry": "financial services",
+   "wd_description": "insurance company in Mainland China"
+  },
+  {
+   "q": "Q1004799",
+   "name": "Bumi Resources",
+   "country": "Indonesia",
+   "current": "Oil & gas",
+   "proposed": "Mining & metals",
+   "strength": "review",
+   "wd_industry": "mining",
+   "wd_description": "Indonesian company"
+  },
+  {
+   "q": "Q102673",
+   "name": "Gazprom",
+   "country": "Russia",
+   "current": "AI & software",
+   "proposed": "Telecoms",
+   "strength": "review",
+   "wd_industry": "telecommunications",
+   "wd_description": "Russian oil and gas company"
+  },
+  {
+   "q": "Q10319694",
+   "name": "Lopes Consultoria de Imóveis",
+   "country": "Brazil",
+   "current": "Banking & fintech",
+   "proposed": "Real estate",
+   "strength": "review",
+   "wd_industry": "mortgage broker",
+   "wd_description": "Brazilian real estate brokerage company based in São Paulo"
+  },
+  {
+   "q": "Q10343513",
+   "name": "Padtec",
+   "country": "Brazil",
+   "current": "AI & software",
+   "proposed": "Telecoms",
+   "strength": "strong",
+   "wd_industry": "telecommunications",
+   "wd_description": "Brazilian company operating in the telecommunications sector, focusing on the development, manufacture and marketing of high-capacity optical communication systems."
+  },
+  {
+   "q": "Q1073240",
+   "name": "China Coal Energy",
+   "country": "China",
+   "current": "Renewables & utilities",
+   "proposed": "Mining & metals",
+   "strength": "review",
+   "wd_industry": "coal industry",
+   "wd_description": "mining and energy subsidiary company in China"
+  },
+  {
+   "q": "Q1073509",
+   "name": "China Shenhua Energy Company",
+   "country": "China",
+   "current": "Renewables & utilities",
+   "proposed": "Mining & metals",
+   "strength": "review",
+   "wd_industry": "coal industry",
+   "wd_description": "Chinese state-owned coal mining and energy enterprise engaged in the production and sale of coal and the generation and sale of electric power"
+  },
+  {
+   "q": "Q10889617",
+   "name": "Yuanta Financial Holding",
+   "country": "Taiwan",
+   "current": "Banking & fintech",
+   "proposed": "Insurance",
+   "strength": "review",
+   "wd_industry": null,
+   "wd_description": "Taipei-based financial holding company with securities, banking and insurance units"
+  },
+  {
+   "q": "Q109619213",
+   "name": "Orion Office REIT",
+   "country": "United States",
+   "current": "Banking & fintech",
+   "proposed": "Real estate",
+   "strength": "review",
+   "wd_industry": "real property",
+   "wd_description": "real estate investment trust in the United States"
+  },
+  {
+   "q": "Q110460002",
+   "name": "Aura Investments Ltd.",
+   "country": "Israel",
+   "current": "Construction & cement",
+   "proposed": "Real estate",
+   "strength": "review",
+   "wd_industry": "construction",
+   "wd_description": "Israeli investment holding company with construction and real estate activities, based in Tel Aviv"
+  },
+  {
+   "q": "Q11084240",
+   "name": "New China Life Insurance Co., Ltd.",
+   "country": "China",
+   "current": "Banking & fintech",
+   "proposed": "Insurance",
+   "strength": "review",
+   "wd_industry": "financial services",
+   "wd_description": "Chinese state-owned insurance company"
+  },
+  {
+   "q": "Q111143924",
+   "name": "Cyxtera",
+   "country": "United States",
+   "current": "AI & software",
+   "proposed": "Telecoms",
+   "strength": "review",
+   "wd_industry": "telecommunications industry",
+   "wd_description": "former American business and operator of data centres globally"
+  },
+  {
+   "q": "Q11196099",
+   "name": "DNA Chip Research",
+   "country": "Japan",
+   "current": "Healthcare & pharma",
+   "proposed": "Semiconductors",
+   "strength": "review",
+   "wd_industry": "research",
+   "wd_description": "Tokyo-based company focused on DNA chip and genomic analysis technology"
+  },
+  {
+   "q": "Q1119662",
+   "name": "Imagination Technologies",
+   "country": "United Kingdom",
+   "current": "AI & software",
+   "proposed": "Semiconductors",
+   "strength": "review",
+   "wd_industry": null,
+   "wd_description": "British semiconductor and software design company"
+  },
+  {
+   "q": "Q11225132",
+   "name": "J-Oil Mills",
+   "country": "Japan",
+   "current": "Agriculture & food",
+   "proposed": "Oil & gas",
+   "strength": "review",
+   "wd_industry": null,
+   "wd_description": "Japanese edible oil and fats manufacturer headquartered in Akashichō, Tokyo"
+  },
+  {
+   "q": "Q11315494",
+   "name": "Sourcenext",
+   "country": "Japan",
+   "current": "AI & software",
+   "proposed": "Telecoms",
+   "strength": "review",
+   "wd_industry": "telecommunications device",
+   "wd_description": "software company"
+  },
+  {
+   "q": "Q1136085",
+   "name": "Intertek",
+   "country": "United Kingdom",
+   "current": "Industrials & chemicals",
+   "proposed": "Insurance",
+   "strength": "review",
+   "wd_industry": null,
+   "wd_description": "British multinational assurance, inspection, product testing, and certification company"
+  },
+  {
+   "q": "Q1152465",
+   "name": "AIA Group",
+   "country": "Hong Kong",
+   "current": "Banking & fintech",
+   "proposed": "Insurance",
+   "strength": "review",
+   "wd_industry": "financial services",
+   "wd_description": "insurance company in Asia-Pacific"
+  },
+  {
+   "q": "Q11582449",
+   "name": "Sotetsu Holdings",
+   "country": "Japan",
+   "current": "Transport & logistics",
+   "proposed": "Real estate",
+   "strength": "review",
+   "wd_industry": null,
+   "wd_description": "Yokohama-based Japanese holding company with railway, bus and real estate operations"
+  },
+  {
+   "q": "Q11647862",
+   "name": "Kingdee",
+   "country": "China",
+   "current": "AI & software",
+   "proposed": "Banking & fintech",
+   "strength": "review",
+   "wd_industry": "software industry",
+   "wd_description": "Hong Kong Stock Exchange main board listed company"
+  },
+  {
+   "q": "Q118327775",
+   "name": "Bridge Investment Group",
+   "country": "United States",
+   "current": "Banking & fintech",
+   "proposed": "Real estate",
+   "strength": "review",
+   "wd_industry": "investment management",
+   "wd_description": "American Real Estate Investment company"
+  },
+  {
+   "q": "Q1206686",
+   "name": "DDR Corp.",
+   "country": "United States",
+   "current": "Banking & fintech",
+   "proposed": "Real estate",
+   "strength": "review",
+   "wd_industry": "real estate investment trust",
+   "wd_description": "American company"
+  },
+  {
+   "q": "Q12218668",
+   "name": "Raya",
+   "country": "Egypt",
+   "current": "AI & software",
+   "proposed": "Telecoms",
+   "strength": "review",
+   "wd_industry": "telecommunications industry",
+   "wd_description": "company"
+  },
+  {
+   "q": "Q12301123",
+   "name": "Alm. Brand",
+   "country": "Denmark",
+   "current": "Banking & fintech",
+   "proposed": "Insurance",
+   "strength": "review",
+   "wd_industry": "financial services",
+   "wd_description": "Danish insurance and banking group headquartered in Copenhagen, Denmark"
+  },
+  {
+   "q": "Q123528291",
+   "name": "Aamra Networks Limited",
+   "country": "Bangladesh",
+   "current": "AI & software",
+   "proposed": "Telecoms",
+   "strength": "strong",
+   "wd_industry": "telecommunications industry",
+   "wd_description": "internet service provider in Bangladesh"
+  },
+  {
+   "q": "Q1236521",
+   "name": "Mandarin Oriental Hotel Group",
+   "country": "Bermuda",
+   "current": "Banking & fintech",
+   "proposed": "Hotels & tourism",
+   "strength": "review",
+   "wd_industry": null,
+   "wd_description": "international hotel investment and management group"
+  },
+  {
+   "q": "Q12403914",
+   "name": "Altshuler Shaham",
+   "country": "Israel",
+   "current": "Banking & fintech",
+   "proposed": "Insurance",
+   "strength": "review",
+   "wd_industry": "insurance",
+   "wd_description": "Israeli investment management firm"
+  },
+  {
+   "q": "Q12411853",
+   "name": "Shemen Industries Ltd.",
+   "country": "Israel",
+   "current": "Agriculture & food",
+   "proposed": "Oil & gas",
+   "strength": "review",
+   "wd_industry": null,
+   "wd_description": "Israeli edible oil and food products manufacturer based in Haifa"
+  },
+  {
+   "q": "Q124795355",
+   "name": "Solventum",
+   "country": "United States",
+   "current": "AI & software",
+   "proposed": "Healthcare & pharma",
+   "strength": "strong",
+   "wd_industry": "health care",
+   "wd_description": "American health care company spun off from 3M in 2024"
+  },
+  {
+   "q": "Q125387364",
+   "name": "Asuntosalkku",
+   "country": "Finland",
+   "current": "Banking & fintech",
+   "proposed": "Real estate",
+   "strength": "review",
+   "wd_industry": "real estate investing",
+   "wd_description": "Finnish investment company"
+  },
+  {
+   "q": "Q128896",
+   "name": "AMD",
+   "country": "United States",
+   "current": "AI & software",
+   "proposed": "Semiconductors",
+   "strength": "review",
+   "wd_industry": "electrical industry",
+   "wd_description": "American multinational semiconductor company"
+  },
+  {
+   "q": "Q130324498",
+   "name": "TAIWAN CHEMI-CON CORPORATION",
+   "country": "Japan",
+   "current": "Industrials & chemicals",
+   "proposed": "Mining & metals",
+   "strength": "review",
+   "wd_industry": "electronics industry",
+   "wd_description": "Taiwanese manufacturer of aluminium electrolytic capacitors for electronic equipment"
+  },
+  {
+   "q": "Q13218598",
+   "name": "NatWest Group",
+   "country": "United Kingdom",
+   "current": "Banking & fintech",
+   "proposed": "Insurance",
+   "strength": "review",
+   "wd_industry": "financial sector",
+   "wd_description": "British banking and insurance holding company"
+  },
+  {
+   "q": "Q132544684",
+   "name": "Claritev",
+   "country": "United States",
+   "current": "Airports & ports",
+   "proposed": "Healthcare & pharma",
+   "strength": "review",
+   "wd_industry": null,
+   "wd_description": "American technology company supporting healthcare"
+  },
+  {
+   "q": "Q1341174",
+   "name": "Energi Mega Persada",
+   "country": "Indonesia",
+   "current": "Oil & gas",
+   "proposed": "Mining & metals",
+   "strength": "review",
+   "wd_industry": "mining",
+   "wd_description": "Indonesian company"
+  },
+  {
+   "q": "Q13529475",
+   "name": "RioCan Real Estate Investment Trust",
+   "country": "Canada",
+   "current": "Banking & fintech",
+   "proposed": "Real estate",
+   "strength": "review",
+   "wd_industry": null,
+   "wd_description": "Canadian real estate investment trust"
+  },
+  {
+   "q": "Q136231322",
+   "name": "Primaris REIT",
+   "country": "Canada",
+   "current": "Banking & fintech",
+   "proposed": "Real estate",
+   "strength": "review",
+   "wd_industry": null,
+   "wd_description": "Canadian real estate investment trust"
+  },
+  {
+   "q": "Q1374135",
+   "name": "Prudential plc",
+   "country": "United Kingdom",
+   "current": "Banking & fintech",
+   "proposed": "Insurance",
+   "strength": "strong",
+   "wd_industry": "insurance",
+   "wd_description": "British multinational life insurance and financial services company"
+  },
+  {
+   "q": "Q1393210",
+   "name": "Fairfax Financial",
+   "country": "Canada",
+   "current": "Banking & fintech",
+   "proposed": "Insurance",
+   "strength": "strong",
+   "wd_industry": "insurance company",
+   "wd_description": "Financial holding company which, through its subsidiaries, is engaged in property, casualty, and life insurance and reinsurance, investment management, and insurance claims management"
+  },
+  {
+   "q": "Q139529217",
+   "name": "Planetel S.p.A.",
+   "country": "Italy",
+   "current": "AI & software",
+   "proposed": "Telecoms",
+   "strength": "review",
+   "wd_industry": "telecommunications",
+   "wd_description": "Italian IT and TLC company"
+  },
+  {
+   "q": "Q140366484",
+   "name": "Alkami Technology",
+   "country": "United States",
+   "current": "AI & software",
+   "proposed": "Banking & fintech",
+   "strength": "review",
+   "wd_industry": "financial services",
+   "wd_description": "American digital banking software company"
+  },
+  {
+   "q": "Q141403522",
+   "name": "Transilvania Broker de Asigurare",
+   "country": "Romania",
+   "current": "Banking & fintech",
+   "proposed": "Insurance",
+   "strength": "strong",
+   "wd_industry": "insurance",
+   "wd_description": "Romanian insurance broker listed on the Bucharest Stock Exchange"
+  },
+  {
+   "q": "Q1465005",
+   "name": "Orange Polska",
+   "country": "Poland",
+   "current": "AI & software",
+   "proposed": "Telecoms",
+   "strength": "review",
+   "wd_industry": "telecommunications industry",
+   "wd_description": "Internet and mobile provider"
+  },
+  {
+   "q": "Q1470848",
+   "name": "Legal & General",
+   "country": "United Kingdom",
+   "current": "Banking & fintech",
+   "proposed": "Insurance",
+   "strength": "review",
+   "wd_industry": "insurance",
+   "wd_description": "British multinational financial services company"
+  },
+  {
+   "q": "Q1476710",
+   "name": "KGHM Polska Miedź",
+   "country": "Poland",
+   "current": "Banking & fintech",
+   "proposed": "Mining & metals",
+   "strength": "review",
+   "wd_industry": "mining",
+   "wd_description": "company listed on the Polish Stock Exchange"
+  },
+  {
+   "q": "Q1492739",
+   "name": "Galp Energia",
+   "country": "Portugal",
+   "current": "Airports & ports",
+   "proposed": "Oil & gas",
+   "strength": "strong",
+   "wd_industry": "petroleum industry",
+   "wd_description": "Portuguese petroleum company"
+  },
+  {
+   "q": "Q1497417",
+   "name": "Gecina",
+   "country": "France",
+   "current": "Banking & fintech",
+   "proposed": "Real estate",
+   "strength": "strong",
+   "wd_industry": "real estate industry",
+   "wd_description": "French real estate investment trust"
+  },
+  {
+   "q": "Q1502712",
+   "name": "Genworth Financial",
+   "country": "United States",
+   "current": "Banking & fintech",
+   "proposed": "Insurance",
+   "strength": "review",
+   "wd_industry": "financial services",
+   "wd_description": "American insurance company"
+  },
+  {
+   "q": "Q1502794",
+   "name": "GEO Group",
+   "country": "United States",
+   "current": "Banking & fintech",
+   "proposed": "Real estate",
+   "strength": "review",
+   "wd_industry": "real estate investment trust",
+   "wd_description": "American institutional facilities company"
+  },
+  {
+   "q": "Q1587129",
+   "name": "LSI Corporation",
+   "country": "United States",
+   "current": "AI & software",
+   "proposed": "Semiconductors",
+   "strength": "strong",
+   "wd_industry": "semiconductor industry",
+   "wd_description": "semiconductors and software designer"
+  },
+  {
+   "q": "Q15933437",
+   "name": "China Cinda Asset Management Co., Ltd.",
+   "country": "China",
+   "current": "Banking & fintech",
+   "proposed": "Mining & metals",
+   "strength": "review",
+   "wd_industry": "financial services",
+   "wd_description": "Chinese asset management company involved in various sectors including coal mining"
+  },
+  {
+   "q": "Q16245318",
+   "name": "Batm Advanced Communications Ltd",
+   "country": "Israel",
+   "current": "Banking & fintech",
+   "proposed": "Telecoms",
+   "strength": "review",
+   "wd_industry": "telecommunications",
+   "wd_description": "technology company listed on the London stock exchange and part of the techMARK 100 index"
+  },
+  {
+   "q": "Q1652574",
+   "name": "Manulife Financial",
+   "country": "Canada",
+   "current": "Banking & fintech",
+   "proposed": "Insurance",
+   "strength": "strong",
+   "wd_industry": "insurance industry",
+   "wd_description": "Canadian multinational insurance company and financial services provider"
+  },
+  {
+   "q": "Q166637",
+   "name": "Munich Re",
+   "country": "Germany",
+   "current": "Banking & fintech",
+   "proposed": "Insurance",
+   "strength": "strong",
+   "wd_industry": "insurance",
+   "wd_description": "German reinsurance company"
+  },
+  {
+   "q": "Q1667971",
+   "name": "Internet Initiative Japan",
+   "country": "Japan",
+   "current": "AI & software",
+   "proposed": "Telecoms",
+   "strength": "review",
+   "wd_industry": null,
+   "wd_description": "Japanese telecommunications enterprise and internet service provider"
+  },
+  {
+   "q": "Q16828730",
+   "name": "Annaly Capital Management",
+   "country": "United States",
+   "current": "Banking & fintech",
+   "proposed": "Real estate",
+   "strength": "strong",
+   "wd_industry": "real estate investment trust",
+   "wd_description": "American real estate investment firm"
+  },
+  {
+   "q": "Q16844020",
+   "name": "Hitit Computer Services",
+   "country": "Turkey",
+   "current": "AI & software",
+   "proposed": "Hotels & tourism",
+   "strength": "review",
+   "wd_industry": "tourism",
+   "wd_description": "Airline and travel IT software & solutions provider"
+  },
+  {
+   "q": "Q16844668",
+   "name": "Borgestad",
+   "country": "Norway",
+   "current": "Airports & ports",
+   "proposed": "Real estate",
+   "strength": "review",
+   "wd_industry": "industrial manufacturing",
+   "wd_description": "Norwegian shipping, industry and real estate company"
+  },
+  {
+   "q": "Q16858748",
+   "name": "Ceres, Inc.",
+   "country": "United States",
+   "current": "Renewables & utilities",
+   "proposed": "Healthcare & pharma",
+   "strength": "review",
+   "wd_industry": "biotechnology",
+   "wd_description": "US energy crop seeds developer"
+  },
+  {
+   "q": "Q16953751",
+   "name": "CyrusOne",
+   "country": "United States",
+   "current": "Banking & fintech",
+   "proposed": "Real estate",
+   "strength": "strong",
+   "wd_industry": "real estate investment trust",
+   "wd_description": "real estate investment trust"
+  },
+  {
+   "q": "Q16956485",
+   "name": "Cerillion",
+   "country": "United Kingdom",
+   "current": "AI & software",
+   "proposed": "Telecoms",
+   "strength": "review",
+   "wd_industry": "software industry",
+   "wd_description": "UK telecommunications software company providing BSS/OSS solutions"
+  },
+  {
+   "q": "Q16959951",
+   "name": "Vardia Insurance Group",
+   "country": "Norway",
+   "current": "Banking & fintech",
+   "proposed": "Insurance",
+   "strength": "review",
+   "wd_industry": "financial services",
+   "wd_description": "Norwegian insurance company"
+  },
+  {
+   "q": "Q16975567",
+   "name": "Healthpeak Properties",
+   "country": "United States",
+   "current": "Banking & fintech",
+   "proposed": "Real estate",
+   "strength": "strong",
+   "wd_industry": "real estate investment trust",
+   "wd_description": "real estate investment trust"
+  },
+  {
+   "q": "Q17070831",
+   "name": "National Research Corporation",
+   "country": "United States",
+   "current": "AI & software",
+   "proposed": "Mining & metals",
+   "strength": "review",
+   "wd_industry": null,
+   "wd_description": "US healthcare consumer data mining company"
+  },
+  {
+   "q": "Q17091323",
+   "name": "Weingarten Realty",
+   "country": "United States",
+   "current": "Banking & fintech",
+   "proposed": "Real estate",
+   "strength": "strong",
+   "wd_industry": "real estate investment trust",
+   "wd_description": "real estate company"
+  },
+  {
+   "q": "Q17109460",
+   "name": "Veris Residential",
+   "country": "United States",
+   "current": "Banking & fintech",
+   "proposed": "Real estate",
+   "strength": "strong",
+   "wd_industry": "real estate investment trust",
+   "wd_description": "American real estate investment trust"
+  },
+  {
+   "q": "Q17109683",
+   "name": "JBG Smith",
+   "country": "United States",
+   "current": "Banking & fintech",
+   "proposed": "Real estate",
+   "strength": "review",
+   "wd_industry": "real property",
+   "wd_description": "a real estate investment trust"
+  },
+  {
+   "q": "Q17110569",
+   "name": "Hatteras Financial Corp",
+   "country": "United States",
+   "current": "Banking & fintech",
+   "proposed": "Real estate",
+   "strength": "strong",
+   "wd_industry": "real estate investment trust",
+   "wd_description": "United States externally managed mortgage real estate investment trust"
+  },
+  {
+   "q": "Q17141146",
+   "name": "CareCloud",
+   "country": "United States",
+   "current": "AI & software",
+   "proposed": "Healthcare & pharma",
+   "strength": "review",
+   "wd_industry": "health information technology",
+   "wd_description": "American healthcare company"
+  },
+  {
+   "q": "Q17149263",
+   "name": "NCC Group",
+   "country": "United Kingdom",
+   "current": null,
+   "proposed": "Insurance",
+   "strength": "review",
+   "wd_industry": "information security",
+   "wd_description": "information assurance firm"
+  },
+  {
+   "q": "Q17176822",
+   "name": "Crédit agricole d'Île-de-France",
+   "country": "France",
+   "current": "Media & entertainment",
+   "proposed": "Banking & fintech",
+   "strength": "review",
+   "wd_industry": "other monetary intermediations",
+   "wd_description": "Regional bank of the Crédit Agricole group serving Île-de-France, headquartered in Paris"
+  },
+  {
+   "q": "Q1751032",
+   "name": "Plum Creek Timber",
+   "country": "United States",
+   "current": "Banking & fintech",
+   "proposed": "Real estate",
+   "strength": "review",
+   "wd_industry": "real estate investment trust",
+   "wd_description": "American lumber company"
+  },
+  {
+   "q": "Q17512182",
+   "name": "Brixmor Property Group",
+   "country": "United States",
+   "current": "Banking & fintech",
+   "proposed": "Real estate",
+   "strength": "strong",
+   "wd_industry": "real estate investment trust",
+   "wd_description": "American real estate investment trust"
+  },
+  {
+   "q": "Q1783279",
+   "name": "Storebrand",
+   "country": "Norway",
+   "current": "Banking & fintech",
+   "proposed": "Insurance",
+   "strength": "review",
+   "wd_industry": "insurance industry",
+   "wd_description": "Norwegian financial services company"
+  },
+  {
+   "q": "Q1807170",
+   "name": "Powszechny Zakład Ubezpieczeń",
+   "country": "Poland",
+   "current": "Banking & fintech",
+   "proposed": "Insurance",
+   "strength": "review",
+   "wd_industry": "financial services",
+   "wd_description": "Polish insurance company"
+  },
+  {
+   "q": "Q18378048",
+   "name": "Scentre Group",
+   "country": "Australia",
+   "current": "Banking & fintech",
+   "proposed": "Real estate",
+   "strength": "strong",
+   "wd_industry": "real estate development",
+   "wd_description": "Australian real estate investment company"
+  },
+  {
+   "q": "Q18392800",
+   "name": "Quality Technology Services",
+   "country": "United States",
+   "current": "AI & software",
+   "proposed": "Real estate",
+   "strength": "review",
+   "wd_industry": "real estate investment trust",
+   "wd_description": "provider of carrier-neutral data centers"
+  },
+  {
+   "q": "Q18619982",
+   "name": "Century Aluminum",
+   "country": "United States",
+   "current": "Industrials & chemicals",
+   "proposed": "Mining & metals",
+   "strength": "review",
+   "wd_industry": null,
+   "wd_description": "American aluminum manufacturer"
+  },
+  {
+   "q": "Q186394",
+   "name": "Fujitsu",
+   "country": "Japan",
+   "current": "AI & software",
+   "proposed": "Telecoms",
+   "strength": "review",
+   "wd_industry": "telecommunications industry",
+   "wd_description": "Japanese multinational information technology equipment and services company"
+  },
+  {
+   "q": "Q187740",
+   "name": "Vivmark Residential",
+   "country": "United States",
+   "current": "Banking & fintech",
+   "proposed": "Real estate",
+   "strength": "strong",
+   "wd_industry": "real estate industry",
+   "wd_description": "publicly traded real estate investment trust that invests in apartments"
+  },
+  {
+   "q": "Q18888623",
+   "name": "Protector Forsikring",
+   "country": "Norway",
+   "current": "Banking & fintech",
+   "proposed": "Insurance",
+   "strength": "review",
+   "wd_industry": "financial services",
+   "wd_description": "Norwegian insurance company"
+  },
+  {
+   "q": "Q19865761",
+   "name": "Ventas, Inc.",
+   "country": "United States",
+   "current": "Banking & fintech",
+   "proposed": "Real estate",
+   "strength": "strong",
+   "wd_industry": "real estate investment trust",
+   "wd_description": "real estate investment trust that owns and manages health care facilities"
+  },
+  {
+   "q": "Q19867417",
+   "name": "SeaChange International",
+   "country": "United States",
+   "current": "AI & software",
+   "proposed": "Telecoms",
+   "strength": "review",
+   "wd_industry": "telecommunications industry",
+   "wd_description": "video services software company, headquartered in Acton, Massachusetts"
+  },
+  {
+   "q": "Q19903465",
+   "name": "Momentum Metropolitan Holdings Limited",
+   "country": "South Africa",
+   "current": "Banking & fintech",
+   "proposed": "Insurance",
+   "strength": "strong",
+   "wd_industry": "insurance industry",
+   "wd_description": "Global Life insurance and financial services company"
+  },
+  {
+   "q": "Q2036076",
+   "name": "Westfield Group",
+   "country": "Australia",
+   "current": "Banking & fintech",
+   "proposed": "Real estate",
+   "strength": "review",
+   "wd_industry": "real estate investment trust",
+   "wd_description": "Australian shopping centre group"
+  },
+  {
+   "q": "Q2058186",
+   "name": "Patrizia Immobilien",
+   "country": "Germany",
+   "current": "Banking & fintech",
+   "proposed": "Real estate",
+   "strength": "strong",
+   "wd_industry": "real estate industry",
+   "wd_description": "investment manager in the real estate market across Europe"
+  },
+  {
+   "q": "Q207983",
+   "name": "Monsanto",
+   "country": "United States",
+   "current": "Agriculture & food",
+   "proposed": "Healthcare & pharma",
+   "strength": "review",
+   "wd_industry": "biotechnology",
+   "wd_description": "American multinational agricultural biotechnology, seed, and agrochemical company"
+  },
+  {
+   "q": "Q2087612",
+   "name": "Tucows",
+   "country": "Canada",
+   "current": "AI & software",
+   "proposed": "Telecoms",
+   "strength": "review",
+   "wd_industry": null,
+   "wd_description": "internet services and telecommunications company based in Toronto"
+  },
+  {
+   "q": "Q20979194",
+   "name": "American Homes 4 Rent",
+   "country": "United States",
+   "current": "Banking & fintech",
+   "proposed": "Real estate",
+   "strength": "strong",
+   "wd_industry": "real estate investment trust",
+   "wd_description": "American real estate investment firm"
+  },
+  {
+   "q": "Q20984365",
+   "name": "Thai Life Insurance",
+   "country": "Thailand",
+   "current": "Banking & fintech",
+   "proposed": "Insurance",
+   "strength": "strong",
+   "wd_industry": "insurance",
+   "wd_description": "The first life insurance company owned by Thai personnel"
+  },
+  {
+   "q": "Q21019522",
+   "name": "Hoshino Resorts REIT",
+   "country": "Japan",
+   "current": "Banking & fintech",
+   "proposed": "Real estate",
+   "strength": "review",
+   "wd_industry": "real estate investment trust",
+   "wd_description": null
+  },
+  {
+   "q": "Q21874220",
+   "name": "Atara Biotherapeutics, Inc.",
+   "country": "United States",
+   "current": "Agriculture & food",
+   "proposed": "Healthcare & pharma",
+   "strength": "strong",
+   "wd_industry": "biotechnology",
+   "wd_description": "clinical-stage biotechnology company"
+  },
+  {
+   "q": "Q2205753",
+   "name": "Segro",
+   "country": "United Kingdom",
+   "current": "Banking & fintech",
+   "proposed": "Real estate",
+   "strength": "review",
+   "wd_industry": null,
+   "wd_description": "British logistics real estate investment trust"
+  },
+  {
+   "q": "Q22058448",
+   "name": "Monolithic Power Systems",
+   "country": "United States",
+   "current": "AI & software",
+   "proposed": "Semiconductors",
+   "strength": "review",
+   "wd_industry": "semiconductor industry",
+   "wd_description": "U.S. information technology company"
+  },
+  {
+   "q": "Q22077794",
+   "name": "Sinch",
+   "country": "Sweden",
+   "current": "AI & software",
+   "proposed": "Telecoms",
+   "strength": "strong",
+   "wd_industry": "telecommunications industry",
+   "wd_description": "telecommunications and cloud communications platform as a service (PaaS) company"
+  },
+  {
+   "q": "Q22661749",
+   "name": "Chart Industries, Inc",
+   "country": "United States",
+   "current": "Renewables & utilities",
+   "proposed": "Healthcare & pharma",
+   "strength": "review",
+   "wd_industry": "energy storage",
+   "wd_description": "industrial cryogenic equipment and medical device manufacturer"
+  },
+  {
+   "q": "Q2366028",
+   "name": "Suncorp Group",
+   "country": "Australia",
+   "current": "Banking & fintech",
+   "proposed": "Insurance",
+   "strength": "review",
+   "wd_industry": "life insurance",
+   "wd_description": "Australian financial company"
+  },
+  {
+   "q": "Q23680028",
+   "name": "DuPont Fabros Technology Inc.",
+   "country": "United States",
+   "current": "AI & software",
+   "proposed": "Real estate",
+   "strength": "review",
+   "wd_industry": "real estate investment trust",
+   "wd_description": "American public company owning, developing, operating and managing multi-tenant wholesale data centers"
+  },
+  {
+   "q": "Q24908086",
+   "name": "Washington Prime Group",
+   "country": "United States",
+   "current": "Banking & fintech",
+   "proposed": "Real estate",
+   "strength": "strong",
+   "wd_industry": "real estate investment trust",
+   "wd_description": "real estate investment trust"
+  },
+  {
+   "q": "Q2495283",
+   "name": "United Online",
+   "country": "United States",
+   "current": "AI & software",
+   "proposed": "Telecoms",
+   "strength": "review",
+   "wd_industry": "Internet",
+   "wd_description": "internet service provider"
+  },
+  {
+   "q": "Q25046191",
+   "name": "New Senior Investment Group",
+   "country": "United States",
+   "current": "Banking & fintech",
+   "proposed": "Real estate",
+   "strength": "strong",
+   "wd_industry": "real estate investment trust",
+   "wd_description": "US real estate investment trust owning senior living communities, based in New York"
+  },
+  {
+   "q": "Q25104229",
+   "name": "Matrix Concepts Holdings Berhad",
+   "country": "Malaysia",
+   "current": "Banking & fintech",
+   "proposed": "Real estate",
+   "strength": "review",
+   "wd_industry": "real estate industry",
+   "wd_description": "Malaysian investment company"
+  },
+  {
+   "q": "Q25435211",
+   "name": "BW LPG",
+   "country": "Norway",
+   "current": "Transport & logistics",
+   "proposed": "Oil & gas",
+   "strength": "review",
+   "wd_industry": null,
+   "wd_description": "Norwegian shipping company operating liquefied petroleum gas carriers, based in Oslo"
+  },
+  {
+   "q": "Q2597125",
+   "name": "Wüstenrot & Württembergische",
+   "country": "Germany",
+   "current": "Banking & fintech",
+   "proposed": "Insurance",
+   "strength": "review",
+   "wd_industry": "insurance company",
+   "wd_description": "public company"
+  },
+  {
+   "q": "Q2767170",
+   "name": "Life Insurance Corporation of India",
+   "country": "India",
+   "current": "Banking & fintech",
+   "proposed": "Insurance",
+   "strength": "review",
+   "wd_industry": "financial services",
+   "wd_description": "Indian state-owned insurance group and investment company"
+  },
+  {
+   "q": "Q27964091",
+   "name": "Essex Property Trust, Inc.",
+   "country": "United States",
+   "current": "Banking & fintech",
+   "proposed": "Real estate",
+   "strength": "strong",
+   "wd_industry": "real estate investment trust",
+   "wd_description": "American Real Estate Investment Trusts"
+  },
+  {
+   "q": "Q27988152",
+   "name": "Federal Realty Investment Trust",
+   "country": "United States",
+   "current": "Banking & fintech",
+   "proposed": "Real estate",
+   "strength": "strong",
+   "wd_industry": "real estate investment trust",
+   "wd_description": "Real Estate Investment Trust in the United States"
+  },
+  {
+   "q": "Q27988153",
+   "name": "UDR",
+   "country": "United States",
+   "current": "Banking & fintech",
+   "proposed": "Real estate",
+   "strength": "strong",
+   "wd_industry": "real estate investment trust",
+   "wd_description": "real estate investment firm"
+  },
+  {
+   "q": "Q27988239",
+   "name": "MAA",
+   "country": "United States",
+   "current": "Banking & fintech",
+   "proposed": "Real estate",
+   "strength": "strong",
+   "wd_industry": "real estate investment trust",
+   "wd_description": "real estate investment trust operating throughout the southeastern, southwestern, and mid-Atlantic United States"
+  },
+  {
+   "q": "Q28220211",
+   "name": "Aussie Broadband",
+   "country": "Australia",
+   "current": "AI & software",
+   "proposed": "Telecoms",
+   "strength": "strong",
+   "wd_industry": "telecommunications",
+   "wd_description": "Australian Internet service provider"
+  },
+  {
+   "q": "Q2869596",
+   "name": "Worldline",
+   "country": "France",
+   "current": "AI & software",
+   "proposed": "Banking & fintech",
+   "strength": "review",
+   "wd_industry": "data processing, hosting and related activities",
+   "wd_description": "French company in electronic payment service"
+  },
+  {
+   "q": "Q28715287",
+   "name": "Al Yamamah Steel Industries Co.",
+   "country": "Saudi Arabia",
+   "current": "Construction & cement",
+   "proposed": "Mining & metals",
+   "strength": "review",
+   "wd_industry": "building materials trade",
+   "wd_description": "Saudi company producing steel products, based in Riyadh"
+  },
+  {
+   "q": "Q28840043",
+   "name": "Kioxia",
+   "country": "Japan",
+   "current": "AI & software",
+   "proposed": "Semiconductors",
+   "strength": "review",
+   "wd_industry": "semiconductor industry",
+   "wd_description": "Japanese computer memory manufacturer"
+  },
+  {
+   "q": "Q289704",
+   "name": "Old Mutual",
+   "country": "South Africa",
+   "current": "Banking & fintech",
+   "proposed": "Insurance",
+   "strength": "review",
+   "wd_industry": "financial services",
+   "wd_description": "pan-African investment, savings, insurance, and banking group"
+  },
+  {
+   "q": "Q291171",
+   "name": "Aegon",
+   "country": "Netherlands",
+   "current": "Banking & fintech",
+   "proposed": "Insurance",
+   "strength": "strong",
+   "wd_industry": "insurance",
+   "wd_description": "multinational life insurance, pensions and asset management company"
+  },
+  {
+   "q": "Q293796",
+   "name": "Aimco",
+   "country": "United States",
+   "current": "Banking & fintech",
+   "proposed": "Real estate",
+   "strength": "review",
+   "wd_industry": "real estate investment trust",
+   "wd_description": "company"
+  },
+  {
+   "q": "Q295261",
+   "name": "AMP Limited",
+   "country": "Australia",
+   "current": "Banking & fintech",
+   "proposed": "Insurance",
+   "strength": "review",
+   "wd_industry": "insurance",
+   "wd_description": "financial services company located in Australia and New Zealand"
+  },
+  {
+   "q": "Q29560723",
+   "name": "KBC Group",
+   "country": "Belgium",
+   "current": "Banking & fintech",
+   "proposed": "Insurance",
+   "strength": "review",
+   "wd_industry": "insurance industry",
+   "wd_description": "Belgian financial company"
+  },
+  {
+   "q": "Q30299579",
+   "name": "Akastor ASA",
+   "country": "Norway",
+   "current": "Banking & fintech",
+   "proposed": "Oil & gas",
+   "strength": "review",
+   "wd_industry": null,
+   "wd_description": "Norwegian oil-services investment company"
+  },
+  {
+   "q": "Q305473",
+   "name": "IQVIA Holdings, Inc.",
+   "country": "United States",
+   "current": "AI & software",
+   "proposed": "Healthcare & pharma",
+   "strength": "review",
+   "wd_industry": "pharmaceutical industry",
+   "wd_description": "American multinational company serving the combined industries of health information technology and clinical research"
+  },
+  {
+   "q": "Q30693638",
+   "name": "Medical Properties Trust",
+   "country": "United States",
+   "current": "Banking & fintech",
+   "proposed": "Real estate",
+   "strength": "strong",
+   "wd_industry": "real estate investment trust",
+   "wd_description": "real estate investment trust"
+  },
+  {
+   "q": "Q3123085",
+   "name": "Ramsay Santé",
+   "country": "France",
+   "current": "Banking & fintech",
+   "proposed": "Healthcare & pharma",
+   "strength": "review",
+   "wd_industry": "investment funds and similar financial entities",
+   "wd_description": "French multinational healthcare system"
+  },
+  {
+   "q": "Q3197950",
+   "name": "Klépierre",
+   "country": "France",
+   "current": "Banking & fintech",
+   "proposed": "Real estate",
+   "strength": "review",
+   "wd_industry": "activities of head offices",
+   "wd_description": "French real estate investment trust"
+  },
+  {
+   "q": "Q326345",
+   "name": "Public Power Corporation SA",
+   "country": "Greece",
+   "current": "Renewables & utilities",
+   "proposed": "Mining & metals",
+   "strength": "review",
+   "wd_industry": "mining",
+   "wd_description": "Greek state-owned electricity company"
+  },
+  {
+   "q": "Q3303904",
+   "name": "MedcoEnergi",
+   "country": "Indonesia",
+   "current": "Oil & gas",
+   "proposed": "Mining & metals",
+   "strength": "review",
+   "wd_industry": "mining",
+   "wd_description": "Indonesian oil and gas company"
+  },
+  {
+   "q": "Q338633",
+   "name": "KPN",
+   "country": "Netherlands",
+   "current": "AI & software",
+   "proposed": "Telecoms",
+   "strength": "review",
+   "wd_industry": "mobile phone industry",
+   "wd_description": "Dutch multinational telecommunication and internet company"
+  },
+  {
+   "q": "Q3482934",
+   "name": "Sibir Energy",
+   "country": "Russia",
+   "current": "Banking & fintech",
+   "proposed": "Oil & gas",
+   "strength": "review",
+   "wd_industry": "petroleum industry",
+   "wd_description": "Russian company listed on the London Stock Exchange"
+  },
+  {
+   "q": "Q368181",
+   "name": "Vornado Realty Trust",
+   "country": "United States",
+   "current": "Banking & fintech",
+   "proposed": "Real estate",
+   "strength": "review",
+   "wd_industry": "real estate investment trust",
+   "wd_description": "company"
+  },
+  {
+   "q": "Q3868774",
+   "name": "Moltiply Group",
+   "country": "Italy",
+   "current": "Banking & fintech",
+   "proposed": "Insurance",
+   "strength": "review",
+   "wd_industry": null,
+   "wd_description": "Holding company controlling comparison, promotion and broking websites in the financial, insurance and credit sectors."
+  },
+  {
+   "q": "Q3930665",
+   "name": "Indofood",
+   "country": "Indonesia",
+   "current": "Agriculture & food",
+   "proposed": "Healthcare & pharma",
+   "strength": "review",
+   "wd_industry": "food",
+   "wd_description": "Indonesian producer of pharmaceuticals and drinks"
+  },
+  {
+   "q": "Q412826",
+   "name": "Ajinomoto",
+   "country": "Japan",
+   "current": "Agriculture & food",
+   "proposed": "Healthcare & pharma",
+   "strength": "review",
+   "wd_industry": "food industry",
+   "wd_description": "Japanese food and biotechnology company"
+  },
+  {
+   "q": "Q41568664",
+   "name": "Alliance Pharma PLC",
+   "country": "United Kingdom",
+   "current": "Semiconductors",
+   "proposed": "Healthcare & pharma",
+   "strength": "strong",
+   "wd_industry": "health care",
+   "wd_description": "Pharmaceutical company in Chippenham, United Kingdom"
+  },
+  {
+   "q": "Q42893706",
+   "name": "Wharf Real Estate Investment Company Limited",
+   "country": "China",
+   "current": "Airports & ports",
+   "proposed": "Real estate",
+   "strength": "review",
+   "wd_industry": null,
+   "wd_description": "Hong Kong real estate portfolio company"
+  },
+  {
+   "q": "Q4655171",
+   "name": "Equitable Holdings",
+   "country": "United States",
+   "current": "Banking & fintech",
+   "proposed": "Insurance",
+   "strength": "review",
+   "wd_industry": "insurance",
+   "wd_description": "U.S. financial services company"
+  },
+  {
+   "q": "Q4700627",
+   "name": "American Shipping Company",
+   "country": "Norway",
+   "current": "Airports & ports",
+   "proposed": "Oil & gas",
+   "strength": "review",
+   "wd_industry": "petroleum industry",
+   "wd_description": "American Shipping Company ASA, through wholly owned U.S. subsidiaries, will own and bareboat charter out vessels for operation in the U.S. Jones Act market."
+  },
+  {
+   "q": "Q4718099",
+   "name": "Alexander's",
+   "country": "United States",
+   "current": "Banking & fintech",
+   "proposed": "Real estate",
+   "strength": "strong",
+   "wd_industry": "real estate investment trust",
+   "wd_description": "real estate investment trust and former department store chain"
+  },
+  {
+   "q": "Q4743779",
+   "name": "American Financial Group",
+   "country": "United States",
+   "current": "Banking & fintech",
+   "proposed": "Insurance",
+   "strength": "review",
+   "wd_industry": "financial services",
+   "wd_description": "American insurance and investments company"
+  },
+  {
+   "q": "Q4745263",
+   "name": "American Tower Corporation",
+   "country": "United States",
+   "current": "Banking & fintech",
+   "proposed": "Real estate",
+   "strength": "review",
+   "wd_industry": "real estate investment trust",
+   "wd_description": "American communications infrastructure company"
+  },
+  {
+   "q": "Q4748631",
+   "name": "Amreit",
+   "country": "United States",
+   "current": "Banking & fintech",
+   "proposed": "Real estate",
+   "strength": "strong",
+   "wd_industry": "real estate investment trust",
+   "wd_description": "AmREIT is a real estate investment trust headquartered in Houston, Texas, United States"
+  },
+  {
+   "q": "Q4778095",
+   "name": "Anworth Mortgage Asset Corporation",
+   "country": "United States",
+   "current": "Banking & fintech",
+   "proposed": "Real estate",
+   "strength": "review",
+   "wd_industry": "real estate investment trust",
+   "wd_description": "organization"
+  },
+  {
+   "q": "Q4792281",
+   "name": "Arlington Asset Investment",
+   "country": "United States",
+   "current": "Banking & fintech",
+   "proposed": "Real estate",
+   "strength": "strong",
+   "wd_industry": "real estate investment trust",
+   "wd_description": "real estate investment trust headquartered in Arlington, Virginia"
+  },
+  {
+   "q": "Q4799191",
+   "name": "Arthur J. Gallagher & Co.",
+   "country": "United States",
+   "current": "Banking & fintech",
+   "proposed": "Insurance",
+   "strength": "review",
+   "wd_industry": null,
+   "wd_description": "insurance brokerage and risk management services company"
+  },
+  {
+   "q": "Q4827537",
+   "name": "AvalonBay",
+   "country": "United States",
+   "current": "Banking & fintech",
+   "proposed": "Real estate",
+   "strength": "strong",
+   "wd_industry": "real estate investment trust",
+   "wd_description": "publicly traded conglomerate and real estate investment trust with multiple brands"
+  },
+  {
+   "q": "Q487292",
+   "name": "Allianz SE",
+   "country": "Germany",
+   "current": "Banking & fintech",
+   "proposed": "Insurance",
+   "strength": "strong",
+   "wd_industry": "insurance",
+   "wd_description": "European multinational insurance and financial services corporation"
+  },
+  {
+   "q": "Q48739877",
+   "name": "Alexandria Real Estate Equities",
+   "country": "United States",
+   "current": "Banking & fintech",
+   "proposed": "Real estate",
+   "strength": "strong",
+   "wd_industry": "real estate investment trust",
+   "wd_description": "American real estate company"
+  },
+  {
+   "q": "Q4957288",
+   "name": "Brandywine Realty Trust",
+   "country": "United States",
+   "current": "Banking & fintech",
+   "proposed": "Real estate",
+   "strength": "strong",
+   "wd_industry": "real estate investment trust",
+   "wd_description": "real Estate Investment Firm"
+  },
+  {
+   "q": "Q5009135",
+   "name": "CBL Properties",
+   "country": "United States",
+   "current": "Banking & fintech",
+   "proposed": "Real estate",
+   "strength": "strong",
+   "wd_industry": "real estate investment trust",
+   "wd_description": "American real estate investment trust"
+  },
+  {
+   "q": "Q5025803",
+   "name": "Camden Property Trust",
+   "country": "United States",
+   "current": "Banking & fintech",
+   "proposed": "Real estate",
+   "strength": "strong",
+   "wd_industry": "real estate investment trust",
+   "wd_description": "real estate investment trust"
+  },
+  {
+   "q": "Q5030657",
+   "name": "Canadian Utilities",
+   "country": "Canada",
+   "current": "Renewables & utilities",
+   "proposed": "Oil & gas",
+   "strength": "review",
+   "wd_industry": "electricity supply company",
+   "wd_description": "Calgary-based utility providing electricity and natural gas services in Canada"
+  },
+  {
+   "q": "Q506160",
+   "name": "Land Securities",
+   "country": "United Kingdom",
+   "current": "Banking & fintech",
+   "proposed": "Real estate",
+   "strength": "strong",
+   "wd_industry": "real estate industry",
+   "wd_description": "British real estate investment trust"
+  },
+  {
+   "q": "Q5099882",
+   "name": "China Resources Gas",
+   "country": "China",
+   "current": "Renewables & utilities",
+   "proposed": "Oil & gas",
+   "strength": "review",
+   "wd_industry": null,
+   "wd_description": "Natural gas distribution company based in Hong Kong with operations in mainland China"
+  },
+  {
+   "q": "Q5148361",
+   "name": "Colonial Properties",
+   "country": "United States",
+   "current": "Banking & fintech",
+   "proposed": "Real estate",
+   "strength": "strong",
+   "wd_industry": "real estate investment trust",
+   "wd_description": "Real estate investment trust headquartered in Birmingham, Alabama, owning multifamily and commercial properties"
+  },
+  {
+   "q": "Q5170140",
+   "name": "CoreSite",
+   "country": "United States",
+   "current": "AI & software",
+   "proposed": "Real estate",
+   "strength": "review",
+   "wd_industry": "real estate investment trust",
+   "wd_description": "American data center provider"
+  },
+  {
+   "q": "Q5172422",
+   "name": "Corporate Office Properties Trust",
+   "country": "United States",
+   "current": "Banking & fintech",
+   "proposed": "Real estate",
+   "strength": "review",
+   "wd_industry": "real estate investment trust",
+   "wd_description": "organization"
+  },
+  {
+   "q": "Q5187571",
+   "name": "Crombie REIT",
+   "country": "Canada",
+   "current": "Banking & fintech",
+   "proposed": "Real estate",
+   "strength": "review",
+   "wd_industry": "real estate investment trust",
+   "wd_description": "Canadian property management company"
+  },
+  {
+   "q": "Q5275969",
+   "name": "Digital Realty Trust",
+   "country": "United States",
+   "current": "AI & software",
+   "proposed": "Real estate",
+   "strength": "review",
+   "wd_industry": "real estate investment trust",
+   "wd_description": "American datacenter company"
+  },
+  {
+   "q": "Q5314811",
+   "name": "Dundee Corporation",
+   "country": "Canada",
+   "current": "Banking & fintech",
+   "proposed": "Real estate",
+   "strength": "review",
+   "wd_industry": null,
+   "wd_description": "Canadian financial, real estate and mining holding company"
+  },
+  {
+   "q": "Q5324516",
+   "name": "eToro",
+   "country": "United Kingdom",
+   "current": "AI & software",
+   "proposed": "Banking & fintech",
+   "strength": "review",
+   "wd_industry": "information technology",
+   "wd_description": "social trading and multi asset brokerage company"
+  },
+  {
+   "q": "Q5384681",
+   "name": "Equity One",
+   "country": "United States",
+   "current": "Banking & fintech",
+   "proposed": "Real estate",
+   "strength": "strong",
+   "wd_industry": "real estate investment trust",
+   "wd_description": "American real estate investment trust"
+  },
+  {
+   "q": "Q5446775",
+   "name": "Fidelity & Guaranty Life",
+   "country": "United States",
+   "current": "Banking & fintech",
+   "proposed": "Insurance",
+   "strength": "review",
+   "wd_industry": "financial services",
+   "wd_description": "American insurer"
+  },
+  {
+   "q": "Q5569625",
+   "name": "Glimcher Realty Trust",
+   "country": "United States",
+   "current": "Banking & fintech",
+   "proposed": "Real estate",
+   "strength": "strong",
+   "wd_industry": "real estate investment trust",
+   "wd_description": "real estate investment trust"
+  },
+  {
+   "q": "Q55696290",
+   "name": "NextDC",
+   "country": "Australia",
+   "current": "AI & software",
+   "proposed": "Telecoms",
+   "strength": "review",
+   "wd_industry": "telecommunications industry",
+   "wd_description": "Australian data centre operator"
+  },
+  {
+   "q": "Q5570993",
+   "name": "Globe Life",
+   "country": "United States",
+   "current": "Banking & fintech",
+   "proposed": "Insurance",
+   "strength": "strong",
+   "wd_industry": "life insurance",
+   "wd_description": "financial services holding company which provides life insurance, annuity, and supplemental health insurance products"
+  },
+  {
+   "q": "Q5578424",
+   "name": "Golar LNG",
+   "country": "Bermuda",
+   "current": "Airports & ports",
+   "proposed": "Oil & gas",
+   "strength": "review",
+   "wd_industry": "LNG carrier",
+   "wd_description": "Gas shipping company"
+  },
+  {
+   "q": "Q5612177",
+   "name": "Grupo Aeroportuario del Pacífico",
+   "country": "Mexico",
+   "current": "Airlines",
+   "proposed": "Airports & ports",
+   "strength": "review",
+   "wd_industry": "aviation",
+   "wd_description": "airport operator holding group in Mexico"
+  },
+  {
+   "q": "Q567477",
+   "name": "Colt Technology Services",
+   "country": "United Kingdom",
+   "current": "AI & software",
+   "proposed": "Telecoms",
+   "strength": "strong",
+   "wd_industry": "telecommunications industry",
+   "wd_description": "multinational telecommunications and data centre services company"
+  },
+  {
+   "q": "Q5894319",
+   "name": "HKBN Limited",
+   "country": "China",
+   "current": "AI & software",
+   "proposed": "Telecoms",
+   "strength": "strong",
+   "wd_industry": "telecommunications industry",
+   "wd_description": "Hong Kong internet service provider"
+  },
+  {
+   "q": "Q5961680",
+   "name": "Tourism Bank",
+   "country": "Iran",
+   "current": "Banking & fintech",
+   "proposed": "Hotels & tourism",
+   "strength": "review",
+   "wd_industry": "tourism",
+   "wd_description": "Iranian banking and financial services corporation"
+  },
+  {
+   "q": "Q60763554",
+   "name": "Urstadt Biddle Properties",
+   "country": "United States",
+   "current": "Banking & fintech",
+   "proposed": "Real estate",
+   "strength": "strong",
+   "wd_industry": "real estate investment trust",
+   "wd_description": "American real estate company"
+  },
+  {
+   "q": "Q61125462",
+   "name": "Camtek Ltd.",
+   "country": "Israel",
+   "current": "Industrials & chemicals",
+   "proposed": "Semiconductors",
+   "strength": "review",
+   "wd_industry": "electronics",
+   "wd_description": "Israeli maker of semiconductor and advanced packaging inspection and metrology equipment, headquartered in Migdal HaEmek"
+  },
+  {
+   "q": "Q612714",
+   "name": "Sunrise Senior Living",
+   "country": "United States",
+   "current": "Real estate",
+   "proposed": "Healthcare & pharma",
+   "strength": "review",
+   "wd_industry": "health care",
+   "wd_description": "company"
+  },
+  {
+   "q": "Q6410043",
+   "name": "Kimco Realty",
+   "country": "United States",
+   "current": "Banking & fintech",
+   "proposed": "Real estate",
+   "strength": "strong",
+   "wd_industry": "real estate investment trust",
+   "wd_description": "American real estate investment trust"
+  },
+  {
+   "q": "Q644324",
+   "name": "Swisscom",
+   "country": "Switzerland",
+   "current": "AI & software",
+   "proposed": "Telecoms",
+   "strength": "strong",
+   "wd_industry": "telecommunications industry",
+   "wd_description": "Swiss telecommunication company"
+  },
+  {
+   "q": "Q6468754",
+   "name": "Spire Inc.",
+   "country": "United States",
+   "current": "Airports & ports",
+   "proposed": "Oil & gas",
+   "strength": "strong",
+   "wd_industry": "petroleum industry",
+   "wd_description": "public utility holding company based in St. Louis, Missouri, providing natural gas service through its regulated core utility operations while engaging in non-regulated activities that provide business opportunities"
+  },
+  {
+   "q": "Q65281058",
+   "name": "Netcall",
+   "country": "United Kingdom",
+   "current": "AI & software",
+   "proposed": "Healthcare & pharma",
+   "strength": "review",
+   "wd_industry": "automation",
+   "wd_description": "software company that provides software services to the healthcare, public, and private sectors"
+  },
+  {
+   "q": "Q657359",
+   "name": "Hannover Rück SE",
+   "country": "Germany",
+   "current": "Banking & fintech",
+   "proposed": "Insurance",
+   "strength": "review",
+   "wd_industry": "financial services",
+   "wd_description": "German Insurance Company"
+  },
+  {
+   "q": "Q6723256",
+   "name": "Macerich",
+   "country": "United States",
+   "current": "Banking & fintech",
+   "proposed": "Real estate",
+   "strength": "strong",
+   "wd_industry": "real estate investment trust",
+   "wd_description": "American real estate company"
+  },
+  {
+   "q": "Q674216",
+   "name": "Lonza Group",
+   "country": "Switzerland",
+   "current": "Renewables & utilities",
+   "proposed": "Healthcare & pharma",
+   "strength": "review",
+   "wd_industry": "chemical industry",
+   "wd_description": "Swiss chemical and pharmaceutical company headquartered in Basel, Switzerland"
+  },
+  {
+   "q": "Q6770621",
+   "name": "Markel Corporation",
+   "country": "United States",
+   "current": "Banking & fintech",
+   "proposed": "Insurance",
+   "strength": "review",
+   "wd_industry": "insurance",
+   "wd_description": "US financial services company"
+  },
+  {
+   "q": "Q6914636",
+   "name": "Mortgage Guaranty Insurance Corporation",
+   "country": "United States",
+   "current": "Banking & fintech",
+   "proposed": "Insurance",
+   "strength": "review",
+   "wd_industry": "lenders mortgage insurance",
+   "wd_description": "U.S. financial services company"
+  },
+  {
+   "q": "Q696061",
+   "name": "Amadeus IT Group",
+   "country": "Spain",
+   "current": "AI & software",
+   "proposed": "Hotels & tourism",
+   "strength": "review",
+   "wd_industry": "software industry",
+   "wd_description": "European transaction processor and IT provider for the global travel and tourism industry"
+  },
+  {
+   "q": "Q6978096",
+   "name": "National Retail Properties",
+   "country": "United States",
+   "current": "Banking & fintech",
+   "proposed": "Real estate",
+   "strength": "strong",
+   "wd_industry": "real estate investment trust",
+   "wd_description": "(ticker symbol: NNN) a real estate investment trust in the United States"
+  },
+  {
+   "q": "Q7057933",
+   "name": "Electra Ltd.",
+   "country": "Israel",
+   "current": null,
+   "proposed": "Real estate",
+   "strength": "review",
+   "wd_industry": null,
+   "wd_description": "Israeli holding company with interests in consumer products, real estate and energy, based in Ramat Gan"
+  },
+  {
+   "q": "Q7120810",
+   "name": "PS Business Parks",
+   "country": "United States",
+   "current": "Banking & fintech",
+   "proposed": "Real estate",
+   "strength": "strong",
+   "wd_industry": "real estate investment trust",
+   "wd_description": "American real estate company"
+  },
+  {
+   "q": "Q7164054",
+   "name": "Pennsylvania Real Estate Investment Trust",
+   "country": "United States",
+   "current": "Banking & fintech",
+   "proposed": "Real estate",
+   "strength": "strong",
+   "wd_industry": "real estate investment trust",
+   "wd_description": "American real estate investment trust"
+  },
+  {
+   "q": "Q7188106",
+   "name": "Phreesia Inc.",
+   "country": "United States",
+   "current": "AI & software",
+   "proposed": "Healthcare & pharma",
+   "strength": "review",
+   "wd_industry": null,
+   "wd_description": "American healthcare software company"
+  },
+  {
+   "q": "Q7195659",
+   "name": "Ping An Bank",
+   "country": "China",
+   "current": "Banking & fintech",
+   "proposed": "Insurance",
+   "strength": "review",
+   "wd_industry": "financial services",
+   "wd_description": "Chinese bank, a subsidiary of Ping An Insurance"
+  },
+  {
+   "q": "Q7232169",
+   "name": "Porto Seguro S.A.",
+   "country": "Brazil",
+   "current": "Banking & fintech",
+   "proposed": "Insurance",
+   "strength": "review",
+   "wd_industry": "financial services",
+   "wd_description": "porto Seguro, Brazilian Insurance Company"
+  },
+  {
+   "q": "Q7251369",
+   "name": "Protective Life",
+   "country": "United States",
+   "current": "Banking & fintech",
+   "proposed": "Insurance",
+   "strength": "review",
+   "wd_industry": "insurance",
+   "wd_description": "financial service holding company"
+  },
+  {
+   "q": "Q7280047",
+   "name": "Radcom Ltd",
+   "country": "Israel",
+   "current": "Telecoms",
+   "proposed": "Insurance",
+   "strength": "review",
+   "wd_industry": null,
+   "wd_description": "Tel Aviv-based Israeli company providing telecom network monitoring and service assurance solutions"
+  },
+  {
+   "q": "Q7289304",
+   "name": "RPT Realty",
+   "country": "United States",
+   "current": "Banking & fintech",
+   "proposed": "Real estate",
+   "strength": "strong",
+   "wd_industry": "real estate investment trust",
+   "wd_description": "American publicly traded real estate investment trust"
+  },
+  {
+   "q": "Q7301386",
+   "name": "Realty Income Corporation",
+   "country": "United States",
+   "current": "Banking & fintech",
+   "proposed": "Real estate",
+   "strength": "strong",
+   "wd_industry": "real estate investment trust",
+   "wd_description": "real estate investment trust in the United States"
+  },
+  {
+   "q": "Q7308000",
+   "name": "Regency Centers",
+   "country": "United States",
+   "current": "Banking & fintech",
+   "proposed": "Real estate",
+   "strength": "strong",
+   "wd_industry": "real estate investment trust",
+   "wd_description": "U.S. real estate company"
+  },
+  {
+   "q": "Q734338",
+   "name": "Verisign",
+   "country": "United States",
+   "current": "AI & software",
+   "proposed": "Telecoms",
+   "strength": "review",
+   "wd_industry": "telecommunications",
+   "wd_description": "American Internet company"
+  },
+  {
+   "q": "Q7371324",
+   "name": "Rouse Properties",
+   "country": "United States",
+   "current": "Banking & fintech",
+   "proposed": "Real estate",
+   "strength": "strong",
+   "wd_industry": "real estate investment trust",
+   "wd_description": "defunct real estate company from New York City"
+  },
+  {
+   "q": "Q7391016",
+   "name": "SL Green Realty",
+   "country": "United States",
+   "current": "Banking & fintech",
+   "proposed": "Real estate",
+   "strength": "strong",
+   "wd_industry": "real estate investment trust",
+   "wd_description": "real estate investment trust that primarily invests in office buildings and shopping centers in New York City"
+  },
+  {
+   "q": "Q7437619",
+   "name": "Scottish American Investment Company",
+   "country": "United Kingdom",
+   "current": "Banking & fintech",
+   "proposed": "Insurance",
+   "strength": "review",
+   "wd_industry": "financial service activities, except insurance and pension funding",
+   "wd_description": "UK business"
+  },
+  {
+   "q": "Q7437862",
+   "name": "Scottish Mortgage Investment Trust",
+   "country": "United Kingdom",
+   "current": "Banking & fintech",
+   "proposed": "Insurance",
+   "strength": "review",
+   "wd_industry": "financial service activities, except insurance and pension funding",
+   "wd_description": "publicly traded investment trust"
+  },
+  {
+   "q": "Q7502645",
+   "name": "Shoucheng Holdings",
+   "country": "China",
+   "current": "Banking & fintech",
+   "proposed": "Mining & metals",
+   "strength": "review",
+   "wd_industry": "iron and steel industry",
+   "wd_description": "Hong Kong-based infrastructure asset management company"
+  },
+  {
+   "q": "Q7635930",
+   "name": "SulAmérica Seguros",
+   "country": "Brazil",
+   "current": "Banking & fintech",
+   "proposed": "Insurance",
+   "strength": "review",
+   "wd_industry": "financial services",
+   "wd_description": "Brazilian insurance company"
+  },
+  {
+   "q": "Q7638250",
+   "name": "Sun Communities",
+   "country": "United States",
+   "current": "Banking & fintech",
+   "proposed": "Real estate",
+   "strength": "strong",
+   "wd_industry": "real estate investment trust",
+   "wd_description": "Real estate investment trust for RVs"
+  },
+  {
+   "q": "Q7682888",
+   "name": "Tanger Inc.",
+   "country": "United States",
+   "current": "Banking & fintech",
+   "proposed": "Real estate",
+   "strength": "review",
+   "wd_industry": "outlet store",
+   "wd_description": "American real estate investment trust"
+  },
+  {
+   "q": "Q7880628",
+   "name": "Ultrasis",
+   "country": "United Kingdom",
+   "current": "AI & software",
+   "proposed": "Healthcare & pharma",
+   "strength": "review",
+   "wd_industry": "health care",
+   "wd_description": "UK software company"
+  },
+  {
+   "q": "Q7882701",
+   "name": "Life Storage",
+   "country": "United States",
+   "current": "Banking & fintech",
+   "proposed": "Real estate",
+   "strength": "review",
+   "wd_industry": "real estate investment trust",
+   "wd_description": "former chain of self storage facilities headquartered in Williamsville, New York, United States"
+  },
+  {
+   "q": "Q791179",
+   "name": "Aviva",
+   "country": "United Kingdom",
+   "current": "Banking & fintech",
+   "proposed": "Insurance",
+   "strength": "strong",
+   "wd_industry": "insurance",
+   "wd_description": "British insurance company"
+  },
+  {
+   "q": "Q7912506",
+   "name": "Valmont Industries",
+   "country": "United States",
+   "current": "Renewables & utilities",
+   "proposed": "Mining & metals",
+   "strength": "review",
+   "wd_industry": "industrial manufacturing",
+   "wd_description": "large Nebraska-based manufacturer of center pivot irrigation systems and steel utility poles"
+  },
+  {
+   "q": "Q7939276",
+   "name": "TPG Telecom",
+   "country": "Australia",
+   "current": "AI & software",
+   "proposed": "Telecoms",
+   "strength": "strong",
+   "wd_industry": "telecommunications industry",
+   "wd_description": "Australian telecommunications company and Internet Service Provider"
+  },
+  {
+   "q": "Q796136",
+   "name": "BKS Bank",
+   "country": "Austria",
+   "current": "Banking & fintech",
+   "proposed": "Insurance",
+   "strength": "review",
+   "wd_industry": "financial service activities, except insurance and pension funding",
+   "wd_description": "public company"
+  },
+  {
+   "q": "Q7981065",
+   "name": "WellCare",
+   "country": "United States",
+   "current": "Insurance",
+   "proposed": "Healthcare & pharma",
+   "strength": "review",
+   "wd_industry": "health care",
+   "wd_description": "American health insurance company"
+  },
+  {
+   "q": "Q7989663",
+   "name": "Westshore Terminals",
+   "country": "Canada",
+   "current": "Airports & ports",
+   "proposed": "Banking & fintech",
+   "strength": "review",
+   "wd_industry": null,
+   "wd_description": "Operates a coal export terminal at Roberts Bank in Delta, British Columbia"
+  },
+  {
+   "q": "Q800355",
+   "name": "Bahnhof",
+   "country": "Sweden",
+   "current": "AI & software",
+   "proposed": "Telecoms",
+   "strength": "review",
+   "wd_industry": "Internet",
+   "wd_description": "Swedish internet service provider"
+  },
+  {
+   "q": "Q8071921",
+   "name": "Zillow",
+   "country": "United States",
+   "current": "AI & software",
+   "proposed": "Real estate",
+   "strength": "review",
+   "wd_industry": null,
+   "wd_description": "online real estate database"
+  },
+  {
+   "q": "Q821058",
+   "name": "Hiscox",
+   "country": "United Kingdom",
+   "current": "Banking & fintech",
+   "proposed": "Insurance",
+   "strength": "strong",
+   "wd_industry": "insurance",
+   "wd_description": "Bermuda-incorporated insurance provider, listed on the London Stock Exchange"
+  },
+  {
+   "q": "Q835456",
+   "name": "Sun Life Financial",
+   "country": "Canada",
+   "current": "Banking & fintech",
+   "proposed": "Insurance",
+   "strength": "review",
+   "wd_industry": "financial services",
+   "wd_description": "Canadian insurance company"
+  },
+  {
+   "q": "Q84698811",
+   "name": "The RMR Group",
+   "country": "United States",
+   "current": "Banking & fintech",
+   "proposed": "Real estate",
+   "strength": "review",
+   "wd_industry": "Real estate investment",
+   "wd_description": "alternative asset management company"
+  },
+  {
+   "q": "Q9281221",
+   "name": "Famur SA",
+   "country": "Poland",
+   "current": "Industrials & chemicals",
+   "proposed": "Mining & metals",
+   "strength": "review",
+   "wd_industry": null,
+   "wd_description": "Katowice-based manufacturer of mining machinery and equipment"
+  },
+  {
+   "q": "Q945521",
+   "name": "Consol Energy",
+   "country": "United States",
+   "current": "Renewables & utilities",
+   "proposed": "Mining & metals",
+   "strength": "review",
+   "wd_industry": "mining of coal",
+   "wd_description": "American energy company"
+  },
+  {
+   "q": "Q96574679",
+   "name": "CIM Commercial Trust Corporation",
+   "country": "United States",
+   "current": "Banking & fintech",
+   "proposed": "Real estate",
+   "strength": "review",
+   "wd_industry": "real property",
+   "wd_description": "Real estate investment fund"
+  },
+  {
+   "q": "Q98655901",
+   "name": "Guiné Telecom",
+   "country": "Guinea-Bissau",
+   "current": "AI & software",
+   "proposed": "Telecoms",
+   "strength": "review",
+   "wd_industry": "telephony",
+   "wd_description": "Telecommunications company based in Bissau, Guinea-Bissau"
+  },
+  {
+   "q": "Q6542881",
+   "name": "Libyan Iron and Steel Company",
+   "country": "Libya",
+   "current": "Airports & ports",
+   "proposed": "Mining & metals",
+   "strength": "review",
+   "wd_industry": "iron and steel industry",
+   "wd_description": "Port in Libya"
+  },
+  {
+   "q": "Q2299942",
+   "name": "Maroc Telecom",
+   "country": "Morocco",
+   "current": "AI & software",
+   "proposed": "Telecoms",
+   "strength": "review",
+   "wd_industry": "mobile phone industry",
+   "wd_description": "Moroccan telecommunications company"
+  },
+  {
+   "q": "Q114990",
+   "name": "Telecom Namibia",
+   "country": "Namibia",
+   "current": "AI & software",
+   "proposed": "Telecoms",
+   "strength": "strong",
+   "wd_industry": "internet service provider",
+   "wd_description": "Namibian telecommunication company"
+  },
+  {
+   "q": "Q4689460",
+   "name": "Afribank",
+   "country": "Nigeria",
+   "current": "Banking & fintech",
+   "proposed": "Real estate",
+   "strength": "review",
+   "wd_industry": "real estate development",
+   "wd_description": "Nigerian commercial banking, real estate and insurance broker"
+  },
+  {
+   "q": "Q4954511",
+   "name": "Bradesco Seguros",
+   "country": "Brazil",
+   "current": "Banking & fintech",
+   "proposed": "Insurance",
+   "strength": "review",
+   "wd_industry": "financial services",
+   "wd_description": "Brazilian insurance company"
+  },
+  {
+   "q": "Q10303195",
+   "name": "Internet Group do Brasil",
+   "country": "Brazil",
+   "current": "AI & software",
+   "proposed": "Telecoms",
+   "strength": "review",
+   "wd_industry": "online service provider",
+   "wd_description": "Brazilian internet service provider"
+  },
+  {
+   "q": "Q5446396",
+   "name": "Fibertel telefónica telecom",
+   "country": "Argentina",
+   "current": "AI & software",
+   "proposed": "Telecoms",
+   "strength": "strong",
+   "wd_industry": "telecommunications",
+   "wd_description": "Internet service provider"
+  },
+  {
+   "q": "Q5886447",
+   "name": "Grupo Sura",
+   "country": "Colombia",
+   "current": "Banking & fintech",
+   "proposed": "Insurance",
+   "strength": "review",
+   "wd_industry": "insurance company",
+   "wd_description": "Colombian financial group"
+  },
+  {
+   "q": "Q12188928",
+   "name": "TE Data",
+   "country": "Egypt",
+   "current": "AI & software",
+   "proposed": "Telecoms",
+   "strength": "review",
+   "wd_industry": "Internet industry",
+   "wd_description": "The main Internet service provider in Egypt and one of Telecom Egypt companies"
+  },
+  {
+   "q": "Q5500443",
+   "name": "FreedomPop",
+   "country": "Mexico",
+   "current": "AI & software",
+   "proposed": "Telecoms",
+   "strength": "review",
+   "wd_industry": "telecommunications",
+   "wd_description": "wireless Internet and mobile virtual network operator"
+  },
+  {
+   "q": "Q2992995",
+   "name": "Orange DRC",
+   "country": "Democratic Republic of the Congo",
+   "current": "AI & software",
+   "proposed": "Telecoms",
+   "strength": "review",
+   "wd_industry": "telecommunications industry",
+   "wd_description": "Internet and mobile provider"
+  }
+ ]
+}

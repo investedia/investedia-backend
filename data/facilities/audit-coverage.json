@@ -1,0 +1,694 @@
+{
+ "schema": "infra-audit/1",
+ "generated": "deterministic",
+ "layers": [
+  {
+   "layer": "GEM Global Integrated Power (Sept 2026)",
+   "kind": "power",
+   "licence": "CC BY 4.0 (TZ rows excluded)",
+   "records": 117158,
+   "status": {
+    "operational": 90245,
+    "announced": 21240,
+    "under_construction": 4499,
+    "closed": 1174
+   },
+   "coverage": {
+    "owner_verified": {
+     "n": 3739,
+     "pct": 3.2
+    },
+    "owner_reported": {
+     "n": 52599,
+     "pct": 44.9
+    },
+    "operator": {
+     "n": 35465,
+     "pct": 30.3
+    },
+    "coordinates": {
+     "n": 117158,
+     "pct": 100.0
+    },
+    "coord_exact": {
+     "n": 59179,
+     "pct": 50.5
+    },
+    "capacity": {
+     "n": 117157,
+     "pct": 100.0
+    },
+    "status": {
+     "n": 117158,
+     "pct": 100.0
+    },
+    "construction_date": {
+     "n": 0,
+     "pct": 0.0
+    },
+    "completion_date": {
+     "n": 85714,
+     "pct": 73.2
+    },
+    "investment_value": {
+     "n": 0,
+     "pct": 0.0
+    },
+    "official_document": {
+     "n": 0,
+     "pct": 0.0
+    },
+    "secondary_source_url": {
+     "n": 117158,
+     "pct": 100.0
+    },
+    "licensed_site_photo": {
+     "n": 0,
+     "pct": 0.0
+    },
+    "independently_verified": {
+     "n": 3739,
+     "pct": 3.2
+    }
+   }
+  },
+  {
+   "layer": "WRI GPPD not in GEM",
+   "kind": "power",
+   "licence": "CC BY 4.0",
+   "records": 15036,
+   "status": {
+    "reported_operating": 15035,
+    "operating_corroborated": 1
+   },
+   "coverage": {
+    "owner_verified": {
+     "n": 1,
+     "pct": 0.0
+    },
+    "owner_reported": {
+     "n": 8015,
+     "pct": 53.3
+    },
+    "operator": {
+     "n": 0,
+     "pct": 0.0
+    },
+    "coordinates": {
+     "n": 15036,
+     "pct": 100.0
+    },
+    "coord_exact": {
+     "n": 15036,
+     "pct": 100.0
+    },
+    "capacity": {
+     "n": 15036,
+     "pct": 100.0
+    },
+    "status": {
+     "n": 15036,
+     "pct": 100.0
+    },
+    "construction_date": {
+     "n": 0,
+     "pct": 0.0
+    },
+    "completion_date": {
+     "n": 6897,
+     "pct": 45.9
+    },
+    "investment_value": {
+     "n": 0,
+     "pct": 0.0
+    },
+    "official_document": {
+     "n": 0,
+     "pct": 0.0
+    },
+    "secondary_source_url": {
+     "n": 0,
+     "pct": 0.0
+    },
+    "licensed_site_photo": {
+     "n": 0,
+     "pct": 0.0
+    },
+    "independently_verified": {
+     "n": 279,
+     "pct": 1.9
+    }
+   }
+  },
+  {
+   "layer": "INEGI DENUE Mexico (251+ staff)",
+   "kind": "industrial",
+   "licence": "INEGI free use with attribution",
+   "records": 5718,
+   "status": {
+    "active": 5718
+   },
+   "coverage": {
+    "owner_verified": {
+     "n": 0,
+     "pct": 0.0
+    },
+    "owner_reported": {
+     "n": 0,
+     "pct": 0.0
+    },
+    "operator": {
+     "n": 5613,
+     "pct": 98.2
+    },
+    "coordinates": {
+     "n": 5718,
+     "pct": 100.0
+    },
+    "coord_exact": {
+     "n": 5718,
+     "pct": 100.0
+    },
+    "capacity": {
+     "n": 0,
+     "pct": 0.0
+    },
+    "status": {
+     "n": 5718,
+     "pct": 100.0
+    },
+    "construction_date": {
+     "n": 0,
+     "pct": 0.0
+    },
+    "completion_date": {
+     "n": 0,
+     "pct": 0.0
+    },
+    "investment_value": {
+     "n": 0,
+     "pct": 0.0
+    },
+    "official_document": {
+     "n": 5718,
+     "pct": 100.0
+    },
+    "secondary_source_url": {
+     "n": 0,
+     "pct": 0.0
+    },
+    "licensed_site_photo": {
+     "n": 0,
+     "pct": 0.0
+    },
+    "independently_verified": {
+     "n": 0,
+     "pct": 0.0
+    }
+   }
+  },
+  {
+   "layer": "OurAirports",
+   "kind": "airport",
+   "licence": "Public domain",
+   "records": 3269,
+   "status": {
+    "listed": 3269
+   },
+   "coverage": {
+    "owner_verified": {
+     "n": 0,
+     "pct": 0.0
+    },
+    "owner_reported": {
+     "n": 0,
+     "pct": 0.0
+    },
+    "operator": {
+     "n": 0,
+     "pct": 0.0
+    },
+    "coordinates": {
+     "n": 3269,
+     "pct": 100.0
+    },
+    "coord_exact": {
+     "n": 3269,
+     "pct": 100.0
+    },
+    "capacity": {
+     "n": 0,
+     "pct": 0.0
+    },
+    "status": {
+     "n": 3269,
+     "pct": 100.0
+    },
+    "construction_date": {
+     "n": 0,
+     "pct": 0.0
+    },
+    "completion_date": {
+     "n": 0,
+     "pct": 0.0
+    },
+    "investment_value": {
+     "n": 0,
+     "pct": 0.0
+    },
+    "official_document": {
+     "n": 0,
+     "pct": 0.0
+    },
+    "secondary_source_url": {
+     "n": 0,
+     "pct": 0.0
+    },
+    "licensed_site_photo": {
+     "n": 0,
+     "pct": 0.0
+    },
+    "independently_verified": {
+     "n": 0,
+     "pct": 0.0
+    }
+   }
+  },
+  {
+   "layer": "USGS MRDS mines",
+   "kind": "mine",
+   "licence": "Public domain",
+   "records": 2426,
+   "status": {
+    "historical_record": 1702,
+    "historical": 724
+   },
+   "coverage": {
+    "owner_verified": {
+     "n": 0,
+     "pct": 0.0
+    },
+    "owner_reported": {
+     "n": 0,
+     "pct": 0.0
+    },
+    "operator": {
+     "n": 0,
+     "pct": 0.0
+    },
+    "coordinates": {
+     "n": 2426,
+     "pct": 100.0
+    },
+    "coord_exact": {
+     "n": 2426,
+     "pct": 100.0
+    },
+    "capacity": {
+     "n": 0,
+     "pct": 0.0
+    },
+    "status": {
+     "n": 2426,
+     "pct": 100.0
+    },
+    "construction_date": {
+     "n": 0,
+     "pct": 0.0
+    },
+    "completion_date": {
+     "n": 0,
+     "pct": 0.0
+    },
+    "investment_value": {
+     "n": 0,
+     "pct": 0.0
+    },
+    "official_document": {
+     "n": 2426,
+     "pct": 100.0
+    },
+    "secondary_source_url": {
+     "n": 0,
+     "pct": 0.0
+    },
+    "licensed_site_photo": {
+     "n": 0,
+     "pct": 0.0
+    },
+    "independently_verified": {
+     "n": 0,
+     "pct": 0.0
+    }
+   }
+  },
+  {
+   "layer": "World Bank programmes",
+   "kind": "programme",
+   "licence": "CC BY 4.0",
+   "records": 1025,
+   "status": {
+    "Active": 751,
+    "Closed": 274
+   },
+   "coverage": {
+    "owner_verified": {
+     "n": 0,
+     "pct": 0.0
+    },
+    "owner_reported": {
+     "n": 994,
+     "pct": 97.0
+    },
+    "operator": {
+     "n": 988,
+     "pct": 96.4
+    },
+    "coordinates": {
+     "n": 0,
+     "pct": 0.0
+    },
+    "coord_exact": {
+     "n": 0,
+     "pct": 0.0
+    },
+    "capacity": {
+     "n": 0,
+     "pct": 0.0
+    },
+    "status": {
+     "n": 1025,
+     "pct": 100.0
+    },
+    "construction_date": {
+     "n": 1025,
+     "pct": 100.0
+    },
+    "completion_date": {
+     "n": 898,
+     "pct": 87.6
+    },
+    "investment_value": {
+     "n": 1025,
+     "pct": 100.0
+    },
+    "official_document": {
+     "n": 1025,
+     "pct": 100.0
+    },
+    "secondary_source_url": {
+     "n": 0,
+     "pct": 0.0
+    },
+    "licensed_site_photo": {
+     "n": 0,
+     "pct": 0.0
+    },
+    "independently_verified": {
+     "n": 0,
+     "pct": 0.0
+    }
+   }
+  },
+  {
+   "layer": "Frontend: projects-invest",
+   "kind": "project",
+   "licence": "mixed (per-item sources)",
+   "records": 186,
+   "status": {
+    "Under construction": 95,
+    "Pre-construction": 39,
+    "Announced": 37,
+    "Commissioning": 15
+   },
+   "coverage": {
+    "owner_verified": {
+     "n": 0,
+     "pct": 0.0
+    },
+    "owner_reported": {
+     "n": 186,
+     "pct": 100.0
+    },
+    "operator": {
+     "n": 0,
+     "pct": 0.0
+    },
+    "coordinates": {
+     "n": 186,
+     "pct": 100.0
+    },
+    "coord_exact": {
+     "n": 155,
+     "pct": 83.3
+    },
+    "capacity": {
+     "n": 186,
+     "pct": 100.0
+    },
+    "status": {
+     "n": 186,
+     "pct": 100.0
+    },
+    "construction_date": {
+     "n": 0,
+     "pct": 0.0
+    },
+    "completion_date": {
+     "n": 170,
+     "pct": 91.4
+    },
+    "investment_value": {
+     "n": 8,
+     "pct": 4.3
+    },
+    "official_document": {
+     "n": 186,
+     "pct": 100.0
+    },
+    "secondary_source_url": {
+     "n": 0,
+     "pct": 0.0
+    },
+    "licensed_site_photo": {
+     "n": 155,
+     "pct": 83.3
+    },
+    "independently_verified": {
+     "n": 0,
+     "pct": 0.0
+    }
+   }
+  },
+  {
+   "layer": "Frontend: projects-datacenters",
+   "kind": "project",
+   "licence": "mixed (per-item sources)",
+   "records": 29,
+   "status": {
+    "Under construction": 29
+   },
+   "coverage": {
+    "owner_verified": {
+     "n": 0,
+     "pct": 0.0
+    },
+    "owner_reported": {
+     "n": 29,
+     "pct": 100.0
+    },
+    "operator": {
+     "n": 0,
+     "pct": 0.0
+    },
+    "coordinates": {
+     "n": 29,
+     "pct": 100.0
+    },
+    "coord_exact": {
+     "n": 9,
+     "pct": 31.0
+    },
+    "capacity": {
+     "n": 29,
+     "pct": 100.0
+    },
+    "status": {
+     "n": 29,
+     "pct": 100.0
+    },
+    "construction_date": {
+     "n": 0,
+     "pct": 0.0
+    },
+    "completion_date": {
+     "n": 29,
+     "pct": 100.0
+    },
+    "investment_value": {
+     "n": 29,
+     "pct": 100.0
+    },
+    "official_document": {
+     "n": 29,
+     "pct": 100.0
+    },
+    "secondary_source_url": {
+     "n": 0,
+     "pct": 0.0
+    },
+    "licensed_site_photo": {
+     "n": 8,
+     "pct": 27.6
+    },
+    "independently_verified": {
+     "n": 0,
+     "pct": 0.0
+    }
+   }
+  },
+  {
+   "layer": "Frontend: projects-featured",
+   "kind": "project",
+   "licence": "mixed (per-item sources)",
+   "records": 4,
+   "status": {
+    "null": 2,
+    "Phase 1 open": 1,
+    "Operational": 1
+   },
+   "coverage": {
+    "owner_verified": {
+     "n": 0,
+     "pct": 0.0
+    },
+    "owner_reported": {
+     "n": 0,
+     "pct": 0.0
+    },
+    "operator": {
+     "n": 0,
+     "pct": 0.0
+    },
+    "coordinates": {
+     "n": 4,
+     "pct": 100.0
+    },
+    "coord_exact": {
+     "n": 0,
+     "pct": 0.0
+    },
+    "capacity": {
+     "n": 0,
+     "pct": 0.0
+    },
+    "status": {
+     "n": 2,
+     "pct": 50.0
+    },
+    "construction_date": {
+     "n": 0,
+     "pct": 0.0
+    },
+    "completion_date": {
+     "n": 4,
+     "pct": 100.0
+    },
+    "investment_value": {
+     "n": 0,
+     "pct": 0.0
+    },
+    "official_document": {
+     "n": 4,
+     "pct": 100.0
+    },
+    "secondary_source_url": {
+     "n": 0,
+     "pct": 0.0
+    },
+    "licensed_site_photo": {
+     "n": 4,
+     "pct": 100.0
+    },
+    "independently_verified": {
+     "n": 0,
+     "pct": 0.0
+    }
+   }
+  },
+  {
+   "layer": "Frontend: projects (globe index)",
+   "kind": "project",
+   "licence": "mixed",
+   "records": 2797,
+   "status": {
+    "verified": 2166,
+    "retained_unverified": 631
+   },
+   "coverage": {
+    "owner_verified": {
+     "n": 0,
+     "pct": 0.0
+    },
+    "owner_reported": {
+     "n": 0,
+     "pct": 0.0
+    },
+    "operator": {
+     "n": 0,
+     "pct": 0.0
+    },
+    "coordinates": {
+     "n": 2797,
+     "pct": 100.0
+    },
+    "coord_exact": {
+     "n": 0,
+     "pct": 0.0
+    },
+    "capacity": {
+     "n": 1507,
+     "pct": 53.9
+    },
+    "status": {
+     "n": 0,
+     "pct": 0.0
+    },
+    "construction_date": {
+     "n": 0,
+     "pct": 0.0
+    },
+    "completion_date": {
+     "n": 0,
+     "pct": 0.0
+    },
+    "investment_value": {
+     "n": 0,
+     "pct": 0.0
+    },
+    "official_document": {
+     "n": 0,
+     "pct": 0.0
+    },
+    "secondary_source_url": {
+     "n": 2797,
+     "pct": 100.0
+    },
+    "licensed_site_photo": {
+     "n": 0,
+     "pct": 0.0
+    },
+    "independently_verified": {
+     "n": 2166,
+     "pct": 77.4
+    }
+   }
+  }
+ ],
+ "priority_pools": {
+  "P1 announced/under construction": 25739,
+  "P3 renewables >=500 MW": 3921,
+  "P1a pipeline >=1 GW": 2066,
+  "P2 nuclear (not closed)": 300
+ }
+}
