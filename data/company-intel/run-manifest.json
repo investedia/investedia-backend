@@ -1,0 +1,98 @@
+{
+ "built": "2026-12-02",
+ "classes": {
+  "branch": 325,
+  "central-bank": 94,
+  "commercial": 423047,
+  "education": 895,
+  "financing-vehicle": 9511,
+  "fund": 41981,
+  "government": 2188,
+  "international-org": 29,
+  "investment-company": 3763,
+  "non-commercial": 33,
+  "nonprofit": 1020,
+  "offshore-vehicle": 21282,
+  "pension-or-foundation": 5415,
+  "project-or-holding-vehicle": 5368,
+  "public-institution": 1917,
+  "sole-proprietor": 77489
+ },
+ "schema": "investedia.company-intel-run/v2",
+ "source_policy": {
+  "ASX": {
+   "licence": "site terms",
+   "note": "commercial use needs ASX written consent",
+   "publication_evidence": false
+  },
+  "BRVM": {
+   "licence": "site terms",
+   "note": "reproduction needs written authorisation",
+   "publication_evidence": false
+  },
+  "Borsa Istanbul / KAP": {
+   "licence": "site terms",
+   "note": "information purposes only; KAP terms not determined",
+   "publication_evidence": false
+  },
+  "CVM": {
+   "licence": "ODbL 1.0 + CVM portal terms",
+   "note": "a published directory built from CVM records is a Derivative Database: ODbL 4.4 share-alike + 4.6 offer. Held until the owner decides",
+   "publication_evidence": false
+  },
+  "GLEIF": {
+   "licence": "CC0 1.0",
+   "note": "Golden Copy L1/L2 and ISIN mapping",
+   "publication_evidence": true
+  },
+  "GSE Ghana": {
+   "licence": "not determined",
+   "note": "terms PDF unreadable",
+   "publication_evidence": false
+  },
+  "GeoNames": {
+   "licence": "CC BY 4.0",
+   "note": "city coordinates; attribution required",
+   "publication_evidence": true
+  },
+  "NGX": {
+   "licence": "site terms",
+   "note": "republication prohibited without written permission",
+   "publication_evidence": false
+  },
+  "NSE Kenya": {
+   "licence": "not determined",
+   "note": "terms not found",
+   "publication_evidence": false
+  },
+  "NTA Japan": {
+   "licence": "Public Data License v1.0 (Japan, CC BY 4.0 compatible)",
+   "note": "national corporate-number register; cite the NTA site and say the data was processed",
+   "publication_evidence": true
+  },
+  "Wikidata": {
+   "licence": "CC0 1.0",
+   "note": "structured data only (not images, not Wikipedia text)",
+   "publication_evidence": true
+  }
+ },
+ "stats": {
+  "discovered_commercial": 423047,
+  "discovered_total": 594357,
+  "duplicate_of_existing": 1731,
+  "held_for_rights_ASX": 1824,
+  "held_for_rights_BRVM": 48,
+  "held_for_rights_Borsa Istanbul / KAP": 185,
+  "held_for_rights_CVM": 419,
+  "held_for_rights_GSE Ghana": 32,
+  "held_for_rights_NGX": 87,
+  "held_for_rights_NSE Kenya": 61,
+  "skipped_outside_target": 20522,
+  "stage_candidate": 951,
+  "stage_discovered": 580468,
+  "stage_publication_ready": 11229,
+  "stage_verified": 1709,
+  "within_run_name_duplicates": 40
+ },
+ "wikidata_items_linked": 17191
+}
