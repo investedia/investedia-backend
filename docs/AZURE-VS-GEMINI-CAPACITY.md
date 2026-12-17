@@ -35,17 +35,17 @@ The four-call pilot writes longer drafts (3–5 paragraphs, up to 1,000 output t
 
 | limit | figure | status |
 |---|---|---|
-| Credit balance | **unknown today.** The last cited figure is €59.22 on 1 Dec (owner attestation, `workers/azure-budget-ledger/README.md`, section 2); spend since then is not verified | **unverified**: the owner reads the current balance in the Azure portal |
+| Credit balance | **unknown today.** The last snapshot was the owner attestation of 1 Dec; spend since then is not verified | **unverified**: the owner reads the current balance in the Azure portal |
 | €5 reserve | always kept by the ledger | verified (code) |
 | Ledger cumulative cap | $5.50 for all billed and held spend together | verified (code) |
 | Already used against the cap | 8 Dec batch ≤ $1.11 (Data Zone), run 48084630425 ≤ $0.0021, earlier pilot ≤ $0.10, Stage 1 ≤ $0.01, 3 Dec comparisons (not visible here) | **estimate** |
 | USD still available after reconciliation | about **$4.28 or less** | **estimate**; `/admin/status` `available_microusd` gives the real figure |
 
-The examples below use **€58 as an unverified placeholder** (the 1 Dec figure minus the 8 Dec batch), pending the owner's portal balance. With any balance above about €9.30 the euro side allows more than the remaining USD cap, so the **$5.50 ledger cap is the binding limit**, not the credit; below that the credit binds and the tool says so. More capacity than below needs an owner decision to raise the cap in the Worker code.
+The examples below assume the credit is not the binding limit, pending the owner's portal balance. With any balance above about €9.30 the euro side allows more than the remaining USD cap, so the **$5.50 ledger cap is the binding limit**, not the credit; below that the credit binds and the tool says so. More capacity than below needs an owner decision to raise the cap in the Worker code.
 
 ## Azure: article capacity (estimate until the balance and ledger status are read)
 
-`backfill_capacity.py --credit-eur 58 --usd-available 4.28 --acceptance-rate 0.865` (credit and USD figures are placeholders; measured 780 / 135 tokens per article):
+`backfill_capacity.py --credit-eur <balance> --usd-available 4.28 --acceptance-rate 0.865` (valid for any balance above about €9.30; the USD figure is an estimate; measured 780 / 135 tokens per article):
 
 | model | price | cost per article | articles | passing the checks |
 |---|---|---|---|---|

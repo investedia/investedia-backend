@@ -31,8 +31,8 @@ def args(cmd, **kw):
 
 class Credit(unittest.TestCase):
     def test_payload_rounds_down_and_expires_within_48h_of_evidence(self):
-        body = seed.credit_payload('59.2299999', '2026-12-17', 'Azure portal Cost Management, Credits', NOW)
-        self.assertEqual(body['balance_microeur'], 59_229_999)
+        body = seed.credit_payload('20.2299999', '2026-12-17', 'Azure portal Cost Management, Credits', NOW)
+        self.assertEqual(body['balance_microeur'], 20_229_999)
         self.assertEqual(body['max_eur_per_usd_micros'], 1_000_000)
         self.assertEqual(body['expires_at'], '2026-12-19T00:00:00Z')  # evidence day 00:00 + 48 h is sooner than now + 47 h
         self.assertTrue(body['evidence'].startswith('2026-12-17 '))

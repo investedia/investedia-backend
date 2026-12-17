@@ -18,20 +18,20 @@ class Capacity(unittest.TestCase):
         self.assertEqual(cap.capacity('4', 1000, 0, '1', '1')['articles'], 0)
 
     def test_ledger_cap_binds_when_credit_is_large(self):
-        r = cap.capacity('59.22', 1000, 0, '1.0', '1.0')
+        r = cap.capacity('60', 1000, 0, '1.0', '1.0')
         self.assertEqual(r['binding_limit'], 'ledger USD cap')
         self.assertEqual(r['articles'], 5500)
-        r = cap.capacity('59.22', 1000, 0, '1.0', '1.0', usd_available='0.25')
+        r = cap.capacity('60', 1000, 0, '1.0', '1.0', usd_available='0.25')
         self.assertEqual(r['articles'], 250)
 
     def test_measured_defaults_and_rounding_down(self):
         tin, tout, source = cap.per_article_tokens()
         self.assertEqual((tin, tout), (cap.Fraction(5_936_874, 7611), cap.Fraction(1_030_262, 7611)))
         self.assertIn('8 Dec 2026', source)
-        r = cap.capacity('59.22', 775.5, 116.2, '0.11', '0.44')
+        r = cap.capacity('60', 775.5, 116.2, '0.11', '0.44')
         # 775.5 x 0.11 + 116.2 x 0.44 = 136.433 micro-USD per article; $5.50 / that = 40,312.5 -> 40,312
         self.assertEqual(r['articles'], 40312)
-        r = cap.capacity('59.22', 1000, 0, '1', '1', acceptance_rate='0.865')
+        r = cap.capacity('60', 1000, 0, '1', '1', acceptance_rate='0.865')
         self.assertEqual((r['articles'], r['accepted_articles']), (5500, 4757))
 
     def test_pilot_report_replaces_the_estimate(self):

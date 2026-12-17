@@ -24,6 +24,7 @@ CUMULATIVE_CAP_MICROUSD = 5_500_000    # fixed in workers/azure-budget-ledger/in
 SNAPSHOT_MAX_HOURS = 47                # the Worker accepts at most 48 h; keep one hour of margin
 ALLOCATION = re.compile(r'^historical-[a-z0-9][a-z0-9-]{0,40}$')
 RUN = re.compile(r'^[a-zA-Z0-9._:/-]{1,160}$')
+ERROR_CODE = re.compile(r'[a-z_]{1,64}')
 MODELS = ('gpt-4.1-nano-2025-04-14', 'gpt-4.1-mini-2025-04-14')
 CONFIRM = {'credit': 'SEED-LEDGER', 'settle': 'SETTLE', 'reconcile': 'RECONCILE', 'authorize': 'AUTHORIZE'}
 
@@ -249,6 +250,8 @@ def public_lines(args, recorder, rc, refused=None):
     lines = [f'action: {args.cmd}; dry run: {bool(getattr(args, "dry_run", False))}']
     for method, path, code, result in recorder.calls:
         error = result.get('error') if isinstance(result, dict) else None
+        if error is not None and not (isinstance(error, str) and ERROR_CODE.fullmatch(error)):
+            error = 'non-JSON error'  # free text could carry figures; only the ledger's own codes are printed
         line = f'{method} {path}: HTTP {code}' + (f' ({error})' if error else '')
         if path == '/admin/status' and code == 200:
             line += ' ' + json.dumps(safe_status(result))

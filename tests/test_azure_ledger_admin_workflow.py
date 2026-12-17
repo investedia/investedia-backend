@@ -32,6 +32,11 @@ class FakeLedger:
         return (201 if path == '/admin/authorize' else 200), {'ok': True}
 
 
+def argparse_ns(cmd):
+    import argparse
+    return argparse.Namespace(cmd=cmd, dry_run=False)
+
+
 def public(argv, env=None):
     FakeLedger.instances = []
     buf = io.StringIO()
@@ -47,12 +52,12 @@ class PublicLog(unittest.TestCase):
             self.assertNotIn(secret, text)
 
     def test_credit_never_shows_the_balance(self):
-        rc, text = public(['credit', '--balance-eur', '58.4321', '--evidence-date', '2026-12-17',
+        rc, text = public(['credit', '--balance-eur', '31.4321', '--evidence-date', '2026-12-17',
                            '--evidence', 'portal Credits page', '--confirm', 'SEED-LEDGER'])
         self.assertEqual(rc, 0)
         self.assertIn('POST /admin/credit: HTTP 200', text)
         self.assertIn('expires_at', text)
-        for needle in ('58.4321', '58432100', '58,43', '53432100'):
+        for needle in ('31.4321', '31432100', '31,43', '26432100'):
             self.assertNotIn(needle, text)
         self.assert_clean(text)
 
@@ -80,6 +85,30 @@ class PublicLog(unittest.TestCase):
         self.assertEqual(rc, 2)
         self.assertEqual(FakeLedger.instances, [])
         self.assert_clean(text)
+
+    def test_non_json_error_bodies_are_not_printed(self):
+        class TextError(FakeLedger):
+            def call(self, method, path, body=None):
+                if method == 'GET':
+                    return 200, dict(STATUS)
+                # Ledger.call wraps a non-JSON body as {'error': <first 200 characters>}
+                return 502, {'error': '<html>Bad gateway: balance 31.4321 EUR, upstream 10.0.0.7</html>'}
+        buf = io.StringIO()
+        with mock.patch.object(seed, 'Ledger', TextError), mock.patch.dict(os.environ, {'AZURE_LEDGER_ADMIN': TOKEN}), \
+                redirect_stdout(buf):
+            rc = seed.main(['--public-log', 'authorize', '--allocation', 'historical-pilot-4', '--model',
+                            'gpt-4.1-mini-2025-04-14', '--max-usd', '0.015', '--evidence', 'ok', '--confirm', 'AUTHORIZE'])
+        text = buf.getvalue()
+        self.assertEqual(rc, 1)
+        self.assertIn('POST /admin/authorize: HTTP 502 (non-JSON error)', text)
+        for needle in ('31.4321', 'Bad gateway', '10.0.0.7', 'html'):
+            self.assertNotIn(needle, text)
+        lines = seed.public_lines(argparse_ns('status'), type('R', (), {'calls': [('POST', '/admin/settle', 409, {'error': 'budget_exhausted'}),
+                                                                                ('POST', '/admin/settle', 409, {'error': 'A' * 3}),
+                                                                                ('POST', '/admin/settle', 409, {'error': 7})],
+                                                                      'planned': []})(), 1)
+        self.assertIn('POST /admin/settle: HTTP 409 (budget_exhausted)', lines)
+        self.assertEqual(sum('(non-JSON error)' in line for line in lines), 2)
 
     def test_unexpected_errors_print_no_traceback(self):
         def boom(*a, **k):
@@ -135,8 +164,8 @@ class Workflow(unittest.TestCase):
         cases = [('settle', 'SEED-LEDGER', {'target': '48084630425/1', 'amount_usd': '0.002125', 'amount_eur': '0.002125', 'evidence': 'x'}, 1),
                  ('settle', 'SETTLE', {'target': '48084630425/1', 'amount_usd': '0.002125', 'amount_eur': '0.002125', 'evidence': 'x'}, 0),
                  ('settle', 'SETTLE', {'target': '48084630425', 'amount_usd': '1', 'amount_eur': '1', 'evidence': 'x'}, 1),
-                 ('credit', 'SEED-LEDGER', {'amount_eur': '58.5', 'evidence_date': '2026-12-17', 'evidence': 'portal'}, 0),
-                 ('credit', 'SEED-LEDGER', {'amount_eur': '58.5', 'evidence_date': '17/12', 'evidence': 'portal'}, 1),
+                 ('credit', 'SEED-LEDGER', {'amount_eur': '31.5', 'evidence_date': '2026-12-17', 'evidence': 'portal'}, 0),
+                 ('credit', 'SEED-LEDGER', {'amount_eur': '31.5', 'evidence_date': '17/12', 'evidence': 'portal'}, 1),
                  ('reconcile', 'RECONCILE', {'target': '../secrets.json', 'evidence': 'x'}, 1),
                  ('authorize', 'AUTHORIZE', {'target': 'historical-pilot-4', 'amount_usd': '0.015', 'evidence': 'x'}, 0),
                  ('authorize', 'AUTHORIZE', {'target': 'historical-pilot-4', 'amount_usd': '0.015', 'evidence': ''}, 1),
@@ -150,7 +179,7 @@ class Workflow(unittest.TestCase):
                 p = subprocess.run(['bash', '-c', script], env=env, capture_output=True, text=True)
                 self.assertEqual(p.returncode != 0, bool(want), (action, confirm, fields, p.stdout, p.stderr))
                 if action == 'credit':
-                    self.assertIn('::add-mask::58.5', p.stdout)
+                    self.assertIn('::add-mask::31.5', p.stdout)
 
 
 if __name__ == '__main__':
