@@ -90,25 +90,27 @@ class ReleaseDates(Base):
         {'release_id': 9, 'release_name': 'Advance Monthly Sales for Retail and Food Services', 'date': 'bad'},
     ]}
 
-    def test_only_listed_releases_become_date_only_rows(self):
-        cf._get = FakeFred({('releases/dates', '2026-11-10'): self.PAYLOAD})
+    def test_only_listed_releases_become_rows_at_the_agency_release_time(self):
+        cf._get = FakeFred({('releases/dates', '2026-09-26'): self.PAYLOAD})
         new = cf.release_events(NOW, KEY, [])
         self.assertEqual([e['t'] for e in new], ['US retail sales', 'US industrial production'])
-        e = new[0]
-        self.assertEqual((e['at'], e['dateOnly'], e['src'], e['actual'], e['fc'], e['prev']), ('2026-11-17T12:00:00Z', True, 'FRED', '', '', ''))
+        e = new[0]  # Census retail sales: 08:30 Eastern (EST) is 13:30 UTC
+        self.assertEqual((e['at'], e['dateOnly'], e['src'], e['actual'], e['fc'], e['prev']), ('2026-11-17T13:30:00Z', False, 'FRED', '', '', ''))
+        self.assertEqual(new[1]['at'], '2026-11-17T14:15:00Z')  # Federal Reserve G.17: 09:15 Eastern
 
     def test_asks_for_the_next_120_days_including_future_dates(self):
-        cf._get = FakeFred({('releases/dates', '2026-11-10'): {'release_dates': []}}); cf.release_events(NOW, KEY, [])
+        cf._get = FakeFred({('releases/dates', None): {'release_dates': []}}); cf.release_events(NOW, KEY, [])
         p = cf._get.calls[0][1]
-        self.assertEqual((p['realtime_start'], p['realtime_end'], p['include_release_dates_with_no_data']), ('2026-11-10', '2027-03-10', 'true'))
+        # Starts 45 days back so the first date of the current month is known after it has passed.
+        self.assertEqual((p['realtime_start'], p['realtime_end'], p['include_release_dates_with_no_data']), ('2026-09-26', '2027-03-10', 'true'))
 
     def test_one_date_per_release_per_month(self):
         rows = [{'release_name': 'New Residential Construction', 'date': d} for d in ('2026-11-18', '2026-11-25', '2026-12-17')]
-        cf._get = FakeFred({('releases/dates', '2026-11-10'): {'release_dates': rows}})
+        cf._get = FakeFred({('releases/dates', None): {'release_dates': rows}})
         self.assertEqual([e['at'][:10] for e in cf.release_events(NOW, KEY, [])], ['2026-11-18', '2026-12-17'])
 
     def test_releases_already_listed_by_another_source_are_not_duplicated(self):
-        cf._get = FakeFred({('releases/dates', '2026-11-10'): self.PAYLOAD})
+        cf._get = FakeFred({('releases/dates', None): self.PAYLOAD})
         existing = [{'t': 'Retail Sales m/m', 'c': 'USD', 'at': '2026-11-17T13:30:00Z'}]
         self.assertEqual([e['t'] for e in cf.release_events(NOW, KEY, existing)], ['US industrial production'])
 
@@ -123,7 +125,7 @@ class Safety(Base):
         self.assertNotIn(KEY, str(cm.exception)); self.assertNotIn('http', str(cm.exception)); self.assertIn('400', str(cm.exception))
 
     def test_one_failing_call_does_not_block_the_other(self):
-        cf._get = FakeFred({('releases/dates', '2026-11-10'): cf.FredError('releases/dates: HTTP 500'),
+        cf._get = FakeFred({('releases/dates', None): cf.FredError('releases/dates: HTTP 500'),
                             ('series/observations', '2026-11-10'): FillActuals.NEW, ('series/observations', '2026-11-09'): FillActuals.OLD})
         ev = cpi_event(); new, failed, note = cf.enrich([ev], NOW, key=KEY)
         self.assertEqual((new, ev['actual']), ([], '0.4% m/m'))

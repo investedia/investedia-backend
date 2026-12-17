@@ -62,18 +62,26 @@ try:
     for msg in fred_failed: print('FRED failed:', msg)
     keep.extend(fred_new)
     if fred_note.startswith('FRED:'): out['sources']['events'] += '; FRED (St. Louis Fed)'
-    # Merge by release identity; a later empty feed field must not erase an actual.
+    # Merge by release identity; a later empty feed field must not erase an actual. Saved FRED rows get the same release time
+    # as fresh ones (older runs stamped them 12:00 UTC), so both share one key.
     merged = {}
     for e in prev.get('events', []):
         if os.environ.get('CALENDAR_UNLICENSED') != 'on' and not e.get('src'): continue  # drop earlier rows from unlicensed feeds
         try:
-            if datetime.fromisoformat(e['at'].replace('Z', '+00:00')) >= NOW - timedelta(days=30): merged[(e['at'], e['c'], e['t'])] = e
-        except (ValueError, KeyError): pass
+            datetime.fromisoformat(e['at'].replace('Z', '+00:00'))
+            merged[(calendar_fred.stamp(e)['at'], e['c'], e['t'])] = e
+        except (ValueError, KeyError, TypeError): pass
     for e in keep:
         key = (e['at'], e['c'], e['t'])
         if not e['actual']: e['actual'] = merged.get(key, {}).get('actual', '')
         merged[key] = e
-    out['events'] = sorted(merged.values(), key=lambda e: e['at'])
+    # One FRED row per release and reference month, then the 30-day window, then drop rows that cannot be real releases
+    # (weekend dates, or a reference period more than a year before the release); saved copies of bad rows go too.
+    rows = calendar_fred.first_per_month(list(merged.values()))
+    rows = [e for e in rows if datetime.fromisoformat(e['at'].replace('Z', '+00:00')) >= NOW - timedelta(days=30)]
+    rows, dropped = calendar_official.drop_implausible(rows)
+    for msg in dropped: print('dropped implausible row:', msg)
+    out['events'] = sorted(rows, key=lambda e: e['at'])
 except Exception as e: print('events failed:', e)
 
 # earnings: next 10 days, the largest companies each day
