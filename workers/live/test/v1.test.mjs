@@ -41,7 +41,7 @@ test('shouldWrite: changed or heartbeat, and slowed past the daily budget', () =
 test('state labels', () => { assert.equal(stateOf(NOW - 60e3, NOW), 'delayed'); assert.equal(stateOf(NOW - 20 * 60e3, NOW), 'stale'); assert.equal(stateOf(0, NOW), 'unavailable'); });
 
 test('refresh writes one combined snapshot and /v1/prices serves it with metadata', async () => {
-  const env = { PRICES: fakeKV() };
+  const env = { PRICES: fakeKV(), LICENCE_PROFILE: 'legacy' };
   const r = await refresh(env, NOW, fakeFetch());
   assert.ok(r.ok > 100); assert.equal(env.PRICES.puts, 1);
   const res = await handlePrices(new URL('https://x/v1/prices?group=indices'), env, {}, NOW + 5000);
@@ -50,13 +50,13 @@ test('refresh writes one combined snapshot and /v1/prices serves it with metadat
   assert.equal(res.body.meta.provider, 'yahoo-spark'); assert.equal(res.body.meta.licensed, false);
 });
 test('unchanged data is not rewritten (KV budget) until the heartbeat is due', async () => {
-  const env = { PRICES: fakeKV() };
+  const env = { PRICES: fakeKV(), LICENCE_PROFILE: 'legacy' };
   await refresh(env, NOW, fakeFetch()); await refresh(env, NOW + 1000, fakeFetch());  // same 2-minute slot: same symbols, same prices
   assert.equal(env.PRICES.puts, 1);
   const r = await refresh(env, NOW + 11 * 60e3 + 1000, fakeFetch({ prev: 99 })); assert.ok(r.wrote); assert.equal(env.PRICES.puts, 2);
 });
 test('upstream failure keeps the last good snapshot and counts the failure', async () => {
-  const env = { PRICES: fakeKV() };
+  const env = { PRICES: fakeKV(), LICENCE_PROFILE: 'legacy' };
   await refresh(env, NOW, fakeFetch());
   const before = env.PRICES.m.get('px');
   const r = await refresh(env, NOW + 120e3, fakeFetch({ status: 503 }));
@@ -65,32 +65,41 @@ test('upstream failure keeps the last good snapshot and counts the failure', asy
   assert.equal(res.status, 200); assert.equal(res.body.meta.state, 'stale'); assert.ok(Object.keys(res.body.data).length > 100);
 });
 test('empty or junk upstream never overwrites; first run with nothing writes nothing', async () => {
-  const env = { PRICES: fakeKV() };
+  const env = { PRICES: fakeKV(), LICENCE_PROFILE: 'legacy' };
   const r = await refresh(env, NOW, fakeFetch({ status: 500 })); assert.equal(env.PRICES.puts, 0); assert.equal(r.wrote, false);
   const res = await handlePrices(new URL('https://x/v1/prices'), env, {}, NOW); assert.equal(res.status, 503);
 });
 test('junk rows from the provider are skipped, the rest is kept', async () => {
-  const env = { PRICES: fakeKV() }; const r = await refresh(env, NOW, fakeFetch({ junk: true })); assert.ok(r.ok > 0 && env.PRICES.puts === 1);
+  const env = { PRICES: fakeKV(), LICENCE_PROFILE: 'legacy' }; const r = await refresh(env, NOW, fakeFetch({ junk: true })); assert.ok(r.ok > 0 && env.PRICES.puts === 1);
 });
 test('bad group is a 400; corrupt KV value is a 503, not a crash', async () => {
-  const env = { PRICES: fakeKV({ px: JSON.stringify({ t: NOW, p: { A: [1, 1, 0, NOW] } }) }) };
+  const env = { PRICES: fakeKV({ px: JSON.stringify({ t: NOW, p: { A: [1, 1, 0, NOW] } }) }), LICENCE_PROFILE: 'legacy' };
   assert.equal((await handlePrices(new URL('https://x/v1/prices?group=nope'), env, {}, NOW)).status, 400);
-  const bad = { PRICES: fakeKV({ px: '{not json' }) }; assert.equal((await handlePrices(new URL('https://x/v1/prices'), bad, {}, NOW)).status, 503);
+  const bad = { PRICES: fakeKV({ px: '{not json' }), LICENCE_PROFILE: 'legacy' }; assert.equal((await handlePrices(new URL('https://x/v1/prices'), bad, {}, NOW)).status, 503);
 });
 test('status reports exact KV writes and cron counters', async () => {
-  const env = { PRICES: fakeKV() }; await refresh(env, NOW, fakeFetch());
+  const env = { PRICES: fakeKV(), LICENCE_PROFILE: 'legacy' }; await refresh(env, NOW, fakeFetch());
   const s = await handleStatus(env, NOW + 1000);
   assert.equal(s.body.kv.writes_today, 1); assert.equal(s.body.cron.runs_today, 1); assert.equal(s.body.cron.failures_today, 0); assert.equal(s.body.limits.cpu_ms_per_invocation_free, 10);
 });
 test('stats roll over at UTC midnight', () => { assert.equal(rollStats({ day: '2026-10-27', writes: 800 }, NOW).writes, 0); });
 test('a run stays well inside the free subrequest limit', async () => {
   let calls = 0; const f = async (...a) => { calls++; return fakeFetch()(...a); };
-  await refresh({ PRICES: fakeKV() }, NOW, f); assert.ok(calls <= 20, 'calls ' + calls);
+  await refresh({ PRICES: fakeKV(), LICENCE_PROFILE: 'legacy' }, NOW, f); assert.ok(calls <= 20, 'calls ' + calls);
 });
 
 test('rows of symbols that left the list are purged from the served snapshot', async () => {
-  const env = { PRICES: fakeKV({ px: JSON.stringify({ t: NOW - 1000, p: { OLDGONE: [1, 1, 0, NOW - 1000] }, stats: null }) }) };
+  const env = { PRICES: fakeKV({ px: JSON.stringify({ t: NOW - 1000, p: { OLDGONE: [1, 1, 0, NOW - 1000] }, stats: null }) }), LICENCE_PROFILE: 'legacy' };
   await refresh(env, NOW, fakeFetch());
   const res = await handlePrices(new URL('https://x/v1/prices'), env, {}, NOW + 1000);
   assert.ok(!('OLDGONE' in res.body.data));
+});
+
+test('compliant licence profile (default): no Yahoo call, /v1/prices held even with an old snapshot', async () => {
+  const { refresh, handlePrices } = await import('../v1/prices.js');
+  const kv = fakeKV(); await kv.put('px', JSON.stringify({ t: 1, p: { AAPL: [1, 1, 1, 1] } }));
+  let called = 0; const r = await refresh({ PRICES: kv }, Date.now(), () => { called++; throw new Error('must not fetch'); });
+  assert.equal(called, 0); assert.equal(r.held, 'licence');
+  const h = await handlePrices(new URL('https://x/v1/prices'), { PRICES: kv }, null);
+  assert.equal(h.status, 503); assert.equal(h.body.meta.reason, 'licence');
 });
