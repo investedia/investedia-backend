@@ -1,0 +1,176 @@
+# Deploys the news scheduler Worker (workers/scheduler, "investedia-scheduler") to Cloudflare. By hand only.
+# Actions > Deploy news scheduler > Run workflow, on main, after the owner has approved the mode.
+#   mode observe : SCHEDULER_ENABLED=true,  DISPATCH_ENABLED=false  (reads GitHub and the site, alerts, starts nothing)
+#   mode live    : SCHEDULER_ENABLED=true,  DISPATCH_ENABLED=true   (starts overdue news robots; confirm must be GO-LIVE-SCHEDULER)
+#   mode off     : SCHEDULER_ENABLED=false, DISPATCH_ENABLED=false  (instant rollback; needs no GitHub token)
+# The committed wrangler.toml keeps both switches "false"; the mode is applied with --var at deploy time only.
+# Secrets used (this repository is PUBLIC: none is ever printed or written to a file):
+#   CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID  (already used by deploy-worker.yml; needs Account > Workers Scripts: Edit)
+#   SCHEDULER_DISPATCH_TOKEN                     (owner's fine-grained PAT: investedia-backend only, Actions read+write)
+#   optional: SCHEDULER_BREVO_API_KEY, SCHEDULER_BREVO_SENDER, SCHEDULER_ALERT_EMAIL, SCHEDULER_STATUS_TOKEN
+# This workflow never changes repository variables (CLOUDFLARE_PRIORITY_NEWS_ENABLED / CLOUDFLARE_BROAD_NEWS_ENABLED
+# stay as they are, so GitHub's own news timers keep running as a backup).
+name: Deploy news scheduler
+on:
+  workflow_dispatch:
+    inputs:
+      confirm:
+        description: 'Type DEPLOY-SCHEDULER (modes observe/off) or GO-LIVE-SCHEDULER (mode live)'
+        required: true
+        type: string
+      mode:
+        description: 'observe = decide and alert only; live = start overdue robots; off = stop'
+        required: true
+        type: choice
+        default: observe
+        options: ['observe', 'live', 'off']
+permissions:
+  contents: read
+concurrency:
+  group: scheduler-deploy
+  cancel-in-progress: false
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main' && github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      WRANGLER_SEND_METRICS: 'false'
+    steps:
+      - name: Check confirmation, branch and secrets
+        id: plan
+        env:
+          REF: ${{ github.ref }}
+          CONFIRM: ${{ inputs.confirm }}
+          MODE: ${{ inputs.mode }}
+          HAS_DISPATCH_TOKEN: ${{ secrets.SCHEDULER_DISPATCH_TOKEN != '' }}
+          HAS_CF_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN != '' }}
+          HAS_CF_ACCOUNT: ${{ secrets.CLOUDFLARE_ACCOUNT_ID != '' }}
+        run: |
+          set -euo pipefail
+          if [[ "$REF" != "refs/heads/main" ]]; then echo "::error::Run this workflow on main only."; exit 1; fi
+          case "$MODE" in
+            observe) enabled=true;  dispatch=false; need=DEPLOY-SCHEDULER ;;
+            live)    enabled=true;  dispatch=true;  need=GO-LIVE-SCHEDULER ;;
+            off)     enabled=false; dispatch=false; need=DEPLOY-SCHEDULER ;;
+            *) echo "::error::Unknown mode."; exit 1 ;;
+          esac
+          if [[ "$CONFIRM" != "$need" ]]; then
+            echo "::error::Mode '$MODE' needs confirm = $need. Nothing was deployed."; exit 1
+          fi
+          if [[ "$HAS_CF_TOKEN" != "true" || "$HAS_CF_ACCOUNT" != "true" ]]; then
+            echo "::error::Repository secrets CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID are required."; exit 1
+          fi
+          if [[ "$MODE" != "off" && "$HAS_DISPATCH_TOKEN" != "true" ]]; then
+            echo "::error::Secret SCHEDULER_DISPATCH_TOKEN is missing. The owner creates the fine-grained GitHub token (investedia-backend only, Actions: Read and write) and saves it under investedia-backend > Settings > Secrets and variables > Actions > New repository secret, name SCHEDULER_DISPATCH_TOKEN. See workers/scheduler/README.md. Nothing was deployed."
+            exit 1
+          fi
+          {
+            echo "scheduler_enabled=$enabled"
+            echo "dispatch_enabled=$dispatch"
+            echo "started_at=$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+          } >> "$GITHUB_OUTPUT"
+
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Scheduler tests
+        run: node --test workers/scheduler/*.test.mjs
+
+      # Step 1 always deploys switched off. The first deploy creates the Worker and its Durable Object
+      # (migration v1 in wrangler.toml), and the Worker never runs switched on before its token is stored.
+      - name: Deploy switched off
+        id: deploy_off
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          workingDirectory: workers/scheduler
+          wranglerVersion: '4.159.0'
+          command: deploy --var SCHEDULER_ENABLED:false --var DISPATCH_ENABLED:false
+
+      # Values go through env and stdin only: never on a command line, never echoed.
+      - name: Store Worker secrets
+        if: inputs.mode != 'off'
+        working-directory: workers/scheduler
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          V_GITHUB_DISPATCH_TOKEN: ${{ secrets.SCHEDULER_DISPATCH_TOKEN }}
+          V_BREVO_API_KEY: ${{ secrets.SCHEDULER_BREVO_API_KEY }}
+          V_BREVO_SENDER_EMAIL: ${{ secrets.SCHEDULER_BREVO_SENDER }}
+          V_ALERT_EMAIL_TO: ${{ secrets.SCHEDULER_ALERT_EMAIL }}
+          V_STATUS_TOKEN: ${{ secrets.SCHEDULER_STATUS_TOKEN }}
+        run: |
+          set -euo pipefail
+          put() {
+            local name="$1" var="V_$1"
+            if [[ -z "${!var:-}" ]]; then echo "$name: not configured in GitHub, left unchanged"; return 0; fi
+            printf '%s' "${!var}" | npx --yes wrangler@4.159.0 secret put "$name" > /dev/null
+            echo "$name: stored"
+          }
+          put GITHUB_DISPATCH_TOKEN
+          put BREVO_API_KEY
+          put BREVO_SENDER_EMAIL
+          put ALERT_EMAIL_TO
+          put STATUS_TOKEN
+
+      - name: Deploy in selected mode
+        id: deploy
+        if: inputs.mode != 'off'
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          workingDirectory: workers/scheduler
+          wranglerVersion: '4.159.0'
+          command: deploy --var SCHEDULER_ENABLED:${{ steps.plan.outputs.scheduler_enabled }} --var DISPATCH_ENABLED:${{ steps.plan.outputs.dispatch_enabled }}
+
+      # Optional readback: only when SCHEDULER_STATUS_TOKEN exists. Prints non-secret fields only.
+      # Waits up to 6 minutes for the first cron pass after this deploy (cron runs every 5 minutes).
+      - name: Read /status
+        id: status
+        if: inputs.mode != 'off'
+        env:
+          STATUS_TOKEN: ${{ secrets.SCHEDULER_STATUS_TOKEN }}
+          WORKER_URL: ${{ steps.deploy.outputs.deployment-url || steps.deploy_off.outputs.deployment-url }}
+          STARTED_AT: ${{ steps.plan.outputs.started_at }}
+        run: |
+          set -uo pipefail
+          if [[ -z "${STATUS_TOKEN:-}" ]]; then echo "SCHEDULER_STATUS_TOKEN not configured: skipping /status (check Cloudflare > Workers > investedia-scheduler > Logs)."; exit 0; fi
+          if [[ -z "${WORKER_URL:-}" ]]; then echo "::warning::Deploy did not report a workers.dev URL; skipping /status."; exit 0; fi
+          url="${WORKER_URL%/}/status"
+          for i in $(seq 1 13); do
+            body=$(printf 'Authorization: Bearer %s\n' "$STATUS_TOKEN" | curl -fsS --max-time 20 -H @- "$url" 2>/dev/null) || body=""
+            if [[ -n "$body" ]]; then
+              at=$(jq -r '.lastTick.at // ""' <<<"$body")
+              if [[ -n "$at" && "$at" > "$STARTED_AT" ]]; then break; fi
+            fi
+            sleep 30
+          done
+          if [[ -z "$body" ]]; then echo "::warning::/status did not answer."; exit 0; fi
+          jq '{lastTick, token: {httpStatus: .token.status, expiresAt: .token.expiresAt},
+               jobs: (.jobs | map_values({lastAction, block, lastDispatchStatus, startsToday: .count})),
+               news, activeAlerts}' <<<"$body" | tee status.json
+          if [[ -z "$at" || ! "$at" > "$STARTED_AT" ]]; then echo "::warning::No cron pass since this deploy yet; check again in a few minutes."; fi
+
+      - name: Summary
+        if: always()
+        env:
+          MODE: ${{ inputs.mode }}
+          OUTCOME: ${{ job.status }}
+        run: |
+          {
+            echo "## News scheduler deploy: mode \`$MODE\` ($OUTCOME)"
+            case "$MODE" in
+              observe) echo "SCHEDULER_ENABLED=true, DISPATCH_ENABLED=false. Every 5 minutes it reads GitHub's run history and the live site, logs \`would-dispatch\` and may send alerts. **It starts nothing.** Keep it here about 24 h, then an owner-approved run with mode \`live\` and confirm \`GO-LIVE-SCHEDULER\`." ;;
+              live)    echo "SCHEDULER_ENABLED=true, DISPATCH_ENABLED=true. It starts a news robot (Azure off) only when GitHub's history shows it is overdue; at most one start per pass. Rollback: run again with mode \`off\` (or \`observe\`)." ;;
+              off)     echo "SCHEDULER_ENABLED=false, DISPATCH_ENABLED=false. The Worker does nothing. GitHub's own news timers were never changed." ;;
+            esac
+            echo
+            echo "Repository variables CLOUDFLARE_PRIORITY_NEWS_ENABLED / CLOUDFLARE_BROAD_NEWS_ENABLED were not touched."
+            if [[ -f status.json ]]; then echo; echo '```json'; cat status.json; echo '```'; fi
+          } >> "$GITHUB_STEP_SUMMARY"
