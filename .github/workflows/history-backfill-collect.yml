@@ -1,0 +1,78 @@
+name: History backfill collect (review only)
+# Manual. Collects History backfill source material from hosts the cloud sessions
+# cannot reach (api.govinfo.gov, iatidatastore.iatistandard.org) and uploads it as an
+# artifact for review. No model calls, no paid service, publishes nothing, commits
+# nothing. Optional free keys: GOVINFO_API_KEY (api.data.gov), IATI_API_KEY (IATI).
+on:
+  workflow_dispatch:
+    inputs:
+      fedreg_years:
+        description: Federal Register years to re-collect before the govinfo check (e.g. 2000-2015)
+        default: '2000-2015'
+      govinfo:
+        description: Cross-check Federal Register items on govinfo
+        type: boolean
+        default: true
+      iati_datastore:
+        description: Collect IATI activities from the IATI Datastore
+        type: boolean
+        default: true
+      govinfo_limit:
+        description: Max Federal Register items to check (0 = all; DEMO_KEY allows about 40 an hour)
+        default: '0'
+permissions:
+  contents: read
+concurrency:
+  group: history-backfill-collect
+  cancel-in-progress: false
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      HISTORY_BACKFILL_CACHE: ${{ runner.temp }}/hb-cache
+      HISTORICAL_V3_CACHE: ${{ runner.temp }}/v3-cache
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      # Existing Federal Register adapter (backfill16, P4) at a pinned commit; read-only.
+      - uses: actions/checkout@v4
+        with:
+          ref: 6686cee0ac7ed6a43bfacdbbf3082a54dc6667df
+          path: adapters
+          persist-credentials: false
+        continue-on-error: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Tests
+        run: python -m unittest discover -s tests -p "test_history_backfill_queue.py"
+      - name: Re-collect Federal Register candidates (existing adapter)
+        if: ${{ inputs.govinfo }}
+        continue-on-error: true
+        working-directory: adapters
+        run: python tools/backfill16_fedreg.py --years "${{ inputs.fedreg_years }}"
+      - name: Cross-check Federal Register items on govinfo
+        if: ${{ inputs.govinfo }}
+        continue-on-error: true
+        env:
+          GOVINFO_API_KEY: ${{ secrets.GOVINFO_API_KEY }}
+        run: >
+          python tools/history_backfill/collect_govinfo.py
+          --candidates adapters/data/historical/v3/candidates/backfill16
+          --limit "${{ inputs.govinfo_limit }}" --out out/govinfo
+      - name: Collect IATI activities from the IATI Datastore
+        if: ${{ inputs.iati_datastore }}
+        continue-on-error: true
+        env:
+          IATI_API_KEY: ${{ secrets.IATI_API_KEY }}
+        run: python tools/history_backfill/collect_iati.py --via datastore --out out/iati
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: history-backfill-collect
+          path: |
+            out/
+            adapters/data/historical/v3/candidates/backfill16/fedreg-*.jsonl.gz
+          retention-days: 14

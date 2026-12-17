@@ -1,0 +1,1203 @@
+{
+ "schema": "investedia.history-reference-events/v1",
+ "about": "Candidate list of economically significant events used ONLY to find coverage gaps. Every row is added public knowledge, not taken from the repositories: dates and labels need source verification before any use in an article. Never publish this list.",
+ "events": [
+  {
+   "id": "ar-default-2001",
+   "date": "2001-12",
+   "precision": "month",
+   "country": "AR",
+   "family": "default-bankruptcy",
+   "label": "Argentina suspends payments on its sovereign debt",
+   "keywords": [
+    "default",
+    "debt",
+    "peso",
+    "convertibility"
+   ],
+   "verify_with": "official Argentine/IMF documents; no cleared source in the repos yet",
+   "verification": "candidate - needs source verification",
+   "origin": "added public knowledge (not from the repositories)"
+  },
+  {
+   "id": "tr-crisis-2001",
+   "date": "2001-02",
+   "precision": "month",
+   "country": "TR",
+   "family": "crisis",
+   "label": "Turkish lira floated after banking and currency crisis",
+   "keywords": [
+    "lira",
+    "crisis",
+    "float",
+    "imf"
+   ],
+   "verify_with": "World Bank Projects API (2001 Turkey operations) for context; primary source needed",
+   "verification": "candidate - needs source verification",
+   "origin": "added public knowledge (not from the repositories)"
+  },
+  {
+   "id": "us-enron-2001",
+   "date": "2001-12-02",
+   "precision": "day",
+   "country": "US",
+   "family": "default-bankruptcy",
+   "label": "Enron files for Chapter 11 protection",
+   "keywords": [
+    "enron"
+   ],
+   "verify_with": "SEC EDGAR 8-K",
+   "verification": "candidate - needs source verification",
+   "origin": "added public knowledge (not from the repositories)"
+  },
+  {
+   "id": "cn-wto-2001",
+   "date": "2001-12-11",
+   "precision": "day",
+   "country": "CN",
+   "family": "trade-sanctions-policy",
+   "label": "China joins the World Trade Organization",
+   "keywords": [
+    "wto",
+    "world trade organization",
+    "accession"
+   ],
+   "verify_with": "Federal Register (US PNTR proclamation for China, Dec 2001); WTO WT/ACC documents",
+   "verification": "candidate - needs source verification",
+   "origin": "added public knowledge (not from the repositories)"
+  },
+  {
+   "id": "us-worldcom-2002",
+   "date": "2002-07-21",
+   "precision": "day",
+   "country": "US",
+   "family": "default-bankruptcy",
+   "label": "WorldCom files for Chapter 11 protection",
+   "keywords": [
+    "worldcom"
+   ],
+   "verify_with": "SEC EDGAR 8-K",
+   "verification": "candidate - needs source verification",
+   "origin": "added public knowledge (not from the repositories)"
+  },
+  {
+   "id": "uy-banking-2002",
+   "date": "2002-07",
+   "precision": "month",
+   "country": "UY",
+   "family": "crisis",
+   "label": "Uruguay banking crisis and bank holiday",
+   "keywords": [
+    "bank",
+    "crisis",
+    "uruguay"
+   ],
+   "verify_with": "World Bank Projects API (2002 Uruguay operations) for context; primary source needed",
+   "verification": "candidate - needs source verification",
+   "origin": "added public knowledge (not from the repositories)"
+  },
+  {
+   "id": "br-crisis-2002",
+   "date": "2002-08",
+   "precision": "month",
+   "country": "BR",
+   "family": "crisis",
+   "label": "Brazil agrees a large IMF stand-by arrangement amid market stress",
+   "keywords": [
+    "imf",
+    "real",
+    "crisis"
+   ],
+   "verify_with": "IMF documents (not cleared in repos)",
+   "verification": "candidate - needs source verification",
+   "origin": "added public knowledge (not from the repositories)"
+  },
+  {
+   "id": "xm-euro-cash-2002",
+   "date": "2002-01-01",
+   "precision": "day",
+   "country": "XM",
+   "family": "monetary-policy",
+   "label": "Euro banknotes and coins enter circulation",
+   "keywords": [
+    "euro",
+    "banknotes",
+    "coins",
+    "cash"
+   ],
+   "verify_with": "ECB publications (licence not reviewed)",
+   "verification": "candidate - needs source verification",
+   "origin": "added public knowledge (not from the repositories)"
+  },
+  {
+   "id": "iq-sanctions-2003",
+   "date": "2003-05",
+   "precision": "month",
+   "country": "IQ",
+   "family": "trade-sanctions-policy",
+   "label": "US eases Iraq sanctions after the invasion",
+   "keywords": [
+    "iraq",
+    "sanction"
+   ],
+   "verify_with": "Federal Register executive orders and OFAC rules",
+   "verification": "candidate - needs source verification",
+   "origin": "added public knowledge (not from the repositories)"
+  },
+  {
+   "id": "do-banking-2003",
+   "date": "2003-04",
+   "precision": "month",
+   "country": "DO",
+   "family": "crisis",
+   "label": "Dominican Republic banking crisis after Baninter collapse",
+   "keywords": [
+    "baninter",
+    "bank",
+    "crisis"
+   ],
+   "verify_with": "World Bank Projects API (2003-2004 operations) for context; primary source needed",
+   "verification": "candidate - needs source verification",
+   "origin": "added public knowledge (not from the repositories)"
+  },
+  {
+   "id": "eu-enlargement-2004",
+   "date": "2004-05-01",
+   "precision": "day",
+   "country": "PL",
+   "family": "regulation-reform",
+   "label": "Ten countries join the European Union",
+   "keywords": [
+    "european union",
+    "accession",
+    "join"
+   ],
+   "verify_with": "EU official journal (licence not reviewed)",
+   "verification": "candidate - needs source verification",
+   "origin": "added public knowledge (not from the repositories)"
+  },
+  {
+   "id": "cn-peg-2005",
+   "date": "2005-07-21",
+   "precision": "day",
+   "country": "CN",
+   "family": "monetary-policy",
+   "label": "China ends the yuan's fixed peg to the US dollar",
+   "keywords": [
+    "yuan",
+    "renminbi",
+    "peg",
+    "exchange rate"
+   ],
+   "verify_with": "PBoC announcement (licence not reviewed)",
+   "verification": "candidate - needs source verification",
+   "origin": "added public knowledge (not from the repositories)"
+  },
+  {
+   "id": "ng-paris-club-2005",
+   "date": "2005-10",
+   "precision": "month",
+   "country": "NG",
+   "family": "default-bankruptcy",
+   "label": "Nigeria Paris Club debt relief deal",
+   "keywords": [
+    "paris club",
+    "debt relief",
+    "debt"
+   ],
+   "verify_with": "World Bank / Paris Club documents; primary source needed",
+   "verification": "candidate - needs source verification",
+   "origin": "added public knowledge (not from the repositories)"
+  },
+  {
+   "id": "ar-swap-2005",
+   "date": "2005-02",
+   "precision": "month",
+   "country": "AR",
+   "family": "default-bankruptcy",
+   "label": "Argentina completes its defaulted-debt exchange",
+   "keywords": [
+    "debt exchange",
+    "swap",
+    "bond"
+   ],
+   "verify_with": "primary source needed",
+   "verification": "candidate - needs source verification",
+   "origin": "added public knowledge (not from the repositories)"
+  },
+  {
+   "id": "sa-stocks-2006",
+   "date": "2006-02",
+   "precision": "month",
+   "country": "SA",
+   "family": "crisis",
+   "label": "Saudi stock market crash",
+   "keywords": [
+    "tadawul",
+    "stock",
+    "shares"
+   ],
+   "verify_with": "exchange data (licence not reviewed)",
+   "verification": "candidate - needs source verification",
+   "origin": "added public knowledge (not from the repositories)"
+  },
+  {
+   "id": "cn-icbc-ipo-2006",
+   "date": "2006-10-27",
+   "precision": "day",
+   "country": "CN",
+   "family": "ipo-listing",
+   "label": "ICBC dual listing in Shanghai and Hong Kong",
+   "keywords": [
+    "icbc",
+    "industrial and commercial bank"
+   ],
+   "verify_with": "HKEX is NOT allowed; SSE or company filing needed",
+   "verification": "candidate - needs source verification",
+   "origin": "added public knowledge (not from the repositories)"
+  },
+  {
+   "id": "fr-bnp-funds-2007",
+   "date": "2007-08-09",
+   "precision": "day",
+   "country": "FR",
+   "family": "crisis",
+   "label": "BNP Paribas suspends three funds; credit markets freeze",
+   "keywords": [
+    "bnp",
+    "fund"
+   ],
+   "verify_with": "company release (licence not reviewed)",
+   "verification": "candidate - needs source verification",
+   "origin": "added public knowledge (not from the repositories)"
+  },
+  {
+   "id": "gb-northern-rock-2007",
+   "date": "2007-09-14",
+   "precision": "day",
+   "country": "GB",
+   "family": "crisis",
+   "label": "Northern Rock receives emergency Bank of England support",
+   "keywords": [
+    "northern rock"
+   ],
+   "verify_with": "Bank of England / HM Treasury releases (licence not reviewed)",
+   "verification": "candidate - needs source verification",
+   "origin": "added public knowledge (not from the repositories)"
+  },
+  {
+   "id": "us-bear-stearns-2008",
+   "date": "2008-03-16",
+   "precision": "day",
+   "country": "US",
+   "family": "m-and-a",
+   "label": "JPMorgan agrees to buy Bear Stearns with Fed support",
+   "keywords": [
+    "bear stearns"
+   ],
+   "verify_with": "SEC EDGAR 8-K",
+   "verification": "candidate - needs source verification",
+   "origin": "added public knowledge (not from the repositories)"
+  },
+  {
+   "id": "us-gse-2008",
+   "date": "2008-09-07",
+   "precision": "day",
+   "country": "US",
+   "family": "crisis",
+   "label": "Fannie Mae and Freddie Mac placed into conservatorship",
+   "keywords": [
+    "fannie mae",
+    "freddie mac",
+    "conservatorship"
+   ],
+   "verify_with": "SEC EDGAR 8-K; Federal Register",
+   "verification": "candidate - needs source verification",
+   "origin": "added public knowledge (not from the repositories)"
+  },
+  {
+   "id": "us-lehman-2008",
+   "date": "2008-09-15",
+   "precision": "day",
+   "country": "US",
+   "family": "default-bankruptcy",
+   "label": "Lehman Brothers files for Chapter 11 protection",
+   "keywords": [
+    "lehman"
+   ],
+   "verify_with": "SEC EDGAR 8-K",
+   "verification": "candidate - needs source verification",
+   "origin": "added public knowledge (not from the repositories)"
+  },
+  {
+   "id": "us-tarp-2008",
+   "date": "2008-10-03",
+   "precision": "day",
+   "country": "US",
+   "family": "regulation-reform",
+   "label": "Emergency Economic Stabilization Act creates TARP",
+   "keywords": [
+    "tarp",
+    "troubled asset",
+    "stabilization"
+   ],
+   "verify_with": "govinfo public law (blocked here; GitHub Actions)",
+   "verification": "candidate - needs source verification",
+   "origin": "added public knowledge (not from the repositories)"
+  },
+  {
+   "id": "is-banks-2008",
+   "date": "2008-10",
+   "precision": "month",
+   "country": "IS",
+   "family": "crisis",
+   "label": "Iceland's three largest banks collapse",
+   "keywords": [
+    "bank",
+    "krona",
+    "crisis"
+   ],
+   "verify_with": "primary source needed",
+   "verification": "candidate - needs source verification",
+   "origin": "added public knowledge (not from the repositories)"
+  },
+  {
+   "id": "hu-imf-2008",
+   "date": "2008-10",
+   "precision": "month",
+   "country": "HU",
+   "family": "crisis",
+   "label": "Hungary receives an IMF/EU rescue package",
+   "keywords": [
+    "imf",
+    "rescue",
+    "forint"
+   ],
+   "verify_with": "World Bank Projects API (2008-2009 Hungary operations)",
+   "verification": "candidate - needs source verification",
+   "origin": "added public knowledge (not from the repositories)"
+  },
+  {
+   "id": "lv-imf-2008",
+   "date": "2008-12",
+   "precision": "month",
+   "country": "LV",
+   "family": "crisis",
+   "label": "Latvia receives an international rescue package",
+   "keywords": [
+    "imf",
+    "rescue",
+    "parex",
+    "lats"
+   ],
+   "verify_with": "World Bank Projects API (2009 Latvia operations)",
+   "verification": "candidate - needs source verification",
+   "origin": "added public knowledge (not from the repositories)"
+  },
+  {
+   "id": "cn-stimulus-2008",
+   "date": "2008-11",
+   "precision": "month",
+   "country": "CN",
+   "family": "regulation-reform",
+   "label": "China announces a 4 trillion yuan stimulus",
+   "keywords": [
+    "stimulus",
+    "trillion yuan"
+   ],
+   "verify_with": "primary source needed",
+   "verification": "candidate - needs source verification",
+   "origin": "added public knowledge (not from the repositories)"
+  },
+  {
+   "id": "zw-hyperinflation-2008",
+   "date": "2008",
+   "precision": "year",
+   "country": "ZW",
+   "family": "crisis",
+   "label": "Zimbabwe hyperinflation peaks",
+   "keywords": [
+    "inflation",
+    "zimbabwe dollar"
+   ],
+   "verify_with": "WDI series held (IMF IFS); primary source needed",
+   "verification": "candidate - needs source verification",
+   "origin": "added public knowledge (not from the repositories)"
+  },
+  {
+   "id": "ec-default-2008",
+   "date": "2008-12",
+   "precision": "month",
+   "country": "EC",
+   "family": "default-bankruptcy",
+   "label": "Ecuador defaults on global bonds",
+   "keywords": [
+    "default",
+    "bond"
+   ],
+   "verify_with": "primary source needed",
+   "verification": "candidate - needs source verification",
+   "origin": "added public knowledge (not from the repositories)"
+  },
+  {
+   "id": "us-gm-2009",
+   "date": "2009-06-01",
+   "precision": "day",
+   "country": "US",
+   "family": "default-bankruptcy",
+   "label": "General Motors files for Chapter 11 protection",
+   "keywords": [
+    "general motors"
+   ],
+   "verify_with": "SEC EDGAR 8-K",
+   "verification": "candidate - needs source verification",
+   "origin": "added public knowledge (not from the repositories)"
+  },
+  {
+   "id": "ae-dubai-world-2009",
+   "date": "2009-11-25",
+   "precision": "day",
+   "country": "AE",
+   "family": "default-bankruptcy",
+   "label": "Dubai World seeks a debt standstill",
+   "keywords": [
+    "dubai world",
+    "standstill",
+    "nakheel"
+   ],
+   "verify_with": "primary source needed",
+   "verification": "candidate - needs source verification",
+   "origin": "added public knowledge (not from the repositories)"
+  },
+  {
+   "id": "gr-bailout-2010",
+   "date": "2010-05-02",
+   "precision": "day",
+   "country": "GR",
+   "family": "crisis",
+   "label": "Greece agrees its first international bailout",
+   "keywords": [
+    "bailout",
+    "rescue",
+    "greece"
+   ],
+   "verify_with": "World Bank not involved; EU/IMF documents (licence not reviewed)",
+   "verification": "candidate - needs source verification",
+   "origin": "added public knowledge (not from the repositories)"
+  },
+  {
+   "id": "ie-bailout-2010",
+   "date": "2010-11-28",
+   "precision": "day",
+   "country": "IE",
+   "family": "crisis",
+   "label": "Ireland agrees an EU/IMF rescue",
+   "keywords": [
+    "bailout",
+    "rescue"
+   ],
+   "verify_with": "EU/IMF documents (licence not reviewed)",
+   "verification": "candidate - needs source verification",
+   "origin": "added public knowledge (not from the repositories)"
+  },
+  {
+   "id": "eg-revolution-2011",
+   "date": "2011-01",
+   "precision": "month",
+   "country": "EG",
+   "family": "crisis",
+   "label": "Egypt's uprising closes the stock exchange",
+   "keywords": [
+    "egypt",
+    "exchange",
+    "uprising"
+   ],
+   "verify_with": "primary source needed",
+   "verification": "candidate - needs source verification",
+   "origin": "added public knowledge (not from the repositories)"
+  },
+  {
+   "id": "jp-tohoku-2011",
+   "date": "2011-03-11",
+   "precision": "day",
+   "country": "JP",
+   "family": "crisis",
+   "label": "Tohoku earthquake and Fukushima disaster hit Japan's economy",
+   "keywords": [
+    "earthquake",
+    "fukushima",
+    "tsunami"
+   ],
+   "verify_with": "primary source needed",
+   "verification": "candidate - needs source verification",
+   "origin": "added public knowledge (not from the repositories)"
+  },
+  {
+   "id": "pt-bailout-2011",
+   "date": "2011-05",
+   "precision": "month",
+   "country": "PT",
+   "family": "crisis",
+   "label": "Portugal agrees an EU/IMF rescue",
+   "keywords": [
+    "bailout",
+    "rescue"
+   ],
+   "verify_with": "EU/IMF documents (licence not reviewed)",
+   "verification": "candidate - needs source verification",
+   "origin": "added public knowledge (not from the repositories)"
+  },
+  {
+   "id": "gr-psi-2012",
+   "date": "2012-03",
+   "precision": "month",
+   "country": "GR",
+   "family": "default-bankruptcy",
+   "label": "Greece completes its private-sector debt exchange",
+   "keywords": [
+    "debt exchange",
+    "psi",
+    "haircut",
+    "bond"
+   ],
+   "verify_with": "primary source needed",
+   "verification": "candidate - needs source verification",
+   "origin": "added public knowledge (not from the repositories)"
+  },
+  {
+   "id": "es-banks-2012",
+   "date": "2012-06",
+   "precision": "month",
+   "country": "ES",
+   "family": "crisis",
+   "label": "Spain requests euro area support for its banks",
+   "keywords": [
+    "bank",
+    "rescue",
+    "bankia"
+   ],
+   "verify_with": "primary source needed",
+   "verification": "candidate - needs source verification",
+   "origin": "added public knowledge (not from the repositories)"
+  },
+  {
+   "id": "cy-bailout-2013",
+   "date": "2013-03-25",
+   "precision": "day",
+   "country": "CY",
+   "family": "crisis",
+   "label": "Cyprus rescue with losses for large depositors",
+   "keywords": [
+    "bailout",
+    "deposit",
+    "laiki",
+    "bank of cyprus"
+   ],
+   "verify_with": "primary source needed",
+   "verification": "candidate - needs source verification",
+   "origin": "added public knowledge (not from the repositories)"
+  },
+  {
+   "id": "in-taper-2013",
+   "date": "2013-08",
+   "precision": "month",
+   "country": "IN",
+   "family": "markets-fx-commodities",
+   "label": "Indian rupee hits record low in the taper tantrum",
+   "keywords": [
+    "rupee",
+    "record low"
+   ],
+   "verify_with": "BIS FX data (allowed as published batches); event wording needs source",
+   "verification": "candidate - needs source verification",
+   "origin": "added public knowledge (not from the repositories)"
+  },
+  {
+   "id": "ru-sanctions-2014",
+   "date": "2014-03",
+   "precision": "month",
+   "country": "RU",
+   "family": "trade-sanctions-policy",
+   "label": "US sanctions over Crimea (EO 13660-13662)",
+   "keywords": [
+    "sanction",
+    "crimea",
+    "ukraine"
+   ],
+   "verify_with": "Federal Register executive orders",
+   "verification": "candidate - needs source verification",
+   "origin": "added public knowledge (not from the repositories)"
+  },
+  {
+   "id": "us-alibaba-ipo-2014",
+   "date": "2014-09-19",
+   "precision": "day",
+   "country": "CN",
+   "family": "ipo-listing",
+   "label": "Alibaba lists on the New York Stock Exchange",
+   "keywords": [
+    "alibaba"
+   ],
+   "verify_with": "SEC EDGAR F-1 / 424B4",
+   "verification": "candidate - needs source verification",
+   "origin": "added public knowledge (not from the repositories)"
+  },
+  {
+   "id": "ru-ruble-2014",
+   "date": "2014-12",
+   "precision": "month",
+   "country": "RU",
+   "family": "crisis",
+   "label": "Russian rouble crisis and emergency rate rise",
+   "keywords": [
+    "rouble",
+    "ruble"
+   ],
+   "verify_with": "BIS policy-rate data is held; primary source needed",
+   "verification": "candidate - needs source verification",
+   "origin": "added public knowledge (not from the repositories)"
+  },
+  {
+   "id": "ch-franc-cap-2015",
+   "date": "2015-01-15",
+   "precision": "day",
+   "country": "CH",
+   "family": "monetary-policy",
+   "label": "Swiss National Bank removes the franc cap",
+   "keywords": [
+    "franc",
+    "cap",
+    "snb",
+    "swiss national bank"
+   ],
+   "verify_with": "SNB release (licence not reviewed)",
+   "verification": "candidate - needs source verification",
+   "origin": "added public knowledge (not from the repositories)"
+  },
+  {
+   "id": "cn-stocks-2015",
+   "date": "2015-06",
+   "precision": "month",
+   "country": "CN",
+   "family": "crisis",
+   "label": "Chinese stock market crash",
+   "keywords": [
+    "stock",
+    "shanghai",
+    "crash"
+   ],
+   "verify_with": "primary source needed",
+   "verification": "candidate - needs source verification",
+   "origin": "added public knowledge (not from the repositories)"
+  },
+  {
+   "id": "gr-capital-controls-2015",
+   "date": "2015-06-29",
+   "precision": "day",
+   "country": "GR",
+   "family": "crisis",
+   "label": "Greece imposes capital controls",
+   "keywords": [
+    "capital controls",
+    "bank holiday"
+   ],
+   "verify_with": "primary source needed",
+   "verification": "candidate - needs source verification",
+   "origin": "added public knowledge (not from the repositories)"
+  },
+  {
+   "id": "cn-devaluation-2015",
+   "date": "2015-08-11",
+   "precision": "day",
+   "country": "CN",
+   "family": "monetary-policy",
+   "label": "China devalues the yuan",
+   "keywords": [
+    "yuan",
+    "devalu",
+    "renminbi"
+   ],
+   "verify_with": "PBoC release (licence not reviewed)",
+   "verification": "candidate - needs source verification",
+   "origin": "added public knowledge (not from the repositories)"
+  },
+  {
+   "id": "ir-jcpoa-2016",
+   "date": "2016-01-16",
+   "precision": "day",
+   "country": "IR",
+   "family": "trade-sanctions-policy",
+   "label": "Iran sanctions relief on JCPOA Implementation Day",
+   "keywords": [
+    "iran",
+    "sanction",
+    "jcpoa"
+   ],
+   "verify_with": "Federal Register executive orders",
+   "verification": "candidate - needs source verification",
+   "origin": "added public knowledge (not from the repositories)"
+  },
+  {
+   "id": "mz-hidden-debt-2016",
+   "date": "2016-04",
+   "precision": "month",
+   "country": "MZ",
+   "family": "default-bankruptcy",
+   "label": "Mozambique hidden-debt disclosure",
+   "keywords": [
+    "debt",
+    "mozambique"
+   ],
+   "verify_with": "primary source needed",
+   "verification": "candidate - needs source verification",
+   "origin": "added public knowledge (not from the repositories)"
+  },
+  {
+   "id": "gb-brexit-2016",
+   "date": "2016-06-23",
+   "precision": "day",
+   "country": "GB",
+   "family": "elections",
+   "label": "UK votes to leave the European Union",
+   "keywords": [
+    "brexit",
+    "referendum",
+    "leave the european union"
+   ],
+   "verify_with": "Electoral Commission (licence not reviewed)",
+   "verification": "candidate - needs source verification",
+   "origin": "added public knowledge (not from the repositories)"
+  },
+  {
+   "id": "in-demonetisation-2016",
+   "date": "2016-11-08",
+   "precision": "day",
+   "country": "IN",
+   "family": "monetary-policy",
+   "label": "India withdraws 500 and 1,000 rupee notes",
+   "keywords": [
+    "demoneti",
+    "banknote",
+    "rupee notes"
+   ],
+   "verify_with": "RBI release (licence not reviewed)",
+   "verification": "candidate - needs source verification",
+   "origin": "added public knowledge (not from the repositories)"
+  },
+  {
+   "id": "eg-float-2016",
+   "date": "2016-11-03",
+   "precision": "day",
+   "country": "EG",
+   "family": "monetary-policy",
+   "label": "Egypt floats the pound",
+   "keywords": [
+    "pound",
+    "float",
+    "devalu"
+   ],
+   "verify_with": "CBE release (licence not reviewed)",
+   "verification": "candidate - needs source verification",
+   "origin": "added public knowledge (not from the repositories)"
+  },
+  {
+   "id": "qa-blockade-2017",
+   "date": "2017-06-05",
+   "precision": "day",
+   "country": "QA",
+   "family": "trade-sanctions-policy",
+   "label": "Gulf states cut ties with Qatar",
+   "keywords": [
+    "blockade",
+    "qatar",
+    "cut ties"
+   ],
+   "verify_with": "primary source needed",
+   "verification": "candidate - needs source verification",
+   "origin": "added public knowledge (not from the repositories)"
+  },
+  {
+   "id": "ve-sanctions-2017",
+   "date": "2017-08-24",
+   "precision": "day",
+   "country": "VE",
+   "family": "trade-sanctions-policy",
+   "label": "US financial sanctions on Venezuela (EO 13808)",
+   "keywords": [
+    "venezuela",
+    "sanction"
+   ],
+   "verify_with": "Federal Register executive orders",
+   "verification": "candidate - needs source verification",
+   "origin": "added public knowledge (not from the repositories)"
+  },
+  {
+   "id": "ve-default-2017",
+   "date": "2017-11",
+   "precision": "month",
+   "country": "VE",
+   "family": "default-bankruptcy",
+   "label": "Venezuela and PDVSA miss bond payments",
+   "keywords": [
+    "default",
+    "pdvsa",
+    "bond"
+   ],
+   "verify_with": "primary source needed",
+   "verification": "candidate - needs source verification",
+   "origin": "added public knowledge (not from the repositories)"
+  },
+  {
+   "id": "us-steel-tariffs-2018",
+   "date": "2018-03-08",
+   "precision": "day",
+   "country": "US",
+   "family": "trade-sanctions-policy",
+   "label": "Section 232 tariffs on steel and aluminium",
+   "keywords": [
+    "steel",
+    "aluminum",
+    "aluminium",
+    "section 232"
+   ],
+   "verify_with": "Federal Register proclamations 9704/9705",
+   "verification": "candidate - needs source verification",
+   "origin": "added public knowledge (not from the repositories)"
+  },
+  {
+   "id": "cn-301-tariffs-2018",
+   "date": "2018-07-06",
+   "precision": "day",
+   "country": "CN",
+   "family": "trade-sanctions-policy",
+   "label": "US Section 301 tariffs on Chinese imports take effect",
+   "keywords": [
+    "section 301",
+    "tariff",
+    "china"
+   ],
+   "verify_with": "Federal Register (USTR notices)",
+   "verification": "candidate - needs source verification",
+   "origin": "added public knowledge (not from the repositories)"
+  },
+  {
+   "id": "ar-imf-2018",
+   "date": "2018-06",
+   "precision": "month",
+   "country": "AR",
+   "family": "crisis",
+   "label": "Argentina agrees a record IMF arrangement",
+   "keywords": [
+    "imf",
+    "peso",
+    "crisis"
+   ],
+   "verify_with": "primary source needed",
+   "verification": "candidate - needs source verification",
+   "origin": "added public knowledge (not from the repositories)"
+  },
+  {
+   "id": "tr-lira-2018",
+   "date": "2018-08",
+   "precision": "month",
+   "country": "TR",
+   "family": "crisis",
+   "label": "Turkish lira crisis",
+   "keywords": [
+    "lira"
+   ],
+   "verify_with": "BIS FX data (allowed as published batches)",
+   "verification": "candidate - needs source verification",
+   "origin": "added public knowledge (not from the repositories)"
+  },
+  {
+   "id": "sa-aramco-ipo-2019",
+   "date": "2019-12-11",
+   "precision": "day",
+   "country": "SA",
+   "family": "ipo-listing",
+   "label": "Saudi Aramco lists on Tadawul",
+   "keywords": [
+    "aramco"
+   ],
+   "verify_with": "Tadawul / CMA documents (licence not reviewed)",
+   "verification": "candidate - needs source verification",
+   "origin": "added public knowledge (not from the repositories)"
+  },
+  {
+   "id": "lb-default-2020",
+   "date": "2020-03-09",
+   "precision": "day",
+   "country": "LB",
+   "family": "default-bankruptcy",
+   "label": "Lebanon defaults on its Eurobonds",
+   "keywords": [
+    "lebanon",
+    "default",
+    "eurobond"
+   ],
+   "verify_with": "primary source needed",
+   "verification": "candidate - needs source verification",
+   "origin": "added public knowledge (not from the repositories)"
+  },
+  {
+   "id": "us-cares-2020",
+   "date": "2020-03-27",
+   "precision": "day",
+   "country": "US",
+   "family": "regulation-reform",
+   "label": "CARES Act pandemic relief law",
+   "keywords": [
+    "cares act",
+    "coronavirus aid"
+   ],
+   "verify_with": "govinfo public law (blocked here; GitHub Actions)",
+   "verification": "candidate - needs source verification",
+   "origin": "added public knowledge (not from the repositories)"
+  },
+  {
+   "id": "us-oil-negative-2020",
+   "date": "2020-04-20",
+   "precision": "day",
+   "country": "US",
+   "family": "markets-fx-commodities",
+   "label": "US oil futures trade below zero",
+   "keywords": [
+    "negative",
+    "oil",
+    "wti"
+   ],
+   "verify_with": "EIA data (public domain)",
+   "verification": "candidate - needs source verification",
+   "origin": "added public knowledge (not from the repositories)"
+  },
+  {
+   "id": "ar-default-2020",
+   "date": "2020-05-22",
+   "precision": "day",
+   "country": "AR",
+   "family": "default-bankruptcy",
+   "label": "Argentina misses a bond payment (ninth default)",
+   "keywords": [
+    "default",
+    "bond"
+   ],
+   "verify_with": "primary source needed",
+   "verification": "candidate - needs source verification",
+   "origin": "added public knowledge (not from the repositories)"
+  },
+  {
+   "id": "ec-default-2020",
+   "date": "2020-04",
+   "precision": "month",
+   "country": "EC",
+   "family": "default-bankruptcy",
+   "label": "Ecuador defers and restructures its bonds",
+   "keywords": [
+    "ecuador",
+    "bond",
+    "restructur"
+   ],
+   "verify_with": "primary source needed",
+   "verification": "candidate - needs source verification",
+   "origin": "added public knowledge (not from the repositories)"
+  },
+  {
+   "id": "zm-default-2020",
+   "date": "2020-11",
+   "precision": "month",
+   "country": "ZM",
+   "family": "default-bankruptcy",
+   "label": "Zambia misses a Eurobond payment",
+   "keywords": [
+    "zambia",
+    "default",
+    "eurobond"
+   ],
+   "verify_with": "primary source needed",
+   "verification": "candidate - needs source verification",
+   "origin": "added public knowledge (not from the repositories)"
+  },
+  {
+   "id": "cn-ant-ipo-2020",
+   "date": "2020-11-03",
+   "precision": "day",
+   "country": "CN",
+   "family": "ipo-listing",
+   "label": "Ant Group IPO suspended",
+   "keywords": [
+    "ant group"
+   ],
+   "verify_with": "exchange notices (HKEX not allowed)",
+   "verification": "candidate - needs source verification",
+   "origin": "added public knowledge (not from the repositories)"
+  },
+  {
+   "id": "cn-evergrande-2021",
+   "date": "2021-12",
+   "precision": "month",
+   "country": "CN",
+   "family": "default-bankruptcy",
+   "label": "China Evergrande declared in default",
+   "keywords": [
+    "evergrande"
+   ],
+   "verify_with": "HKEX filings NOT allowed; SEC Chapter 15 docket (2023) via EDGAR? needs check",
+   "verification": "candidate - needs source verification",
+   "origin": "added public knowledge (not from the repositories)"
+  },
+  {
+   "id": "ru-sanctions-2022",
+   "date": "2022-02-24",
+   "precision": "day",
+   "country": "RU",
+   "family": "trade-sanctions-policy",
+   "label": "Sanctions on Russia after the invasion of Ukraine",
+   "keywords": [
+    "russia",
+    "sanction"
+   ],
+   "verify_with": "Federal Register executive orders (EO 14066, 14068, 14071)",
+   "verification": "candidate - needs source verification",
+   "origin": "added public knowledge (not from the repositories)"
+  },
+  {
+   "id": "lk-default-2022",
+   "date": "2022-04-12",
+   "precision": "day",
+   "country": "LK",
+   "family": "default-bankruptcy",
+   "label": "Sri Lanka suspends external debt payments",
+   "keywords": [
+    "sri lanka",
+    "default",
+    "debt"
+   ],
+   "verify_with": "primary source needed",
+   "verification": "candidate - needs source verification",
+   "origin": "added public knowledge (not from the repositories)"
+  },
+  {
+   "id": "gb-gilts-2022",
+   "date": "2022-09-23",
+   "precision": "day",
+   "country": "GB",
+   "family": "crisis",
+   "label": "UK mini-budget triggers gilt market turmoil",
+   "keywords": [
+    "gilt",
+    "mini-budget",
+    "pension"
+   ],
+   "verify_with": "primary source needed",
+   "verification": "candidate - needs source verification",
+   "origin": "added public knowledge (not from the repositories)"
+  },
+  {
+   "id": "gh-default-2022",
+   "date": "2022-12-19",
+   "precision": "day",
+   "country": "GH",
+   "family": "default-bankruptcy",
+   "label": "Ghana suspends external debt payments",
+   "keywords": [
+    "ghana",
+    "default",
+    "debt"
+   ],
+   "verify_with": "primary source needed",
+   "verification": "candidate - needs source verification",
+   "origin": "added public knowledge (not from the repositories)"
+  },
+  {
+   "id": "pk-crisis-2023",
+   "date": "2023-07",
+   "precision": "month",
+   "country": "PK",
+   "family": "crisis",
+   "label": "Pakistan agrees an IMF stand-by arrangement",
+   "keywords": [
+    "pakistan",
+    "imf"
+   ],
+   "verify_with": "primary source needed",
+   "verification": "candidate - needs source verification",
+   "origin": "added public knowledge (not from the repositories)"
+  },
+  {
+   "id": "us-svb-2023",
+   "date": "2023-03-10",
+   "precision": "day",
+   "country": "US",
+   "family": "crisis",
+   "label": "Silicon Valley Bank fails",
+   "keywords": [
+    "silicon valley bank",
+    "svb"
+   ],
+   "verify_with": "SEC EDGAR 8-K (SVB Financial Group)",
+   "verification": "candidate - needs source verification",
+   "origin": "added public knowledge (not from the repositories)"
+  },
+  {
+   "id": "ch-credit-suisse-2023",
+   "date": "2023-03-19",
+   "precision": "day",
+   "country": "CH",
+   "family": "m-and-a",
+   "label": "UBS agrees to take over Credit Suisse",
+   "keywords": [
+    "credit suisse",
+    "ubs"
+   ],
+   "verify_with": "SEC EDGAR 6-K (both are SEC filers)",
+   "verification": "candidate - needs source verification",
+   "origin": "added public knowledge (not from the repositories)"
+  },
+  {
+   "id": "ar-devaluation-2023",
+   "date": "2023-12-12",
+   "precision": "day",
+   "country": "AR",
+   "family": "monetary-policy",
+   "label": "Argentina devalues the peso by more than half",
+   "keywords": [
+    "peso",
+    "devalu"
+   ],
+   "verify_with": "BIS FX data (allowed as published batches)",
+   "verification": "candidate - needs source verification",
+   "origin": "added public knowledge (not from the repositories)"
+  },
+  {
+   "id": "jp-boj-2024",
+   "date": "2024-03-19",
+   "precision": "day",
+   "country": "JP",
+   "family": "monetary-policy",
+   "label": "Bank of Japan ends negative interest rates",
+   "keywords": [
+    "bank of japan",
+    "negative"
+   ],
+   "verify_with": "BoJ release; BIS policy-rate data held",
+   "verification": "candidate - needs source verification",
+   "origin": "added public knowledge (not from the repositories)"
+  },
+  {
+   "id": "us-reciprocal-tariffs-2025",
+   "date": "2025-04-02",
+   "precision": "day",
+   "country": "US",
+   "family": "trade-sanctions-policy",
+   "label": "US reciprocal tariffs (EO 14257)",
+   "keywords": [
+    "reciprocal",
+    "tariff"
+   ],
+   "verify_with": "Federal Register executive order",
+   "verification": "candidate - needs source verification",
+   "origin": "added public knowledge (not from the repositories)"
+  }
+ ]
+}
