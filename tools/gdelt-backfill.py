@@ -641,50 +641,89 @@ AZURE_PRICES = {'gpt-4o-mini': (0.15, 0.60), 'gpt-4.1-mini': (0.40, 1.60), 'gpt-
 AZURE_API_VERSION = '2024-10-21'
 
 
+class RejectAzureRedirect(urllib.request.HTTPRedirectHandler):
+    """Keep Azure API credentials bound to the configured endpoint."""
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        return None
+
+
 class AzureEditor(ClaudeEditor):
     """Azure OpenAI chat completions via the REST API (no extra package). Endpoint, key and deployment come from the environment."""
-    def __init__(self, endpoint, key, deployment, budget, max_usd, model='gpt-4o-mini', opener=None):
+    def __init__(self, endpoint, key, deployment, budget, max_usd, model='gpt-4o-mini', opener=None, response_format=None, max_output_tokens=None):
         if model not in AZURE_PRICES: raise ValueError('unsupported_azure_model')
         endpoint = '/'.join(str(endpoint).strip().split('/')[:3])  # keep https://host only, whatever path was copied from the portal
         if not str(endpoint).startswith('https://') or not key or not re.fullmatch(r'[A-Za-z0-9._-]{1,64}', str(deployment)): raise ValueError('azure_settings_invalid')
         self.client, self.model, self.budget, self.max_usd, self.effort = None, model, budget, float(max_usd), None
         self.spent = 0.0; self.unusable = Counter()
         self.url = '%s/openai/deployments/%s/chat/completions?api-version=%s' % (str(endpoint).rstrip('/'), deployment, AZURE_API_VERSION)
-        self.key = key; self.opener = opener or urllib.request.urlopen
+        self.key = key
+        self.opener = opener or urllib.request.build_opener(RejectAzureRedirect()).open
+        self.expected_model = os.environ.get('AZURE_PILOT_EXPECTED_RESPONSE_MODEL')
+        self.response_format = response_format
+        self.max_output_tokens = AZURE_MAX_TOKENS if max_output_tokens is None else max_output_tokens
+        if type(self.max_output_tokens) is not int or not 1 <= self.max_output_tokens <= AZURE_MAX_TOKENS:
+            raise ValueError('invalid_azure_output_limit')
 
     def __call__(self, prompt):
         b = self.budget
         if b.deadline is not None and time.monotonic() >= b.deadline: b.stop_reason = 'run_deadline_reached'; raise BudgetExceeded(b.stop_reason)
         if b.calls >= b.limit: b.stop_reason = 'fixed_model_call_budget_exhausted'; raise BudgetExceeded(b.stop_reason)
-        if len(prompt.encode()) > regional.MAX_PROMPT_BYTES: b.stop_reason = 'model_prompt_limit'; raise BudgetExceeded(b.stop_reason)
-        worst = self.cost(len(prompt.encode()) // 2, AZURE_MAX_TOKENS)
+        schema_bytes = len(json.dumps(self.response_format).encode()) if self.response_format is not None else 0
+        prompt_bytes = len(prompt.encode()) + schema_bytes
+        if prompt_bytes > regional.MAX_PROMPT_BYTES: b.stop_reason = 'model_prompt_limit'; raise BudgetExceeded(b.stop_reason)
+        # Reserve one token per prompt and schema byte, plus room for chat framing.
+        worst = self.cost(prompt_bytes + 64, self.max_output_tokens)
         if self.spent + worst > self.max_usd: b.stop_reason = 'dollar_cap_reached'; raise BudgetExceeded(b.stop_reason)
-        b.calls += 1; b.call_log.append({'call': b.calls, 'model': self.model, **b.context})
+        if b.stop_reason:
+            raise BudgetExceeded(b.stop_reason)
+        b.calls += 1
+        call = {'call': b.calls, 'model': self.model, **b.context, 'reserved_usd': worst}
+        b.call_log.append(call)
         msg = {'messages': [{'role': 'user', 'content': prompt}]}
-        if self.model.startswith('gpt-5'): msg.update(max_completion_tokens=AZURE_MAX_TOKENS, reasoning_effort='minimal')  # reasoning models: no temperature
-        else: msg.update(max_tokens=AZURE_MAX_TOKENS, temperature=0.2)
-        body = json.dumps(msg).encode()
-        r = None
-        for attempt in range(4):
-            req = urllib.request.Request(self.url, data=body, method='POST', headers={'Content-Type': 'application/json', 'api-key': self.key})
-            try:
-                with self.opener(req, timeout=180) as resp: r = json.loads(resp.read().decode()); break
-            except urllib.error.HTTPError as e:
-                if e.code in (429, 500, 502, 503, 504) and attempt < 3: time.sleep(2 * 2 ** attempt); continue
-                b.failed[self.model] = 'http_%d' % e.code; raise RuntimeError('azure_request_failed') from None
-            except (urllib.error.URLError, TimeoutError, OSError) as e:
-                if attempt < 3: time.sleep(2 * 2 ** attempt); continue
-                b.failed[self.model] = type(e).__name__; raise RuntimeError('azure_request_failed') from None
-        usage = (r or {}).get('usage') or {}
-        t_in, t_out = int(usage.get('prompt_tokens') or 0), int(usage.get('completion_tokens') or 0)
-        b.usage['input_tokens'] += t_in; b.usage['output_tokens'] += t_out; b.usage_known_calls += 1
-        self.spent += self.cost(t_in, t_out)
+        if self.model.startswith('gpt-5'): msg.update(max_completion_tokens=self.max_output_tokens, reasoning_effort='minimal')
+        else: msg.update(max_tokens=self.max_output_tokens, temperature=0.2)
+        if self.response_format is not None:
+            msg['response_format'] = self.response_format
+        req = urllib.request.Request(self.url, data=json.dumps(msg).encode(), method='POST',
+                                     headers={'Content-Type': 'application/json', 'api-key': self.key})
+        try:
+            with self.opener(req, timeout=180) as resp:
+                r = json.loads(resp.read().decode())
+        except urllib.error.HTTPError as error:
+            b.failed[self.model] = 'http_%d' % error.code
+            self.stop_on_unknown_usage(call, worst)
+        except (OSError, ValueError, http.client.HTTPException) as error:
+            b.failed[self.model] = type(error).__name__
+            self.stop_on_unknown_usage(call, worst)
+        usage = r.get('usage') if isinstance(r, dict) else None
+        if not isinstance(usage, dict):
+            self.stop_on_unknown_usage(call, worst)
+        t_in, t_out = usage.get('prompt_tokens'), usage.get('completion_tokens')
+        if type(t_in) is not int or t_in <= 0 or type(t_out) is not int or t_out < 0:
+            self.stop_on_unknown_usage(call, worst)
+        b.usage['input_tokens'] += t_in
+        b.usage['output_tokens'] += t_out
+        b.usage_known_calls += 1
+        cost = self.cost(t_in, t_out)
+        call.update(input_tokens=t_in, output_tokens=t_out, cost_usd=cost)
+        self.spent += cost
+        if self.expected_model and r.get('model') != self.expected_model:
+            # The token totals are available, but this price model may not apply.
+            self.stop_on_unknown_usage(call, worst)
+        if cost > worst:
+            b.stop_reason = 'azure_usage_exceeded_reservation'
+            raise BudgetExceeded(b.stop_reason)
         robot.status['gemini_model'] = self.model
         choice = ((r or {}).get('choices') or [{}])[0]
         if choice.get('finish_reason') != 'stop': self.unusable['stop_' + str(choice.get('finish_reason'))] += 1; return []
         text = ((choice.get('message') or {}).get('content') or '')
         try: return json.loads(re.sub(r'^```(json)?|```$', '', text.strip()))
         except ValueError: self.unusable['invalid_json'] += 1; return []
+
+    def stop_on_unknown_usage(self, call, reservation):
+        self.budget.stop_reason = 'azure_usage_unconfirmed'
+        call.update(usage_unconfirmed=True, unreconciled_usd=reservation)
+        raise BudgetExceeded(self.budget.stop_reason)
 
 
 AZURE_MAX_TOKENS = 16000
@@ -1106,6 +1145,9 @@ def run(start, end, regions, dry_run, output, worker, cache_dir, gemini_model=No
                       gemini_usage_reported=dict(budget.usage), elapsed_seconds=round(time.monotonic() - clock0, 3))
         if editor is not None:
             report.update(cost_usd=round(editor.spent, 6), claude_unusable_batches=dict(editor.unusable))
+        if isinstance(editor, AzureEditor):
+            report['azure_unreconciled_usd'] = round(sum(
+                call.get('unreconciled_usd', 0) for call in budget.call_log), 6)
         write(output/'report.json', report)
         robot.get, robot.log, robot.err, robot.gemini_models, robot.NOW, robot.ISO_NOW, robot.gemini, robot.PHOTO_TOPICS = saved
     return report

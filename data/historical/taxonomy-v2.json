@@ -1,0 +1,145 @@
+{
+ "version": "2026-11-30",
+ "sections": [
+  "economy",
+  "companies",
+  "markets",
+  "geopolitics",
+  "commodities",
+  "technology",
+  "crypto"
+ ],
+ "asset_classes": [
+  "equities",
+  "bonds",
+  "currencies",
+  "commodities",
+  "crypto",
+  "real-estate",
+  "private-markets"
+ ],
+ "sectors": {
+  "energy": [],
+  "materials": [
+   "mining",
+   "chemicals"
+  ],
+  "industrials": [
+   "aerospace-defence",
+   "transport"
+  ],
+  "consumer-discretionary": [
+   "autos",
+   "retail"
+  ],
+  "consumer-staples": [
+   "food-beverage"
+  ],
+  "health-care": [
+   "pharma",
+   "biotech"
+  ],
+  "financials": [
+   "banks",
+   "insurers",
+   "asset-managers"
+  ],
+  "information-technology": [
+   "semiconductors",
+   "software",
+   "hardware"
+  ],
+  "communication": [
+   "telecom",
+   "media"
+  ],
+  "utilities": [],
+  "real-estate": []
+ },
+ "themes": [
+  "ai",
+  "energy-transition",
+  "tariffs-trade",
+  "inflation",
+  "interest-rates",
+  "housing",
+  "supply-chains",
+  "sanctions",
+  "elections",
+  "defence",
+  "evs",
+  "critical-minerals",
+  "emerging-markets",
+  "frontier-markets",
+  "central-banks",
+  "debt-defaults",
+  "ipos",
+  "m-and-a",
+  "labour-markets",
+  "climate"
+ ],
+ "event_types": [
+  "regulation",
+  "macro-data",
+  "capital",
+  "energy-supply",
+  "m&a",
+  "geopolitics",
+  "commodity-prices",
+  "rates",
+  "earnings",
+  "crypto",
+  "trade",
+  "guidance",
+  "labor",
+  "litigation",
+  "leadership-change",
+  "product-launch",
+  "disaster-disruption"
+ ],
+ "event_families": [
+  "earnings-season",
+  "central-bank-meeting",
+  "data-release",
+  "election",
+  "sanctions-round",
+  "opec-meeting",
+  "bankruptcy",
+  "ipo",
+  "m-and-a-wave",
+  "market-crash"
+ ],
+ "per_article_limits": {
+  "section": 1,
+  "asset_classes": 2,
+  "sectors": 2,
+  "themes": 3,
+  "event_type": 1,
+  "event_family": 1,
+  "glossary_terms": 3
+ },
+ "link_tables": {
+  "article_terms": [
+   "article_id",
+   "term_slug"
+  ],
+  "article_event": [
+   "article_id",
+   "event_id"
+  ],
+  "lesson_terms": [
+   "lesson_id",
+   "term_slug"
+  ],
+  "lesson_examples": [
+   "lesson_id",
+   "article_id|event_id"
+  ],
+  "event_assets": [
+   "event_id",
+   "asset",
+   "reaction_window",
+   "return_pct"
+  ]
+ }
+}

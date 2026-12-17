@@ -1,0 +1,367 @@
+"""Build source-bound financial prose and validate a model's editorial arrangement.
+
+Figures and comparisons come from the packet renderer. Connective prose is
+screened conservatively and still requires editorial review for implied claims.
+"""
+from datetime import date
+from decimal import Decimal
+import json
+import re
+from urllib.parse import urlsplit
+
+
+UNSUPPORTED_PROSE = re.compile(
+    r"\d|%|\b(?:first|initial|last|final|record|largest|smallest|"
+    r"cut[s]?|raise[sd]?|rose|fell|fall(?:s|ing)?|rising|rise[s]?|"
+    r"increas\w*|decreas\w*|declin\w*|slowing|accelerat\w*|"
+    r"moderate[sd]?|lower\w*|higher|more than|less than|"
+    r"caus\w*|due to|because|therefore|result(?:s|ed|ing)? in|"
+    r"led to|driv\w*|in response|aim\w*|intend\w*|"
+    r"prompt\w*|reflect\w*|fuel\w*|support\w*|"
+    r"trigger\w*|mitigat\w*|as a result|to combat|"
+    r"announcement|announced|decided|market reaction|in order to)\b",
+    re.IGNORECASE,
+)
+SOURCE_LABELS = {
+    "FP.CPI.TOTL.ZG": "Annual consumer-price inflation",
+    "NY.GDP.MKTP.KD.ZG": "Annual GDP growth",
+}
+MODEL_CONFIG = {
+    "gpt-4.1-nano": ("gpt-4.1-nano-2025-04-14", Decimal("0.10"), Decimal("0.40")),
+    "gpt-4.1-mini": ("gpt-4.1-mini-2025-04-14", Decimal("0.40"), Decimal("1.60")),
+}
+
+
+CATEGORIES = frozenset({
+    "inflation", "gdp", "currency", "commodity", "earnings",
+    "monetary-policy", "economic-event", "geopolitical-event",
+})
+UNIT_FORMATS = {
+    "percent": ("%", "percentage points"),
+    "usd-per-barrel": (" USD per barrel", "USD per barrel"),
+    "usd-per-ounce": (" USD per ounce", "USD per ounce"),
+    "million-usd": (" million USD", "million USD"),
+    "usd-per-share": (" USD per share", "USD per share"),
+    "currency-per-currency": ("", ""),
+    "basis-points": (" basis points", "basis points"),
+}
+
+
+
+def load_packet(path):
+    def unique_keys(pairs):
+        result = {}
+        for key, value in pairs:
+            if key in result:
+                raise ValueError(f"Duplicate evidence key: {key}")
+            result[key] = value
+        return result
+
+    return json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=unique_keys)
+
+def source_ref(source):
+    address = urlsplit(source["url"])
+    if address.scheme != "https" or not address.hostname or address.username or address.password:
+        raise ValueError("Evidence requires a public HTTPS source")
+    if not isinstance(source["source"], str) or not source["source"].strip() or not source["rights"]:
+        raise ValueError("Evidence needs source attribution and a reuse decision")
+    return {key: source[key] for key in ("source", "url", "rights")}
+
+
+def amount(value):
+    decimal = Decimal(str(value))
+    if not decimal.is_finite():
+        raise ValueError("Non-finite source value")
+    return decimal
+
+
+def observation_date(value, precision):
+    if precision == "year":
+        if not re.fullmatch(r"[0-9]{4}", value):
+            raise ValueError("Expected an annual observation")
+        return date(int(value), 1, 1)
+    if not re.fullmatch(r"[0-9]{4}-[0-9]{2}-[0-9]{2}", value):
+        raise ValueError("Expected an ISO effective date")
+    return date.fromisoformat(value)
+
+
+def scope(source, values, subject, precision, unit="percent", quote=None):
+    ref = source_ref(source)
+    if precision not in {"year", "effective-day", "observation-day", "period-end"}:
+        raise ValueError("Unsupported date precision")
+    if unit == "currency-per-currency":
+        if not isinstance(quote, str) or not re.fullmatch(r"[A-Z]{3} per [A-Z]{3}", quote) or quote[:3] == quote[-3:]:
+            raise ValueError("FX evidence requires distinct currencies and explicit quote orientation")
+        suffix, change_unit = " " + quote, quote
+    else:
+        if unit not in UNIT_FORMATS:
+            raise ValueError("Unsupported measurement unit")
+        suffix, change_unit = UNIT_FORMATS[unit]
+    rows = sorted(
+        ((observation_date(stamp, precision), stamp, amount(value)) for stamp, value in values.items())
+    )
+    if not rows or len({row[0] for row in rows}) != len(rows):
+        raise ValueError("Missing or repeated source observations")
+    return {**ref, "subject": subject, "precision": precision, "unit": unit,
+            "suffix": suffix, "change_unit": change_unit, "rows": rows}
+
+
+def compare(old, new):
+    change = new - old
+    direction = "up" if change > 0 else "down" if change < 0 else "unchanged"
+    return direction, abs(change)
+
+
+def date_label(row, precision):
+    return row[1] if precision == "year" else row[0].strftime("%d %B %Y").lstrip("0")
+
+
+def format_value(value):
+    return format(value.normalize(), "f")
+
+
+def facts_for(series, prefix):
+    rows = series["rows"]
+    subject = series["subject"]
+    precision = series["precision"]
+    suffix = series["suffix"]
+    change_unit = series["change_unit"]
+    facts = {}
+    for i, row in enumerate(rows):
+        label = {"year": "In ", "effective-day": "Effective ",
+                 "observation-day": "On ", "period-end": "For the period ending "}[precision]
+        facts[f"{prefix}-{i + 1}"] = f"{label}{date_label(row, precision)}, {subject} was {format_value(row[2])}{suffix}."
+    for start, end in zip(range(len(rows) - 1), range(1, len(rows))):
+        earlier, later = rows[start], rows[end]
+        direction, change = compare(earlier[2], later[2])
+        first, last = date_label(earlier, precision), date_label(later, precision)
+        wording = {
+            "up": f"rose {format_value(change)} {change_unit}",
+            "down": f"fell {format_value(change)} {change_unit}",
+            "unchanged": "was unchanged",
+        }[direction]
+        detail = (f"from {format_value(earlier[2])}{suffix} to {format_value(later[2])}{suffix}"
+                  if direction != "unchanged" else f"at {format_value(later[2])}{suffix}")
+        facts[f"{prefix}-move-{start + 1}-{end + 1}"] = (
+            f"From {first} to {last}, {subject} {wording}, {detail}."
+        )
+    return facts
+
+
+
+def generic_evidence(entry):
+    """Normalise an independently reviewed multi-category packet."""
+    if entry["category"] not in CATEGORIES or entry.get("archive_reviewed") is not True:
+        raise ValueError("Supported event category and archive review are required")
+    series = []
+    seen_observations = set()
+    for item in entry.get("series", []):
+        if item.get("status") != "verified-data":
+            raise ValueError("Unverified data cannot enter generation")
+        measure = item["measure"]
+        if not isinstance(measure, str) or not normalized(measure):
+            raise ValueError("Series needs a measure label")
+        row = scope(item, item["values"], measure, item["precision"],
+                    unit=item["unit"], quote=item.get("quote"))
+        keys = {(normalized(measure), row["precision"], row["suffix"], observed) for observed, _, _ in row["rows"]}
+        if keys & seen_observations:
+            raise ValueError("Repeated or conflicting observations for the same measure and date")
+        seen_observations.update(keys)
+        series.append(row)
+    fact_rows = []
+    seen_facts = set()
+    for item in entry.get("verified_claims", []):
+        if item.get("status") != "verified-primary" or item.get("kind") != "event-fact":
+            raise ValueError("Only verified primary event facts can enter generation")
+        when = observation_date(item["date"], "observation-day")
+        text = item["statement"].strip()
+        if not text or not item.get("verified_by"):
+            raise ValueError("Event fact needs a statement and reviewer")
+        key = (when, normalized(text))
+        if key in seen_facts:
+            raise ValueError("Duplicate verified fact")
+        seen_facts.add(key)
+        fact_rows.append((when, text, source_ref(item)))
+    if not series and not fact_rows:
+        raise ValueError("No verified evidence")
+    groups = []
+    if fact_rows:
+        ordered = sorted(fact_rows, key=lambda row: row[0])
+        groups.append({f"event-{i}": f"On {when.strftime('%d %B %Y').lstrip('0')}, {text[0].lower() + text[1:] if text.startswith('The ') else text}"
+                       for i, (when, text, _) in enumerate(ordered, 1)})
+    groups.extend(facts_for(row, f"series-{i}") for i, row in enumerate(series, 1))
+    refs = [{key: row[key] for key in ("source", "url", "rights")} for row in series]
+    refs.extend(row[2] for row in fact_rows)
+    return series, groups, refs, {}, tuple(sorted(seen_facts))
+
+
+def series_paragraph(series):
+    rows = series["rows"]
+    if len(rows) == 1:
+        return next(iter(facts_for(series, "observation").values()))
+    first, last = rows[0], rows[-1]
+    subject, precision, suffix = (series[key] for key in ("subject", "precision", "suffix"))
+    direction, change = compare(first[2], last[2])
+    verb = {"up": "rose", "down": "fell", "unchanged": "was unchanged"}[direction]
+    lead = f"Between {date_label(first, precision)} and {date_label(last, precision)}, {subject} {verb}"
+    if direction == "unchanged":
+        lead += f" at {format_value(first[2])}{suffix}."
+    else:
+        if series["unit"] == "percent":
+            unit = "percentage point" if change == 1 else "percentage points"
+            lead += f" {format_value(change)} {unit}"
+        lead += f" from {format_value(first[2])}{suffix} to {format_value(last[2])}{suffix}."
+
+    # Keep turning points so an endpoint comparison cannot hide a reversal.
+    for before, current, after in zip(rows, rows[1:], rows[2:]):
+        if (current[2] - before[2]) * (after[2] - current[2]) < 0:
+            when = date_label(current, precision)
+            value = format_value(current[2]) + suffix
+            lead += f" The series recorded {value} in {when}." if precision == "year" else (
+                f" The target was {value} effective {when}." if precision == "effective-day"
+                else f" The series recorded {value} on {when}."
+            )
+    return lead
+
+def prepare_evidence(packet):
+    """Provide one ordered claim sequence per source series for each distinct event."""
+    prepared = {}
+    fact_sequences = set()
+    for entry in packet["articles"]:
+        event_id = entry["event_id"]
+        if event_id in prepared:
+            raise ValueError("Duplicate event ID in packet")
+        if "category" in entry:
+            series, groups, refs, context_ids, additional = generic_evidence(entry)
+        else:
+            target = entry["selic_target_percent"]
+            annual = entry["annual_context"]
+            policy = scope(target, target["effective_date_observations"], "the Selic target", "effective-day")
+            context = scope(annual, annual["values"], SOURCE_LABELS[annual["series_id"]].lower(), "year")
+            series = [policy, context]
+            groups = [facts_for(policy, "target"), facts_for(context, "context")]
+            refs = [{key: row[key] for key in ("source", "url", "rights")} for row in series]
+            additional = ()
+            context_ids = {
+                "policy-target": "The Selic target is Brazil’s benchmark monetary policy rate.",
+                "effective-date": "The effective date records when the target applies.",
+                "annual-context": "The annual figures describe developments across the year.",
+            }
+        sequence = (tuple((row["subject"], row["suffix"], tuple(row["rows"])) for row in series), additional)
+        if sequence in fact_sequences:
+            raise ValueError("Duplicate observation sequence across events")
+        fact_sequences.add(sequence)
+        required = []
+        for facts in groups:
+            moves = tuple(key for key in facts if "-move-" in key)
+            required.extend(moves or tuple(facts))
+        notes = entry.get("editorial_context", [])
+        if not isinstance(notes, list) or not all(isinstance(note, str) and note.strip() for note in notes):
+            raise ValueError("Editorial context must contain reviewed text")
+        body = [*groups[0].values()] if not series else [
+            *(groups[0].values() if additional else []), *(series_paragraph(row) for row in series)
+        ]
+        prepared[event_id] = {
+            "claims": {key: value for group in groups for key, value in group.items()},
+            "required_order": required,
+            "context": context_ids,
+            "sources": refs,
+            "fallback_headline": entry.get("editorial_headline") or event_id.replace("-", " ").capitalize(),
+            "body": [*body, *notes],
+        }
+    return prepared
+
+
+
+
+def draft_response_format(prepared):
+    """Use event IDs as keys and headline text as the only model output."""
+    return {"type": "json_schema", "json_schema": {
+        "name": "historical_headlines", "strict": True,
+        "schema": {"type": "object", "additionalProperties": False,
+                   "properties": {event_id: {"type": "string"} for event_id in prepared},
+                   "required": list(prepared)},
+    }}
+
+
+def normalized(text):
+    return " ".join(re.findall(r"\w+", text.casefold()))
+
+
+def render_drafts(headlines, prepared, archive_headlines=()):
+    """Render a reviewable body even when the headline response is malformed."""
+    drafts = []
+    issues = []
+    seen = {normalized(headline) for headline in archive_headlines}
+    fallback_titles = {normalized(entry["fallback_headline"]) for entry in prepared.values()}
+    if not isinstance(headlines, dict):
+        issues.append("Headline response was not an object.")
+        headlines = {}
+    elif set(headlines) - set(prepared):
+        issues.append("Headline response contained unknown event keys.")
+        headlines = {}
+    for event_id, evidence in prepared.items():
+        suggestion = headlines.get(event_id)
+        fallback = evidence["fallback_headline"]
+        use_model = (isinstance(suggestion, str) and bool(normalized(suggestion))
+                     and len(suggestion.strip()) <= 120 and "\n" not in suggestion
+                     and not UNSUPPORTED_PROSE.search(suggestion)
+                     and normalized(suggestion) not in seen
+                     and (normalized(suggestion) not in fallback_titles or normalized(suggestion) == normalized(fallback)))
+        # A known archive title is evidence overlap, even with a new suggested headline.
+        if normalized(fallback) in seen:
+            issues.append(f"{event_id}: fallback title overlaps archive or another article.")
+            continue
+        if not use_model:
+            issues.append(f"{event_id}: used the verified fallback headline.")
+        headline = suggestion.strip() if use_model else fallback
+        if normalized(headline) in seen:
+            issues.append(f"{event_id}: duplicate headline.")
+            continue
+        seen.update((normalized(headline), normalized(fallback)))
+        drafts.append({"event_id": event_id, "headline": headline, "paragraphs": evidence["body"],
+                       "source_refs": evidence["sources"], "headline_source": "model" if use_model else "fallback",
+                       "editorial_status": "awaiting_review"})
+    return drafts, issues
+
+
+def draft_packet(editor, prepared, archive_headlines=()):
+    context = {event_id: {"headline": entry["fallback_headline"], "body": entry["body"]}
+               for event_id, entry in prepared.items()}
+    response = editor(
+        "Suggest one concise editorial headline per event. Use the event IDs as object keys and headlines "
+        "as string values. Stay within the supplied evidence and avoid numbers, dates, rankings or causal claims. "
+        "Suggest no article body or additional fields. Evidence: " + json.dumps(context, ensure_ascii=False)
+    )
+    return render_drafts(response, prepared, archive_headlines)
+
+
+def compare_models(editors, prepared, archive_headlines=()):
+    """Evaluate equal evidence. Callers must supply separately authorized editors."""
+    if set(editors) != set(MODEL_CONFIG):
+        raise ValueError("Comparison requires the pinned Nano and Mini configurations")
+    archive_headlines = tuple(archive_headlines)
+    results = {}
+    for model in MODEL_CONFIG:
+        drafts, errors = draft_packet(editors[model], prepared, archive_headlines)
+        results[model] = {"drafts": drafts, "validation_errors": errors,
+                          "passed_validation": len(drafts), "accepted_articles": 0}
+    return results
+
+
+def main():
+    import argparse
+    from pathlib import Path
+
+    parser = argparse.ArgumentParser(description="Prepare reviewed historical evidence without cloud calls.")
+    parser.add_argument("packet", type=Path)
+    parser.add_argument("--output", required=True, type=Path)
+    args = parser.parse_args()
+    evidence = prepare_evidence(load_packet(args.packet))
+    with args.output.open("x", encoding="utf-8") as file:
+        json.dump(evidence, file, ensure_ascii=False, indent=2)
+        file.write("\n")
+
+
+if __name__ == "__main__":
+    main()
