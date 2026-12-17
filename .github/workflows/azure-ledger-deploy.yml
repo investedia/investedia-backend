@@ -1,7 +1,7 @@
 # Deploys the Azure budget ledger Worker (workers/azure-budget-ledger, "investedia-azure-budget-ledger") to Cloudflare.
 # By hand only: Actions > Deploy Azure budget ledger > Run workflow, on main, confirm DEPLOY-AZURE-LEDGER.
 # It deploys the code and stores the three ledger tokens. It makes NO allocation, NO credit seed, NO reservation and
-# NO settlement: those stay operator actions (tools/azure_ledger_seed.py, docs/AZURE-READINESS-RUNBOOK.md).
+# NO settlement: those are separate approved actions (azure-ledger-admin.yml, docs/AZURE-READINESS-RUNBOOK.md).
 # Deploying to the same Worker name keeps the existing SQLite Durable Object and everything recorded in it.
 # Secrets used (this repository is PUBLIC: none is ever printed, written to a file or put on a command line):
 #   CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID  (already used by deploy-worker.yml; Account > Workers Scripts: Edit)

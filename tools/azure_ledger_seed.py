@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Operator tool for the Azure budget ledger Worker (owner/operator only; never run by a workflow).
+"""Operator tool for the Azure budget ledger Worker. Run from an operator terminal, or by .github/workflows/azure-ledger-admin.yml
+(--public-log) after the owner approves each action.
 
   status     read-only: prints the non-secret admin status.
   credit     seeds the credit snapshot from a VERIFIED Azure credit balance. Refuses without --balance-eur,
@@ -181,6 +182,7 @@ def execute(args, ledger, out=print, now=None):
         out(f'{len(batches)} batches, {sum(len(b["runs"]) for b in batches)} runs, {total} micro-USD in total')
         for body in batches:
             out(f'POST /admin/reconcile {json.dumps(body)}')
+            getattr(ledger, 'note', lambda *_: None)('/admin/reconcile', body)
             if args.dry_run:
                 continue
             code, result = ledger.call('POST', '/admin/reconcile', body)
@@ -193,6 +195,7 @@ def execute(args, ledger, out=print, now=None):
     else:
         body, path = authorize_payload(args.allocation, args.model, args.max_usd, args.evidence), '/admin/authorize'
     out(f'POST {path} {json.dumps(body)}')
+    getattr(ledger, 'note', lambda *_: None)(path, body)
     if args.dry_run:
         out('Dry run: nothing was sent.')
         return 0
@@ -205,9 +208,64 @@ def execute(args, ledger, out=print, now=None):
     return 0
 
 
+class Recorder:
+    """Wraps a Ledger and keeps what was planned and answered, for the public-log summary."""
+    def __init__(self, ledger):
+        self.ledger, self.calls, self.planned = ledger, [], []
+
+    def note(self, path, body):
+        self.planned.append((path, body))
+
+    def call(self, method, path, body=None):
+        code, result = self.ledger.call(method, path, body)
+        self.calls.append((method, path, code, result))
+        return code, result
+
+
+def safe_status(status):
+    """Readiness fields only. Never the EUR availability, which reveals the credit balance."""
+    status = status if isinstance(status, dict) else {}
+    return {'credit_ready': status.get('credit_ready'), 'credit_expires_at': status.get('credit_expires_at'),
+            'open_run': status.get('open_run') is not None, 'pending_billing': len(status.get('pending_billing') or []),
+            'held_unknown_usage': len(status.get('held_unknown_usage') or []),
+            'exposure_overrun': status.get('exposure_overrun'), 'pilot_claimed': status.get('pilot_claimed'),
+            'automation_enabled': status.get('automation_enabled'), 'available_microusd': status.get('available_microusd')}
+
+
+def safe_body(path, body):
+    """What a public log may show about a request: no credit balance; run spend and allocation ceilings are public data."""
+    if path == '/admin/credit':
+        return {'expires_at': body['expires_at'], 'max_eur_per_usd_micros': body['max_eur_per_usd_micros']}
+    if path == '/admin/settle':
+        return {k: body[k] for k in ('run', 'billed_microusd', 'billed_microeur')}
+    if path == '/admin/reconcile':
+        return {'runs': len(body['runs']), 'total_microusd': sum(r['billed_microusd'] for r in body['runs'])}
+    if path == '/admin/authorize':
+        return {k: body[k] for k in ('allocation', 'model', 'microusd')}
+    return {}
+
+
+def public_lines(args, recorder, rc, refused=None):
+    lines = [f'action: {args.cmd}; dry run: {bool(getattr(args, "dry_run", False))}']
+    for method, path, code, result in recorder.calls:
+        error = result.get('error') if isinstance(result, dict) else None
+        line = f'{method} {path}: HTTP {code}' + (f' ({error})' if error else '')
+        if path == '/admin/status' and code == 200:
+            line += ' ' + json.dumps(safe_status(result))
+        lines.append(line)
+    for path, body in recorder.planned:
+        lines.append(f'request {path}: ' + json.dumps(safe_body(path, body)))
+    if refused:
+        lines.append('Refused: ' + refused)
+    lines.append('result: ' + {0: 'success', 1: 'ledger refused the request', 2: 'refused before sending'}.get(rc, 'error'))
+    return lines
+
+
 def parser():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument('--ledger-url', default=os.environ.get('LEDGER_URL', LEDGER_URL))
+    ap.add_argument('--ledger-url', default=os.environ.get('LEDGER_URL') or LEDGER_URL)
+    ap.add_argument('--public-log', action='store_true',
+                    help='for Actions: print only HTTP codes, refusal codes, counts and readiness; never the credit balance')
     sub = ap.add_subparsers(dest='cmd', required=True)
     sub.add_parser('status')
     c = sub.add_parser('credit', help='seed the credit snapshot from a verified balance')
@@ -234,8 +292,29 @@ def parser():
     return ap
 
 
+def main_public(args):
+    recorder, refused = None, None
+    try:
+        if args.cmd != 'status' and args.confirm != CONFIRM[args.cmd]:
+            raise Refused(f'--confirm {CONFIRM[args.cmd]} is required; nothing was sent')
+        token = os.environ.get('AZURE_LEDGER_ADMIN', '')
+        if len(token) < 32:
+            raise Refused('AZURE_LEDGER_ADMIN is missing or too short')
+        recorder = Recorder(Ledger(args.ledger_url, token))
+        rc = execute(args, recorder, out=lambda *_: None)
+    except Refused as e:
+        rc, refused = 2, str(e)
+    except Exception as e:  # never print a traceback or URL in a public log
+        rc, refused = 3, 'unexpected ' + type(e).__name__
+    for line in public_lines(args, recorder or Recorder(None), rc, refused):
+        print(line)
+    return rc
+
+
 def main(argv=None):
     args = parser().parse_args(argv)
+    if args.public_log:
+        return main_public(args)
     try:
         if args.cmd != 'status' and args.confirm != CONFIRM[args.cmd]:
             raise Refused(f'--confirm {CONFIRM[args.cmd]} is required; nothing was sent')
