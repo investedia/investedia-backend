@@ -56,6 +56,7 @@ def _module(name, path):
 
 
 regional = _module('gdelt_regional_base', ROOT/'tools/regional-backfill.py')
+publication_guard = _module('archive_publication_guard', ROOT/'tools/archive_prepublication.py')
 core, robot, events, uploader = regional.core, regional.robot, regional.events, regional.uploader
 
 UA = regional.UA
@@ -427,6 +428,11 @@ def enrich_page(row, page, start, end):
          'desc': desc, 'feed_url': GKG_BASE, 'feed_region': row['feed_region'], 'gdelt_region': row['gdelt_region'],
          'gdelt_seen': row['gdelt_seen'], 'gdelt_country': row['gdelt_country']}
     if row.get('translated'): c.update(translated=True, source_language=row.get('source_language', 'und'))
+    try:
+        publication_guard.require_article({'headline': c['title'], 'summary': c['desc'], 'published_at': c['published'],
+                                           'source': {'name': c['source'], 'url': c['url']}})
+    except publication_guard.PublicationBlocked as error:
+        return None, str(error)
     if regional.contains_secret(c): return None, 'secret_like_content'
     c['chash'] = core.content_hash(c)
     return c, None
@@ -693,6 +699,7 @@ AZURE_MAX_TOKENS = 16000
 def provenance(story, original, now):
     if story['headline'] != original['title'] or story['published_at'] != original['published'] or story['source']['url'] != original['url']:
         raise ValueError('source_identity_changed')
+    publication_guard.require_article(story)
     story.pop('score', None)
     story.update(backfilled=True, backfilled_at=iso(now),
                  backfill_provenance={'version': VERSION, 'original_published_at': story['published_at'], 'feed_url': GKG_BASE,
@@ -793,7 +800,11 @@ def generate(rows, start, end, now, ref, budget, fetcher, batch_size=MODEL_BATCH
                         topics[sid(part[mem[0]]['url'])] = p.get('photo')
                 for s in got:
                     if s['id'] not in lookup: raise ValueError('source_identity_changed')
-                    story = provenance(s, lookup[s['id']], now)
+                    try:
+                        story = provenance(s, lookup[s['id']], now)
+                    except publication_guard.PublicationBlocked as error:
+                        rejected[str(error)] += 1
+                        continue
                     if (story.get('headline_translated') or thin_only) and (story.get('location') or {}).get('country') in GLOBAL_COUNTRIES:
                         rejected['outside_thin_regions'] += 1; continue
                     if story.get('headline_translated'):
