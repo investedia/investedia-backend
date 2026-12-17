@@ -18,6 +18,10 @@ on:
         description: 'Spending cap in US dollars; the ledger reservation is this amount and cannot exceed the authorised ceiling'
         required: true
         default: '1'
+      limit:
+        description: 'How many companies to process (0 = the whole directory). Small runs look up Wikipedia for this many only.'
+        required: true
+        default: '100'
 permissions: {contents: read}
 concurrency: {group: company-enrich, cancel-in-progress: false}
 jobs:
@@ -36,6 +40,7 @@ jobs:
           LEDGER_TOKEN: ${{ secrets.AZURE_LEDGER_PILOT }}
           ALLOCATION: ${{ inputs.allocation }}
           MAX_USD: ${{ inputs.max_usd }}
+          LIMIT: ${{ inputs.limit }}
         run: |
           set -euo pipefail
           [[ "${LEDGER_URL%/}" == https://investedia-azure-budget-ledger.adonaykabeya10.workers.dev && -n "$LEDGER_TOKEN" ]] \
@@ -44,6 +49,7 @@ jobs:
             || { echo "::error::allocation must look like historical-company-<name>."; exit 1; }
           [[ "$MAX_USD" =~ ^[0-9]+(\.[0-9]{1,6})?$ ]] \
             || { echo "::error::max_usd must be a plain dollar amount."; exit 1; }
+          [[ "$LIMIT" =~ ^[0-9]{1,6}$ ]] || { echo "::error::limit must be a whole number (0 = all companies)."; exit 1; }
           microusd="$(python3 -c 'import sys; from decimal import Decimal; print(int(Decimal(sys.argv[1]) * 1000000))' "$MAX_USD")"
           [[ "$microusd" -gt 0 ]] || { echo "::error::max_usd must be above zero."; exit 1; }
           run="$GITHUB_REPOSITORY/$GITHUB_RUN_ID/$GITHUB_RUN_ATTEMPT"
@@ -63,7 +69,8 @@ jobs:
           AZURE_OPENAI_API_KEY: ${{ secrets.AZURE_OPENAI_API_KEY }}
           AZURE_DEPLOYMENT: gpt-4.1-mini
           MAX_USD: ${{ inputs.max_usd }}
-        run: python tools/company-enrich.py --out out --max-usd "$MAX_USD"
+          LIMIT: ${{ inputs.limit }}
+        run: python tools/company-enrich.py --out out --max-usd "$MAX_USD" --limit "$LIMIT"
       - name: Report confirmed usage to the ledger (the reservation stays held until an operator settles it)
         if: always()
         env:
