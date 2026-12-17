@@ -152,7 +152,7 @@ def run(state, base=BASE, tier="priority", export_live=False, azure_enabled=Fals
         return result
 
 
-CALENDAR_SOURCES = ("update_calendar.py", "calendar_fred.py", "calendar_official.py", "workers/news-trial/calendar_job.py")
+CALENDAR_SOURCES = ("update_calendar.py", "calendar_fred.py", "calendar_official.py", "calendar_central_banks.py", "workers/news-trial/calendar_job.py")
 
 
 def validate_calendar(state):
