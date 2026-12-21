@@ -28,9 +28,10 @@ class PublishLibrary(unittest.TestCase):
         self.assertEqual(P.publish(self.fe, {'nabc12345': S}, check=True), ['nabc12345'])
         self.assertFalse((self.fe / 'assets/globe/library/nabc12345.json').exists())
 
-    def test_site_stats_keeps_projects(self):
-        (self.fe / 'assets/globe/site-stats.json').write_text('{"articles":1,"sources":1,"projects":2797}')
+    def test_site_stats_updates_only_news_and_sources(self):
+        (self.fe / 'assets/globe/site-stats.json').write_text('{"articles":146668,"news":1,"sources":1,"projects":2797,"companies":18222}')
         P.site_stats(self.fe, {'total': 7163, 'sources': 411})
-        self.assertEqual(json.loads((self.fe / 'assets/globe/site-stats.json').read_text()), {'articles': 7163, 'sources': 411, 'projects': 2797})
+        self.assertEqual(json.loads((self.fe / 'assets/globe/site-stats.json').read_text()),
+                         {'articles': 146668, 'news': 7163, 'sources': 411, 'projects': 2797, 'companies': 18222})
 
 if __name__ == '__main__': unittest.main()
