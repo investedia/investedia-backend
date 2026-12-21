@@ -82,16 +82,22 @@ class ModelUnavailable(BaseException):
     """A pinned model failed: do not let legacy retry/fallback loops spend the budget."""
 
 
+GEMINI_NAME = re.compile(r'gemini-[A-Za-z0-9._-]{1,100}')
+
+
 def selected_model(explicit, live, saved):
-    candidates = [explicit, live.get('meta', {}).get('model'),
-        saved.get('tiers', {}).get('priority', {}).get('gemini_model'),
-        saved.get('tiers', {}).get('priority', {}).get('model'),
+    """The hourly robot's last successful Gemini model. An explicit name must be valid; a non-Gemini placeholder
+    reported by the Worker ('github-ingest') or the robot's Azure backup ('azure:...') is skipped, not used (D21)."""
+    if explicit:
+        if not isinstance(explicit, str) or not GEMINI_NAME.fullmatch(explicit): raise ValueError('invalid_GEMINI_MODEL_name')
+        return explicit
+    tiers = saved.get('tiers', {}) if isinstance(saved.get('tiers'), dict) else {}
+    candidates = [live.get('meta', {}).get('model'),
+        tiers.get('priority', {}).get('gemini_model'),
+        tiers.get('priority', {}).get('model'),
         saved.get('gemini_model') if saved.get('gemini_ok') else None]
     for candidate in candidates:
-        if candidate:
-            if not isinstance(candidate, str) or not re.fullmatch(r'gemini-[A-Za-z0-9._-]{1,100}', candidate):
-                raise ValueError('invalid_GEMINI_MODEL_name')
-            return candidate
+        if isinstance(candidate, str) and GEMINI_NAME.fullmatch(candidate): return candidate
     raise ValueError('successful_hourly_model_unknown_set_GEMINI_MODEL')
 
 
@@ -215,7 +221,7 @@ def english_headlines(writer, stories):
     """Owner request 12 Nov 2026: English headlines; the original is kept and the article marked translated."""
     listing=json.dumps([{'i':i,'headline':s['headline']} for i,s in enumerate(stories)],ensure_ascii=False)
     try:got=writer(HEADLINE_PROMPT+listing)
-    except BudgetExceeded:return 0
+    except (BudgetExceeded,RuntimeError):return 0  # RuntimeError: the robot's Gemini client gave no usable answer; originals kept
     done=0
     for row in got if isinstance(got,list) else []:
         try:i,t=int(row['i']),str(row['english']).strip()
@@ -621,7 +627,9 @@ def run(days,dry_run,connections_only,inventory,output,worker,gemini_model=None,
         for row in proposals:row.pop('_feed_description',None)
         new_ids={s['id'] for s in new};new=[s for s in proposals if s['id'] in new_ids]
         if sources_set=='extra-2026-11-12':new=thin_and_capped(new,report)
-        if claude and new:report['headlines_translated']=english_headlines(claude,new)
+        if new:  # D21: the Gemini writer translates headlines too (one call inside the same budget)
+            budget.context={'purpose':'translate_headlines','input_candidates':len(new)}
+            report['headlines_translated']=english_headlines(claude or robot.gemini,new)
         repairs=[s for s in proposals if s['id'] not in new_ids and s.get('impacts')]
         for s in repairs:
             if protected(s)!=protected(combined[s['id']]):raise ValueError('protected_fields_changed')
@@ -715,6 +723,7 @@ def run(days,dry_run,connections_only,inventory,output,worker,gemini_model=None,
     finally:
         report.update(gemini_calls=budget.calls,gemini_calls_detail=budget.call_log,actual_model_used=robot.status.get('gemini_model') if budget.calls else None,model_discovery_requests=budget.discovery,model_budget_stop=budget.stop_reason,gemini_usage_reported=dict(budget.usage),gemini_by_model={k:dict(v) for k,v in budget.by_model.items()},gemini_calls_without_usage=budget.calls-budget.usage_known_calls,elapsed_seconds=round(time.monotonic()-start,3))
         if claude:report.update(writer=writer,cost_usd=round(claude.spent,6),max_usd=max_usd)
+        else:report['writer']='gemini'
         write(output/'report.json',report)
         robot.get=old_get;robot.log=old_log;robot.err=old_err;robot.gemini_models=original_models;robot.gemini=original_gemini
     return report

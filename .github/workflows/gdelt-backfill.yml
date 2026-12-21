@@ -55,7 +55,7 @@ on:
         options: [auto, gpt-4.1-nano, gpt-4.1-mini, gpt-5-nano]
         default: auto
       sources:
-        description: 'english, translated (local-language press; English headlines marked translated; Claude writer only), or english+translated'
+        description: 'english, translated (local-language press; English headlines marked translated by the chosen writer), or english+translated'
         type: choice
         options: [english, translated, english+translated]
         default: english

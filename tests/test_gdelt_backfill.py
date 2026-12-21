@@ -518,7 +518,7 @@ class ClaudeProviderTests(EndToEndTests):
         self.assertEqual(art['original_headline'], 'Test-only: Shilingi yaimarika benki kuu ikishikilia riba')
         self.assertEqual(art['published_at'], '2026-09-02T04:40:00Z')
         self.assertEqual(report['translated_articles'], 1); self.assertEqual(report['translated_samples'][0]['language'], 'swa')
-        with self.assertRaises(ValueError): self.run_once(True, sources='translated')  # Gemini cannot translate here
+        self.assertEqual(art['backfill_provenance']['description_from'], 'publisher page metadata, translated to English by Claude')
         # Fix C: a translated article placed in a large Western economy, or politics without market impact, is dropped.
         for change, reason in (({'country': 'DE', 'lat': 52.5, 'lon': 13.4, 'place': 'Berlin'}, 'outside_thin_regions'),
                                ({'category': 'geopolitics', 'market_moving': False}, 'translated_not_business')):
@@ -647,3 +647,69 @@ class OldGkgWithoutPageTitle(unittest.TestCase):
             self.assertEqual(rows[0]['title'], 'pound sterling dollar rate struggles'); self.assertTrue(rows[0]['title_from_url'])
         else:
             self.assertNotIn('missing_title', rej)
+
+
+class GeminiCatchUpTests(unittest.TestCase):
+    """Owner D21 (Dec 2026): the scheduled GDELT catch-up uses the hourly robot's Gemini client for local-language
+    articles too (it used the Claude key, which answers 401). Same fixtures as EndToEndTests; offline only."""
+    setUp, tearDown, worker, run_once = EndToEndTests.setUp, EndToEndTests.tearDown, EndToEndTests.worker, EndToEndTests.run_once
+    PICKED = ClaudeProviderTests.PICKED
+    ENGLISH = [{'i': 0, 'title': 'Test-only: Shilling strengthens as central bank holds rate',
+                'description': 'Test-only description: the shilling firmed after the central bank in Nairobi kept its rate.'}]
+
+    def gdelt(self, url, timeout=None):
+        row = GKG.splitlines()[0].split('\t')
+        row[4] = 'https://news.fixture.invalid/markets/test-only-shilling-sw'
+        row[25] = 'srclc:swa;eng:GT-SWA 1.0'
+        row[26] = '<PAGE_TITLE>Test-only: Shilingi yaimarika benki kuu ikishikilia riba</PAGE_TITLE>'
+        return gkg_zip('\t'.join(row)) if ('translation' in url and '20260902120000' in url) else gkg_zip('')
+
+    def page(self, url, timeout=None):
+        if url.endswith('/robots.txt'): return 'User-agent: *\nAllow: /\n'
+        return PAGE.replace('Test-only: Kenyan shilling edges up as central bank holds rate | Fixture Daily', 'Test-only: Shilingi yaimarika benki kuu ikishikilia riba')
+
+    def gemini_reply(self, payload):
+        return json.dumps({'candidates': [{'content': {'parts': [{'text': json.dumps(payload)}]}}]})
+
+    def model(self, url, data=None, headers=None, timeout=None, raw=False):
+        self.assertTrue(url.startswith('https://generativelanguage.googleapis.com/v1beta/models/'))
+        self.assertEqual(headers.get('x-goog-api-key'), 'test-only-key')
+        body = json.loads(data); prompt = body['contents'][0]['parts'][0]['text']; self.model_prompts.append(prompt)
+        self.assertEqual(body['generationConfig']['responseMimeType'], 'application/json')  # the robot's own request settings
+        self.assertEqual(body['generationConfig']['maxOutputTokens'], m.regional.MAX_OUTPUT_TOKENS)
+        return self.gemini_reply(self.ENGLISH if prompt.startswith('Translate each news headline') else self.PICKED)
+
+    def test_local_language_article_is_translated_by_the_robots_gemini_client(self):
+        report = self.run_once(True, calls=15, sources='english+translated', country_cap=15)
+        self.assertEqual(report['provider'], 'gemini'); self.assertEqual(report['selected_model'], 'gemini-test-only')
+        self.assertEqual(report['gemini_calls'], 2); self.assertEqual(report['new_articles'], 1)
+        self.assertNotIn('cost_usd', report)
+        self.assertIn('Shilingi', self.model_prompts[0]); self.assertIn('Shilling strengthens', self.model_prompts[1])
+        art = json.loads((self.out/'new-articles.json').read_text())[0]
+        self.assertEqual(art['headline'], 'Test-only: Shilling strengthens as central bank holds rate')
+        self.assertTrue(art['headline_translated']); self.assertEqual(art['source_language'], 'swa')
+        self.assertEqual(art['original_headline'], 'Test-only: Shilingi yaimarika benki kuu ikishikilia riba')
+        self.assertEqual(art['backfill_provenance']['description_from'], 'publisher page metadata, translated to English by Gemini')
+        self.assertEqual(self.library_pushes, [])
+
+    def test_call_cap_counts_the_translation_call(self):
+        report = self.run_once(True, calls=1, sources='translated')
+        self.assertEqual(report['gemini_calls'], 1); self.assertEqual(report['new_articles'], 0)
+        self.assertEqual(len(self.model_prompts), 1)
+
+    def test_gemini_failure_ends_the_run_without_articles_and_never_reaches_azure(self):
+        def refuse(url, data=None, headers=None, timeout=None, raw=False):
+            self.assertIn('generativelanguage.googleapis.com', url)
+            raise urllib.error.HTTPError(url, 401, 'test-only refusal', {}, io.BytesIO(b''))
+        self.model = refuse
+        azure = {'AZURE_OPENAI_ENDPOINT': 'https://azure.fixture.invalid', 'AZURE_OPENAI_API_KEY': 'test-only-azure-key'}
+        with patch.dict('os.environ', azure), patch.object(m.robot.time, 'sleep', lambda s: None):
+            with self.assertRaises(ValueError): self.run_once(False, calls=15, sources='english+translated')
+        report = json.loads((self.out/'report.json').read_text())
+        self.assertEqual(report['new_articles'], 0); self.assertNotIn('ingestion', report)
+        self.assertEqual(set(report['models_failed'].values()), {'http_401'})
+        self.assertEqual(report['gemini_calls'], len(report['model_order']))  # each model refused once, then nothing more
+        self.assertEqual(json.loads((self.out/'new-articles.json').read_text()), [])
+        self.assertFalse((self.out/'checkpoint.json').exists())
+        self.assertEqual(self.library_pushes, []); self.assertEqual(sorted(p.name for p in self.state.iterdir()), ['events'])
+        self.assertNotIn('test-only-azure-key', json.dumps(report))
