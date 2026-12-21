@@ -46,6 +46,7 @@ MAX_REPAIRS = 150
 MODEL_BATCH = 25
 MAX_CALLS = 20
 HARD_CALL_LIMIT = 40
+MAX_MINUTES = 24  # model-request deadline; the scheduled catch-up asks for less so it leaves the shared news lock sooner
 REGIONAL_ORDER = ('af', 'latam', 'me', 'asia', 'oc', 'eu')
 MAX_OUTPUT_TOKENS = 8192
 MAX_PROMPT_BYTES = 65536
@@ -560,15 +561,16 @@ def archive(rows,base,now):
     events.write_threads(30,now,base=str(base),out=str(base.parent/'threads.json'),reg=robot.R.get())
 
 
-def run(days,dry_run,connections_only,inventory,output,worker,gemini_model=None,gemini_calls=MAX_CALLS,batch_size=MODEL_BATCH,sources_set='all',writer=None,max_usd=1.0,claude_client=None):
+def run(days,dry_run,connections_only,inventory,output,worker,gemini_model=None,gemini_calls=MAX_CALLS,batch_size=MODEL_BATCH,sources_set='all',writer=None,max_usd=1.0,claude_client=None,max_minutes=MAX_MINUTES):
     if not 1<=days<=30:raise ValueError('days_must_be_1_to_30')
+    if not 5<=max_minutes<=MAX_MINUTES:raise ValueError('max_minutes_must_be_5_to_24')
     if not 1<=gemini_calls<=HARD_CALL_LIMIT:raise ValueError('gemini_calls_must_be_1_to_40')
     if not 1<=batch_size<=40:raise ValueError('batch_size_must_be_1_to_40')
     now=datetime.now(timezone.utc);start=time.monotonic();output.mkdir(parents=True,exist_ok=True)
     report={'schema':'investedia.regional-backfill/v1','notice':'Not investment advice.','days':days,'dry_run':dry_run,
-            'connections_only':connections_only,'started_at':iso(now),'gemini_call_limit':gemini_calls,'model_batch_size':batch_size,'gemini_calls':0,
+            'connections_only':connections_only,'started_at':iso(now),'gemini_call_limit':gemini_calls,'model_deadline_minutes':max_minutes,'model_batch_size':batch_size,'gemini_calls':0,
             'feeds':[],'rejections':{},'state':'incomplete','articles_checked':0}
-    budget=ModelBudget(request,gemini_calls,deadline=start+24*60);old_get,old_log,old_err=robot.get,robot.log,robot.err
+    budget=ModelBudget(request,gemini_calls,deadline=start+max_minutes*60);old_get,old_log,old_err=robot.get,robot.log,robot.err
     robot.get=budget.get;robot.UA=UA;robot.log=lambda *args:None
     errors=Counter();robot.err=lambda msg:errors.update(['robot_validation_or_provider_error'])
     robot.NOW=now;robot.ISO_NOW=iso(now)
@@ -735,19 +737,21 @@ def main():
     p.add_argument('--gemini-model',default=os.environ.get('GEMINI_MODEL') or None);p.add_argument('--gemini-calls',type=int,default=MAX_CALLS);p.add_argument('--batch-size',type=int,default=MODEL_BATCH)
     p.add_argument('--sources',choices=sorted(SOURCE_SETS),default='all');p.add_argument('--inventory',type=Path,required=True);p.add_argument('--output',type=Path,default=ROOT/'.local/regional-backfill')
     p.add_argument('--writer',choices=['gemini']+sorted(CLAUDE_PRICES),default='gemini');p.add_argument('--max-usd',type=float,default=1.0)
+    p.add_argument('--max-minutes',type=int,default=MAX_MINUTES)
     a=p.parse_args()
     if not 0<a.max_usd<=10:p.error('max_usd_must_be_above_0_and_at_most_10')
     if a.confirm!='BACKFILL':p.error('confirm_must_equal_BACKFILL')
     if not 1<=a.days<=30:p.error('days_must_be_1_to_30')
     if not 1<=a.gemini_calls<=HARD_CALL_LIMIT:p.error('gemini_calls_must_be_1_to_40')
     if not 1<=a.batch_size<=40:p.error('batch_size_must_be_1_to_40')
+    if not 5<=a.max_minutes<=MAX_MINUTES:p.error('max_minutes_must_be_5_to_24')
     claude=a.writer!='gemini'
     required=(['ANTHROPIC_API_KEY'] if claude else ['GEMINI_API_KEY'])+['WORKER_URL']+(['NEWS_INGEST_TOKEN'] if a.dry_run=='false' else [])
     missing=[key for key in required if not os.environ.get(key)]
     if missing:p.error('missing_required_settings: '+', '.join(missing))
     try:
         result=run(a.days,a.dry_run=='true',a.connections_only=='true',read(a.inventory,{}),a.output,os.environ.get('WORKER_URL',''),a.gemini_model,a.gemini_calls,a.batch_size,a.sources,
-                 writer=a.writer if claude else None,max_usd=a.max_usd,claude_client=__import__('anthropic').Anthropic() if claude else None)
+                 writer=a.writer if claude else None,max_usd=a.max_usd,max_minutes=a.max_minutes,claude_client=__import__('anthropic').Anthropic() if claude else None)
         print(json.dumps({k:result[k] for k in ('state','new_articles','articles_checked','connections_added','gemini_calls','elapsed_seconds')}));return 0
     except (ValueError,OSError):print('Regional backfill incomplete; inspect the saved report. No success claimed.',file=sys.stderr);return 1
 if __name__=='__main__':sys.exit(main())

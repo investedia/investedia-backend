@@ -713,3 +713,43 @@ class GeminiCatchUpTests(unittest.TestCase):
         self.assertFalse((self.out/'checkpoint.json').exists())
         self.assertEqual(self.library_pushes, []); self.assertEqual(sorted(p.name for p in self.state.iterdir()), ['events'])
         self.assertNotIn('test-only-azure-key', json.dumps(report))
+
+
+class GeminiQuotaTests(unittest.TestCase):
+    """D21 review F2: on the shared Gemini key a 429 means quota pressure. Outside --outage the first 429 ends the run
+    (no retry, no fallback model); --outage keeps its retry-then-next-model behaviour."""
+    setUp, tearDown, worker, gdelt, page, run_once = (EndToEndTests.setUp, EndToEndTests.tearDown, EndToEndTests.worker,
+                                                      EndToEndTests.gdelt, EndToEndTests.page, EndToEndTests.run_once)
+    good = EndToEndTests.model
+
+    def quota_then(self, failures):
+        used = []
+        def model(url, **kw):
+            used.append(url.rsplit('/models/', 1)[1].split(':')[0])
+            if len(used) <= failures:
+                raise urllib.error.HTTPError(url, 429, 'x', {}, io.BytesIO(json.dumps({'error': {'message': 'Resource has been exhausted'}}).encode()))
+            return self.good(url, **kw)
+        self.model = model
+        return used
+
+    def test_first_429_ends_a_normal_gemini_run(self):
+        used = self.quota_then(1)
+        with self.assertRaises(ValueError): self.run_once(False, calls=15)
+        report = json.loads((self.out/'report.json').read_text())
+        self.assertEqual(used, ['gemini-test-only']); self.assertEqual(report['gemini_calls'], 1)
+        self.assertEqual(report['model_retries'], {}); self.assertEqual(report['model_budget_stop'], m.QUOTA_STOP)
+        self.assertEqual(report['models_failed'], {'gemini-test-only': 'http_429: Resource has been exhausted'})
+        self.assertEqual(report['failure'], m.QUOTA_STOP); self.assertEqual(report['new_articles'], 0)
+        self.assertEqual(self.library_pushes, [])
+
+    def test_outage_mode_still_retries_a_429(self):
+        used = self.quota_then(1)
+        with patch.dict(m.OUTAGES, {'test-only': ('2026-09-01T00:00:00Z', '2026-09-04T00:00:00Z')}), \
+             patch.object(m, 'OUTAGE', 'test-only'), patch.object(m, 'gkg_plan', EndToEndTests.normal_plan()):
+            report = self.run_once(True, calls=15)
+        self.assertEqual(used, ['gemini-test-only', 'gemini-test-only']); self.assertEqual(report['model_retries'], {'gemini-test-only': 1})
+        self.assertEqual(report['new_articles'], 1); self.assertNotEqual(report['model_budget_stop'], m.QUOTA_STOP)
+
+    def test_claude_and_azure_editors_are_not_affected(self):
+        budget = m.Budget(lambda *a, **k: '{}', 5)
+        self.assertFalse(budget.stop_on_quota)

@@ -514,6 +514,7 @@ FALLBACK_MODELS = ('gemini-flash-latest', 'gemini-flash-lite-latest')  # the hou
 
 TRANSIENT_MODEL = {429, 500, 503, 504}
 MODEL_RETRY_WAITS = (20, 45)  # an overloaded model is asked again after 20 s, then 45 s, before moving on
+QUOTA_STOP = 'gemini_quota_429_run_ended'  # D21 review F2: the catch-ups share the hourly robot's Gemini key
 
 
 class Budget(regional.ModelBudget):
@@ -525,6 +526,7 @@ class Budget(regional.ModelBudget):
         if not 1 <= limit <= HARD_CALL_LIMIT: raise ValueError('gemini_calls_must_be_1_to_400')
         super().__init__(transport, 1, deadline); self.limit = limit
         self.failed = {}; self.retries = Counter(); self.sleep = sleep; self.last_error = None; self.last_code = None
+        self.stop_on_quota = False  # set by run() for Gemini outside --outage: the first 429 ends the run
 
     def get(self, url, data=None, headers=None, timeout=40, raw=False):
         model = url.rsplit('/models/', 1)[-1].split(':', 1)[0] if ':generateContent' in url else None
@@ -534,6 +536,9 @@ class Budget(regional.ModelBudget):
             try: return super().get(url, data=data, headers=headers, timeout=timeout, raw=raw)
             except ModelUnavailable:
                 self.stop_reason = None
+                if self.last_code == 429 and self.stop_on_quota:  # quota pressure on the shared key: no retry, no fallback model
+                    self.failed[model] = self.last_error or 'http_429'; self.stop_reason = QUOTA_STOP
+                    raise BudgetExceeded(QUOTA_STOP) from None
                 if self.last_code in TRANSIENT_MODEL and attempt < len(MODEL_RETRY_WAITS):
                     self.retries[model] += 1; self.sleep(MODEL_RETRY_WAITS[attempt]); continue
                 self.failed[model] = self.last_error or 'request_failed'
@@ -1027,6 +1032,7 @@ def run(start, end, regions, dry_run, output, worker, cache_dir, gemini_model=No
             pinned.extend(model_list(selected_model(gemini_model, live, status), status))
             report['selected_model'] = pinned[0]; report['model_order'] = list(pinned)
             if 'translated' in sources: translator = RobotTranslator()
+            budget.stop_on_quota = not OUTAGE  # --outage keeps its retry-and-next-model behaviour
         local = []
         for name in ('news-live.json', 'news-48h.json', 'news-archive.json', 'news-gap-history-cache.json'):
             local += read(state_root/name, {}).get('stories', [])
@@ -1104,6 +1110,7 @@ def run(start, end, regions, dry_run, output, worker, cache_dir, gemini_model=No
         if dry_run: report['state'] = 'dry_run_partial' if budget.stop_reason or errors else 'dry_run_complete'
         elif not ingest: report['state'] = 'generated_awaiting_ingest_job'
         else: report['state'] = 'ingestion_acknowledged_partial' if report['ingestion']['deferred'] else 'ingestion_acknowledged'
+        if budget.stop_reason == QUOTA_STOP: raise ValueError(QUOTA_STOP)  # finished batches are saved above; the run still shows as stopped
     except ModelUnavailable:
         report['failure'] = 'configured_model_unavailable_set_successful_hourly_GEMINI_MODEL'
         raise ValueError('configured_model_unavailable_report_saved') from None

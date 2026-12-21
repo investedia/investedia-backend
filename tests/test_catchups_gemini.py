@@ -18,26 +18,51 @@ class CatchUpWorkflowTests(unittest.TestCase):
 
     def test_every_catch_up_start_uses_the_gemini_writer(self):
         starts = re.findall(r'gh workflow run (\S+)', self.text)
-        self.assertEqual(starts, ['regional-backfill.yml', 'regional-backfill.yml', 'gdelt-backfill.yml'])
-        self.assertEqual(re.findall(r'-f writer=(\S+)', self.text), ['gemini', 'gemini', 'gemini'])
+        self.assertEqual(starts, ['regional-backfill.yml', 'gdelt-backfill.yml'])  # review F1: one regional run per start
+        self.assertEqual(re.findall(r'-f writer=(\S+)', self.text), ['gemini', 'gemini'])
         self.assertNotIn('writer=claude', self.text); self.assertNotIn('claude-', self.text)
         self.assertNotIn('ANTHROPIC', self.text)
 
     def test_call_caps_and_schedule_are_not_raised(self):
-        self.assertEqual([int(x) for x in re.findall(r'-f gemini_calls=(\d+)', self.text)], [10, 10, 15])
-        self.assertEqual(re.findall(r"cron: '([^']+)'", self.text), ['40 1,7,13,19 * * *'])
-        self.assertEqual([int(x) for x in re.findall(r'-f batch_size=(\d+)', self.text)], [25, 25, 25])
+        self.assertEqual([int(x) for x in re.findall(r'-f gemini_calls=(\d+)', self.text)], [10, 15])  # was 10 + 10 + 15
+        self.assertEqual(re.findall(r"cron: '([^']+)'", self.text), ['20 1,7,13,19 * * *'])  # same 4 starts a day
+        self.assertEqual([int(x) for x in re.findall(r'-f batch_size=(\d+)', self.text)], [25, 25])
+        self.assertEqual(re.findall(r'-f max_minutes=(\d+)', self.text), ['12'])
+
+    def test_regional_start_waits_for_the_free_news_group_and_skips_otherwise(self):
+        step = self.text[self.text.index('Start one thin-region'):self.text.index('Start the GDELT')]
+        self.assertLess(step.index('tools/news_lock.py --wait-seconds 300'), step.index('gh workflow run regional-backfill.yml'))
+        self.assertIn('skipped this time"; exit 0', step)
+
+    def test_feed_sets_alternate_by_start_even_when_the_timer_is_late(self):
+        step = self.text[self.text.index('Start one thin-region'):self.text.index('Start the GDELT')]
+        pick = next(l.strip() for l in step.splitlines() if l.strip().startswith('if [ $(( (hour'))
+        def feeds(hour):
+            import subprocess
+            return subprocess.run(['bash', '-c', 'hour=%d; %s; echo $feeds' % (hour, pick)], capture_output=True, text=True, check=True).stdout.strip()
+        self.assertEqual([feeds(h) for h in (1, 7, 13, 19)], ['extra-2026-11-12', 'extra-2026-11-17'] * 2)
+        self.assertEqual([feeds(h) for h in (3, 9, 15, 21)], ['extra-2026-11-12', 'extra-2026-11-17'] * 2)  # 2 h late: same set
 
     def test_gemini_runs_get_only_the_gemini_secret(self):
         regional = (WF/'regional-backfill.yml').read_text()
         self.assertIn("GEMINI_API_KEY: ${{ inputs.writer == 'gemini' && secrets.GEMINI_API_KEY || '' }}", regional)
         self.assertIn("ANTHROPIC_API_KEY: ${{ inputs.writer != 'gemini' && secrets.ANTHROPIC_API_KEY || '' }}", regional)
         self.assertIn("if: inputs.writer != 'gemini'", regional)  # no Anthropic SDK install for Gemini runs
+        self.assertIn('--max-minutes "$BACKFILL_MINUTES_INPUT"', regional)
         gdelt = (WF/'gdelt-backfill.yml').read_text()
         self.assertIn("GEMINI_API_KEY: ${{ inputs.writer == 'gemini' && secrets.GEMINI_API_KEY || '' }}", gdelt)
         self.assertIn("ANTHROPIC_API_KEY: ${{ startsWith(inputs.writer, 'claude') && secrets.ANTHROPIC_API_KEY || '' }}", gdelt)
         self.assertIn("AZURE_OPENAI_API_KEY: ${{ inputs.writer == 'azure-openai' && secrets.AZURE_OPENAI_API_KEY || '' }}", gdelt)
         self.assertIn('gemini) echo --provider gemini;;', gdelt)
+
+    def test_gdelt_upload_job_is_queued_only_after_waiting_for_the_free_group(self):
+        gdelt = (WF/'gdelt-backfill.yml').read_text()
+        wait = gdelt[gdelt.index('  wait-for-news-group:'):gdelt.index('  ingest:')]
+        ingest = gdelt[gdelt.index('  ingest:'):]
+        self.assertIn('needs: [generate, wait-for-news-group]', ingest); self.assertIn('group: news-production', ingest)
+        self.assertNotIn('group: news-production', wait)
+        self.assertIn('tools/news_lock.py --wait-seconds 1800 --exclude-run "$THIS_RUN"', wait)
+        self.assertIn("always() && needs.generate.result != 'skipped'", ingest)  # rescued batches are still ingested
 
 
 class RegionalModelChoiceTests(unittest.TestCase):
@@ -98,16 +123,24 @@ class RegionalGeminiRunTests(unittest.TestCase):
                  patch.object(m.uploader, 'push', side_effect=AssertionError('nothing may be ingested')), \
                  patch.object(m, 'feed_sources', return_value=([], [])), patch.object(m, 'datetime', FixedNow):
                 with self.assertRaises(ValueError) as stop:
-                    m.run(2, False, False, {}, root/'review', 'https://worker.fixture.invalid', gemini_calls=10, sources_set='extra-2026-11-12')
+                    m.run(2, False, False, {}, root/'review', 'https://worker.fixture.invalid', gemini_calls=10, sources_set='extra-2026-11-12', max_minutes=12)
             self.assertEqual(str(stop.exception), 'configured_model_unavailable_report_saved')
             self.assertEqual(len(google), 1)  # one refused call, no retries or fallbacks spending the budget
             self.assertIn('/models/gemini-robot-fixture:generateContent', google[0])
             report = json.loads((root/'review/report.json').read_text())
             self.assertEqual(report['writer'], 'gemini'); self.assertEqual(report['selected_model'], 'gemini-robot-fixture')
             self.assertEqual(report['gemini_calls'], 1); self.assertEqual(report['state'], 'incomplete')
+            self.assertEqual(report['model_deadline_minutes'], 12)
             self.assertNotIn('test-only-key', json.dumps(report))
             self.assertEqual(sorted(p.name for p in (root/'review').iterdir()), ['report.json'])  # no articles, no acknowledgement
             self.assertEqual(initial, {p.name: p.read_bytes() for p in assets.iterdir() if p.is_file() and p.name != 'news-status.json'})
+
+
+class RegionalDeadlineTests(unittest.TestCase):
+    def test_model_deadline_is_bounded(self):
+        for bad in (4, 25):
+            with self.assertRaises(ValueError) as e: m.run(2, True, False, {}, Path(tempfile.gettempdir())/'unused', 'https://x.invalid', max_minutes=bad)
+            self.assertEqual(str(e.exception), 'max_minutes_must_be_5_to_24')
 
 
 class RobotStatusTests(unittest.TestCase):

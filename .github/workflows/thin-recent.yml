@@ -2,16 +2,22 @@ name: Thin-region recent articles (every 6 hours)
 # Owner request 12 Nov 2026 ("start" for item 1): keep thin regions covered after 15 Oct.
 # Starts two existing bounded workflows with the Gemini writer (owner D21, Dec 2026: the Claude key answers 401 since
 # 13 Dec and no Claude credit will be bought). Gemini here is the hourly robot's own client: secret GEMINI_API_KEY, the
-# robot's last successful model, the same request settings. Call caps are unchanged (10 + 10 + 15 model calls per start);
+# robot's last successful model, the same request settings. Per start: at most 10 regional + 15 GDELT model calls.
 # max_usd is only read by the paid writers and is kept for the required input.
-#  1) regional-backfill.yml on the 12 thin-region feeds checked 12 Nov (named set extra-2026-11-12), last 2 days;
+#  1) regional-backfill.yml, ONE run per start, last 2 days, alternating the two thin-region feed sets by start
+#     (01:xx and 13:xx UTC: the 12 feeds checked 12 Nov; 07:xx and 19:xx: the feeds checked 17 Nov). It holds the
+#     `news-production` group shared with the hourly robots, and GitHub keeps only one waiting run per group (the older
+#     waiting one is cancelled), so it is started only while that group is free (tools/news_lock.py) and its model
+#     requests stop after 12 minutes. If the group stays busy for 5 minutes, this start skips it.
 #  2) gdelt-backfill.yml on the last 2 days (thin regions only, 15 per country), skipped while a GDELT run is queued or
 #     running, because GitHub keeps only one waiting run per concurrency group and must not replace a backfill run.
+#     Its upload job waits for the same free group itself (see gdelt-backfill.yml).
 # Articles go to the library and day files; the hourly news robots and their feed lists are unchanged.
 on:
   # Resumed 13 Nov 2026: owner upgraded to Cloudflare Workers Paid (KV write limit was the 12 Nov outage).
+  # D21 review: :20, just after the :17 robot start, so a catch-up can finish before the :47 one (same 4 starts a day).
   schedule:
-    - cron: '40 1,7,13,19 * * *'
+    - cron: '20 1,7,13,19 * * *'
   workflow_dispatch:
 permissions:
   actions: write
@@ -22,21 +28,30 @@ concurrency:
 jobs:
   start:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
     steps:
-      - name: Start the thin-region feeds catch-up (Gemini, at most 10 model calls per run)
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: tools/news_lock.py
+          sparse-checkout-cone-mode: false
+      - name: Start one thin-region feeds catch-up (Gemini, at most 10 model calls) once the shared news group is free
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
         run: |
+          # 01/13 UTC -> feeds checked 12 Nov; 07/19 UTC -> feeds checked 17 Nov (Tanzania, Francophone Africa,
+          # Bangladesh, Sri Lanka, Philippines, Indonesia, Kazakhstan, Poland, Romania, Bulgaria, Mexico, Fiji, PNG).
+          # Hour / 6 keeps the choice right even when GitHub starts this timer hours late.
+          hour=$(date -u +%-H)
+          if [ $(( (hour / 6) % 2 )) -eq 0 ]; then feeds=extra-2026-11-12; else feeds=extra-2026-11-17; fi
+          if ! python3 tools/news_lock.py --wait-seconds 300; then
+            echo "::notice::The shared news group stayed busy; regional catch-up ($feeds) skipped this time"; exit 0
+          fi
           gh workflow run regional-backfill.yml --ref main -f days=2 -f confirm=BACKFILL -f dry_run=false \
-            -f writer=gemini -f max_usd=0.3 -f gemini_calls=10 -f batch_size=25 \
-            -f sources=extra-2026-11-12 -f connections_only=false
-          # feeds checked 17 Nov 2026 (Tanzania, Francophone Africa, Bangladesh, Sri Lanka, Philippines, Indonesia,
-          # Kazakhstan, Poland, Romania, Bulgaria, Mexico, Fiji, Papua New Guinea); own small cap
-          gh workflow run regional-backfill.yml --ref main -f days=2 -f confirm=BACKFILL -f dry_run=false \
-            -f writer=gemini -f max_usd=0.15 -f gemini_calls=10 -f batch_size=25 \
-            -f sources=extra-2026-11-17 -f connections_only=false
+            -f writer=gemini -f max_usd=0.3 -f gemini_calls=10 -f batch_size=25 -f max_minutes=12 \
+            -f sources="$feeds" -f connections_only=false
+          echo "Started the regional catch-up for $feeds"
       - name: Start the GDELT recent search (Gemini, at most 15 model calls) unless a GDELT run is already waiting or running
         env:
           GH_TOKEN: ${{ github.token }}
