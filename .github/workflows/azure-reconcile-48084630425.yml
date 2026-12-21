@@ -1,0 +1,61 @@
+# Evidence for settling Azure run 48084630425 attempt 1 (8 Dec 2026). Runs only on a push to claude/azure-readiness
+# that changes this file. It downloads that run's own review artifact with the built-in GITHUB_TOKEN (actions: read)
+# and prints aggregate figures only: file sizes and digests, call and token counts, timestamps. No article text,
+# no secrets, no Azure call, no ledger call. See docs/AZURE-RECONCILE-48084630425.md.
+name: Azure reconcile evidence (run 48084630425/1)
+on:
+  push:
+    branches: ['claude/azure-readiness']
+    paths: ['.github/workflows/azure-reconcile-48084630425.yml']
+permissions:
+  actions: read
+  contents: read
+jobs:
+  evidence:
+    if: github.ref == 'refs/heads/claude/azure-readiness'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: historical-v3-v3-batch-0726-gpt-4.1-nano
+          run-id: 48084630425
+          github-token: ${{ github.token }}
+          path: evidence
+      - name: Print aggregate usage only
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$REPO/actions/runs/48084630425" \
+            --jq '{run_id: .id, attempt: .run_attempt, workflow: .path, event, conclusion, created_at, updated_at}' > run.json
+          gh api "repos/$REPO/actions/runs/48084630425/attempts/1/jobs" \
+            --jq '[.jobs[] | select(.conclusion != "skipped") | {job: .name, started_at, completed_at,
+                   steps: [.steps[] | select(.name | test("Reserve|generate")) | {name, conclusion, started_at, completed_at}]}]' > jobs.json
+          python3 - <<'PY'
+          import gzip, hashlib, json, os, pathlib
+          root = pathlib.Path('evidence')
+          lines = ['## Run 48084630425/1: aggregate evidence', '']
+          lines.append('Run: `' + json.dumps(json.load(open('run.json'))) + '`')
+          lines.append('')
+          lines.append('Jobs: `' + json.dumps(json.load(open('jobs.json'))) + '`')
+          lines += ['', '| file | bytes | sha256 | rows |', '|---|---|---|---|']
+          for p in sorted(root.rglob('*')):
+              if p.is_file():
+                  data = p.read_bytes()
+                  rows = len(gzip.decompress(data).splitlines()) if p.suffix == '.gz' else ''
+                  lines.append(f'| {p.relative_to(root)} | {len(data)} | {hashlib.sha256(data).hexdigest()} | {rows} |')
+          report = json.loads((root / 'report.json').read_text())
+          keep = ('run', 'model', 'prompt_version', 'records', 'accepted_by_checks', 'calls', 'usage',
+                  'usage_confirmed', 'cost_usd_upper', 'seconds', 'stop')
+          lines += ['', 'report.json (aggregate fields): `' + json.dumps({k: report.get(k) for k in keep}) + '`']
+          results = [json.loads(l) for l in gzip.decompress((root / 'results.jsonl.gz').read_bytes()).splitlines()]
+          lines.append(f"results.jsonl.gz: {len(results)} completed calls, "
+                       f"{sum(1 for r in results if r.get('accepted_by_checks'))} accepted by checks, "
+                       f"{round(sum(r.get('seconds', 0) for r in results), 3)} s of model time")
+          text = '\n'.join(lines)
+          print(text)
+          with open(os.environ['GITHUB_STEP_SUMMARY'], 'a') as f:
+              f.write(text + '\n')
+          PY

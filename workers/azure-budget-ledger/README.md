@@ -31,20 +31,20 @@ printf 'Paste the exact HTTPS Worker base URL (omit the trailing slash), then pr
 IFS= read -r ledger_url
 ```
 
-Use €59.22 only while the 1 December balance evidence is current. The snapshot below expires on 2 December at 23:59 UTC (3 December at 00:59 Brussels time). If this date has passed, use a refreshed, reconciled balance and an expiry less than 48 hours after initialization. Values are in currency millionths. €1.00 per USD is a conservative bound on the verified €0.91153548 rate. The €5 reserve and $0.10 ceiling are enforced by the Worker.
+Use only the balance the owner read in the Azure portal, with the date it was read; the original seed used the owner attestation of 1 December. The expiry must be less than 48 hours after the balance was read, and the balance must be refreshed and reconciled after that. `tools/azure_ledger_seed.py credit` (or the *Azure ledger admin* workflow) builds this request and keeps the balance out of public logs. Values are in currency millionths. €1.00 per USD is a conservative bound on the verified €0.91153548 rate. The €5 reserve and $0.10 ceiling are enforced by the Worker.
 
 ```bash
 curl --fail --silent --show-error --proto '=https' \
   -X POST "$ledger_url/admin/credit" \
   -H "Authorization: Bearer $admin_token" \
   -H 'Content-Type: application/json' \
-  --data '{"balance_microeur":59220000,"max_eur_per_usd_micros":1000000,"expires_at":"2026-12-02T23:59:00Z","evidence":"owner-attestation-2026-12-01"}'
+  --data '{"balance_microeur":<verified balance in micro-EUR>,"max_eur_per_usd_micros":1000000,"expires_at":"<at most 48 h after reading>","evidence":"<date and source of the balance>"}'
 curl --fail --silent --show-error --proto '=https' -o /dev/null -w '%{http_code}\n' "$ledger_url/health"
 curl --fail --silent --show-error --proto '=https' \
   -H "Authorization: Bearer $admin_token" "$ledger_url/admin/status"
 ```
 
-Expected results are HTTP 204, `available_above_reserve_microeur: 54220000`, `open_run: null`, and `pilot_claimed: false`. Use the admin status for the readiness check. Posting a real reservation as a smoke test permanently consumes the only pilot claim.
+Expected results are HTTP 204, `available_above_reserve_microeur` equal to the balance minus the €5 reserve (5,000,000), `open_run: null`, and `pilot_claimed: false`. Use the admin status for the readiness check. Posting a real reservation as a smoke test permanently consumes the only pilot claim.
 
 ## 3. Bind GitHub and run no-spend preflight
 

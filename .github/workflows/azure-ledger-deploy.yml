@@ -1,0 +1,127 @@
+# Deploys the Azure budget ledger Worker (workers/azure-budget-ledger, "investedia-azure-budget-ledger") to Cloudflare.
+# By hand only: Actions > Deploy Azure budget ledger > Run workflow, on main, confirm DEPLOY-AZURE-LEDGER.
+# It deploys the code and stores the three ledger tokens. It makes NO allocation, NO credit seed, NO reservation and
+# NO settlement: those are separate approved actions (azure-ledger-admin.yml, docs/AZURE-READINESS-RUNBOOK.md).
+# Deploying to the same Worker name keeps the existing SQLite Durable Object and everything recorded in it.
+# Secrets used (this repository is PUBLIC: none is ever printed, written to a file or put on a command line):
+#   CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID  (already used by deploy-worker.yml; Account > Workers Scripts: Edit)
+#   AZURE_LEDGER_PILOT       runner token for POST /reserve and /complete (already used by company-enrich.yml)
+#   AZURE_LEDGER_ADMIN       operator token for /admin/* (credit, authorize, settle, reconcile, status)
+#   AZURE_LEDGER_AUTOMATION  runner token for /automatic/* (reviewed automatic batches)
+# The values in GitHub BECOME the Worker's tokens. To keep the tokens already in use, save the same values in GitHub.
+# A new value rotates that token: update every copy (operator's secret store, GitHub) before the next spend.
+name: Deploy Azure budget ledger
+on:
+  workflow_dispatch:
+    inputs:
+      confirm:
+        description: 'Type DEPLOY-AZURE-LEDGER to deploy the ledger Worker and store its three tokens'
+        required: true
+        type: string
+permissions:
+  contents: read
+concurrency:
+  group: azure-ledger-deploy
+  cancel-in-progress: false
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main' && github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      WRANGLER_SEND_METRICS: 'false'
+    steps:
+      - name: Check confirmation, branch and secrets
+        env:
+          REF: ${{ github.ref }}
+          CONFIRM: ${{ inputs.confirm }}
+          HAS_CF_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN != '' }}
+          HAS_CF_ACCOUNT: ${{ secrets.CLOUDFLARE_ACCOUNT_ID != '' }}
+          V_PILOT: ${{ secrets.AZURE_LEDGER_PILOT }}
+          V_ADMIN: ${{ secrets.AZURE_LEDGER_ADMIN }}
+          V_AUTOMATION: ${{ secrets.AZURE_LEDGER_AUTOMATION }}
+        run: |
+          set -euo pipefail
+          if [[ "$REF" != "refs/heads/main" ]]; then echo "::error::Run this workflow on main only."; exit 1; fi
+          if [[ "$CONFIRM" != "DEPLOY-AZURE-LEDGER" ]]; then echo "::error::confirm must be DEPLOY-AZURE-LEDGER. Nothing was deployed."; exit 1; fi
+          if [[ "$HAS_CF_TOKEN" != "true" || "$HAS_CF_ACCOUNT" != "true" ]]; then
+            echo "::error::Repository secrets CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID are required. Nothing was deployed."; exit 1
+          fi
+          for name in PILOT ADMIN AUTOMATION; do
+            var="V_$name"; value="${!var:-}"
+            if [[ ${#value} -lt 32 ]]; then
+              echo "::error::Secret AZURE_LEDGER_$name is missing or shorter than 32 characters (make one with: openssl rand -hex 32). Nothing was deployed."; exit 1
+            fi
+          done
+          # The Worker refuses to run with shared tokens (distinct_tokens_required); stop before deploying instead.
+          if [[ "$V_PILOT" == "$V_ADMIN" || "$V_PILOT" == "$V_AUTOMATION" || "$V_ADMIN" == "$V_AUTOMATION" ]]; then
+            echo "::error::The three ledger tokens must all be different. Nothing was deployed."; exit 1
+          fi
+          echo "Inputs, branch and the three distinct ledger tokens are present."
+
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Ledger regression tests
+        run: node --test tests/azure-ledger-recovery.test.mjs
+
+      - name: Deploy the ledger Worker
+        id: deploy
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          workingDirectory: workers/azure-budget-ledger
+          wranglerVersion: '4.170.0'
+          command: deploy
+
+      # Values go through env and stdin only: never on a command line, never echoed.
+      - name: Store the three ledger tokens
+        working-directory: workers/azure-budget-ledger
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          V_AZURE_LEDGER_PILOT: ${{ secrets.AZURE_LEDGER_PILOT }}
+          V_AZURE_LEDGER_ADMIN: ${{ secrets.AZURE_LEDGER_ADMIN }}
+          V_AZURE_LEDGER_AUTOMATION: ${{ secrets.AZURE_LEDGER_AUTOMATION }}
+        run: |
+          set -euo pipefail
+          for name in AZURE_LEDGER_PILOT AZURE_LEDGER_ADMIN AZURE_LEDGER_AUTOMATION; do
+            var="V_$name"
+            printf '%s' "${!var}" | npx --yes wrangler@4.170.0 secret put "$name" > /dev/null
+            echo "$name: stored"
+          done
+
+      # Read-only checks. /health is 204 only with a current credit snapshot; 503 is expected until the operator seeds it.
+      - name: Read health and admin status (no writes)
+        env:
+          WORKER_URL: ${{ steps.deploy.outputs.deployment-url }}
+          ADMIN_TOKEN: ${{ secrets.AZURE_LEDGER_ADMIN }}
+        run: |
+          set -uo pipefail
+          url="${WORKER_URL%/}"
+          if [[ -z "$url" ]]; then echo "::warning::Deploy did not report a workers.dev URL; check Cloudflare > Workers."; exit 0; fi
+          sleep 10
+          health=$(curl -s -o /dev/null -w '%{http_code}' --max-time 20 --proto '=https' "$url/health")
+          body=$(printf 'Authorization: Bearer %s\n' "$ADMIN_TOKEN" | curl -fsS --max-time 20 --proto '=https' -H @- "$url/admin/status" 2>/dev/null) || body=""
+          {
+            echo "## Azure budget ledger deployed"
+            echo
+            echo "- GET /health: HTTP $health (204 = a current credit snapshot exists; 503 = seed needed)"
+            if [[ -n "$body" ]]; then
+              # Public log: show readiness only, never balances or amounts.
+              echo '- Admin status (readiness fields only):'
+              echo '```json'
+              jq '{credit_ready, credit_expires_at, open_run: (.open_run != null),
+                   pending_billing: (.pending_billing | length), held_unknown_usage: (.held_unknown_usage | length),
+                   exposure_overrun, pilot_claimed, automation_enabled}' <<<"$body"
+              echo '```'
+            else
+              echo '- Admin status did not answer with the stored admin token.'
+            fi
+            echo
+            echo "No allocation, credit seed, reservation or settlement was made by this workflow."
+          } | tee -a "$GITHUB_STEP_SUMMARY"

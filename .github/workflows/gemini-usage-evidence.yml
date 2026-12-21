@@ -1,0 +1,66 @@
+# Gemini usage evidence for the capacity comparison (17 Dec 2026). Runs only on a push to claude/azure-readiness that
+# changes this file. Reads the review artifacts of recent regional and GDELT backfill runs with the built-in
+# GITHUB_TOKEN and prints only stop reasons, call counts, model names and HTTP error counts. No article text,
+# no secrets, no Gemini or Azure call. See docs/AZURE-VS-GEMINI-CAPACITY.md.
+name: Gemini usage evidence (read-only)
+on:
+  push:
+    branches: ['claude/azure-readiness']
+    paths: ['.github/workflows/gemini-usage-evidence.yml']
+permissions:
+  actions: read
+  contents: read
+jobs:
+  evidence:
+    if: github.ref == 'refs/heads/claude/azure-readiness'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Download recent backfill reports and print aggregates
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          mkdir -p reports
+          for wf in regional-backfill.yml gdelt-backfill.yml; do
+            gh api "repos/$REPO/actions/workflows/$wf/runs?per_page=8&created=>=2026-12-10" \
+              --jq '.workflow_runs[] | "\(.id) \(.created_at) \(.event) \(.conclusion)"' > "runs-$wf.txt"
+            while read -r id created event conclusion; do
+              dir="reports/$wf/$id"
+              mkdir -p "$dir"
+              printf '%s %s %s\n' "$created" "$event" "$conclusion" > "$dir/run.txt"
+              gh run download "$id" -R "$REPO" -D "$dir" 2>/dev/null || echo "no artifact" > "$dir/none.txt"
+            done < "runs-$wf.txt"
+          done
+          python3 - <<'PY'
+          import json, os, pathlib, re
+          keys = re.compile(r'stop|reason|error|fail|calls|gemini|model|usage|status|writer|written|accepted|records|429|quota', re.I)
+          lines = ['## Recent Gemini backfill runs (aggregate fields only)', '']
+          for run in sorted(pathlib.Path('reports').glob('*/*')):
+              meta = (run / 'run.txt').read_text().strip()
+              lines.append(f'### {run.parent.name} {run.name} ({meta})')
+              found = False
+              for p in sorted(run.rglob('*.json')):
+                  try:
+                      data = json.loads(p.read_text())
+                  except Exception:
+                      continue
+                  if not isinstance(data, dict):
+                      continue
+                  picked = {}
+                  for k, v in data.items():
+                      if keys.search(k) and (not isinstance(v, (list, dict)) or len(json.dumps(v)) <= 300):
+                          picked[k] = v
+                  text = json.dumps(picked, ensure_ascii=False)
+                  http = sorted(set(re.findall(r'HTTP (\d{3})', p.read_text())))
+                  lines.append(f'- `{p.name}`: {text[:900]}' + (f' (HTTP codes seen: {", ".join(http)})' if http else ''))
+                  found = True
+              if not found:
+                  lines.append('- no JSON report in the artifact')
+              lines.append('')
+          text = '\n'.join(lines)
+          print(text)
+          with open(os.environ['GITHUB_STEP_SUMMARY'], 'a') as f:
+              f.write(text + '\n')
+          PY
