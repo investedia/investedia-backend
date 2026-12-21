@@ -1,6 +1,6 @@
 """Ledger admin workflow: dispatch-only on main, confirm word checked before any ledger contact, admin token only in
 env, public log without the credit balance, token or ledger URL."""
-import importlib.util, io, json, os, pathlib, shutil, subprocess, tempfile, unittest
+import datetime as dt, importlib.util, io, json, os, pathlib, shutil, subprocess, tempfile, unittest
 from contextlib import redirect_stdout
 from unittest import mock
 
@@ -52,7 +52,9 @@ class PublicLog(unittest.TestCase):
             self.assertNotIn(secret, text)
 
     def test_credit_never_shows_the_balance(self):
-        rc, text = public(['credit', '--balance-eur', '31.4321', '--evidence-date', '2026-12-17',
+        # Today's UTC date: the tool rightly refuses balance evidence older than 47 hours, so a fixed date expires.
+        today = dt.datetime.now(dt.timezone.utc).date().isoformat()
+        rc, text = public(['credit', '--balance-eur', '31.4321', '--evidence-date', today,
                            '--evidence', 'portal Credits page', '--confirm', 'SEED-LEDGER'])
         self.assertEqual(rc, 0)
         self.assertIn('POST /admin/credit: HTTP 200', text)
