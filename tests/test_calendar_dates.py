@@ -138,6 +138,27 @@ class FredOneRowPerReferenceMonth(unittest.TestCase):
         self.assertEqual((e['actual'], e['prev']), ('0.3% m/m', '0.4% m/m'))
 
 
+def run_update(prev, official=([], [])):
+    """Run update_calendar.py offline on a copy of the code, with a frozen clock and the given official rows. Returns (output, log)."""
+    with tempfile.TemporaryDirectory() as tmp:
+        root = Path(tmp)
+        for name in ('update_calendar.py', 'calendar_official.py', 'calendar_fred.py', 'calendar_central_banks.py'): shutil.copyfile(ROOT / name, root / name)
+        (root / 'assets').mkdir(); (root / 'assets/calendar-live.json').write_text(json.dumps(prev))
+        mods = {}
+        for name in ('calendar_central_banks', 'calendar_official', 'calendar_fred'):
+            spec = importlib.util.spec_from_file_location(name, root / f'{name}.py'); mods[name] = importlib.util.module_from_spec(spec)
+            with patch.dict(sys.modules, mods): spec.loader.exec_module(mods[name])
+        mods['calendar_official'].all_official = lambda now: ([dict(e) for e in official[0]], list(official[1]))
+        class FrozenDatetime(dt_module.datetime):  # update_calendar.py reads the clock once at import
+            @classmethod
+            def now(cls, tz=None): return DEC17 if tz else DEC17.replace(tzinfo=None)
+        mods['datetime'] = types.ModuleType('datetime'); mods['datetime'].__dict__.update(dt_module.__dict__); mods['datetime'].datetime = FrozenDatetime
+        env = {k: v for k, v in os.environ.items() if k not in ('FRED_API_KEY', 'CALENDAR_UNLICENSED')}
+        with patch.dict(sys.modules, mods), patch.dict(os.environ, env, clear=True), redirect_stdout(io.StringIO()) as log:
+            runpy.run_path(str(root / 'update_calendar.py'), run_name='__main__')
+        return json.loads((root / 'assets/calendar-live.json').read_text()), log.getvalue()
+
+
 class SavedCalendarIsCleaned(unittest.TestCase):
     """update_calendar.py end to end, offline: bad rows saved by earlier runs are removed, FRED rows are re-timed and deduplicated."""
 
@@ -149,26 +170,22 @@ class SavedCalendarIsCleaned(unittest.TestCase):
             row('Personal Income and Outlays, November 2026', '2026-12-23T13:30:00Z'),
             row('GDP (Advance Estimate), 4th Quarter and Year 2025', '2027-02-20T13:30:00Z'),
             row('U.S. International Trade in Goods and Services, October 2025', '2027-01-08T13:30:00Z')], 'earnings': []}
-        with tempfile.TemporaryDirectory() as tmp:
-            root = Path(tmp)
-            for name in ('update_calendar.py', 'calendar_official.py', 'calendar_fred.py'): shutil.copyfile(ROOT / name, root / name)
-            (root / 'assets').mkdir(); (root / 'assets/calendar-live.json').write_text(json.dumps(prev))
-            mods = {}
-            for name in ('calendar_official', 'calendar_fred'):
-                spec = importlib.util.spec_from_file_location(name, root / f'{name}.py'); mods[name] = importlib.util.module_from_spec(spec); spec.loader.exec_module(mods[name])
-            mods['calendar_official'].all_official = lambda now: ([], [])
-            class FrozenDatetime(dt_module.datetime):  # update_calendar.py reads the clock once at import
-                @classmethod
-                def now(cls, tz=None): return DEC17 if tz else DEC17.replace(tzinfo=None)
-            mods['datetime'] = types.ModuleType('datetime'); mods['datetime'].__dict__.update(dt_module.__dict__); mods['datetime'].datetime = FrozenDatetime
-            env = {k: v for k, v in os.environ.items() if k not in ('FRED_API_KEY', 'CALENDAR_UNLICENSED')}
-            with patch.dict(sys.modules, mods), patch.dict(os.environ, env, clear=True), redirect_stdout(io.StringIO()) as log:
-                runpy.run_path(str(root / 'update_calendar.py'), run_name='__main__')
-            out = json.loads((root / 'assets/calendar-live.json').read_text())
+        out, log = run_update(prev)
         self.assertEqual([(e['at'], e['t']) for e in out['events']],
                          [('2026-11-18T13:30:00Z', 'US housing starts'), ('2026-12-17T13:30:00Z', 'US housing starts'),
                           ('2026-12-23T13:30:00Z', 'Personal Income and Outlays, November 2026')])
-        self.assertEqual(log.getvalue().count('dropped implausible row'), 2)
+        self.assertEqual(log.count('dropped implausible row'), 2)
+
+    def test_central_bank_rows_join_without_touching_us_rows(self):
+        us = row('Personal Income and Outlays, November 2026', '2026-12-23T13:30:00Z')
+        ecb = [{**row('ECB Monetary Policy Decision', '2026-12-17T13:15:00Z', src='ECB', c='EUR', country='EU', imp=3), 'ff': 'Main Refinancing Rate',
+                'url': 'https://www.ecb.europa.eu/press/calendars/mgcgc/html/index.en.html'},
+               {**row('ECB Press Conference', '2027-02-06T13:45:00Z', src='ECB', c='EUR', country='EU', imp=3), 'ff': 'ECB Press Conference'}]  # Saturday
+        out, log = run_update({'updated_at': '2026-12-17T06:23:00Z', 'events': [dict(us)], 'earnings': []}, ([dict(us)] + ecb, []))
+        self.assertEqual(out['events'][0], {k: v for k, v in ecb[0].items() if k != 'ff'})  # the ForexFactory key is not stored
+        self.assertEqual(out['events'][1:], [us])
+        self.assertIn('ECB Press Conference', log)  # the Saturday row was dropped by the guard
+        self.assertIn('ECB meeting calendar', out['sources']['events'])
 
 
 if __name__ == '__main__':

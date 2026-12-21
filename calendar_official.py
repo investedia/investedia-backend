@@ -1,4 +1,5 @@
-"""Official US release schedules for the economic calendar (public-domain US government sources).
+"""Official release schedules for the economic calendar: US agencies here (public-domain US government sources), central banks
+outside the US in calendar_central_banks.py.
 
 Sources: BLS release calendar (iCalendar), BEA release schedule (HTML), Federal Reserve FOMC calendar (HTML).
 They list dates and times only: no forecasts, no actuals. Used by update_calendar.py to cover the weeks and months
@@ -7,6 +8,7 @@ Each source is fetched separately; one failing never blocks the others."""
 import html, re, urllib.request
 from datetime import date, datetime, timezone, timedelta
 from zoneinfo import ZoneInfo
+import calendar_central_banks
 
 ET = ZoneInfo('America/New_York')
 # BLS asks automated clients to identify themselves with contact details.
@@ -24,6 +26,8 @@ IMPACT = [
 ]
 SKIP = ('State', 'County', 'Metropolitan', 'Workplace Injuries', 'Business Employment Dynamics')
 OFFICIAL = ('BLS', 'BEA', 'Federal Reserve', 'FRED')  # sources whose rows are agency release dates (always weekdays)
+# Central-bank schedule rows (calendar_central_banks.py) are checked too, on the bank's own local calendar day.
+SOURCE_TZ = {**{s: ET for s in OFFICIAL}, **{k: ZoneInfo(v) for k, v in calendar_central_banks.SOURCE_TZ.items()}}
 # A monthly or quarterly release comes out within months of its reference period. A row dated more than a year after the end
 # of the period in its title (about 13-15 months after the period began) is a misdated schedule row, not a real release.
 MAX_LAG = timedelta(days=366)
@@ -85,8 +89,9 @@ def _ref_ok(title, day):
 def implausible(e):
     """Why an official-release row cannot be right ('' when it looks fine): agencies do not release on weekends, and a
     release comes out within about a year of the end of its reference period."""
-    if e.get('src') not in OFFICIAL: return ''
-    try: local = datetime.fromisoformat(str(e['at']).replace('Z', '+00:00')).astimezone(ET)
+    tz = SOURCE_TZ.get(e.get('src'))
+    if tz is None: return ''
+    try: local = datetime.fromisoformat(str(e['at']).replace('Z', '+00:00')).astimezone(tz)
     except (KeyError, ValueError): return ''
     if local.weekday() >= 5: return 'falls on a ' + local.strftime('%A')
     if _ref_ok(e.get('t', ''), local.date()) is False: return f'reference period ends {reference_end(e["t"])}, release {local.date()}'
@@ -160,8 +165,19 @@ def fomc(now):
 
 
 def all_official(now):
+    """US agency schedules, then every enabled central-bank schedule (calendar_central_banks.REGISTRY)."""
     events, failed = [], []
     for name, fn in (('BLS', bls), ('BEA', bea), ('Federal Reserve', fomc)):
         try: events += fn(now)
         except Exception as e: failed.append(f'{name}: {e}')
+    try:
+        cb_events, cb_failed = calendar_central_banks.all_central_banks(now)
+        events += cb_events; failed += cb_failed
+    except Exception as e: failed.append(f'central banks: {e}')
     return events, failed
+
+
+def sources_label():
+    """Human-readable list of the official schedules in use, for the calendar's 'sources' line."""
+    banks = [s.src for s in calendar_central_banks.enabled_sources()]
+    return 'US BLS, BEA and Federal Reserve schedules' + (f'; {", ".join(banks)} meeting calendar' if banks else '')

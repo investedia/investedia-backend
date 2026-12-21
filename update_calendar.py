@@ -1,5 +1,6 @@
 """Upcoming economic events + company earnings for the homepage -> assets/calendar-live.json
-Sources (free, no key): official US schedules (BLS, BEA, Federal Reserve; see calendar_official.py), the ForexFactory weekly calendar feed
+Sources (free, no key): official US schedules (BLS, BEA, Federal Reserve; see calendar_official.py), official central-bank meeting
+calendars (ECB; see calendar_central_banks.py), the ForexFactory weekly calendar feed
 (faireconomy.media, adds forecasts/actuals and non-US events) and the Nasdaq earnings calendar.
 Runs with the globe-news workflow. If a source fails, the previous data stays.
 Note: both are public feeds without a formal licence; check their terms before using them in a paid product."""
@@ -28,7 +29,7 @@ if os.path.exists(OUT[0]):
     try: prev = json.load(open(OUT[0]))
     except Exception: pass
 out = {'updated_at': NOW.strftime('%Y-%m-%dT%H:%M:%SZ'), 'events': prev.get('events', []), 'earnings': prev.get('earnings', []) if os.environ.get('CALENDAR_UNLICENSED') == 'on' else [],
-       'sources': {'events': 'US BLS, BEA and Federal Reserve schedules' + ('; ForexFactory calendar' if os.environ.get('CALENDAR_UNLICENSED') == 'on' else ''), 'earnings': 'Nasdaq earnings calendar' if os.environ.get('CALENDAR_UNLICENSED') == 'on' else ''}}
+       'sources': {'events': calendar_official.sources_label() + ('; ForexFactory calendar' if os.environ.get('CALENDAR_UNLICENSED') == 'on' else ''), 'earnings': 'Nasdaq earnings calendar' if os.environ.get('CALENDAR_UNLICENSED') == 'on' else ''}}
 
 # Economic releases: both weeks, all impacts, retain released values for 30 days.
 try:

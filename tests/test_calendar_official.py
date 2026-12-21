@@ -47,14 +47,15 @@ class OfficialCalendar(unittest.TestCase):
         self.assertEqual((e['actual'], e['fc'], e['prev']), ('', '', ''))
 
     def test_one_failing_source_does_not_block_others(self):
-        orig = (co.bls, co.bea, co.fomc)
+        orig = (co.bls, co.bea, co.fomc, co.calendar_central_banks.all_central_banks)
         try:
             co.bls = lambda now: (_ for _ in ()).throw(RuntimeError('blocked'))
             co.bea = lambda now: [{'t': 'x'}]
             co.fomc = lambda now: []
+            co.calendar_central_banks.all_central_banks = lambda now: ([], [])  # covered in test_calendar_central_banks.py
             events, failed = co.all_official(NOW)
         finally:
-            co.bls, co.bea, co.fomc = orig
+            co.bls, co.bea, co.fomc, co.calendar_central_banks.all_central_banks = orig
         self.assertEqual(len(events), 1)
         self.assertEqual(len(failed), 1)
 

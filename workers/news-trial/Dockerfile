@@ -19,6 +19,7 @@ COPY workers/news-trial/runner.py workers/news-trial/runner.py
 COPY update_calendar.py update_calendar.py
 COPY calendar_fred.py calendar_fred.py
 COPY calendar_official.py calendar_official.py
+COPY calendar_central_banks.py calendar_central_banks.py
 COPY workers/news-trial/calendar_job.py workers/news-trial/calendar_job.py
 COPY .local/cloudflare-frontend/ .local/cloudflare-frontend/
 COPY tools/coverage/country_basics.py tools/coverage/country_basics.py
