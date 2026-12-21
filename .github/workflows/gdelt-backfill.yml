@@ -55,7 +55,7 @@ on:
         options: [auto, gpt-4.1-nano, gpt-4.1-mini, gpt-5-nano]
         default: auto
       sources:
-        description: 'english, translated (local-language press; English headlines marked translated; Claude writer only), or english+translated'
+        description: 'english, translated (local-language press; English headlines marked translated by the chosen writer), or english+translated'
         type: choice
         options: [english, translated, english+translated]
         default: english
@@ -202,8 +202,30 @@ jobs:
         if: failure()
         run: echo '::error::GDELT backfill generation did not complete. Inspect report.json in the review artifact. Do not claim complete coverage.'
 
-  ingest:
+  wait-for-news-group:
+    # D21 review: GitHub keeps only one waiting run per concurrency group and cancels the older waiting one. The ingest
+    # job below joins `news-production` with the hourly robots, so it is only queued once nothing holds or waits for it.
     needs: generate
+    if: ${{ always() && needs.generate.result != 'skipped' && !inputs.dry_run && inputs.confirm == 'BACKFILL' && github.ref == 'refs/heads/main' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: tools/news_lock.py
+          sparse-checkout-cone-mode: false
+      - name: Wait (at most 30 minutes) until the shared news group is free; read-only
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          THIS_RUN: ${{ github.run_id }}
+        run: |
+          python3 tools/news_lock.py --wait-seconds 1800 --exclude-run "$THIS_RUN" \
+            || echo '::warning::The shared news group stayed busy for 30 minutes; queueing the upload anyway (as before).'
+
+  ingest:
+    needs: [generate, wait-for-news-group]
     # Also after a failed or stopped generate job: rescued articles from its checkpoint are ingested too.
     if: ${{ always() && needs.generate.result != 'skipped' && !inputs.dry_run && inputs.confirm == 'BACKFILL' && github.ref == 'refs/heads/main' }}
     runs-on: ubuntu-latest

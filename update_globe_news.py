@@ -887,6 +887,8 @@ def write_status(stories, wrote):
     ok = wrote and bool(status.get('gemini_ok') or not status.get('candidates'))
     t.update({'last_run': ISO_NOW, 'sources_failed': sorted(set(status['failed_sources'])), 'fetched': status.get('fetched', 0), 'candidates': status.get('candidates', 0), 'new_articles': status.get('new_stories', 0)})
     if ok: t['last_success'] = ISO_NOW
+    # D21: remember the tier's last successful Gemini model, so the catch-up jobs reuse it even after a run with no candidates
+    if ok and status.get('gemini_ok') and re.fullmatch(r'gemini-[A-Za-z0-9._-]{1,100}', str(status.get('gemini_model') or '')): t['gemini_model'] = status['gemini_model']
     tiers[TIER] = t
     pubs = sorted(s['published_at'] for s in stories)
     out = {**status, 'version': 2, 'tiers': tiers, 'newest_article': pubs[-1] if pubs else None, 'oldest_article': pubs[0] if pubs else None, 'live_articles': len(stories)}

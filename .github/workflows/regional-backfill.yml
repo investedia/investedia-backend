@@ -42,6 +42,10 @@ on:
         description: 'Repair only missing/empty impacts on existing articles'
         type: boolean
         default: false
+      max_minutes:
+        description: 'Stop new model requests after this many minutes: 5–24 (the scheduled catch-up uses less, to free the shared news lock sooner)'
+        default: '24'
+        required: false
 permissions:
   contents: read
   actions: read
@@ -67,8 +71,9 @@ jobs:
           BACKFILL_CALLS_INPUT: ${{ inputs.gemini_calls }}
           BACKFILL_BATCH_INPUT: ${{ inputs.batch_size }}
           BACKFILL_SOURCES_INPUT: ${{ inputs.sources }}
+          BACKFILL_MINUTES_INPUT: ${{ inputs.max_minutes || '24' }}
         run: |
-          python -c 'import os; value=int(os.environ["BACKFILL_DAYS_INPUT"]); assert 1 <= value <= 30, "days must be 1–30"; assert 1 <= int(os.environ["BACKFILL_CALLS_INPUT"]) <= 40, "calls must be 1–40"; assert 1 <= int(os.environ["BACKFILL_BATCH_INPUT"]) <= 40, "batch size must be 1–40"'
+          python -c 'import os; value=int(os.environ["BACKFILL_DAYS_INPUT"]); assert 1 <= value <= 30, "days must be 1–30"; assert 1 <= int(os.environ["BACKFILL_CALLS_INPUT"]) <= 40, "calls must be 1–40"; assert 1 <= int(os.environ["BACKFILL_BATCH_INPUT"]) <= 40, "batch size must be 1–40"; assert 5 <= int(os.environ["BACKFILL_MINUTES_INPUT"]) <= 24, "max_minutes must be 5–24"'
       - name: Offline recovery tests
         working-directory: backend
         run: python -m unittest discover -s tests -p test_regional_backfill.py
@@ -138,6 +143,7 @@ jobs:
           ANTHROPIC_API_KEY: ${{ inputs.writer != 'gemini' && secrets.ANTHROPIC_API_KEY || '' }}
           WRITER: ${{ inputs.writer }}
           MAX_USD: ${{ inputs.max_usd }}
+          BACKFILL_MINUTES_INPUT: ${{ inputs.max_minutes || '24' }}
           WORKER_URL: ${{ secrets.WORKER_URL }}
           NEWS_INGEST_TOKEN: ${{ secrets.NEWS_INGEST_TOKEN }}
           PIXABAY_KEY: ''
@@ -147,7 +153,7 @@ jobs:
           --dry-run "$BACKFILL_DRY_RUN_INPUT" --connections-only "$BACKFILL_CONNECTIONS_INPUT"
           --inventory data/coverage/feed-inventory.json
           --gemini-calls "$BACKFILL_CALLS_INPUT" --batch-size "$BACKFILL_BATCH_INPUT"
-          --sources "$BACKFILL_SOURCES_INPUT"
+          --sources "$BACKFILL_SOURCES_INPUT" --max-minutes "$BACKFILL_MINUTES_INPUT"
       - name: Save acknowledged state, including a partially acknowledged run
         if: ${{ !cancelled() && !inputs.dry_run && hashFiles('backend/.local/regional-backfill/acknowledged.json') != '' }}
         uses: actions/cache/save@v4

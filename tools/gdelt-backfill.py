@@ -514,6 +514,7 @@ FALLBACK_MODELS = ('gemini-flash-latest', 'gemini-flash-lite-latest')  # the hou
 
 TRANSIENT_MODEL = {429, 500, 503, 504}
 MODEL_RETRY_WAITS = (20, 45)  # an overloaded model is asked again after 20 s, then 45 s, before moving on
+QUOTA_STOP = 'gemini_quota_429_run_ended'  # D21 review F2: the catch-ups share the hourly robot's Gemini key
 
 
 class Budget(regional.ModelBudget):
@@ -525,6 +526,7 @@ class Budget(regional.ModelBudget):
         if not 1 <= limit <= HARD_CALL_LIMIT: raise ValueError('gemini_calls_must_be_1_to_400')
         super().__init__(transport, 1, deadline); self.limit = limit
         self.failed = {}; self.retries = Counter(); self.sleep = sleep; self.last_error = None; self.last_code = None
+        self.stop_on_quota = False  # set by run() for Gemini outside --outage: the first 429 ends the run
 
     def get(self, url, data=None, headers=None, timeout=40, raw=False):
         model = url.rsplit('/models/', 1)[-1].split(':', 1)[0] if ':generateContent' in url else None
@@ -534,6 +536,9 @@ class Budget(regional.ModelBudget):
             try: return super().get(url, data=data, headers=headers, timeout=timeout, raw=raw)
             except ModelUnavailable:
                 self.stop_reason = None
+                if self.last_code == 429 and self.stop_on_quota:  # quota pressure on the shared key: no retry, no fallback model
+                    self.failed[model] = self.last_error or 'http_429'; self.stop_reason = QUOTA_STOP
+                    raise BudgetExceeded(QUOTA_STOP) from None
                 if self.last_code in TRANSIENT_MODEL and attempt < len(MODEL_RETRY_WAITS):
                     self.retries[model] += 1; self.sleep(MODEL_RETRY_WAITS[attempt]); continue
                 self.failed[model] = self.last_error or 'request_failed'
@@ -583,6 +588,7 @@ TRANSLATE_PROMPT = ('Translate each news headline and description below into cle
 class ClaudeEditor:
     """Stands in for update_globe_news.gemini(prompt): one Messages API call, JSON array back.
     Stops before the call budget, the deadline or the dollar cap could be passed (worst case of the next call counted)."""
+    label = 'Claude'  # named in backfill_provenance.description_from for translated articles
     def __init__(self, client, model, budget, max_usd, effort='low'):
         if model not in CLAUDE_PRICES: raise ValueError('unsupported_claude_model')
         self.client, self.model, self.budget, self.max_usd, self.effort = client, model, budget, float(max_usd), effort
@@ -633,6 +639,19 @@ class ClaudeEditor:
             except (KeyError, TypeError, ValueError): continue
             if 0 <= i < len(items) and 12 <= len(t) <= 300 and 40 <= len(d) <= 600: out[i] = (t, d[:400])
         return out
+
+
+class RobotTranslator:
+    """D21 (owner, Dec 2026): local-language headlines/descriptions translated by the hourly robot's own Gemini client
+    (update_globe_news.gemini: same GEMINI_API_KEY, same pinned model order, same request settings). Every attempt goes
+    through this run's Budget (call cap, deadline, prompt limit, Google host only). No dollar meter: no paid service."""
+    label = 'Gemini'
+    spent = 0.0
+
+    def __call__(self, prompt):
+        return robot.gemini(prompt)  # RuntimeError when no model answered usably; the caller drops those articles
+
+    translate = ClaudeEditor.translate
 
 
 # Azure OpenAI (owner 22 Nov 2026: use the Azure credit). Same prompt, same validation, same budget and dollar cap;
@@ -690,7 +709,7 @@ class AzureEditor(ClaudeEditor):
 AZURE_MAX_TOKENS = 16000
 
 
-def provenance(story, original, now):
+def provenance(story, original, now, translated_by='Claude'):
     if story['headline'] != original['title'] or story['published_at'] != original['published'] or story['source']['url'] != original['url']:
         raise ValueError('source_identity_changed')
     story.pop('score', None)
@@ -700,7 +719,7 @@ def provenance(story, original, now):
                                       'publisher_country_gdelt': original['gdelt_country'], 'description_from': 'publisher page metadata'})
     if original.get('translated'):
         story.update(headline_translated=True, original_headline=original['original_title'], source_language=original['source_language'])
-        story['backfill_provenance']['description_from'] = 'publisher page metadata, translated to English by Claude'
+        story['backfill_provenance']['description_from'] = 'publisher page metadata, translated to English by ' + translated_by
     story['_feed_description'] = original['desc']
     return story
 
@@ -758,7 +777,7 @@ def generate(rows, start, end, now, ref, budget, fetcher, batch_size=MODEL_BATCH
                         budget.context = {'purpose': 'translate_headlines', 'input_candidates': len(foreign)}
                         try: english = translator.translate([(c['title'], c['desc']) for c in foreign])
                         except BudgetExceeded: break
-                        except RuntimeError: english = {}
+                        except RuntimeError: english = {}; robot.err('translation_model_failed')  # counted: a run with no article then fails visibly
                         for i, c in enumerate(foreign):
                             if i in english:
                                 c.update(original_title=c['title'], original_desc=c['desc'], title=english[i][0], desc=english[i][1])
@@ -793,7 +812,7 @@ def generate(rows, start, end, now, ref, budget, fetcher, batch_size=MODEL_BATCH
                         topics[sid(part[mem[0]]['url'])] = p.get('photo')
                 for s in got:
                     if s['id'] not in lookup: raise ValueError('source_identity_changed')
-                    story = provenance(s, lookup[s['id']], now)
+                    story = provenance(s, lookup[s['id']], now, getattr(translator, 'label', 'Claude'))
                     if (story.get('headline_translated') or thin_only) and (story.get('location') or {}).get('country') in GLOBAL_COUNTRIES:
                         rejected['outside_thin_regions'] += 1; continue
                     if story.get('headline_translated'):
@@ -963,7 +982,6 @@ def run(start, end, regions, dry_run, output, worker, cache_dir, gemini_model=No
         gdelt_get=None, page_get=None, model_get=None, library_push=None, sleep=time.sleep, state_root=None, ingest=True,
         provider='gemini', claude_model='claude-haiku-5-5', max_usd=3.0, claude_client=None, sources='english', country_cap=0):
     if sources not in ('english', 'english+translated', 'translated'): raise ValueError('sources_invalid')
-    if 'translated' in sources and provider not in ('claude', 'azure'): raise ValueError('translated_sources_need_claude_writer')
     if provider not in ('gemini', 'claude', 'azure'): raise ValueError('provider_must_be_gemini_claude_or_azure')
     if not 0 < float(max_usd) <= 50: raise ValueError('max_usd_must_be_0_to_50')
     a, b = window(start, end); regions = regions_from(','.join(regions) if isinstance(regions, list) else regions)
@@ -984,7 +1002,7 @@ def run(start, end, regions, dry_run, output, worker, cache_dir, gemini_model=No
     ref = []
     budget = Budget(recording(model_get or regional.request, ref), gemini_calls, deadline=deadline, sleep=sleep); ref.append(budget)
     saved = (robot.get, robot.log, robot.err, robot.gemini_models, robot.NOW, robot.ISO_NOW, robot.gemini, robot.PHOTO_TOPICS)
-    editor = None
+    editor = translator = None
     errors = Counter(); pinned = []
     robot.get = budget.get; robot.UA = UA; robot.log = lambda *args: None
     robot.err = lambda msg: errors.update(['robot_validation_or_provider_error'])
@@ -1013,6 +1031,8 @@ def run(start, end, regions, dry_run, output, worker, cache_dir, gemini_model=No
             status = read(reference/'news-status.json', {}) or {}
             pinned.extend(model_list(selected_model(gemini_model, live, status), status))
             report['selected_model'] = pinned[0]; report['model_order'] = list(pinned)
+            if 'translated' in sources: translator = RobotTranslator()
+            budget.stop_on_quota = not OUTAGE  # --outage keeps its retry-and-next-model behaviour
         local = []
         for name in ('news-live.json', 'news-48h.json', 'news-archive.json', 'news-gap-history-cache.json'):
             local += read(state_root/name, {}).get('stories', [])
@@ -1053,7 +1073,7 @@ def run(start, end, regions, dry_run, output, worker, cache_dir, gemini_model=No
         robot.PHOTO_TOPICS = photo_topics(photo_index)
         report['photo_topics'] = len(robot.PHOTO_TOPICS)
         prior = usage_stories(state.get('photo_usage', {}))
-        new, sent, enrich_rejected, judged = generate(ordered, a, b, now, ref, budget, fetcher, batch_size, deadline, translator=editor, prior_usage=prior,
+        new, sent, enrich_rejected, judged = generate(ordered, a, b, now, ref, budget, fetcher, batch_size, deadline, translator=editor or translator, prior_usage=prior,
                                                       checkpoint=lambda o, se, j: save_checkpoint(output, o, se, j),
                                                       country_cap=country_cap, country_prior={**COUNTRY_SEED, **(state.get('country_totals') or {})},
                                                       thin_only=not OUTAGE and b > now - timedelta(days=RECENT_DAYS + 1))  # recent runs: thin regions only
@@ -1090,6 +1110,7 @@ def run(start, end, regions, dry_run, output, worker, cache_dir, gemini_model=No
         if dry_run: report['state'] = 'dry_run_partial' if budget.stop_reason or errors else 'dry_run_complete'
         elif not ingest: report['state'] = 'generated_awaiting_ingest_job'
         else: report['state'] = 'ingestion_acknowledged_partial' if report['ingestion']['deferred'] else 'ingestion_acknowledged'
+        if budget.stop_reason == QUOTA_STOP: raise ValueError(QUOTA_STOP)  # finished batches are saved above; the run still shows as stopped
     except ModelUnavailable:
         report['failure'] = 'configured_model_unavailable_set_successful_hourly_GEMINI_MODEL'
         raise ValueError('configured_model_unavailable_report_saved') from None
