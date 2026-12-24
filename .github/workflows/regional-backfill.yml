@@ -179,5 +179,17 @@ jobs:
           if-no-files-found: warn
       - name: Visible failure
         if: failure()
+        working-directory: backend
         run: |
           echo '::error::Regional recovery did not complete. Inspect the report and any acknowledged batches before retrying. Do not claim complete historical coverage.'
+          # Print the report's own sanitised summary fields so the reason is readable without downloading the artifact.
+          python3 - <<'PY' || true
+          import json, pathlib
+          p = pathlib.Path('.local/regional-backfill/report.json')
+          if not p.is_file():
+              print('No report.json was written.'); raise SystemExit
+          r = json.loads(p.read_text(encoding='utf-8'))
+          keys = ('state', 'failure', 'sources_set', 'feed_failures', 'articles_checked', 'candidates_processed',
+                  'gemini_calls', 'model_budget_stop', 'actual_model_used', 'ingestion_deferred')
+          print(json.dumps({k: r.get(k) for k in keys if k in r}, sort_keys=True))
+          PY
