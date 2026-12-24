@@ -106,11 +106,14 @@ def build_index(seed, baseline=BASELINE, fetch=fetch_input):
     encoded = [dump(r) for r in rows]
     all_rows = b"[" + b",".join(encoded) + b"]"
     objects = {"all.json": all_rows, "meta.json": dump(meta)}
+    # The website's own rule for links per ticker (the last 92 days, 30 to 400); an older baseline keeps the 30 newest.
+    pick = getattr(original, "tick_links", lambda links, newest: links[:30])
+    newest = rows[0]["t"] if rows else ""
     shards = {}
     for symbol, links in by.items():
         # Stable sort retains the original link order for equal publication dates.
         links.sort(key=lambda r: r[2], reverse=True)
-        shards.setdefault(symbol[0] if symbol[0].isalpha() else "_", {})[symbol] = links[:30]
+        shards.setdefault(symbol[0] if symbol[0].isalpha() else "_", {})[symbol] = pick(links, newest)
     for k, value in shards.items():
         objects["tick-" + k + ".json"] = dump(value)
     offset = 1; pages = []
