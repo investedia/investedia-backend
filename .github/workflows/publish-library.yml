@@ -116,21 +116,33 @@ jobs:
               return 0
             fi
             # the homepage count is the archive's unique-article count: stamp it with the archive, in the same commit,
-            # so the committed site-stats.json files always agree with archive/meta.json (frontend test_site_counts)
-            python3 - <<'PY'
+            # so the committed site-stats.json files always agree with archive/meta.json (frontend test_site_counts).
+            # Both files are read and checked before either is written; any failure takes the builder's failure path,
+            # so the library (already committed) is still pushed and finish() turns the run red.
+            if ! python3 - <<'PY'
           import json, pathlib
           n = json.loads(pathlib.Path('assets/globe/archive/meta.json').read_text(encoding='utf-8'))['articles']
-          assert isinstance(n, int) and n > 0, 'archive meta has no article count'
+          if not isinstance(n, int) or isinstance(n, bool) or n <= 0: raise SystemExit('archive meta has no article count')
+          files = {}
           for base in ('assets/globe', 'docs/assets/globe'):
               p = pathlib.Path(base) / 'site-stats.json'
               if not p.is_file(): continue
               cur = json.loads(p.read_text(encoding='utf-8'))
+              if not isinstance(cur, dict): raise SystemExit(f'{p} is not an object')
+              files[p] = cur
+          for p, cur in files.items():
               if cur.get('articles') != n:
                   cur['articles'] = n
                   p.write_text(json.dumps(cur, separators=(',', ':')), encoding='utf-8')
           PY
-            git add -A assets/globe/archive docs/assets/globe/archive assets/globe/site-stats.json
-            if [ -f docs/assets/globe/site-stats.json ]; then git add docs/assets/globe/site-stats.json; fi
+            then
+              archive_failed=1; echo '::error::Stamping the archive article count into site-stats.json failed; archive left unchanged.'
+              git checkout -- assets/globe/archive docs/assets/globe/archive 2>/dev/null || true; git clean -fdq assets/globe/archive docs/assets/globe/archive 2>/dev/null || true
+              for f in assets/globe/site-stats.json docs/assets/globe/site-stats.json; do git checkout -- "$f" 2>/dev/null || true; done
+              return 0
+            fi
+            git add -A assets/globe/archive docs/assets/globe/archive
+            for f in assets/globe/site-stats.json docs/assets/globe/site-stats.json; do if [ -f "$f" ]; then git add "$f"; fi; done
             git diff --cached --quiet || { git commit -q -m "Globe archive: refresh for new library articles"; made=1; }
           }
           archive_commit
