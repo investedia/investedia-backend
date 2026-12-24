@@ -115,7 +115,22 @@ jobs:
               git checkout -- assets/globe/archive docs/assets/globe/archive 2>/dev/null || true; git clean -fdq assets/globe/archive docs/assets/globe/archive 2>/dev/null || true
               return 0
             fi
-            git add -A assets/globe/archive docs/assets/globe/archive
+            # the homepage count is the archive's unique-article count: stamp it with the archive, in the same commit,
+            # so the committed site-stats.json files always agree with archive/meta.json (frontend test_site_counts)
+            python3 - <<'PY'
+          import json, pathlib
+          n = json.loads(pathlib.Path('assets/globe/archive/meta.json').read_text(encoding='utf-8'))['articles']
+          assert isinstance(n, int) and n > 0, 'archive meta has no article count'
+          for base in ('assets/globe', 'docs/assets/globe'):
+              p = pathlib.Path(base) / 'site-stats.json'
+              if not p.is_file(): continue
+              cur = json.loads(p.read_text(encoding='utf-8'))
+              if cur.get('articles') != n:
+                  cur['articles'] = n
+                  p.write_text(json.dumps(cur, separators=(',', ':')), encoding='utf-8')
+          PY
+            git add -A assets/globe/archive docs/assets/globe/archive assets/globe/site-stats.json
+            if [ -f docs/assets/globe/site-stats.json ]; then git add docs/assets/globe/site-stats.json; fi
             git diff --cached --quiet || { git commit -q -m "Globe archive: refresh for new library articles"; made=1; }
           }
           archive_commit
