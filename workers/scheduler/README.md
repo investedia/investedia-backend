@@ -112,6 +112,34 @@ The backend change (guard job + inputs) must be merged **before** observe/live, 
 * If Cloudflare Cron itself stops, GitHub's backup timers still run (at their usual reduced rate); the independent freshness monitor in docs #94 (`reliability/activation`) is the watcher for that case.
 * This does not replace the robots: generation still happens in GitHub Actions with the existing keys.
 
+## Production monitoring (live since 21 Dec 2026)
+
+Three layers, none of them paid:
+
+1. **The Worker's own alerts** (email via Brevo, see the secrets table above): stale robot, three failures in a row, cannot start a robot, queue stuck,
+   daily cap, robot switched off, token rejected or expiring, News feed stale, Globe/Library missing, history archive behind. Deduplicated (2 passes to
+   confirm, 6 h cooldown, 8 mails a day, one "resolved" mail).
+2. **A daily health report** (`.github/workflows/news-health-report.yml`, `tools/news_health_report.py`): read-only, no secrets. It also judges what the
+   Worker does not: library-publish and site-deploy failures, article volume against the 28-day median, empty stretches, repeated headlines, and
+   whether the newest 30 articles are in News, Globe, Library **and Search**. The run page shows OK / AMBER / RED; a RED run fails, and GitHub sends its
+   normal "workflow failed" email. GitHub's own timer can run late or be dropped, so a quiet day is not proof; run it by hand any time
+   (Actions > News health report > Run workflow) or `python3 tools/news_health_report.py` anywhere.
+3. **`GET /status`** (needs `SCHEDULER_STATUS_TOKEN`): last pass, token expiry, last verified articles, active alerts. Printed in the deploy run summary.
+
+**Brevo alert mail, one-time setup.** In Brevo: Senders, Domains & Dedicated IPs > Senders > add the "from" address and click the confirmation link
+it sends; SMTP & API > API Keys > Generate a new API key. In GitHub (Settings > Secrets and variables > Actions) save `SCHEDULER_BREVO_API_KEY`,
+`SCHEDULER_BREVO_SENDER`, `SCHEDULER_ALERT_EMAIL` (and `SCHEDULER_STATUS_TOKEN`, any long random string). Then run **Deploy news scheduler** again
+with the mode that is live now (confirm `GO-LIVE-SCHEDULER` for `live`); it stores the secrets and changes nothing else. At most 8 mails a day, far
+inside Brevo's free daily allowance (check the figure on Brevo's pricing page).
+
+**Cost.** Cloudflare: 288 cron passes a day (about 8,700 a month) and a few Durable Object requests per pass: inside the Workers free allowance
+(100,000 requests a day) and far inside the paid plan's 10 million a month. GitHub Actions: both repositories are public, so standard runners are free;
+measured 6.7 runner-hours in the first 49 h (about 100 h a month) for backend runs plus about 1.8 h a day of site deploys. No new subscription.
+
+**Cloudflare token note (21 Dec 2026).** A token with only Account > Workers Scripts: Edit was refused ("No access to the specified resource") when
+creating the new Worker; the "Edit Cloudflare Workers" template (account plus zone resources) worked. Prefer narrowing it later, and keep Pages
+deploys on the frontend repository's own separate token.
+
 ## Tests
 
 `node --test workers/scheduler/*.test.mjs` (26 simulations: a full day with GitHub starting nothing; 3-hour outage → one catch-up; late GitHub run; queued runs; failed/refused/ghost dispatches; switched-off robot; daily cap; Azure never on; alerts; Globe/Library/archive verification; client calls) and `tests/test_news_run_guard.py`; the deploy workflow and Windows installer by `tests/test_scheduler_deploy_workflow.py`.

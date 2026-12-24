@@ -1,0 +1,29 @@
+# Daily production health report for the news pipeline. Read-only: it reads public GitHub run history and the live
+# website, writes a summary on the run page, and turns red when something is wrong (GitHub then sends its normal
+# "workflow failed" email). It never starts, cancels, deploys or changes anything and uses no secrets.
+# Manual run: Actions > News health report > Run workflow.
+name: News health report
+on:
+  schedule:
+    - cron: '23 6 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: tools/news_health_report.py
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Health report
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python tools/news_health_report.py
