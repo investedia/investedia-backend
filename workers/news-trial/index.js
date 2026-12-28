@@ -112,7 +112,7 @@ export class NewsTrial extends DurableObject {
         stage = "producer";
         const recover = job === "news" && this.env.ALLOW_STALE_NEWS_STATE === "true"
           && request.headers.get("X-Manual-Recovery") === "1";
-        const response = await port.fetch(`http://container/run?tier=${tier}&job=${job}`, { method: "POST", body: await seed.arrayBuffer(), headers: { ...(recover ? { "X-Allow-Stale-News": "1" } : {}), "X-Data-Export": ["markets", "fx"].includes(job) && this.env.DATA_PUBLICATION_ENABLED === "true" ? "1" : "0", "X-Fred-Enabled": job === "calendar" && this.env.FRED_API_KEY ? "1" : "0", "X-Azure-Enabled": job === "news" && this.env.AZURE_BACKUP_ENABLED === "true" && this.env.AZURE_OPENAI_ENDPOINT && this.env.AZURE_OPENAI_API_KEY ? "1" : "0", "X-Live-Export": ["news", "calendar"].includes(job) && this.env.LIVE_INGEST_ENABLED === "true" ? "1" : "0" } });
+        const response = await port.fetch(`http://container/run?tier=${tier}&job=${job}`, { method: "POST", body: await seed.arrayBuffer(), headers: { ...(recover ? { "X-Allow-Stale-News": "1" } : {}), "X-Data-Export": ["markets", "fx", "hist-data"].includes(job) && this.env.DATA_PUBLICATION_ENABLED === "true" ? "1" : "0", "X-Fred-Enabled": job === "calendar" && this.env.FRED_API_KEY ? "1" : "0", "X-Azure-Enabled": job === "news" && this.env.AZURE_BACKUP_ENABLED === "true" && this.env.AZURE_OPENAI_ENDPOINT && this.env.AZURE_OPENAI_API_KEY ? "1" : "0", "X-Live-Export": ["news", "calendar"].includes(job) && this.env.LIVE_INGEST_ENABLED === "true" ? "1" : "0" } });
         if (!response.ok) {
           let failure; try { failure = await response.json(); } catch {}
           if (job === "news" && failure?.error === "stale_state") {
@@ -159,7 +159,7 @@ export class NewsTrial extends DurableObject {
         stage = "live-ingest";
         summary.live_ingest = await postLiveInputs(liveInputs, this.env);
       }
-      if (["markets", "fx"].includes(job) && this.env.DATA_PUBLICATION_ENABLED === "true") {
+      if (["markets", "fx", "hist-data"].includes(job) && this.env.DATA_PUBLICATION_ENABLED === "true") {
         stage = "snapshot-publication";
         summary.published_snapshot = await publishSnapshot({ fetch: request => c.getTcpPort(8080).fetch(request) }, this.env, job);
       }

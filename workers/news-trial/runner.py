@@ -1,6 +1,8 @@
 """Run the unchanged priority producer in disposable storage; never publish."""
 import argparse
 import gzip
+import hashlib
+import math
 import io
 import importlib.util
 import json
@@ -244,9 +246,11 @@ def run_calendar(state, base=BASE, fred_enabled=False):
         return result
 
 
-DATA_JOBS = ("markets", "fx", "economy-history", "country-basics")
+DATA_JOBS = ("markets", "fx", "economy-history", "country-basics", "hist-data")
 FRONTEND = ".local/cloudflare-frontend/"
 DATA_SOURCES = {
+    "hist-data": tuple(FRONTEND + name for name in ("scripts/update_hist.py", "scripts/update_markets.py",
+                        "data/registry.json", "assets/globe/markets.json", "assets/globe/price-map.json")),
     "markets": (FRONTEND + "scripts/update_markets.py", FRONTEND + "data/registry.json"),
     "fx": (FRONTEND + "scripts/fx_ecb.py",),
     "economy-history": (FRONTEND + "scripts/economy_history.py",),
@@ -255,15 +259,59 @@ DATA_SOURCES = {
 }
 
 
+# Pin the complete Yahoo universe at the staged frontend revision. FRED and
+# the single-observation TASI file stay static.
+HIST_SYMBOLS = "08932839ae1d8836b791d513b35fd3d456e7dc96b6958a682f2819cdb71c6d39"
+
+
+def validate_history(files):
+    symbols = sorted(name[:-5] for name in files)
+    if hashlib.sha256(",".join(symbols).encode()).hexdigest() != HIST_SYMBOLS:
+        raise ValueError("Incomplete history universe")
+    for name, chart in files.items():
+        if chart.get("s") != name[:-5] or chart.get("src") != "Yahoo Finance" or chart.get("held"):
+            raise ValueError("Wrong chart")
+        for field, minimum in (("daily", 180), ("weekly", 52)):
+            rows = chart.get(field)
+            if not isinstance(rows, list) or not minimum <= len(rows) <= 400:
+                raise ValueError("Incomplete chart")
+            last = 0
+            for row in rows:
+                if (not isinstance(row, list) or len(row) != 6 or type(row[0]) is not int or row[0] <= last
+                        or not all(type(v) in (float, int) and math.isfinite(v) for v in row)):
+                    raise ValueError("Invalid history bars")
+                last = row[0]
+
+
+def check_history_refresh(before, after, now):
+    if before.keys() != after.keys():
+        raise ValueError("Incomplete history set")
+    changed = 0
+    for name, chart in after.items():
+        old = before[name]
+        if chart == old:
+            continue
+        if (chart["daily"][-1][0] <= old["daily"][-1][0] or chart["weekly"][-1][0] < old["weekly"][-1][0]
+                or any(not -300 <= now - chart[k][-1][0] <= days * 86400 for k, days in (("daily", 4), ("weekly", 10)))):
+            raise ValueError("Stale history")
+        changed += 1
+    if not changed:
+        raise ValueError("No history advanced")
+
+
 def validate_data(state, job):
     if job not in DATA_JOBS or not isinstance(state, dict) or not isinstance(state.get("files"), dict):
         raise ValueError("Invalid data trial state")
     for name, data in state["files"].items():
         valid = name == {"markets": "markets.json", "fx": "fx-ecb.json", "country-basics": "country-basics.json"}.get(job)
+        if job == "hist-data":
+            valid = bool(re.fullmatch(r"[A-Z0-9]{1,16}\.json", name))
         if job == "economy-history":
             valid = bool(re.fullmatch(r"[A-Z]{2,3}\.json", name))
         if not valid or not isinstance(data, dict):
             raise ValueError("Disallowed data trial file")
+    if job == "hist-data":
+        validate_history(state["files"])
     if job == "markets":
         assets = state["files"].get("markets.json", {}).get("assets")
         if not isinstance(assets, list) or not assets or len(assets) > 1000:
@@ -292,7 +340,13 @@ def run_data(state, job, base=BASE):
         (root / "docs/assets/globe").mkdir(parents=True, exist_ok=True)
         if job == "markets":
             (root / "assets/globe/markets.json").write_text(json.dumps(state["files"]["markets.json"]), encoding="utf-8")
+        if job == "hist-data":
+            hist = root / "assets/hist"
+            hist.mkdir()
+            for name, chart in state["files"].items():
+                (hist / name).write_text(json.dumps(chart, separators=(",", ":")), encoding="utf-8")
         commands = {
+            "hist-data": ["scripts/update_hist.py"],
             "markets": ["scripts/update_markets.py"], "fx": ["scripts/fx_ecb.py"],
             "economy-history": ["scripts/economy_history.py", "--output", "out/economy-history"],
             "country-basics": ["tools/coverage/country_basics.py", "--fetch", "--output", "out/country-basics.json"],
@@ -301,7 +355,7 @@ def run_data(state, job, base=BASE):
                "SSL_CERT_FILE": "/etc/cloudflare/certs/cloudflare-containers-ca.crt"}
         subprocess.run([sys.executable, *commands[job]], cwd=root, env=env, check=True, timeout=900,
                        stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-        paths = {"markets": [root / "assets/globe/markets.json"], "fx": [root / "assets/globe/fx-ecb.json"],
+        paths = {"hist-data": sorted((root / "assets/hist").glob("*.json")), "markets": [root / "assets/globe/markets.json"], "fx": [root / "assets/globe/fx-ecb.json"],
                  "country-basics": [root / "out/country-basics.json"],
                  "economy-history": list((root / "out/economy-history").glob("*.json"))}[job]
         files = {p.name: json.loads(p.read_text(encoding="utf-8")) for p in paths}
@@ -320,6 +374,9 @@ def run_data(state, job, base=BASE):
             data = files["country-basics.json"]
             if data["refresh"]["failed_fields"] or not data["countries"]:
                 raise ValueError("Incomplete country result")
+        elif job == "hist-data":
+            validate_history(files)
+            check_history_refresh(state["files"], files, started.timestamp())
         elif not {"US.json", "GB.json", "EMU.json", "WLD.json"} <= files.keys():
             raise ValueError("Incomplete history result")
         result = validate_data({"files": files}, job)
@@ -374,7 +431,7 @@ class Handler(BaseHTTPRequestHandler):
             url = urlsplit(self.path); query = parse_qs(url.query)
             if url.path == "/output":
                 kinds = query.get("kind", [])
-                if set(query) != {"kind"} or len(kinds) != 1 or kinds[0] not in ("news", "connections", "library", "calendar", "markets", "fx"):
+                if set(query) != {"kind"} or len(kinds) != 1 or kinds[0] not in ("news", "connections", "library", "calendar", "markets", "fx", "hist-data"):
                     raise ValueError("Invalid output request")
                 if getattr(self.server, "news_export", None) is not None:
                     try:
@@ -457,6 +514,11 @@ class Handler(BaseHTTPRequestHandler):
             if jobs[0] in ("markets", "fx") and self.headers.get("X-Data-Export") == "1":
                 outputs = {jobs[0]: result["files"][{"markets": "markets.json", "fx": "fx-ecb.json"}[jobs[0]]]}
             self.server.live_outputs = {kind: json.dumps(value, ensure_ascii=False, separators=(",", ":")).encode() for kind, value in outputs.items()}
+            if jobs[0] == "hist-data" and self.headers.get("X-Data-Export") == "1":
+                rows = [json.dumps(chart, allow_nan=False, separators=(",", ":")).encode() for chart in result["files"].values()]
+                if any(len(row) > 65536 for row in rows) or sum(map(len, rows)) + len(rows) > 12 * 1024 * 1024:
+                    raise ValueError("History export too large")
+                self.server.live_outputs["hist-data"] = b"\n".join(rows)
             body = b"{}" if jobs[0] == "resume" else encode_bundle(result)
             if jobs[0] in ("news", "resume") and self.headers.get("X-Live-Export") == "1":
                 self.server.news_export = result

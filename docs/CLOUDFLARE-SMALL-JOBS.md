@@ -44,3 +44,38 @@ and restore the previous Pages reader if necessary. Disabling a timer alone
 does not remove an R2 object. Verify the next GitHub refresh and deployment.
 All hosted steps require separate approval and can incur costs. Verify source
 permissions and licence profile before serving any new data.
+
+## hist-data
+
+Run from backend, with a reviewed frontend HEAD. Commands prepare only local
+inputs. The pinned revision 6a27f6e8 supplies the chart script and symbol map.
+Its update_markets, economy_history, fx_ecb and registry Git blobs match the
+previous 24021197 pin. Rebuild the image with the expanded allowlist.
+
+~~~text
+python tools/cloudflare/stage_frontend.py ../frontend
+python tools/cloudflare/small_job_seed.py ../frontend hist-data
+python workers/news-trial/runner.py --preflight
+~~~
+
+After approval upload .local/hist-data-seed.json.gz privately to
+trial/hist-data/seed.json.gz. Existing state takes precedence. Manual selector
+POST /run?job=hist-data uses hist-data-trial. Select hist-data for 07 minutes
+past 22 UTC Monday to Friday. Set CLOUDFLARE_HIST_DATA_ENABLED in frontend
+only after verification. The timer and manual refresh use the same generator.
+
+At the reviewed revision 258 files include 15 FRED histories and one Yahoo
+chart (TASI) with only one bar per series. These 16 stay static. The pinned
+242-symbol Yahoo set must be complete. Re-review its digest in runner.py
+and snapshot-publication.mjs before changing the set. update_hist.py counts
+already-current assets toward its half-universe minimum. Failed symbols keep
+their previous bars. Require at least one advance, no daily/weekly regressions,
+and changed series within four daily and ten weekly days. An unchanged holiday
+run fails closed. Check failure rates and the 900-second timeout in isolation.
+
+The Worker writes a bounded 12 MiB pack (64 KiB per chart) under
+published/data/hist-data/<sha256>, then current.json last. The Pages Function
+reads only the requested range at /assets/hist/<symbol>.json. Verify timestamp,
+SHA-256, HEAD and rollback to static, including held files from
+tools/licensing/apply_profile.py. Budget for retained packs and review cleanup
+without deleting the active version. A partial write cannot switch the pointer.

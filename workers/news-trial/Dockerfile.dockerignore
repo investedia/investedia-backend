@@ -27,6 +27,9 @@
 !.local/cloudflare-frontend/scripts/fx_ecb.py
 !.local/cloudflare-frontend/scripts/economy_history.py
 !.local/cloudflare-frontend/data/registry.json
+!.local/cloudflare-frontend/scripts/update_hist.py
+!.local/cloudflare-frontend/assets/globe/price-map.json
+!.local/cloudflare-frontend/assets/globe/markets.json
 
 !tools/publish_library.py
 

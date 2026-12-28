@@ -69,7 +69,10 @@ class DataTrialTests(unittest.TestCase):
         self.assertTrue(result["summary"]["review_only"])
         self.assertEqual(result["summary"]["gemini_calls"], 0)
 
-    def test_staging_reads_only_four_pinned_git_blobs(self):
+    def test_staging_reads_only_seven_pinned_git_blobs(self):
+        self.assertEqual(len(staging.FILES), 7)
+        self.assertTrue({"scripts/update_markets.py", "scripts/fx_ecb.py", "scripts/economy_history.py", "data/registry.json",
+                         "scripts/update_hist.py", "assets/globe/price-map.json", "assets/globe/markets.json"} == set(staging.FILES))
         calls = []
         def git(command, **kwargs):
             calls.append(command)

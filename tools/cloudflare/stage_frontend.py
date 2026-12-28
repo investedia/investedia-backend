@@ -4,8 +4,9 @@ import json
 from pathlib import Path
 import subprocess
 
-COMMIT = "2402119767e01574d478e3df72398bba21ffc132"
-FILES = ("scripts/update_markets.py", "scripts/fx_ecb.py", "scripts/economy_history.py", "data/registry.json")
+COMMIT = "6a27f6e8c3f76441b66c622293a103ee9f5fd8c8"
+FILES = ("scripts/update_markets.py", "scripts/fx_ecb.py", "scripts/economy_history.py", "data/registry.json",
+         "scripts/update_hist.py", "assets/globe/price-map.json", "assets/globe/markets.json")
 DEST = Path(__file__).resolve().parents[2] / ".local/cloudflare-frontend"
 
 
@@ -30,7 +31,7 @@ def stage(checkout, destination=DEST):
         target = destination / name
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_bytes(body)
-    print("Staged four pinned public source files; no credentials or working-tree files copied")
+    print("Staged seven pinned public source files; no credentials or working-tree files copied")
 
 
 if __name__ == "__main__":

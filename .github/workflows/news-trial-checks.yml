@@ -5,6 +5,8 @@ on:
       - 'workers/news-trial/**'
       - 'tests/test_news_trial.py'
       - 'tests/test_data_trials.py'
+      - 'tests/test_small_jobs.py'
+      - 'tools/cloudflare/small_job_seed.py'
       - 'tools/cloudflare/stage_frontend.py'
       - 'tools/cloudflare/stage_library_index.py'
       - 'tests/test_cloudflare_library_index.py'
@@ -33,7 +35,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: investedia/investedia-frontend
-          ref: 2402119767e01574d478e3df72398bba21ffc132
+          ref: 6a27f6e8c3f76441b66c622293a103ee9f5fd8c8
           token: ${{ secrets.FRONTEND_PUSH_TOKEN }}
           persist-credentials: false
           path: .local/frontend-source
@@ -61,6 +63,7 @@ jobs:
       - run: node --test workers/news-trial/*.test.mjs
       - run: python -m unittest discover -s tests -p test_news_trial.py
       - run: python -m unittest discover -s tests -p test_data_trials.py
+      - run: python -m unittest discover -s tests -p test_small_jobs.py
       - name: Build image locally (no registry push or deployment)
         run: docker build -f workers/news-trial/Dockerfile -t investedia-news-trial-check .
       - name: Check image without network or credentials

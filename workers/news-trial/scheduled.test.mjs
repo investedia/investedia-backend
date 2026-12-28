@@ -69,7 +69,7 @@ test("Cloudflare named weekdays preserve intended weekdays/Sunday and scheduler 
 });
 
 test("Cloudflare weekday dialect cannot copy GitHub zero-based numeric days", () => {
-  const intended = { calendar: "*", markets: "MON-FRI", fx: "MON-FRI", "economy-history": "SUN" };
+  const intended = { calendar: "*", markets: "MON-FRI", fx: "MON-FRI", "economy-history": "SUN", "hist-data": "MON-FRI" };
   for (const [cron, job] of Object.entries(DATA_SCHEDULES)) assert.equal(cron.split(" ")[4], intended[job]);
   assert.equal(DATA_SCHEDULES["43 21 * * 1-5"], undefined);
   assert.equal(DATA_SCHEDULES["12 6 * * 0"], undefined);

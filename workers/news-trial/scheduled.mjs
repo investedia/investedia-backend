@@ -2,7 +2,8 @@
 import { bounded } from "./index-publication.mjs";
 export const DATA_SCHEDULES = {
   "23 */6 * * *": "calendar", "43 21 * * MON-FRI": "markets",
-  "37 15 * * MON-FRI": "fx", "12 6 * * SUN": "economy-history"
+  "37 15 * * MON-FRI": "fx", "12 6 * * SUN": "economy-history",
+  "7 22 * * MON-FRI": "hist-data"
 };
 // Stagger broad by ten minutes; both tiers use one locked producer/state.
 export const NEWS_LOCK = "priority-trial";
@@ -28,7 +29,7 @@ export async function runScheduled(event, env) {
         || (news && (env.PUBLISH_LIBRARY_ENABLED !== "true" || !env.GEMINI_API_KEY?.trim()))
         || ((news || job === "calendar") && (env.LIVE_INGEST_ENABLED !== "true" || !env.LIVE_API || !env.LIVE_INGEST_TOKEN?.trim()))
         || (job === "calendar" && !env.FRED_API_KEY?.trim())
-        || (["markets", "fx"].includes(job) && env.DATA_PUBLICATION_ENABLED !== "true")) throw Error("Scheduler prerequisites missing");
+        || (["markets", "fx", "hist-data"].includes(job) && env.DATA_PUBLICATION_ENABLED !== "true")) throw Error("Scheduler prerequisites missing");
     stage = "producer";
     const response = await env.TRIAL_CONTAINER.getByName(news ? NEWS_LOCK : job + "-trial").fetch(news ? "http://trial/run?job=news&tier=" + job : "http://trial/run?job=" + job, { method: "POST" });
     status = response.status;
@@ -55,7 +56,7 @@ export async function runScheduled(event, env) {
           || !Number.isSafeInteger(result.published_articles_written) || result.published_articles_written < 0
           || !/^[0-9a-f]{64}$/.test(result.library_index?.version)
           : job === "calendar" ? result.live_ingest?.calendar?.ok !== true : result.gemini_calls !== 0)
-        || (["markets", "fx"].includes(job) && typeof result.published_snapshot?.written !== "boolean")
+        || (["markets", "fx", "hist-data"].includes(job) && typeof result.published_snapshot?.written !== "boolean")
         || (job === "economy-history" && result.review_only !== true)) throw Error("Scheduled result not acknowledged");
     stage = "monitoring";
     const body = JSON.stringify({ ...record(true), stage: "complete" }), options = { httpMetadata: { contentType: "application/json" } };
