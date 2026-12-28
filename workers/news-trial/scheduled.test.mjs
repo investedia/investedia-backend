@@ -89,7 +89,7 @@ test("news tiers share the locked producer, preserve cadence, and require full p
   assert.deepEqual(scheduledJobs({ SCHEDULED_JOBS: "calendar,priority,broad" }), ["calendar", "priority", "broad"]);
   for (const [cron, tier] of Object.entries(NEWS_SCHEDULES)) {
     const b = newsFixture(tier); await runScheduled({ cron, scheduledTime: time }, b.env);
-    assert.deepEqual(b.calls, [{ name: "news-trial", url: "http://trial/run?job=news&tier=" + tier, options: { method: "POST" } }]);
+    assert.deepEqual(b.calls, [{ name: "priority-trial", url: "http://trial/run?job=news&tier=" + tier, options: { method: "POST" } }]);
     assert.equal(b.writes.get(`operations/schedules/${tier}/last-success.json`).ok, true);
     assert.equal(JSON.stringify([...b.writes]).includes("offline-model"), false);
   }
@@ -118,4 +118,37 @@ test("news timers stay unselected by default and GitHub handoffs skip only sched
     assert.ok(workflow.includes("github.event_name != 'schedule' || vars." + gate + " != 'true'"));
     assert.ok(workflow.includes("workflow_dispatch:")); assert.ok(workflow.includes("github.ref == 'refs/heads/main'"));
   }
+});
+
+test("cross-tier recovery records both tiers and requires every normal acknowledgment", async () => {
+  for (const change of [null, s => delete s.live_ingest.news, s => delete s.live_ingest.connections,
+    s => delete s.library_index, s => delete s.published_articles_written, s => s.tier = "other", s => s.resumed = "true"]) {
+    const b = newsFixture("broad");
+    Object.assign(b.summary, { resumed: true, tier: "priority" });
+    if (change) change(b.summary);
+    const run = runScheduled({ cron: "7 */2 * * *", scheduledTime: time }, b.env);
+    const key = "operations/schedules/broad/last-success.json";
+    if (change) {
+      await assert.rejects(run);
+      assert.equal(b.writes.has(key), false);
+    } else {
+      await run;
+      const saved = b.writes.get(key);
+      assert.equal(saved.job, "broad");
+      assert.equal(saved.tier, "priority");
+      assert.equal(saved.resumed, true);
+      assert.equal(saved.ok, true);
+    }
+  }
+});
+
+test("failed recovery is recorded only as an attempt with the original tier", async () => {
+  const b = newsFixture("broad");
+  b.env.TRIAL_CONTAINER.getByName = () => ({ fetch: async () => Response.json(
+    { resumed: true, tier: "priority", error: "trial_failed" }, { status: 502 }) });
+  await assert.rejects(runScheduled({ cron: "7 */2 * * *", scheduledTime: time }, b.env));
+  const attempt = b.writes.get("operations/schedules/broad/last-attempt.json");
+  assert.ok(attempt.resumed && !attempt.ok);
+  assert.equal(attempt.tier, "priority");
+  assert.equal(b.writes.size, 1);
 });

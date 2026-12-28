@@ -40,12 +40,10 @@ the client's configuration; no configuration contents were read. No Docker build
 - GitHub and the Cloudflare Durable Object do not share a writer lock. Their overlap cannot
   be made safe by the Cloudflare busy flag alone. Pause and drain GitHub before Cloudflare
   becomes the authoritative publisher, including manual and backfill publishing.
-- Publication precedes ingestion. A rejected/partial ingest can leave published objects/index
-  visible while producer state remains old. Existing immutable writes support reuse, but a crash
-  after paid generation can lead to paid generation being repeated on a future run.
-  Durable run checkpoints/recovery across generation, publication and ingest remain unimplemented.
-- The in-memory busy flag serializes requests only within the running DO instance, not across
-  instance restart or external publishers. Runtime restart/interleaving proof remains outstanding.
+- Publication precedes ingestion. A rejected ingest can leave published objects visible
+  while producer state remains old. The private checkpoint supports a bounded replay.
+  A crash before the first durable record can still lose paid work. Native restart,
+  R2 failure and external writer behaviour need verification.
 - The staged baseline must equal the deployed frontend catalog fingerprint. GitHub publishing
   during staging/deployment changes that baseline and causes the reader to retain its static fallback.
 - Gemini 429/503 remain operational failures. The tests cannot prove provider availability or
@@ -68,7 +66,7 @@ the client's configuration; no configuration contents were read. No Docker build
 | Azure | Automatic runs off; manually requested fallback may be on | New explicit default-off gate. Do not enable for automatic runs merely because secrets exist. |
 | Alerts | Failed Actions runs and news-health report; live Worker remains separate | Cron failures and safe stage diagnostics. GitHub health monitor expects GitHub run history and needs a Cloudflare-aware replacement before retiring those runs. |
 | Concurrency | news-production Actions group; separate publish-library group | Shared news DO for tiers/library/index; independent data DOs. No cross-system lock. |
-| Failure | Actions failure and cache save ordering | Result/state saved only after required publication/ingest; latest then state are separate puts. Read retries do not replay producer, but later scheduled runs may regenerate after failure. |
+| Failure | Actions failure and cache save ordering | Result/state saved only after required publication/ingest; latest then state are separate puts. The next news run first checks for a resumable paid result. See recovery below. |
 | Bounds | GitHub checkout and file publication constraints | 32 MiB compressed, 128 MiB expanded bundle; 80 MiB all.json, 32 MiB other index files, 512 KiB pages and manifest; 400,000-byte news and 2 MiB connections live exports. Measure before cutover. |
 
 ## Ordered runbook
@@ -138,7 +136,7 @@ were executed in this task. Run local commands from backend. Never place tokens 
    configuration. Verify authenticated health and actual data timer successes. Do not infer runtime
    configuration from wrangler.toml.
 8. Publication and one priority/broad trial are separate owner-approved paid/production operations.
-   First resolve row/page/byte limits and baseline matching. Enable article publication with the same
+   Verify catalog capacity, matching baseline and the recovery checks below. Enable article publication with the same
    full override command, changing only PUBLISH_LIBRARY_ENABLED:true. Keep SCHEDULED_JOBS
    restricted to calendar,markets,fx,economy-history during manual validation.
    Through an approved authenticated client with credentials supplied privately, send POST /run
@@ -163,6 +161,50 @@ were executed in this task. Run local commands from backend. Never place tokens 
     workflow_dispatch starts bypassing scheduled-only GitHub gates.
     Retire the GitHub publisher only after news and backfill publication are both accounted for.
     Update health monitoring to inspect Cloudflare execution, not solely Actions history.
+
+## News recovery
+
+Manual news, library, index and both timers must all target the same priority-trial
+Durable Object. A concurrent request receives 409. Drain the former news-trial timer
+instance before switching versions. This lock does not cover GitHub writers.
+
+1. After validation, the Worker saves a gzip bundle under trial/pending/<run-id>/bundle
+   and commits trial/pending/current.json last. The small private record holds the
+   original tier, summary, finished_at, mode, attempts and size/SHA-256 of each part.
+   A failed first write has one immediate storage-only retry. No record means no replay,
+   even if orphan parts exist. A hard crash before that commit or sustained storage
+   failure can still cost another generation. Never upload, publish or log these files.
+2. Live export runs after this first commit. A second commit adds exact news,
+   connections and optional compact library bytes. Interrupted exports rebuild from
+   the original files, connections and project count using the same adapters. Keep the
+   image pinned while work is pending. The resume Container denies all outbound access.
+3. Before any new generation, either tier can resume the saved tier. Each replay
+   increments attempts before loading the parts. Verify the original article IDs and
+   dates, then the index pointer, then news and connections acknowledgements, then
+   trial/latest.json.gz and trial/state.json.gz. Compact day sync stays best effort.
+   Repeated immutable writes reuse completed articles and versions. Ingest can be
+   repeated after a lost response. The live receiver handles duplicates and older feeds.
+4. State stores a completion receipt and run ID as metadata with the same write.
+   If clearing the record failed, the next request returns those acknowledgements and
+   cleans up without another ingest. Successful cleanup removes the record first, then
+   the parts. A cleanup interruption can leave ignored parts. Check storage retention.
+5. A pending result must be less than two hours old and have fewer than three prior
+   resume attempts. Expired, future, exhausted, damaged and mode-mismatched records
+   move to trial/pending/aside/ with a fixed news_pending_* diagnostic. Keep their
+   original run directories for diagnosis. The next eligible generation uses last
+   good state. A resumed news 409 with the exact older-feed refusal is superseded.
+   It is set aside immediately, with no state advancement or fresh generation in
+   that invocation. A different 409 remains a failure. Never force an older feed.
+6. Review operations/schedules/<timer>/last-attempt.json and last-success.json.
+   For news, job identifies the timer, tier the actual work and resumed a replay.
+   A successful replay requires all normal acknowledgements. It does not prove a
+   fresh generation of the requested tier. Check for pending work before changing
+   flags or replacing state. A private trial must never be promoted on a mode change.
+
+Offline from backend, run the full commands in step 2. The pending tests use a fresh
+object per restart, fake R2, saved data and local receiver functions. They inject
+storage, export, article page, index, ingest and cleanup failures. They do not measure
+real Container costs, external alert delivery or Cloudflare consistency.
 
 ## Rollback
 

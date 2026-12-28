@@ -116,6 +116,42 @@ class NewsTrialTests(unittest.TestCase):
                 self.assertEqual(out.get('library', {}).get('days', {}), helper.library_days(root))
             self.assertEqual(json.loads((g / 'news-live.json').read_text(encoding='utf-8')), original)
 
+    def test_resume_exports_original_saved_bytes_without_producer_or_provider(self):
+        import http.client
+        import threading
+        seed = self.seed["files"]
+        stories = seed["news-live.json"]["stories"][:12]
+        files = {**seed, **{f"library/{s['id']}.json": s for s in stories}}
+        connections = json.loads((ROOT / "assets/globe/connections.json").read_bytes())
+        count = len(json.loads((ROOT / "assets/globe/projects.json").read_bytes())["projects"])
+        with trial.HTTPServer(("127.0.0.1", 0), trial.Handler) as server:
+            thread = threading.Thread(target=server.serve_forever, daemon=True)
+            thread.start()
+            client = http.client.HTTPConnection("127.0.0.1", server.server_port, timeout=10)
+            try:
+                for tier in ("priority", "broad"):
+                    summary = {"trial": True, "tier": tier, "library_articles": len(stories),
+                               "finished_at": seed["news-status.json"]["ran_at"]}
+                    result = {"files": files, "summary": summary, "connections": connections, "project_count": count}
+                    original = trial.live_outputs(ROOT, tier)
+                    with patch.object(trial, "run", side_effect=AssertionError), patch.object(trial.subprocess, "run", side_effect=AssertionError):
+                        client.request("POST", "/run?job=resume&tier=" + tier, trial.encode_bundle(result), {"X-Live-Export": "1"})
+                        response = client.getresponse()
+                        self.assertEqual(response.status, 200)
+                        self.assertEqual(json.loads(response.getheader("X-Trial-Summary")), summary)
+                        response.read()
+                        for kind, value in original.items():
+                            client.request("GET", "/output?kind=" + kind)
+                            response = client.getresponse()
+                            self.assertEqual(response.status, 200)
+                            self.assertEqual(response.read(), json.dumps(value, ensure_ascii=False, separators=(",", ":")).encode())
+                        client.request("GET", "/library?cursor=10")
+                        self.assertEqual(json.load(client.getresponse())["articles"], sorted(stories, key=lambda x: x["id"])[10:])
+            finally:
+                client.close()
+                server.shutdown()
+                thread.join(timeout=5)
+
     def test_container_live_exports_are_fixed_paths_and_do_not_return_arbitrary_state(self):
         import http.client, threading
         server = trial.HTTPServer(('127.0.0.1', 0), trial.Handler)

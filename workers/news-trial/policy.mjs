@@ -1,4 +1,4 @@
-import { scheduledJobs } from "./scheduled.mjs";
+import { scheduledJobs, NEWS_LOCK } from "./scheduled.mjs";
 import { readTrialArticle } from "./library.mjs";
 // Exact producer feed hosts. Redirects must pass the same policy on every hop.
 export const SOURCE_HOSTS = new Set([
@@ -312,7 +312,7 @@ export async function route(request, env) {
   const prefix = job === "news" ? "trial" : `trial/${job}`;
   if (["/publish-library", "/publish-library-index"].includes(path) && request.method === "POST") {
     if (env.PUBLISH_LIBRARY_ENABLED !== "true") return new Response("Article publication disabled", { status: 409 });
-    return env.TRIAL_CONTAINER.getByName("priority-trial").fetch("http://trial" + path, { method: "POST" });
+    return env.TRIAL_CONTAINER.getByName(NEWS_LOCK).fetch("http://trial" + path, { method: "POST" });
   }
   if (path === "/health" && request.method === "GET") return Response.json({ trial: true, enabled: env.TRIAL_ENABLED === "true", publication_enabled: env.PUBLISH_LIBRARY_ENABLED === "true", live_ingest_enabled: env.LIVE_INGEST_ENABLED === "true", data_publication_enabled: env.DATA_PUBLICATION_ENABLED === "true", scheduled: scheduledJobs(env).length > 0, scheduled_jobs: scheduledJobs(env) });
   if (path === "/article" && request.method === "GET") return readTrialArticle(request, env.TRIAL_STORE);
@@ -325,5 +325,5 @@ export async function route(request, env) {
   if (env.TRIAL_ENABLED !== "true" || (job === "news" && !env.GEMINI_API_KEY)) return new Response("Trial disabled", { status: 409 });
   const tier = trialTier(request);
   if (!tier) return new Response("Unknown news tier", { status: 400 });
-  return env.TRIAL_CONTAINER.getByName(["news", "library"].includes(job) ? "priority-trial" : `${job}-trial`).fetch(`http://trial/run?tier=${tier}&job=${job}`, { method: "POST" });
+  return env.TRIAL_CONTAINER.getByName(["news", "library"].includes(job) ? NEWS_LOCK : `${job}-trial`).fetch(`http://trial/run?tier=${tier}&job=${job}`, { method: "POST" });
 }
