@@ -1,5 +1,6 @@
 """Offline isolation checks; no provider calls and no repository snapshot writes."""
 import importlib.util
+from datetime import datetime, timedelta, timezone
 import json
 from pathlib import Path
 import tempfile
@@ -12,6 +13,19 @@ trial = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(trial)
 
 class NewsTrialTests(unittest.TestCase):
+    def test_project_connection_dependency_is_present_in_disposable_image(self):
+        dependency = "tools/projects/news_links.py"
+        self.assertIn(dependency, trial.SOURCES)
+        self.assertIn("COPY " + dependency + " " + dependency, (ROOT / "workers/news-trial/Dockerfile").read_text())
+        self.assertIn("!" + dependency, (ROOT / "workers/news-trial/Dockerfile.dockerignore").read_text())
+        with tempfile.TemporaryDirectory() as directory:
+            target = Path(directory) / "news_links.py"
+            target.write_bytes((ROOT / dependency).read_bytes())
+            spec = importlib.util.spec_from_file_location("isolated_project_links", target)
+            module = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(module)
+            self.assertTrue(callable(module.connections))
+
     @classmethod
     def setUpClass(cls):
         cls.seed = trial.pack(ROOT, include_library=False)
@@ -54,6 +68,19 @@ class NewsTrialTests(unittest.TestCase):
         finally:
             client.close(); server.shutdown(); server.server_close(); thread.join(timeout=5)
 
+    def test_index_export_writes_bounded_views_of_the_original_bytes(self):
+        from unittest.mock import Mock
+        handler = Mock(path="/index?file=all.json")
+        raw = (ROOT / "assets/globe/news-live.json").read_bytes()
+        self.assertGreater(len(raw), 65536)
+        handler.server.index_files = {"all.json": raw}
+        trial.Handler.do_GET(handler)
+        handler.send_response.assert_called_once_with(200)
+        handler.send_header.assert_any_call("Content-Length", str(len(raw)))
+        chunks = [call.args[0] for call in handler.wfile.write.call_args_list]
+        self.assertTrue(all(isinstance(c, memoryview) and c.obj is raw and len(c) <= 65536 for c in chunks))
+        self.assertEqual(b"".join(chunks), raw)
+
     def test_saved_library_copy_never_generates_and_preserves_every_article_field(self):
         original = json.dumps(self.seed, sort_keys=True)
         with patch.object(trial.subprocess, "run", side_effect=AssertionError("No process or AI calls permitted")):
@@ -89,6 +116,42 @@ class NewsTrialTests(unittest.TestCase):
                 self.assertLessEqual(len(out['news']['stories']), limit)
                 self.assertEqual(out.get('library', {}).get('days', {}), helper.library_days(root))
             self.assertEqual(json.loads((g / 'news-live.json').read_text(encoding='utf-8')), original)
+
+    def test_resume_exports_original_saved_bytes_without_producer_or_provider(self):
+        import http.client
+        import threading
+        seed = self.seed["files"]
+        stories = seed["news-live.json"]["stories"][:12]
+        files = {**seed, **{f"library/{s['id']}.json": s for s in stories}}
+        connections = json.loads((ROOT / "assets/globe/connections.json").read_bytes())
+        count = len(json.loads((ROOT / "assets/globe/projects.json").read_bytes())["projects"])
+        with trial.HTTPServer(("127.0.0.1", 0), trial.Handler) as server:
+            thread = threading.Thread(target=server.serve_forever, daemon=True)
+            thread.start()
+            client = http.client.HTTPConnection("127.0.0.1", server.server_port, timeout=10)
+            try:
+                for tier in ("priority", "broad"):
+                    summary = {"trial": True, "tier": tier, "library_articles": len(stories),
+                               "finished_at": seed["news-status.json"]["ran_at"]}
+                    result = {"files": files, "summary": summary, "connections": connections, "project_count": count}
+                    original = trial.live_outputs(ROOT, tier)
+                    with patch.object(trial, "run", side_effect=AssertionError), patch.object(trial.subprocess, "run", side_effect=AssertionError):
+                        client.request("POST", "/run?job=resume&tier=" + tier, trial.encode_bundle(result), {"X-Live-Export": "1"})
+                        response = client.getresponse()
+                        self.assertEqual(response.status, 200)
+                        self.assertEqual(json.loads(response.getheader("X-Trial-Summary")), summary)
+                        response.read()
+                        for kind, value in original.items():
+                            client.request("GET", "/output?kind=" + kind)
+                            response = client.getresponse()
+                            self.assertEqual(response.status, 200)
+                            self.assertEqual(response.read(), json.dumps(value, ensure_ascii=False, separators=(",", ":")).encode())
+                        client.request("GET", "/library?cursor=10")
+                        self.assertEqual(json.load(client.getresponse())["articles"], sorted(stories, key=lambda x: x["id"])[10:])
+            finally:
+                client.close()
+                server.shutdown()
+                thread.join(timeout=5)
 
     def test_container_live_exports_are_fixed_paths_and_do_not_return_arbitrary_state(self):
         import http.client, threading
@@ -153,7 +216,77 @@ class NewsTrialTests(unittest.TestCase):
         with self.assertRaises((EOFError, OSError)):
             trial.decode_bundle(b"\x1f\x8bcorrupt")
 
+    def saved_clock(self, age):
+        # Move only the test clock. Preserve every timestamp in the saved fixture.
+        tiers = self.seed["files"]["news-status.json"]["tiers"]
+        newest = max(datetime.fromisoformat(t["last_success"].replace("Z", "+00:00")) for t in tiers.values())
+        return newest + age
+
+    def fresh_clock(self):
+        clock = patch.object(trial, "datetime", wraps=datetime)
+        clock.start().now.return_value = self.saved_clock(timedelta(hours=1))
+        self.addCleanup(clock.stop)
+
+    def test_freshness_uses_newest_success_across_both_tiers_at_exact_boundary(self):
+        status = self.seed["files"]["news-status.json"]
+        for tiers in (status["tiers"], dict(reversed(list(status["tiers"].items())))):
+            trial.check_news_age({"tiers": tiers}, self.saved_clock(timedelta(hours=12)))
+            with self.assertRaisesRegex(trial.StaleState, "^stale_state$"):
+                trial.check_news_age({"tiers": tiers}, self.saved_clock(timedelta(hours=12, microseconds=1)))
+        for tier, entry in status["tiers"].items():
+            success = datetime.fromisoformat(entry["last_success"].replace("Z", "+00:00"))
+            trial.check_news_age({"tiers": {tier: entry}}, success)
+            with self.assertRaises(trial.StaleState):
+                trial.check_news_age({"tiers": {tier: entry}}, success - timedelta(seconds=1), allow_stale=True)
+
+    def test_missing_or_unusable_success_cannot_be_overridden(self):
+        stamp = self.seed["files"]["news-status.json"]["ran_at"]
+        for value in (None, {}, {"ran_at": stamp}, {"tiers": {"priority": {"last_run": stamp}}},
+                      {"tiers": {"priority": {"last_success": "bad"}}},
+                      {"tiers": {"broad": {"last_success": stamp[:19]}}}):
+            with self.subTest(value=value), self.assertRaisesRegex(trial.StaleState, "^stale_state$"):
+                trial.check_news_age(value, datetime.now(timezone.utc), allow_stale=True)
+
+    def test_stale_state_stops_before_producer_and_only_explicit_override_reaches_it(self):
+        before = json.dumps(self.seed, sort_keys=True)
+        for tier in ("priority", "broad"):
+            with patch.object(trial, "datetime", wraps=datetime) as clock, patch.object(trial.subprocess, "run") as call:
+                clock.now.return_value = self.saved_clock(timedelta(hours=13))
+                with self.assertRaisesRegex(trial.StaleState, "^stale_state$"):
+                    trial.run(self.seed, tier=tier, azure_enabled=True)
+                call.assert_not_called()
+                with self.assertRaisesRegex(ValueError, "fresh success"):
+                    trial.run(self.seed, tier=tier, allow_stale=True)
+                self.assertEqual(call.call_count, 1)
+        self.assertEqual(json.dumps(self.seed, sort_keys=True), before)
+
+    def test_container_stale_diagnostic_is_fixed_for_an_old_or_missing_status(self):
+        import http.client
+        import threading
+        with trial.HTTPServer(("127.0.0.1", 0), trial.Handler) as server:
+            thread = threading.Thread(target=server.serve_forever, daemon=True)
+            thread.start()
+            client = http.client.HTTPConnection("127.0.0.1", server.server_port, timeout=10)
+            try:
+                with patch.object(trial, "datetime", wraps=datetime) as clock, patch.object(trial.subprocess, "run") as call:
+                    clock.now.return_value = self.saved_clock(timedelta(days=1))
+                    for missing in (False, True):
+                        files = dict(self.seed["files"])
+                        if missing:
+                            del files["news-status.json"]
+                        client.request("POST", "/run?job=news&tier=broad", trial.encode_bundle({"files": files}))
+                        response = client.getresponse()
+                        self.assertEqual(response.status, 422)
+                        self.assertEqual(json.load(response), {"error": "stale_state"})
+                        self.assertFalse(server.library or server.live_outputs)
+                    call.assert_not_called()
+            finally:
+                client.close()
+                server.shutdown()
+                thread.join(timeout=5)
+
     def test_stale_status_is_failure_even_when_producer_exits_zero(self):
+        self.fresh_clock()
         original = json.dumps(self.seed, sort_keys=True)
         with patch.object(trial.subprocess, "run") as call:
             with self.assertRaisesRegex(ValueError, "fresh success"):
@@ -170,6 +303,7 @@ class NewsTrialTests(unittest.TestCase):
         self.assertFalse(Path(kwargs["cwd"]).exists())
 
     def test_azure_backup_is_opt_in_and_only_placeholder_credentials_reach_producer(self):
+        self.fresh_clock()
         for enabled in (False, True):
             with patch.object(trial.subprocess, "run") as call:
                 with self.assertRaisesRegex(ValueError, "fresh success"):
@@ -183,6 +317,7 @@ class NewsTrialTests(unittest.TestCase):
                 self.assertNotIn("AZURE_OPENAI_ENDPOINT", env)
 
     def test_broad_tier_uses_only_the_fixed_generator_and_broad_status(self):
+        self.fresh_clock()
         with patch.object(trial.subprocess, "run") as call:
             with self.assertRaisesRegex(ValueError, "fresh success"):
                 trial.run(self.seed, tier="broad")

@@ -3,6 +3,7 @@ WORKDIR /app
 ENV PYTHONUTF8=1 PYTHONDONTWRITEBYTECODE=1
 COPY update_globe_news.py update_globe_news.py
 COPY news_core.py news_core.py
+COPY tools/projects/news_links.py tools/projects/news_links.py
 COPY registry.py registry.py
 COPY events.py events.py
 COPY tools/news_library.py tools/news_library.py

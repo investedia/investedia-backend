@@ -12,7 +12,7 @@ import subprocess
 import sys
 import tempfile
 from urllib.parse import urlsplit, parse_qs
-from datetime import datetime, timezone
+from datetime import datetime, timezone, timedelta
 from http.server import BaseHTTPRequestHandler, HTTPServer
 
 BASE = Path(__file__).resolve().parents[2]
@@ -23,7 +23,7 @@ INDEX_SOURCES = ("workers/news-trial/index_job.py", ".local/cloudflare-library-i
 STATE_NAMES = {"news-live.json", "news-archive.json", "news-48h.json", "news-seen.json",
                "news-status.json", "threads.json", "photos/index.json", "photos/blocked.json"}
 SOURCES = ("update_globe_news.py", "news_core.py", "registry.py", "events.py", "tools/news_library.py",
-           "tools/globe-news/connections.py", "tools/globe-news/iso.json", "tools/globe-news/wb-countries.json",
+           "tools/globe-news/connections.py", "tools/projects/news_links.py", "tools/globe-news/iso.json", "tools/globe-news/wb-countries.json",
            "tools/push-news-to-worker.py", "tools/push-connections-to-worker.py",
            "data/registry.json", "assets/quotes.js", "assets/globe/countries-50m.json",
            "assets/globe/iso.json", "assets/globe/markets.json", "assets/globe/projects.json")
@@ -31,6 +31,33 @@ SOURCES = ("update_globe_news.py", "news_core.py", "registry.py", "events.py", "
 
 def allowed(name):
     return name in STATE_NAMES or bool(re.fullmatch(r"events/[0-9]{4}-[0-9]{2}-[0-9]{2}\.json|library/[A-Za-z0-9_-]+\.json", name))
+
+
+class StaleState(ValueError):
+    def __init__(self):
+        super().__init__("stale_state")
+
+
+def check_news_age(status, now, allow_stale=False):
+    # Both tiers advance the same state. Attempts, article dates and upload time do not.
+    tiers = status.get("tiers") if isinstance(status, dict) else None
+    successes = []
+    for tier in ("priority", "broad"):
+        entry = tiers.get(tier) if isinstance(tiers, dict) else None
+        stamp = entry.get("last_success") if isinstance(entry, dict) else None
+        if stamp is None:
+            continue
+        if not isinstance(stamp, str):
+            raise StaleState()
+        try:
+            success = datetime.fromisoformat(stamp.replace("Z", "+00:00"))
+        except ValueError:
+            raise StaleState() from None
+        if success.tzinfo is None or success > now:
+            raise StaleState()
+        successes.append(success)
+    if not successes or (not allow_stale and now - max(successes) > timedelta(hours=12)):
+        raise StaleState()
 
 
 def validate(state):
@@ -104,9 +131,33 @@ def live_outputs(root, tier):
     return outputs
 
 
-def run(state, base=BASE, tier="priority", export_live=False, azure_enabled=False):
+def rebuild_outputs(result, base=BASE):
+    # Reuse the same adapters from saved bytes. Never run either producer on replay.
+    with tempfile.TemporaryDirectory(prefix="news-export-") as tmp:
+        root = Path(tmp)
+        for name in ("tools/push-news-to-worker.py", "tools/push-connections-to-worker.py"):
+            (root / name).parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(base / name, root / name)
+        g = root / "assets/globe"
+        (g / "events").mkdir(parents=True)
+        for name, value in result["files"].items():
+            if name == "news-live.json" or name.startswith("events/"):
+                (g / name).write_text(json.dumps(value, ensure_ascii=False), encoding="utf-8")
+        (g / "connections.json").write_text(json.dumps(result["connections"], ensure_ascii=False), encoding="utf-8")
+        outputs = live_outputs(root, result["summary"]["tier"])
+        outputs["news"]["stats"]["projects"] = result["project_count"]
+        if not outputs["news"]["generated_at"]:
+            raise ValueError("Missing original feed timestamp")
+        return {key: json.dumps(value, ensure_ascii=False, separators=(",", ":")).encode()
+                for key, value in outputs.items()}
+
+
+def run(state, base=BASE, tier="priority", export_live=False, azure_enabled=False, allow_stale=False):
     if tier not in ("priority", "broad"):
         raise ValueError("Unknown news tier")
+    files = state.get("files") if isinstance(state, dict) else None
+    status = files.get("news-status.json") if isinstance(files, dict) else None
+    check_news_age(status, datetime.now(timezone.utc), allow_stale)
     validate(state)
     # Caller cannot supply commands, environment variables, URLs or filesystem paths.
     with tempfile.TemporaryDirectory(prefix="news-trial-") as tmp:
@@ -142,7 +193,9 @@ def run(state, base=BASE, tier="priority", export_live=False, azure_enabled=Fals
                 if not status.get("fetched"):
                     raise ValueError("No sources fetched; trial cannot count as a successful comparison")
         result = pack(root)
-        if export_live: result["live_outputs"] = live_outputs(root, tier)
+        if export_live:
+            # Snapshot the sole static input so an image change cannot change replay totals.
+            result["project_count"] = len(json.loads((g / "projects.json").read_bytes())["projects"])
         result["connections"] = json.loads((g / "connections.json").read_text(encoding="utf-8"))
         result["summary"] = {"trial": True, "tier": tier, "started_at": started.isoformat(),
                              "finished_at": datetime.now(timezone.utc).isoformat(),
@@ -323,6 +376,12 @@ class Handler(BaseHTTPRequestHandler):
                 kinds = query.get("kind", [])
                 if set(query) != {"kind"} or len(kinds) != 1 or kinds[0] not in ("news", "connections", "library", "calendar", "markets", "fx"):
                     raise ValueError("Invalid output request")
+                if getattr(self.server, "news_export", None) is not None:
+                    try:
+                        self.server.live_outputs = rebuild_outputs(self.server.news_export)
+                        self.server.news_export = None
+                    except Exception:
+                        self.send_response(503); self.end_headers(); return
                 body = getattr(self.server, "live_outputs", {}).get(kinds[0])
                 self.send_response(200 if body is not None else 404)
                 body = body if body is not None else b'{}'
@@ -334,7 +393,12 @@ class Handler(BaseHTTPRequestHandler):
                     raise ValueError("Invalid index export")
                 body = self.server.index_files[names[0]]
                 self.send_response(200); self.send_header("Content-Type", "application/octet-stream")
-                self.send_header("Content-Length", str(len(body))); self.end_headers(); self.wfile.write(body); return
+                self.send_header("Content-Length", str(len(body))); self.end_headers()
+                view = memoryview(body)
+                chunk = 64 * 1024
+                for offset in range(0, len(view), chunk):
+                    self.wfile.write(view[offset:offset + chunk])
+                return
             cursors = query.get("cursor", [])
             if url.path != "/library" or set(query) != {"cursor"} or len(cursors) != 1 or not cursors[0].isascii() or not cursors[0].isdigit():
                 raise ValueError("Invalid library request")
@@ -348,6 +412,7 @@ class Handler(BaseHTTPRequestHandler):
     def do_POST(self):
         self.server.library = []
         self.server.index_files = {}
+        self.server.news_export = None
         self.server.live_outputs = {}
         try:
             length = int(self.headers.get("Content-Length", "0"))
@@ -355,13 +420,20 @@ class Handler(BaseHTTPRequestHandler):
             query = parse_qs(url.query)
             jobs = query.get("job", ["news"])
             tiers = query.get("tier", ["priority"])
-            if url.path != "/run" or len(jobs) != 1 or jobs[0] not in ("news", "calendar", "library", "library-index", *DATA_JOBS) or len(tiers) != 1 or tiers[0] not in ("priority", "broad") or not 0 < length <= LIMIT:
+            if url.path != "/run" or len(jobs) != 1 or jobs[0] not in ("news", "resume", "calendar", "library", "library-index", *DATA_JOBS) or len(tiers) != 1 or tiers[0] not in ("priority", "broad") or not 0 < length <= LIMIT:
                 raise ValueError("Invalid request")
             raw = self.rfile.read(length)
-            if jobs[0] == "library-index":
+            if jobs[0] == "resume":
+                result = decode_bundle(raw)
+                summary = result["summary"]
+                if summary.get("trial") is not True or summary.get("tier") != tiers[0]:
+                    raise ValueError("Invalid pending bundle")
+            elif jobs[0] == "library-index":
                 spec = importlib.util.spec_from_file_location("library_index_job", BASE / "workers/news-trial/index_job.py")
                 module = importlib.util.module_from_spec(spec); spec.loader.exec_module(module)
-                self.server.index_files, summary = module.build_index(decode_bundle(raw, lambda value: value))
+                seed = decode_bundle(raw, lambda value: value)
+                del raw
+                self.server.index_files, summary = module.build_index(seed)
                 result = {"summary": summary}
             elif jobs[0] == "library":
                 result = run_library(decode_bundle(raw))
@@ -371,18 +443,28 @@ class Handler(BaseHTTPRequestHandler):
             elif jobs[0] == "calendar":
                 result = run_calendar(decode_bundle(raw, validate_calendar), fred_enabled=self.headers.get("X-Fred-Enabled") == "1")
             else:
-                result = run(decode_bundle(raw), tier=tiers[0], export_live=self.headers.get("X-Live-Export") == "1", azure_enabled=self.headers.get("X-Azure-Enabled") == "1")
-            if jobs[0] in ("news", "library"):
+                seed = decode_bundle(raw, lambda value: value)
+                result = run(seed, tier=tiers[0], export_live=self.headers.get("X-Live-Export") == "1",
+                             azure_enabled=self.headers.get("X-Azure-Enabled") == "1",
+                             allow_stale=self.headers.get("X-Allow-Stale-News") == "1")
+            if jobs[0] in ("news", "resume", "library"):
                 self.server.library = [data for name, data in sorted(result["files"].items()) if name.startswith("library/")]
+                if jobs[0] == "resume" and summary.get("library_articles") != len(self.server.library):
+                    raise ValueError("Invalid pending library")
                 result["summary"]["library_articles"] = len(self.server.library)
             outputs = result.pop("live_outputs", {})
             if jobs[0] == "calendar" and self.headers.get("X-Live-Export") == "1": outputs = {"calendar": result["files"]["calendar-live.json"]}
             if jobs[0] in ("markets", "fx") and self.headers.get("X-Data-Export") == "1":
                 outputs = {jobs[0]: result["files"][{"markets": "markets.json", "fx": "fx-ecb.json"}[jobs[0]]]}
             self.server.live_outputs = {kind: json.dumps(value, ensure_ascii=False, separators=(",", ":")).encode() for kind, value in outputs.items()}
-            body = encode_bundle(result)
+            body = b"{}" if jobs[0] == "resume" else encode_bundle(result)
+            if jobs[0] in ("news", "resume") and self.headers.get("X-Live-Export") == "1":
+                self.server.news_export = result
             self.send_response(200)
             self.send_header("X-Trial-Summary", json.dumps(result["summary"], ensure_ascii=True))
+        except StaleState:
+            body = b'{"error":"stale_state"}'
+            self.send_response(422)
         except GenerationFailed as error:
             self.server.live_outputs = {}
             body = json.dumps({"error": "generation_failed", "diagnostic": error.diagnostic}).encode()

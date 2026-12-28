@@ -170,3 +170,13 @@ test("required connections still fail immediately above the unchanged receiver b
   } }, "news"));
   assert.deepEqual(calls, ["news", "connections"]);
 });
+
+test("immutable output attempts carry an abort deadline and exhaust retries safely", async () => {
+  let calls = 0;
+  await assert.rejects(prepareLiveInputs({ fetch: async (_url, init) => {
+    calls++;
+    assert.ok(init.signal instanceof AbortSignal);
+    throw new DOMException("offline timeout", "TimeoutError");
+  } }, "news"), /Live export news failed/);
+  assert.equal(calls, 2);
+});

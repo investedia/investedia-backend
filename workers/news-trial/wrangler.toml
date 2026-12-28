@@ -10,6 +10,8 @@ PUBLISH_LIBRARY_ENABLED = "false"
 LIVE_INGEST_ENABLED = "false"
 DATA_PUBLICATION_ENABLED = "false"
 SCHEDULED_JOBS = "off"
+AZURE_BACKUP_ENABLED = "false"
+ALLOW_STALE_NEWS_STATE = "false"
 
 [triggers]
 crons = ["17,47 * * * *", "7 */2 * * *", "23 */6 * * *", "43 21 * * MON-FRI", "37 15 * * MON-FRI", "12 6 * * SUN"]

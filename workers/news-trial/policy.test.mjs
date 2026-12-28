@@ -42,17 +42,11 @@ test("disabled egress and unauthenticated/default-disabled routes make no bindin
   assert.equal((await route(new Request("https://trial/run", { method: "POST", headers: { Authorization: "Bearer undefined" } }), {})).status, 401);
 });
 
-// Exercise the real orchestration with platform bindings replaced, not the producer.
-const source = (await readFile(new URL("./index.js", import.meta.url), "utf8"))
-  .replace('import { DurableObject, WorkerEntrypoint } from "cloudflare:workers";',
-    'class DurableObject { constructor(ctx, env) { this.ctx=ctx; this.env=env; } } class WorkerEntrypoint {}')
-  .replace('"./policy.mjs"', JSON.stringify(new URL("./policy.mjs", import.meta.url).href))
-  .replace('"./library.mjs"', JSON.stringify(new URL("./library.mjs", import.meta.url).href))
-  .replace('"./index-publication.mjs"', JSON.stringify(new URL("./index-publication.mjs", import.meta.url).href))
-  .replace('"./scheduled.mjs"', JSON.stringify(new URL("./scheduled.mjs", import.meta.url).href))
-  .replace('"./snapshot-publication.mjs"', JSON.stringify(new URL("./snapshot-publication.mjs", import.meta.url).href))
-  .replace('"./live-publication.mjs"', JSON.stringify(new URL("./live-publication.mjs", import.meta.url).href));
-const { NewsTrial } = await import(`data:text/javascript;base64,${Buffer.from(source).toString("base64")}`);
+import { NewsTrial } from "../../tests/news_bindings.mjs";
+function pendingWrites(b) {
+  assert.match(b.puts[0], /^trial\/pending\/[a-f0-9-]{36}\/bundle$/);
+  return [b.puts[0], "trial/pending/current.json"];
+}
 function bindings(fail = false, articles = []) {
   const puts = [], starts = [];
   const c = { running: false, images: { base: "image" },
@@ -63,20 +57,20 @@ function bindings(fail = false, articles = []) {
       if (new URL(url).pathname === "/library") { const cursor = Number(new URL(url).searchParams.get("cursor")); return Response.json({ articles: articles.slice(cursor, cursor + 10), next: Math.min(cursor + 10, articles.length), total: articles.length }); }
       if (fail) return new Response("failed", { status: 422 });
       const u = new URL(url);
-      const summary = u.searchParams.get("job") && u.searchParams.get("job") !== "news" ? { trial: true, job: u.searchParams.get("job"), library_articles: articles.length } : { trial: true, tier: u.searchParams.get("tier") || "priority", library_articles: articles.length };
+      const summary = u.searchParams.get("job") && u.searchParams.get("job") !== "news" ? { trial: true, job: u.searchParams.get("job"), library_articles: articles.length } : { trial: true, finished_at: new Date().toISOString(), tier: u.searchParams.get("tier") || "priority", library_articles: articles.length };
       return new Response(gzipSync(JSON.stringify({ files: {}, summary })), { headers: { "X-Trial-Summary": JSON.stringify(summary) } });
     } }; },
     async destroy() { this.running = false; } };
   const env = { TRIAL_ENABLED: "true", GEMINI_API_KEY: "test-key", TRIAL_STORE: {
     get: async name => name.endsWith("seed.json.gz") ? { size: 2, arrayBuffer: async () => new TextEncoder().encode("{}") } : null,
-    put: async (name, value) => puts.push(name),
+    put: async (name, value) => puts.push(name), delete: async () => {},
   } };
   return { instance: new NewsTrial({ container: c, exports: { TrialEgress: () => ({}) } }, env), c, puts, starts, env };
 }
 test("successful trial stores only isolated artifacts and stops the container", async () => {
   const b = bindings();
   assert.equal((await b.instance.fetch()).status, 200);
-  assert.deepEqual(b.puts, ["trial/latest.json.gz", "trial/state.json.gz"]);
+  assert.deepEqual(b.puts, [...pendingWrites(b), "trial/latest.json.gz", "trial/state.json.gz"]);
   assert.equal(b.starts[0].enableInternet, false);
   assert.equal(b.starts[0].env, undefined);
   assert.equal(b.c.running, false);
@@ -232,13 +226,13 @@ test("library export failure keeps the previous producer state and stops the con
     const path = new URL(url).pathname;
     if (path === "/health") return new Response();
     if (path === "/library") return new Response("unavailable", { status: 500 });
-    const summary = { trial: true, tier: "priority", library_articles: 1 };
+    const summary = { trial: true, finished_at: new Date().toISOString(), tier: "priority", library_articles: 1 };
     return new Response(gzipSync("{}"), { headers: { "X-Trial-Summary": JSON.stringify(summary) } });
   } });
   const response = await b.instance.fetch();
   assert.equal(response.status, 502);
   assert.equal((await response.json()).stage, "library");
-  assert.deepEqual(b.puts, []);
+  assert.deepEqual(b.puts, pendingWrites(b));
   assert.equal(b.c.running, false);
 });
 
@@ -268,7 +262,7 @@ test("article pages reacquire container ports after a closed producer response",
       if (closed) throw new Error("Network connection lost");
       closed = true;
       if (u.pathname === "/run") {
-        const summary = { trial: true, tier: "priority", library_articles: rows.length };
+        const summary = { trial: true, finished_at: new Date().toISOString(), tier: "priority", library_articles: rows.length };
         return new Response(gzipSync("{}"), { headers: { "X-Trial-Summary": JSON.stringify(summary) } });
       }
       const cursor = Number(u.searchParams.get("cursor"));
@@ -277,7 +271,7 @@ test("article pages reacquire container ports after a closed producer response",
   };
   assert.equal((await b.instance.fetch()).status, 200);
   assert.equal(handles, 4);
-  assert.deepEqual(b.puts, [...rows.map(row => `trial/library/articles/${row.id}.json`), "trial/latest.json.gz", "trial/state.json.gz"]);
+  assert.deepEqual(b.puts, [...pendingWrites(b), ...rows.map(row => `trial/library/articles/${row.id}.json`), "trial/latest.json.gz", "trial/state.json.gz"]);
   assert.equal(b.c.running, false);
 });
 
@@ -535,7 +529,7 @@ test("missing or unsafe Azure configuration fails before any external request; r
 test("backup configuration enables only the news producer and exact-host interception; real keys never reach Container requests", async () => {
   for (const job of ["news", "calendar"]) {
     const b = bindings(), hosts = [], options = [];
-    Object.assign(b.env, { AZURE_OPENAI_ENDPOINT: "https://unit.openai.azure.com", AZURE_OPENAI_API_KEY: "offline-real-key" });
+    Object.assign(b.env, { AZURE_BACKUP_ENABLED: "true", AZURE_OPENAI_ENDPOINT: "https://unit.openai.azure.com", AZURE_OPENAI_API_KEY: "offline-real-key" });
     b.c.interceptOutboundHttps = async host => hosts.push(host);
     const original = b.c.getTcpPort;
     b.c.getTcpPort = () => ({ fetch: async (url, init) => { if (init) options.push(init); return original().fetch(url, init); } });
@@ -544,5 +538,50 @@ test("backup configuration enables only the news producer and exact-host interce
     assert.equal(options[0].headers["X-Azure-Enabled"], job === "news" ? "1" : "0");
     assert.doesNotMatch(JSON.stringify(options), /offline-real-key|unit.openai.azure.com/);
     assert.equal(b.starts[0].env, undefined);
+  }
+});
+
+test("configured Azure credentials alone never enable metered automatic backup", async () => {
+  for (const enabled of [undefined, "false"]) {
+    const b = bindings(), hosts = [], requests = [];
+    Object.assign(b.env, { AZURE_BACKUP_ENABLED: enabled, AZURE_OPENAI_ENDPOINT: "https://unit.openai.azure.com", AZURE_OPENAI_API_KEY: "offline-key" });
+    b.c.interceptOutboundHttps = async host => hosts.push(host);
+    const original = b.c.getTcpPort;
+    b.c.getTcpPort = () => ({ fetch: async (url, init) => { if (init) requests.push(init); return original().fetch(url, init); } });
+    assert.equal((await b.instance.fetch()).status, 200);
+    assert.deepEqual(hosts, ["*"]);
+    assert.equal(requests[0].headers["X-Azure-Enabled"], "0");
+  }
+});
+
+test("stale_state stops news before checkpointing and exposes only the fixed diagnostic", async () => {
+  const b = bindings();
+  b.c.getTcpPort = () => ({ fetch: async url => url.endsWith("/health") ? new Response()
+    : Response.json({ error: "stale_state", details: "private" }, { status: 422 }) });
+  const result = await b.instance.fetch();
+  assert.equal(result.status, 502);
+  assert.deepEqual(await result.json(), { error: "stale_state", stage: "seed", tier: "priority", production_untouched: true });
+  assert.deepEqual(b.puts, []);
+  assert.equal(b.c.running, false);
+});
+
+test("only explicit manual news recovery can override age, never timers or other jobs", async () => {
+  assert.match(await readFile(new URL("./wrangler.toml", import.meta.url), "utf8"), /ALLOW_STALE_NEWS_STATE = "false"/);
+  for (const enabled of [undefined, "false", "true"]) {
+    for (const job of ["news", "calendar", "fx", "markets", "economy-history"]) {
+      const b = bindings(), original = b.c.getTcpPort, flags = [];
+      b.env.ALLOW_STALE_NEWS_STATE = enabled;
+      b.env.TRIAL_TOKEN = "offline";
+      b.env.TRIAL_CONTAINER = { getByName: () => ({ fetch: (url, init) => b.instance.fetch(new Request(url, init)) }) };
+      b.c.getTcpPort = () => ({ fetch: async (url, init) => {
+        if (url.includes("/run?")) flags.push(init.headers["X-Allow-Stale-News"]);
+        return original().fetch(url, init);
+      } });
+      const manual = new Request("https://trial/run?job=" + job, { method: "POST",
+        headers: { Authorization: "Bearer offline", "X-Manual-Recovery": "1", "X-Allow-Stale-News": "1" } });
+      assert.equal((await route(manual, b.env)).status, 200);
+      assert.equal((await b.instance.fetch(new Request("http://trial/run?job=" + job))).status, 200);
+      assert.deepEqual(flags, [job === "news" && enabled === "true" ? "1" : undefined, undefined]);
+    }
   }
 });
