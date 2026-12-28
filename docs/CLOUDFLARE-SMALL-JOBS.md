@@ -150,3 +150,22 @@ node --test workers/news-trial/*.test.mjs
 # frontend
 node --test tests/data-snapshot-r2-reader.test.mjs tests/small-jobs-reader.test.mjs
 ~~~
+
+## Reviewer checks, 28 December 2026
+
+Local only. Nothing was deployed or published. Free public quotes were read once.
+
+- hist-data: a real refresh in a disposable folder updated 72 of 242 charts, found
+  164 already current and failed 6, in 63 seconds. validate_history and
+  check_history_refresh both accepted the result. The six failures are the charts
+  listed above that stopped on 5 November.
+- hist-data and news-prices: publishing, refusal of incomplete, old or repeated
+  output, exact website readback and static fallback passed in local workerd with
+  native R2, using shifted or saved data.
+- **news-prices is BLOCKED. Do not select it in SCHEDULED_JOBS.** 105 of 107 symbols
+  passed --strict. ROKU (last trade 6 November) and RAIZ4.SA (last trade 12 November)
+  are pending symbols that no longer trade, so every strict run would fail. Decide how
+  the website should treat symbols that stopped trading, then change the rule and its
+  tests. Until then keep the GitHub timer.
+- The GitHub job carries the old quotes forward under a current file date. The site
+  data therefore holds RAIZ4.SA with a daily move of -97.54% from 12 November.
