@@ -334,7 +334,12 @@ class Handler(BaseHTTPRequestHandler):
                     raise ValueError("Invalid index export")
                 body = self.server.index_files[names[0]]
                 self.send_response(200); self.send_header("Content-Type", "application/octet-stream")
-                self.send_header("Content-Length", str(len(body))); self.end_headers(); self.wfile.write(body); return
+                self.send_header("Content-Length", str(len(body))); self.end_headers()
+                view = memoryview(body)
+                chunk = 64 * 1024
+                for offset in range(0, len(view), chunk):
+                    self.wfile.write(view[offset:offset + chunk])
+                return
             cursors = query.get("cursor", [])
             if url.path != "/library" or set(query) != {"cursor"} or len(cursors) != 1 or not cursors[0].isascii() or not cursors[0].isdigit():
                 raise ValueError("Invalid library request")
@@ -361,7 +366,9 @@ class Handler(BaseHTTPRequestHandler):
             if jobs[0] == "library-index":
                 spec = importlib.util.spec_from_file_location("library_index_job", BASE / "workers/news-trial/index_job.py")
                 module = importlib.util.module_from_spec(spec); spec.loader.exec_module(module)
-                self.server.index_files, summary = module.build_index(decode_bundle(raw, lambda value: value))
+                seed = decode_bundle(raw, lambda value: value)
+                del raw
+                self.server.index_files, summary = module.build_index(seed)
                 result = {"summary": summary}
             elif jobs[0] == "library":
                 result = run_library(decode_bundle(raw))

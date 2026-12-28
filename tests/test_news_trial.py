@@ -67,6 +67,19 @@ class NewsTrialTests(unittest.TestCase):
         finally:
             client.close(); server.shutdown(); server.server_close(); thread.join(timeout=5)
 
+    def test_index_export_writes_bounded_views_of_the_original_bytes(self):
+        from unittest.mock import Mock
+        handler = Mock(path="/index?file=all.json")
+        raw = (ROOT / "assets/globe/news-live.json").read_bytes()
+        self.assertGreater(len(raw), 65536)
+        handler.server.index_files = {"all.json": raw}
+        trial.Handler.do_GET(handler)
+        handler.send_response.assert_called_once_with(200)
+        handler.send_header.assert_any_call("Content-Length", str(len(raw)))
+        chunks = [call.args[0] for call in handler.wfile.write.call_args_list]
+        self.assertTrue(all(isinstance(c, memoryview) and c.obj is raw and len(c) <= 65536 for c in chunks))
+        self.assertEqual(b"".join(chunks), raw)
+
     def test_saved_library_copy_never_generates_and_preserves_every_article_field(self):
         original = json.dumps(self.seed, sort_keys=True)
         with patch.object(trial.subprocess, "run", side_effect=AssertionError("No process or AI calls permitted")):

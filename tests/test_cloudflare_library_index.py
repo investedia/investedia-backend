@@ -78,6 +78,48 @@ class LibraryIndexTests(unittest.TestCase):
         self.previous = gzip.compress(b"invalid")
         with self.assertRaises(ValueError): self.build()
 
+    def test_combined_row_limit_fails_before_article_reads(self):
+        ids = ["synthetic-capacity-test-" + str(i) for i in range(250001 - len(self.static))]
+        with self.assertRaisesRegex(ValueError, "larger indexing job"):
+            index.build_index({"ids": ids}, self.baseline, self.fetch)
+        self.assertEqual(self.requests, ["index-state.json.gz"])
+        with self.assertRaisesRegex(ValueError, "Invalid published article IDs"):
+            index.build_index({"ids": ids + list(self.rows)}, self.baseline, self.fetch)
+
+    def test_static_row_and_file_bounds(self):
+        # Repeat saved rows with unique test-only identifiers, keeping all dates intact.
+        with (self.baseline / "all.json").open("wb") as target:
+            target.write(b"[")
+            for n in range(250001):
+                if n:
+                    target.write(b",")
+                target.write(index.dump({**self.static[n % len(self.static)], "id": f"synthetic-capacity-test-{n}"}))
+            target.write(b"]")
+        path = self.baseline / "all.json"
+        def stamp():
+            with path.open("rb") as source:
+                digest = hashlib.file_digest(source, "sha256").hexdigest()
+            (self.baseline / "baseline.json").write_bytes(index.dump({"catalog_sha256": digest, "shards": []}))
+        stamp()
+        with self.assertRaisesRegex(ValueError, "Invalid static catalog"):
+            self.build()
+        with path.open("wb") as target:
+            target.write(b"[]")
+            while target.tell() <= index.MAX_ALL:
+                target.write(b" " * min(65536, index.MAX_ALL + 1 - target.tell()))
+        stamp()
+        with self.assertRaisesRegex(ValueError, "Static catalog checksum mismatch"):
+            self.build()
+        self.assertEqual(self.requests, [])
+
+    def test_state_write_bound_matches_the_next_read(self):
+        with patch.object(index, "MAX_EXPANDED_STATE", 128):
+            with self.assertRaisesRegex(ValueError, "Index state too large"):
+                self.build()
+            self.previous = gzip.compress(b" " * 129)
+            with self.assertRaisesRegex(ValueError, "Index state too large"):
+                self.build()
+
     def test_empty_additions_still_preserve_the_whole_archive(self):
         files, summary = index.build_index({"ids": []}, self.baseline, self.fetch)
         self.assertEqual(summary["articles"], len(self.static)); self.assertEqual(summary["added"], 0)

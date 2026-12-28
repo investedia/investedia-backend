@@ -4,6 +4,10 @@ import hashlib
 import json
 from pathlib import Path
 import subprocess
+import sys
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "workers/news-trial"))
+from index_job import MAX_ALL, MAX_ROWS, PER_PAGE, MAX_PAGES
 
 def measure(checkout, copies=2):
     if copies not in (1, 2):
@@ -28,13 +32,14 @@ def measure(checkout, copies=2):
             encoded_bytes += len(json.dumps(value, ensure_ascii=False, separators=(",", ":")).encode("utf-8")) + 1
     encoded_bytes -= 1
     total = len(rows) * copies
+    pages = (total + PER_PAGE - 1) // PER_PAGE
     return {"source_sha256": digest, "saved_rows": len(rows), "test_rows": total,
             "synthetic_rows": total - len(rows), "serialized_bytes": encoded_bytes,
-            "pages": (total + 23) // 24,
-            "current_row_limit": 100000, "current_page_limit": 4167,
-            "current_file_limit": 32 * 1024 * 1024,
-            "fits_current_limits": total <= 100000 and (total + 23) // 24 <= 4167
-                                  and encoded_bytes <= 32 * 1024 * 1024}
+            "pages": pages,
+            "current_row_limit": MAX_ROWS, "current_page_limit": MAX_PAGES,
+            "current_file_limit": MAX_ALL,
+            "fits_current_limits": total <= MAX_ROWS and pages <= MAX_PAGES
+                                  and encoded_bytes <= MAX_ALL}
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)

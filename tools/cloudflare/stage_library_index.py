@@ -5,6 +5,10 @@ import json
 from pathlib import Path
 import re
 import subprocess
+import sys
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "workers/news-trial"))
+from index_job import MAX_ALL, MAX_ROWS, PER_PAGE, MAX_FILE
 
 DEST = Path(__file__).resolve().parents[2] / ".local/cloudflare-library-index"
 
@@ -26,17 +30,18 @@ def stage(checkout, commit, destination=DEST):
         if git("ls-tree", commit, "--", name).split()[0] != b"100644":
             raise ValueError("Expected a regular committed catalog file")
         body = git("show", commit + ":" + name)
-        if len(body) > 32 * 1024 * 1024:
+        if len(body) > (MAX_ALL if name == prefix + "all.json" else MAX_FILE):
             raise ValueError("Catalog file exceeds transport limit")
         if name.endswith(".py"):
             compile(body, name, "exec")
-        else:
+        elif name != prefix + "all.json":
             json.loads(body)
         blobs[Path(name).name] = body
-    if sum(map(len, blobs.values())) > 64 * 1024 * 1024:
+    if sum(map(len, blobs.values())) > MAX_ALL + MAX_FILE:
         raise ValueError("Catalog baseline too large")
     meta = json.loads(blobs["meta.json"])
-    if meta.get("total") != len(json.loads(blobs["all.json"])) or meta.get("per_page") != 24:
+    rows = json.loads(blobs["all.json"])
+    if not isinstance(rows, list) or len(rows) > MAX_ROWS or meta.get("total") != len(rows) or meta.get("per_page") != PER_PAGE:
         raise ValueError("Inconsistent static catalog")
     manifest = {"commit": commit, "catalog_sha256": hashlib.sha256(blobs["all.json"]).hexdigest(), "shards": shards}
     destination.mkdir(parents=True, exist_ok=True)

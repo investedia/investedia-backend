@@ -1,4 +1,4 @@
-﻿# Cloudflare news cutover
+# Cloudflare news cutover
 
 28 December 2026. Local review only. CUTOVER BLOCKED pending the gates below.
 No deployment, provider request, workflow dispatch, live ingest, settings change or push was performed.
@@ -8,8 +8,8 @@ No deployment, provider request, workflow dispatch, live ingest, settings change
 Initial runner preflight failed because the fresh clone lacked staged library-index inputs.
 Initial test_news_trial.py: 15 passed. Initial news-trial Node suite: 82 passed, zero failures.
 After local staging and fixes: runner preflight passed.
-Final Python suites: test_news_trial*.py 22 passed; test_cloudflare_library_index.py 6 passed;
-test_data_trials.py 5 passed. Final news-trial Node suite: 84 passed, zero failures or skips.
+Round one Python suites: test_news_trial*.py 22 passed; test_cloudflare_library_index.py 6 passed;
+test_data_trials.py 5 passed. Round one news-trial Node suite: 84 passed, zero failures or skips.
 Docker engine access was denied. An initial docker version attempt also reported denial loading
 the client's configuration; no configuration contents were read. No Docker build/runtime proof is claimed.
 
@@ -28,15 +28,12 @@ the client's configuration; no configuration contents were read. No Docker build
    and disposable producer sources. Added the existing module to SOURCES, COPY and the
    Docker ignore allowlist. Regression imports the real module offline and verifies inclusion.
    Project review evidence inputs still require the parity review below.
+4. The old row and page limits already rejected the committed catalog. The new bounded
+   producer, streaming publisher and Pages readers pass the paired offline test below.
+   Native stream behaviour and memory still require verification.
 
 ## Blocking findings
 
-- The committed frontend catalog staged from 6a27f6e8c3f76441b66c622293a103ee9f5fd8c8
-  contains 108,990 rows and 28,281,609 bytes. index_job.py caps rows at 100,000.
-  The JS publisher caps pages at 4,167 (24 rows per page); increasing Python alone is unsafe.
-  The 32 MiB file and transport bounds are also near enough to require measured headroom.
-  Implement coordinated chunking/capacity changes in producer, publisher and frontend readers,
-  with the real saved catalog and growth cases, before enabling publication.
 - Current seed selection trusts the saved trial state before any replacement seed. Freshness
   and provenance of deployed state have not been established. Export final successful GitHub
   producer state after writers are drained. Preserve its timestamps; do not make stale dates current.
@@ -62,17 +59,17 @@ the client's configuration; no configuration contents were read. No Docker build
 | --- | --- | --- |
 | Producer and sources | tools/news-pipeline.py invokes current Python producer then connections | Same producer and connection scripts in disposable storage; exact-host interception can block publisher redirects and new sources. Review every source failure. |
 | Tier and feed limits | Priority/broad share producer; push adapters use 40/80 article bounds | Same tier and push adapters. No additional producer/model retry added. |
-| State | Shared Actions cache includes event files, seen/live/48h/archive/status, threads, gap-history cache and regional-backfill state | R2 opaque bundle, current STATE_NAMES omits gap-history cache and regional-backfill state. Their effect on current producer must be reviewed before claiming full parity. |
+| State | Shared Actions cache includes event files, seen/live/48h/archive/status, threads, gap-history cache and regional-backfill state | The R2 bundle omits two backfill-only files. See the source check below. |
 | Photos | PIXABAY_KEY empty; reuse saved pool | Same policy, includes photo index/blocked state; image files are not published by the Container. Verify referenced website paths exist. |
 | Connections | Current connection generator and authenticated push | Same scripts, bounded export and service-bound ingest. Project evidence/source staging requires explicit parity review. |
 | Full articles | Separate successful-run publisher writes first-copy files into frontend Git | Trial then immutable published R2 objects. Partial successful object writes can remain after a failed run. |
-| Listings | GitHub rebuilds frontend catalog, totals and Globe archive and deploys site | Versioned R2 index pointer written last. Catalog row/page capacity and static baseline mismatch are blockers. Current Container path does not replace all Globe archive build behaviour. |
+| Listings | GitHub rebuilds frontend catalog, totals and Globe archive and deploys site | Versioned R2 index pointer written last. An exact static baseline match remains mandatory. Current Container path does not replace all Globe archive build behaviour. |
 | Historical/backfill articles | publish-library.yml accepts successful backfill/outage artifacts | Separate transfer is required; switching news must not silently retire this publication path. |
 | Azure | Automatic runs off; manually requested fallback may be on | New explicit default-off gate. Do not enable for automatic runs merely because secrets exist. |
 | Alerts | Failed Actions runs and news-health report; live Worker remains separate | Cron failures and safe stage diagnostics. GitHub health monitor expects GitHub run history and needs a Cloudflare-aware replacement before retiring those runs. |
 | Concurrency | news-production Actions group; separate publish-library group | Shared news DO for tiers/library/index; independent data DOs. No cross-system lock. |
 | Failure | Actions failure and cache save ordering | Result/state saved only after required publication/ingest; latest then state are separate puts. Read retries do not replay producer, but later scheduled runs may regenerate after failure. |
-| Bounds | GitHub checkout and file publication constraints | 32 MiB compressed, 128 MiB expanded bundle; 32 MiB index files, 512 KiB pages; 400,000-byte news and 2 MiB connections live exports. Measure before cutover. |
+| Bounds | GitHub checkout and file publication constraints | 32 MiB compressed, 128 MiB expanded bundle; 80 MiB all.json, 32 MiB other index files, 512 KiB pages and manifest; 400,000-byte news and 2 MiB connections live exports. Measure before cutover. |
 
 ## Ordered runbook
 
@@ -82,7 +79,7 @@ were executed in this task. Run local commands from backend. Never place tokens 
 ### Local preparation
 
 1. Record backend and frontend commits with git rev-parse HEAD. Review this branch and the paired
-   frontend reader contract. Resolve the catalog capacity blocker first.
+   frontend reader contract. Run the pinned capacity rehearsal below before staging the final baseline.
 2. Stage only committed frontend blobs:
 
     python tools/cloudflare/stage_frontend.py ../frontend
@@ -113,6 +110,16 @@ were executed in this task. Run local commands from backend. Never place tokens 
    and drain its publisher plus backfill/outage/manual writers. Capture the latest successful producer
    cache and final frontend deployment/catalog hash. Preserve an exact rollback record of prior flags.
    These settings steps touch production and need approval.
+
+   **Deploy the frontend first** with owner approval. Verify the Pages release includes the new
+   library-index and site-stats Functions, the existing static fallback and the expected catalog
+   fingerprint in static meta.json. The new reader accepts the old manifest. The old reader falls
+   back even for today's 4,542 pages and cannot route page 10,000. Publishing first can leave
+   fresh R2 articles absent from listings and counts. Keep writers drained, repeat step 2 against
+   that exact frontend commit and rebuild the image. Compare the staged catalog_sha256 to the
+   deployed static value before proceeding. Deploy the new Worker and its matching Container
+   together in step 7. The Worker requires the Container's state size and checksum.
+
 6. Securely upload the validated fresh bundle using the existing seed export/runbook procedure.
    Replacing a seed alone does not supersede existing trial/state.json.gz. Back up existing private
    state using approved private storage before an explicitly reviewed state replacement.
@@ -163,6 +170,8 @@ Owner-approved production operation. Pause Cloudflare news first using the full 
 step 7: publication false, Azure false, but TRIAL/LIVE_INGEST/DATA_PUBLICATION true and
 SCHEDULED_JOBS exactly calendar,markets,fx,economy-history. Verify no news run is still in flight
 before resuming GitHub writers; otherwise there is a cross-system race.
+Keep the newer reader during backend rollback. Only restore an older Pages release after
+verifying a compatible pointer or a complete static fallback with the correct catalog.
 Restore the recorded GitHub producer enable values and reset only the two news handoff flags false.
 Restore the prior GitHub-dispatching scheduler and library publisher settings. Verify a successful
 GitHub run, publication and website deployment. Never restore all flags off: that stops the four data jobs.
@@ -180,43 +189,85 @@ multi-writer exclusion, alert replacement and the deployed data timers were not 
 The verified facts supplied by the owner are the runtime baseline, not observations made by this audit.
 Do not describe the migration as production-ready on the strength of these offline tests.
 
-## Round two capacity evidence and unfinished work
+## Catalog checks before deployment
 
-The local catalog_capacity_evidence.py tool reads only the committed frontend catalog.
-It preserves saved row values and dates. The double-size rehearsal repeats saved rows
-with synthetic-capacity-test IDs and never writes an article, site file or published object.
+| Bound | Previous | Current |
+|---|---:|---:|
+| Rows and published IDs, each | 100,000 | 250,000 |
+| Pages at 24 rows per page | 4,167 | 10,417 |
+| Page URL pattern | 4 digits | 5 digits, capped at 10,417 |
+| all.json | 32 MiB | 80 MiB |
+| Other index files including gzip state | 32 MiB | 32 MiB |
+| Manifest | 256 KiB | 512 KiB |
+| Individual page range | 512 KiB | 512 KiB |
+| Expanded private index state | 128 MiB | 128 MiB |
+| Staged baseline including projection and shards | 64 MiB | 112 MiB |
 
-Baseline: 108,990 rows, 28,281,609 serialized bytes, 4,542 pages.
-Double size: 217,980 rows, 59,396,957 serialized bytes, 9,083 pages.
-Both fail the existing row/page contract. The double case also exceeds 32 MiB.
+The runner's 32 MiB request limit covers even 250,000 quoted 80-character ASCII IDs
+(20,750,009 bytes in compact JSON). News bundles retain their separate 32/128 MiB bounds.
+The 10,000-article limit on one generation's full-article export is separate from listing
+the entire published archive. R2 listings use up to 1,000 objects per request. A cold
+rebuild also requests each missing canonical article. Verify runtime request budgets
+and latency with the actual outstanding additions before handoff.
 
-Additional chain limits found:
-- stage_library_index.py limits a staged file to 32 MiB and total staging to 64 MiB.
-- index_job.py limits catalog/published IDs to 100,000, each object to 32 MiB,
-  expanded private state to 128 MiB, pages to 512 KiB, manifest to 256 KiB.
-- index-publication.mjs limits IDs to 100,000, manifest pages to 4,167,
-  manifest bytes to 256 KiB and each complete object to 32 MiB.
-- The Worker currently accumulates chunks and copies each complete exported object before hashing.
-  Simply doubling the file limit risks Worker memory exhaustion even if the Container fits.
-- The Pages Function uses the same 4,167-page and 32 MiB bounds and streams full objects
-  but buffers individual page ranges. Its page URL pattern allows four decimal digits.
-- Runner news state transfer remains 32 MiB compressed / 128 MiB expanded.
-  Library-index exports have their own object transport and must be designed independently.
+The Container encodes one page at a time and sends 64 KiB views. The Worker buffers the
+bounded manifest and streams each version file and private gzip state through a
+FixedLengthStream with the expected SHA-256 supplied to R2. The last byte waits for EOF.
+A failed stream leaves the pointer in place. Completed files can be reused after a
+size and checksum metadata check. The pointer changes last. The Pages Function passes
+the full R2 body through and buffers only a requested page range. The stats adapter
+retains a separate 64 KiB JSON parsing guard on meta.json. Browser source and both
+generated copies have no four-digit page or catalog byte cap. Static fallback still
+uses split all-N.json files. Filtered R2 search parses the whole catalog in the browser.
 
-No capacity implementation or deployment order is approved by this evidence.
-A bounded multipart catalog plus coordinated manifest/readers is the proposed next design;
-it still needs compatibility, real-catalog, growth, integrity and partial-publication tests.
-Browser search consumption and total retained data must also be assessed before selection.
+Run from backend with both local checkouts and the pinned frontend commit available.
+The test uses the committed pre-change Pages reader from Git and the new local reader.
+It builds both sizes with the original projection and saved ticker shards, passes all
+29 files through a fake R2 checksum sink, repeats the publication and verifies every
+page against saved rows. The larger case repeats those rows in private state, changing
+only IDs to synthetic-capacity-test-1-* in the test. Never upload test outputs.
 
-Reviewer evidence commands from backend, with frontend available at ../frontend:
-    python tools/cloudflare/catalog_capacity_evidence.py ../frontend --copies 1
-    python tools/cloudflare/catalog_capacity_evidence.py ../frontend --copies 2
+~~~text
+python tools/cloudflare/stage_library_index.py ../frontend --commit 6a27f6e8c3f76441b66c622293a103ee9f5fd8c8
+node --test tests/catalog-capacity.test.mjs
+~~~
 
-For container memory evidence after implementing the redesign, stage the reviewed catalog
-and run the actual index_job.build_index under /usr/bin/time -v in the network-disabled
-1 GiB image. The evidence script measures serialized capacity, not indexing peak memory.
-No memory measurement or Docker check was performed in round two.
+| Offline case | Rows | Pages | all.json bytes | Manifest bytes |
+|---|---:|---:|---:|---:|
+| Saved | 108,990 | 4,542 | 28,281,609 | 74,246 |
+| Double | 217,980 | 9,083 | 59,396,957 | 146,919 |
 
-Round two tests: 22 news-trial Python, 6 index Python, 5 data Python and 84 Node passed.
-Only the evidence tool and this note were added. Capacity implementation, durable checkpoints,
-state parity, seed freshness and BOM removal remain unfinished. The BOM is still present.
+The double case leaves 32,020 rows and 24,489,123 catalog bytes. At this density the
+row cap comes first. Larger rows, ticker shards, state or memory can bind earlier.
+Rehearse again if the catalog changes. Native Workers backpressure, R2 rejection,
+browser memory and Container peak memory are unproven by the fake store.
+
+### Reviewer Docker checks
+
+From backend, stage both sets of files as above and in step 2. Use a cached base image.
+These PowerShell commands run only the offline fixture and preflight, without credentials.
+The image contains the staged real catalog. The test script is supplied on stdin.
+
+~~~powershell
+docker build --network none --pull=false -f workers/news-trial/Dockerfile -t investedia-news-trial-check .
+docker run --rm --network none --read-only --memory 1g --memory-swap 1g investedia-news-trial-check python workers/news-trial/runner.py --preflight
+Get-Content -Raw tests/catalog_fixture.py | docker run --rm -i --network none --read-only --memory 1g --memory-swap 1g investedia-news-trial-check python - 1
+Get-Content -Raw tests/catalog_fixture.py | docker run --rm -i --network none --read-only --memory 1g --memory-swap 1g investedia-news-trial-check python - 2
+~~~
+
+Require zero exits and matching rows, pages and catalog bytes. Record peak_rss_KiB
+for each process, including fixture preparation, against 1,048,576 KiB. Stop on OOM,
+insufficient margin or a mismatch. Restage the final reviewed commit before release.
+
+### Backfill state check
+
+A search for both filenames in workflow and application code found only workflow
+cache paths and backfill tools. tools/regional-backfill.py reads and writes
+news-gap-history-cache.json and regional-backfill-state.json. tools/gdelt-backfill.py
+also reads the gap history. Neither update_globe_news.py nor news_core.py references
+either file. Priority and broad generation therefore leave both out of STATE_NAMES.
+Retain the GitHub backfill cache for its separate jobs.
+
+~~~text
+rg -n "news-gap-history-cache|regional-backfill-state" .github/workflows tools update_globe_news.py news_core.py -g "*.yml" -g "*.py"
+~~~
