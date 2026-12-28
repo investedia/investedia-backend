@@ -83,7 +83,7 @@ SHA-256, HEAD and rollback to static, including held files from
 tools/licensing/apply_profile.py. Budget for retained packs and review cleanup
 without deleting the active version. A partial write cannot switch the pointer.
 Check HYPE, SHIB, SUI, UNI, US10Y and US30Y separately. Their last saved
-daily bars in frontend at b6226147a are from 5 November. Retaining those
+daily bars in frontend at bf10926ac are from 5 November. Retaining those
 unchanged charts is possible even on a successful run. Do not infer freshness
 from the age of the pack or the most recent asset.
 
