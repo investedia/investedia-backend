@@ -4,7 +4,7 @@ Reads assets/globe/news-live.json, finds tickers in story impacts that are missi
 fetches month/week/day moves from Yahoo Finance and writes assets/globe/news-prices.json (same shape as markets.json assets).
 Run after update_globe.py. Failures keep the previous file.
 """
-import json, os, time, urllib.parse, urllib.request, concurrent.futures as cf
+import json, os, sys, time, urllib.parse, urllib.request, concurrent.futures as cf
 from datetime import datetime, timezone
 
 G = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'assets', 'globe')
@@ -13,13 +13,26 @@ CRYPTO = ('-USD',)
 
 MINOR = {'GBp': ('GBP', .01), 'GBX': ('GBP', .01), 'ZAc': ('ZAR', .01), 'USX': ('USD', .01), 'ILA': ('ILS', .01), 'KWF': ('KWD', .001)}
 CUR = {}
+STRICT = __name__ == '__main__' and sys.argv[1:] == ['--strict']
+
+
+def fresh(stamp):
+    return -300 <= time.time() - stamp <= 7 * 86400
+
 
 def fetch(sym):
     for i in range(2):
         try:
             url = f'https://query1.finance.yahoo.com/v8/finance/chart/{urllib.parse.quote(sym)}?range=1mo&interval=1d'
             r = json.load(urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=20))['chart']['result'][0]
-            c = [x for x in r['indicators']['quote'][0]['close'] if x is not None]
+            closes = r['indicators']['quote'][0]['close']
+            if STRICT:
+                stamps = r['timestamp']
+                if len(stamps) != len(closes) or not fresh(r['meta']['regularMarketTime']):
+                    return None
+                if not fresh(next(t for t, v in zip(reversed(stamps), reversed(closes)) if v is not None)):
+                    return None
+            c = [x for x in closes if x is not None]
             live = r['meta'].get('regularMarketPrice')
             if live: c[-1] = live
             cur = r['meta'].get('currency')
@@ -44,6 +57,10 @@ def fred(series):
     """Daily closes of a FRED series (public domain, no key), oldest first."""
     try:
         txt = urllib.request.urlopen(urllib.request.Request(f'https://fred.stlouisfed.org/graph/fredgraph.csv?id={series}', headers=UA), timeout=30).read().decode()
+        if STRICT:
+            last = next(r for r in reversed(txt.strip().splitlines()[1:]) if r.split(',')[1] not in ('', '.'))
+            if not fresh(datetime.strptime(last.split(',')[0], '%Y-%m-%d').replace(tzinfo=timezone.utc).timestamp()):
+                return None
         c = [float(r.split(',')[1]) for r in txt.strip().split('\n')[1:] if r.split(',')[1] not in ('', '.')]
         return c[-30:] if len(c) >= 6 else None
     except Exception:
@@ -67,29 +84,46 @@ def wanted_assets(news, mk):
 def alias_known(t, known):
     return t in known or t.replace('-USD', '') in known or t.replace('=X', '') in known
 
-def main():
-    news = json.load(open(os.path.join(G, 'news-live.json'), encoding='utf-8'))['stories']
-    mk = {a['s'] for a in json.load(open(os.path.join(G, 'markets.json'), encoding='utf-8'))['assets']}
+def requested(news, mk, pending):
     classes = {}
     want = {}
     for t, (nm, c) in wanted_assets(news, mk).items(): want[t] = nm; classes[t] = c
-    try:  # every still-pending frozen call keeps its price, even after its article has left the live feed
-        for c in json.load(open(os.path.join(G, 'news-ledger.json'), encoding='utf-8')).get('calls', []):
-            if c.get('res') == 'pending' and not c.get('legacy') and c.get('sym') and c['sym'] not in mk and not c['sym'].startswith('FRED:'):
-                want.setdefault(c['sym'], c.get('name') or c['sym'])
-    except Exception: pass
+    for sym, name in pending.items():
+        if sym not in mk: want.setdefault(sym, name)
     for nm, t in SECTORS.items(): want[t] = nm  # sector ETFs always fetched
     for t, nm in {**CRYPTOS, **EXTRA_INDICES}.items(): want[t] = nm
-    path = os.path.join(G, 'news-prices.json')
+    return want, classes
+
+
+def load_snapshot(name):
+    with open(os.path.join(G, name), encoding='utf-8') as stream:
+        return json.load(stream)
+
+
+def main():
+    news = load_snapshot('news-live.json')['stories']
+    mk = {a['s'] for a in load_snapshot('markets.json')['assets']}
+    pending = {}
+    if STRICT:
+        pending = load_snapshot('pending-symbols.json')
+    else:
+        try:  # every still-pending frozen call keeps its price, even after its article has left the live feed
+            for c in load_snapshot('news-ledger.json').get('calls', []):
+                if c.get('res') == 'pending' and not c.get('legacy') and c.get('sym') and not c['sym'].startswith('FRED:'):
+                    pending.setdefault(c['sym'], c.get('name') or c['sym'])
+        except Exception: pass
+    want, classes = requested(news, mk, pending)
     old = {}
-    try: old = json.load(open(path, encoding='utf-8')).get('assets', {})
-    except Exception: pass
+    if not STRICT:
+        try: old = load_snapshot('news-prices.json').get('assets', {})
+        except Exception: pass
     syms = list(want)
     sector_syms = set(SECTORS.values())
     with cf.ThreadPoolExecutor(8) as ex: res = list(ex.map(lambda t: fred(t[5:]) if t.startswith('FRED:') else fetch(t), syms))
     out = {}
     for t, c in zip(syms, res):
-        if not c: 
+        if not c:
+            if STRICT: raise ValueError('Incomplete news prices')
             if t in old: out[t] = old[t]
             continue
         if classes.get(t) == 'rate':  # yields: change in basis points, not percent of the yield

@@ -13,6 +13,8 @@ on:
       - 'tools/coverage/country_basics.py'
       - '.github/workflows/news-trial-checks.yml'
       - 'update_globe_news.py'
+      - 'update_news_prices.py'
+      - '.github/workflows/news-prices.yml'
       - 'news_core.py'
       - 'registry.py'
       - 'events.py'

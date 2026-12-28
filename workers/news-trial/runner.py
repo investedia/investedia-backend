@@ -13,6 +13,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import urllib.request
 from urllib.parse import urlsplit, parse_qs
 from datetime import datetime, timezone, timedelta
 from http.server import BaseHTTPRequestHandler, HTTPServer
@@ -246,9 +247,10 @@ def run_calendar(state, base=BASE, fred_enabled=False):
         return result
 
 
-DATA_JOBS = ("markets", "fx", "economy-history", "country-basics", "hist-data")
+DATA_JOBS = ("markets", "fx", "economy-history", "country-basics", "hist-data", "news-prices")
 FRONTEND = ".local/cloudflare-frontend/"
 DATA_SOURCES = {
+    "news-prices": ("update_news_prices.py",),
     "hist-data": tuple(FRONTEND + name for name in ("scripts/update_hist.py", "scripts/update_markets.py",
                         "data/registry.json", "assets/globe/markets.json", "assets/globe/price-map.json")),
     "markets": (FRONTEND + "scripts/update_markets.py", FRONTEND + "data/registry.json"),
@@ -299,17 +301,71 @@ def check_history_refresh(before, after, now):
         raise ValueError("No history advanced")
 
 
+# Only the symbol/name projection of the frozen pending set is allowed.
+PENDING_SHA = "3f1f321e6b11eb44c3e2d3c4159916089c9e01718024664f5dfc9335cdcc107c"
+
+
+def price_input(kind, limit):
+    with urllib.request.urlopen("http://snapshot-input/" + kind, timeout=30) as response:
+        body = response.read(limit + 1)
+    if len(body) > limit:
+        raise ValueError("Oversized price input")
+    return json.loads(body)
+
+
+def prepare_prices(root, pending, started):
+    feed = price_input("news", 12 * 1024 * 1024)
+    markets = price_input("markets", 4 * 1024 * 1024)
+    validate_data({"files": {"markets.json": markets}}, "markets")
+    for stamp, hours in ((feed["meta"]["fetched_at"], 12), (markets["asof"], 7 * 24)):
+        if not -300 <= (started - datetime.fromisoformat(stamp)).total_seconds() <= hours * 3600:
+            raise ValueError("Stale price input")
+    news = feed["data"]["stories"]
+    if (not isinstance(news, list) or not 50 <= len(news) <= 5000 or len(news) != feed["meta"]["count"]
+            or any(not s.get("id") or not s.get("published_at") for s in news)
+            or len({s["id"] for s in news}) != len(news)):
+        raise ValueError("Incomplete price input")
+    spec = importlib.util.spec_from_file_location("trial_prices", root / "update_news_prices.py")
+    producer = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(producer)
+    want, _ = producer.requested(news, {a["s"] for a in markets["assets"]}, pending)
+    if len(want) > 500 or any(not re.fullmatch(r"[A-Za-z0-9.^=-]{1,80}|FRED:[A-Za-z0-9_]{1,64}", s) for s in want):
+        raise ValueError("Invalid price universe")
+    for name, value in (("news-live", feed["data"]), ("markets", markets), ("pending-symbols", pending)):
+        (root / "assets/globe" / (name + ".json")).write_text(json.dumps(value), encoding="utf-8")
+    return set(want)
+
+
+def check_prices(data, expected, started):
+    stamp = datetime.fromisoformat(data["asof"])
+    if not started.replace(microsecond=0) <= stamp <= datetime.now(timezone.utc) + timedelta(minutes=5):
+        raise ValueError("Stale news prices")
+    if data["assets"].keys() != expected or data.get("held"):
+        raise ValueError("Incomplete news prices")
+    for s, row in data["assets"].items():
+        if (row["s"] != s or row.get("held") or not row.get("n") or row["t"] not in ("stocks", "crypto", "fx", "rate")
+                or not isinstance(row["sp"], list) or not 6 <= len(row["sp"]) <= 22
+                or not all(type(v) in (float, int) and math.isfinite(v) for v in [row["p"], row["d"], row["w"], *row["sp"]])):
+            raise ValueError("Invalid news prices")
+
+
 def validate_data(state, job):
     if job not in DATA_JOBS or not isinstance(state, dict) or not isinstance(state.get("files"), dict):
         raise ValueError("Invalid data trial state")
     for name, data in state["files"].items():
         valid = name == {"markets": "markets.json", "fx": "fx-ecb.json", "country-basics": "country-basics.json"}.get(job)
+        if job == "news-prices":
+            valid = name in ("pending-symbols.json", "news-prices.json")
         if job == "hist-data":
             valid = bool(re.fullmatch(r"[A-Z0-9]{1,16}\.json", name))
         if job == "economy-history":
             valid = bool(re.fullmatch(r"[A-Z]{2,3}\.json", name))
         if not valid or not isinstance(data, dict):
             raise ValueError("Disallowed data trial file")
+    if job == "news-prices":
+        pending = state["files"].get("pending-symbols.json")
+        if hashlib.sha256(json.dumps(pending, sort_keys=True).encode()).hexdigest() != PENDING_SHA:
+            raise ValueError("Invalid pending projection")
     if job == "hist-data":
         validate_history(state["files"])
     if job == "markets":
@@ -345,7 +401,11 @@ def run_data(state, job, base=BASE):
             hist.mkdir()
             for name, chart in state["files"].items():
                 (hist / name).write_text(json.dumps(chart, separators=(",", ":")), encoding="utf-8")
+        if job == "news-prices":
+            pending = state["files"]["pending-symbols.json"]
+            expected = prepare_prices(root, pending, started)
         commands = {
+            "news-prices": ["update_news_prices.py", "--strict"],
             "hist-data": ["scripts/update_hist.py"],
             "markets": ["scripts/update_markets.py"], "fx": ["scripts/fx_ecb.py"],
             "economy-history": ["scripts/economy_history.py", "--output", "out/economy-history"],
@@ -355,7 +415,8 @@ def run_data(state, job, base=BASE):
                "SSL_CERT_FILE": "/etc/cloudflare/certs/cloudflare-containers-ca.crt"}
         subprocess.run([sys.executable, *commands[job]], cwd=root, env=env, check=True, timeout=900,
                        stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-        paths = {"hist-data": sorted((root / "assets/hist").glob("*.json")), "markets": [root / "assets/globe/markets.json"], "fx": [root / "assets/globe/fx-ecb.json"],
+        paths = {"news-prices": [root / "assets/globe/news-prices.json"],
+                 "hist-data": sorted((root / "assets/hist").glob("*.json")), "markets": [root / "assets/globe/markets.json"], "fx": [root / "assets/globe/fx-ecb.json"],
                  "country-basics": [root / "out/country-basics.json"],
                  "economy-history": list((root / "out/economy-history").glob("*.json"))}[job]
         files = {p.name: json.loads(p.read_text(encoding="utf-8")) for p in paths}
@@ -374,6 +435,9 @@ def run_data(state, job, base=BASE):
             data = files["country-basics.json"]
             if data["refresh"]["failed_fields"] or not data["countries"]:
                 raise ValueError("Incomplete country result")
+        elif job == "news-prices":
+            check_prices(files["news-prices.json"], expected, started)
+            files["pending-symbols.json"] = pending
         elif job == "hist-data":
             validate_history(files)
             check_history_refresh(state["files"], files, started.timestamp())
@@ -383,6 +447,8 @@ def run_data(state, job, base=BASE):
         result["summary"] = {"trial": True, "job": job, "started_at": started.isoformat(),
                              "finished_at": datetime.now(timezone.utc).isoformat(), "files": len(files),
                              "review_only": job in ("economy-history", "country-basics"), "gemini_calls": 0}
+        if job == "news-prices":
+            result["summary"]["symbols_sha256"] = hashlib.sha256(",".join(sorted(expected)).encode()).hexdigest()
         return result
 
 
@@ -431,7 +497,7 @@ class Handler(BaseHTTPRequestHandler):
             url = urlsplit(self.path); query = parse_qs(url.query)
             if url.path == "/output":
                 kinds = query.get("kind", [])
-                if set(query) != {"kind"} or len(kinds) != 1 or kinds[0] not in ("news", "connections", "library", "calendar", "markets", "fx", "hist-data"):
+                if set(query) != {"kind"} or len(kinds) != 1 or kinds[0] not in ("news", "connections", "library", "calendar", "markets", "fx", "hist-data", "news-prices"):
                     raise ValueError("Invalid output request")
                 if getattr(self.server, "news_export", None) is not None:
                     try:
@@ -511,9 +577,11 @@ class Handler(BaseHTTPRequestHandler):
                 result["summary"]["library_articles"] = len(self.server.library)
             outputs = result.pop("live_outputs", {})
             if jobs[0] == "calendar" and self.headers.get("X-Live-Export") == "1": outputs = {"calendar": result["files"]["calendar-live.json"]}
-            if jobs[0] in ("markets", "fx") and self.headers.get("X-Data-Export") == "1":
-                outputs = {jobs[0]: result["files"][{"markets": "markets.json", "fx": "fx-ecb.json"}[jobs[0]]]}
+            if jobs[0] in ("markets", "fx", "news-prices") and self.headers.get("X-Data-Export") == "1":
+                outputs = {jobs[0]: result["files"][{"markets": "markets.json", "fx": "fx-ecb.json", "news-prices": "news-prices.json"}[jobs[0]]]}
             self.server.live_outputs = {kind: json.dumps(value, ensure_ascii=False, separators=(",", ":")).encode() for kind, value in outputs.items()}
+            if len(self.server.live_outputs.get("news-prices", b"")) > 4 * 1024 * 1024:
+                raise ValueError("Oversized news prices")
             if jobs[0] == "hist-data" and self.headers.get("X-Data-Export") == "1":
                 rows = [json.dumps(chart, allow_nan=False, separators=(",", ":")).encode() for chart in result["files"].values()]
                 if any(len(row) > 65536 for row in rows) or sum(map(len, rows)) + len(rows) > 12 * 1024 * 1024:

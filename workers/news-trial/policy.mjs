@@ -301,7 +301,7 @@ export function trialJob(request) {
   const values = new URL(request.url).searchParams.getAll("job");
   if (values.length > 1) return null;
   const job = values[0] || "news";
-  return ["news", "calendar", "library", "markets", "fx", "economy-history", "country-basics", "hist-data"].includes(job) ? job : null;
+  return ["news", "calendar", "library", "markets", "fx", "economy-history", "country-basics", "hist-data", "news-prices"].includes(job) ? job : null;
 }
 export async function route(request, env) {
   if (!env.TRIAL_TOKEN || request.headers.get("Authorization") !== `Bearer ${env.TRIAL_TOKEN}`)

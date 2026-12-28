@@ -33,7 +33,7 @@ test("each exact existing UTC schedule calls only its private job and records su
   }
 });
 test("missing activation/publication prerequisites stop before a paid Container call", async () => {
-  for (const [job, key] of [["markets", "TRIAL_ENABLED"], ["markets", "DATA_PUBLICATION_ENABLED"], ["calendar", "LIVE_INGEST_TOKEN"], ["calendar", "FRED_API_KEY"], ["calendar", "LIVE_API"]]) {
+  for (const [job, key] of [["markets", "TRIAL_ENABLED"], ["markets", "DATA_PUBLICATION_ENABLED"], ["calendar", "LIVE_INGEST_TOKEN"], ["calendar", "FRED_API_KEY"], ["calendar", "LIVE_API"], ["news-prices", "LIVE_API"]]) {
     const b = fixture(job); delete b.env[key];
     await assert.rejects(runScheduled({ cron: Object.keys(DATA_SCHEDULES).find(c => DATA_SCHEDULES[c] === job), scheduledTime: time }, b.env));
     assert.equal(b.calls.length, 0); assert.equal([...b.writes.keys()].some(key => key.includes("last-success")), false);
@@ -69,7 +69,7 @@ test("Cloudflare named weekdays preserve intended weekdays/Sunday and scheduler 
 });
 
 test("Cloudflare weekday dialect cannot copy GitHub zero-based numeric days", () => {
-  const intended = { calendar: "*", markets: "MON-FRI", fx: "MON-FRI", "economy-history": "SUN", "hist-data": "MON-FRI" };
+  const intended = { calendar: "*", markets: "MON-FRI", fx: "MON-FRI", "economy-history": "SUN", "hist-data": "MON-FRI", "news-prices": "*" };
   for (const [cron, job] of Object.entries(DATA_SCHEDULES)) assert.equal(cron.split(" ")[4], intended[job]);
   assert.equal(DATA_SCHEDULES["43 21 * * 1-5"], undefined);
   assert.equal(DATA_SCHEDULES["12 6 * * 0"], undefined);

@@ -14,7 +14,7 @@ AZURE_BACKUP_ENABLED = "false"
 ALLOW_STALE_NEWS_STATE = "false"
 
 [triggers]
-crons = ["17,47 * * * *", "7 */2 * * *", "23 */6 * * *", "43 21 * * MON-FRI", "37 15 * * MON-FRI", "12 6 * * SUN", "7 22 * * MON-FRI"]
+crons = ["17,47 * * * *", "7 */2 * * *", "23 */6 * * *", "43 21 * * MON-FRI", "37 15 * * MON-FRI", "12 6 * * SUN", "7 22 * * MON-FRI", "17 */2 * * *"]
 
 [[containers]]
 class_name = "NewsTrial"

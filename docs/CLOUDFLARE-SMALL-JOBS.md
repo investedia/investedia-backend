@@ -24,9 +24,12 @@ CLOUDFLARE-NEWS-CUTOVER.md. KEEP does not authorize concurrent writers.
 ## Schedule and handoff
 
 The news-trial Worker starts with six registered cron expressions for four data
-jobs and two news tiers. The proposed two additions bring it to eight. Count
+jobs and two news tiers. The two additions bring workers/news-trial/wrangler.toml to **eight**. Count
 expressions, not firings. Check the actual account quota and available trigger
-slots before deployment. No new Worker or extra polling trigger is needed.
+slots before deployment. Do not deploy unless the Worker can register eight.
+The separate live and scheduler wrangler.toml files each declare one more
+(ten across these three local configs). Disabling a job does not free a slot.
+No new Worker or extra polling trigger is needed.
 The repository defaults SCHEDULED_JOBS to off. Never deploy the default flags
 over the active Worker. Preserve the exact existing allowlist and flags, including
 calendar,markets,fx,economy-history. Keep both new selections absent until approved.
@@ -79,3 +82,71 @@ reads only the requested range at /assets/hist/<symbol>.json. Verify timestamp,
 SHA-256, HEAD and rollback to static, including held files from
 tools/licensing/apply_profile.py. Budget for retained packs and review cleanup
 without deleting the active version. A partial write cannot switch the pointer.
+Check HYPE, SHIB, SUI, UNI, US10Y and US30Y separately. Their last saved
+daily bars in frontend at b6226147a are from 5 November. Retaining those
+unchanged charts is possible even on a successful run. Do not infer freshness
+from the age of the pack or the most recent asset.
+
+## news-prices
+
+Run from backend with Git supporting --no-lazy-fetch and the reviewed frontend
+checkout. Both commands are local.
+
+~~~text
+python tools/cloudflare/small_job_seed.py ../frontend news-prices
+python workers/news-trial/runner.py --preflight
+~~~
+
+After approval upload .local/news-prices-seed.json.gz privately to
+trial/news-prices/seed.json.gz. The seed contains pending-symbols.json only.
+The tool reads the committed frontend ledger without modifying it. It projects
+108 distinct pending, non-legacy, non-FRED symbols and names before excluding
+the current market universe. No predictions or outcomes enter the image or
+the seed. The digest in runner.py pins that projection. If the freeze changes,
+pause the job, review the projection and digest, and replace the private state
+under change control. Existing state always wins over a replacement seed.
+
+POST /run?job=news-prices uses news-prices-trial. It reads /v1/news through
+LIVE_API (workers/live/index.js, v1/news.js and v1/core.js) instead of waiting
+for the six-hour frontend copy. Require 50 to 5,000 distinct stories, count
+parity and fetched_at within 12 hours. Require a checksum-verified published
+markets.json no older than seven days. The two inputs are bounded at 12 and
+4 MiB respectively. The producer uses the same wanted_assets, pending, sector,
+crypto and extra index rules as GitHub. Verify that the published market symbol
+universe matches the website. Do not use the chart reference file for this.
+
+Only the isolated invocation uses update_news_prices.py --strict. No previous
+quote fallback is allowed. Check Yahoo market and bar times and the last usable
+FRED observation within seven days, allowing five minutes of clock skew.
+Require every requested symbol, 6 to 22 sparkline values and finite prices
+and changes. The Worker checks the symbol set digest, 500-symbol and 4 MiB
+caps and a two-hour output age limit. Equal timestamps with conflicting bytes
+and older snapshots fail. Identical repeats write nothing. Only
+published/data/news-prices.json is public through /assets/globe/news-prices.json.
+Verify the exact date, count, checksum, licence holds and static fallback.
+The static copies stop advancing when each GitHub timer is handed off.
+
+Before handoff observe multiple complete refreshes including a weekend.
+One unavailable symbol, rejected redirect or stale series can stop publication.
+Verify the intercepts for both quote sources, timing, licence profile and
+coverage in isolation. Keep GitHub running if these checks fail. Enable
+news-prices for 17 minutes past every even UTC hour. This overlaps priority
+in a separate object, so verify simultaneous container capacity. It reads
+the latest committed news and may see the previous cycle. Then set backend
+CLOUDFLARE_NEWS_PRICES_ENABLED=true. Keep LIBRARY_PUBLISH_ENABLED=true for
+manual GitHub dispatch or rollback. The Cloudflare job needs no push token.
+
+## Offline verification
+
+Run the following separately in each checkout. The tests use saved observations
+and fake or loopback bindings. They do not prove hosted source availability,
+cron quota, timer delivery, R2 or Pages configuration, or licensing approval.
+
+~~~text
+# backend
+python -m unittest discover -s tests -p test_small_jobs.py
+node --test workers/news-trial/*.test.mjs
+
+# frontend
+node --test tests/data-snapshot-r2-reader.test.mjs tests/small-jobs-reader.test.mjs
+~~~
