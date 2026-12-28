@@ -152,3 +152,15 @@ test("failed recovery is recorded only as an attempt with the original tier", as
   assert.equal(attempt.tier, "priority");
   assert.equal(b.writes.size, 1);
 });
+
+test("stale news is a failed timer with a fixed monitoring stage", async () => {
+  const b = newsFixture("priority");
+  b.env.ALLOW_STALE_NEWS_STATE = "true";
+  b.env.TRIAL_CONTAINER.getByName = () => ({ fetch: async (_, options) => {
+    assert.deepEqual(options, { method: "POST" });
+    return Response.json({ error: "stale_state" }, { status: 502 });
+  } });
+  await assert.rejects(runScheduled({ cron: "17,47 * * * *", scheduledTime: time }, b.env));
+  assert.equal(b.writes.get("operations/schedules/priority/last-attempt.json").stage, "stale_state");
+  assert.equal(b.writes.size, 1);
+});

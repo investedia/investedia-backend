@@ -110,9 +110,15 @@ export class NewsTrial extends DurableObject {
         await this.startContainer(job);
         const port = c.getTcpPort(8080);
         stage = "producer";
-        const response = await port.fetch(`http://container/run?tier=${tier}&job=${job}`, { method: "POST", body: await seed.arrayBuffer(), headers: { "X-Data-Export": ["markets", "fx"].includes(job) && this.env.DATA_PUBLICATION_ENABLED === "true" ? "1" : "0", "X-Fred-Enabled": job === "calendar" && this.env.FRED_API_KEY ? "1" : "0", "X-Azure-Enabled": job === "news" && this.env.AZURE_BACKUP_ENABLED === "true" && this.env.AZURE_OPENAI_ENDPOINT && this.env.AZURE_OPENAI_API_KEY ? "1" : "0", "X-Live-Export": ["news", "calendar"].includes(job) && this.env.LIVE_INGEST_ENABLED === "true" ? "1" : "0" } });
+        const recover = job === "news" && this.env.ALLOW_STALE_NEWS_STATE === "true"
+          && request.headers.get("X-Manual-Recovery") === "1";
+        const response = await port.fetch(`http://container/run?tier=${tier}&job=${job}`, { method: "POST", body: await seed.arrayBuffer(), headers: { ...(recover ? { "X-Allow-Stale-News": "1" } : {}), "X-Data-Export": ["markets", "fx"].includes(job) && this.env.DATA_PUBLICATION_ENABLED === "true" ? "1" : "0", "X-Fred-Enabled": job === "calendar" && this.env.FRED_API_KEY ? "1" : "0", "X-Azure-Enabled": job === "news" && this.env.AZURE_BACKUP_ENABLED === "true" && this.env.AZURE_OPENAI_ENDPOINT && this.env.AZURE_OPENAI_API_KEY ? "1" : "0", "X-Live-Export": ["news", "calendar"].includes(job) && this.env.LIVE_INGEST_ENABLED === "true" ? "1" : "0" } });
         if (!response.ok) {
           let failure; try { failure = await response.json(); } catch {}
+          if (job === "news" && failure?.error === "stale_state") {
+            console.warn("stale_state");
+            return Response.json({ error: "stale_state", stage: "seed", tier, production_untouched: true }, { status: 502 });
+          }
           const diagnostic = failure?.error === "generation_failed" ? safeDiagnostic(failure.diagnostic) : null;
           if (diagnostic) return Response.json({ error: "trial_failed", stage, tier, diagnostic, production_untouched: true }, { status: 502 });
           throw new Error("Producer failed");

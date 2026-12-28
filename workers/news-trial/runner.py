@@ -12,7 +12,7 @@ import subprocess
 import sys
 import tempfile
 from urllib.parse import urlsplit, parse_qs
-from datetime import datetime, timezone
+from datetime import datetime, timezone, timedelta
 from http.server import BaseHTTPRequestHandler, HTTPServer
 
 BASE = Path(__file__).resolve().parents[2]
@@ -31,6 +31,33 @@ SOURCES = ("update_globe_news.py", "news_core.py", "registry.py", "events.py", "
 
 def allowed(name):
     return name in STATE_NAMES or bool(re.fullmatch(r"events/[0-9]{4}-[0-9]{2}-[0-9]{2}\.json|library/[A-Za-z0-9_-]+\.json", name))
+
+
+class StaleState(ValueError):
+    def __init__(self):
+        super().__init__("stale_state")
+
+
+def check_news_age(status, now, allow_stale=False):
+    # Both tiers advance the same state. Attempts, article dates and upload time do not.
+    tiers = status.get("tiers") if isinstance(status, dict) else None
+    successes = []
+    for tier in ("priority", "broad"):
+        entry = tiers.get(tier) if isinstance(tiers, dict) else None
+        stamp = entry.get("last_success") if isinstance(entry, dict) else None
+        if stamp is None:
+            continue
+        if not isinstance(stamp, str):
+            raise StaleState()
+        try:
+            success = datetime.fromisoformat(stamp.replace("Z", "+00:00"))
+        except ValueError:
+            raise StaleState() from None
+        if success.tzinfo is None or success > now:
+            raise StaleState()
+        successes.append(success)
+    if not successes or (not allow_stale and now - max(successes) > timedelta(hours=12)):
+        raise StaleState()
 
 
 def validate(state):
@@ -125,9 +152,12 @@ def rebuild_outputs(result, base=BASE):
                 for key, value in outputs.items()}
 
 
-def run(state, base=BASE, tier="priority", export_live=False, azure_enabled=False):
+def run(state, base=BASE, tier="priority", export_live=False, azure_enabled=False, allow_stale=False):
     if tier not in ("priority", "broad"):
         raise ValueError("Unknown news tier")
+    files = state.get("files") if isinstance(state, dict) else None
+    status = files.get("news-status.json") if isinstance(files, dict) else None
+    check_news_age(status, datetime.now(timezone.utc), allow_stale)
     validate(state)
     # Caller cannot supply commands, environment variables, URLs or filesystem paths.
     with tempfile.TemporaryDirectory(prefix="news-trial-") as tmp:
@@ -413,7 +443,10 @@ class Handler(BaseHTTPRequestHandler):
             elif jobs[0] == "calendar":
                 result = run_calendar(decode_bundle(raw, validate_calendar), fred_enabled=self.headers.get("X-Fred-Enabled") == "1")
             else:
-                result = run(decode_bundle(raw), tier=tiers[0], export_live=self.headers.get("X-Live-Export") == "1", azure_enabled=self.headers.get("X-Azure-Enabled") == "1")
+                seed = decode_bundle(raw, lambda value: value)
+                result = run(seed, tier=tiers[0], export_live=self.headers.get("X-Live-Export") == "1",
+                             azure_enabled=self.headers.get("X-Azure-Enabled") == "1",
+                             allow_stale=self.headers.get("X-Allow-Stale-News") == "1")
             if jobs[0] in ("news", "resume", "library"):
                 self.server.library = [data for name, data in sorted(result["files"].items()) if name.startswith("library/")]
                 if jobs[0] == "resume" and summary.get("library_articles") != len(self.server.library):
@@ -429,6 +462,9 @@ class Handler(BaseHTTPRequestHandler):
                 self.server.news_export = result
             self.send_response(200)
             self.send_header("X-Trial-Summary", json.dumps(result["summary"], ensure_ascii=True))
+        except StaleState:
+            body = b'{"error":"stale_state"}'
+            self.send_response(422)
         except GenerationFailed as error:
             self.server.live_outputs = {}
             body = json.dumps({"error": "generation_failed", "diagnostic": error.diagnostic}).encode()

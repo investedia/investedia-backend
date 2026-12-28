@@ -325,5 +325,7 @@ export async function route(request, env) {
   if (env.TRIAL_ENABLED !== "true" || (job === "news" && !env.GEMINI_API_KEY)) return new Response("Trial disabled", { status: 409 });
   const tier = trialTier(request);
   if (!tier) return new Response("Unknown news tier", { status: 400 });
-  return env.TRIAL_CONTAINER.getByName(["news", "library"].includes(job) ? NEWS_LOCK : `${job}-trial`).fetch(`http://trial/run?tier=${tier}&job=${job}`, { method: "POST" });
+  // Only authenticated manual news requests may use the explicit recovery override.
+  const manual = job === "news" && env.ALLOW_STALE_NEWS_STATE === "true";
+  return env.TRIAL_CONTAINER.getByName(["news", "library"].includes(job) ? NEWS_LOCK : `${job}-trial`).fetch(`http://trial/run?tier=${tier}&job=${job}`, { method: "POST", ...(manual ? { headers: { "X-Manual-Recovery": "1" } } : {}) });
 }

@@ -553,3 +553,35 @@ test("configured Azure credentials alone never enable metered automatic backup",
     assert.equal(requests[0].headers["X-Azure-Enabled"], "0");
   }
 });
+
+test("stale_state stops news before checkpointing and exposes only the fixed diagnostic", async () => {
+  const b = bindings();
+  b.c.getTcpPort = () => ({ fetch: async url => url.endsWith("/health") ? new Response()
+    : Response.json({ error: "stale_state", details: "private" }, { status: 422 }) });
+  const result = await b.instance.fetch();
+  assert.equal(result.status, 502);
+  assert.deepEqual(await result.json(), { error: "stale_state", stage: "seed", tier: "priority", production_untouched: true });
+  assert.deepEqual(b.puts, []);
+  assert.equal(b.c.running, false);
+});
+
+test("only explicit manual news recovery can override age, never timers or other jobs", async () => {
+  assert.match(await readFile(new URL("./wrangler.toml", import.meta.url), "utf8"), /ALLOW_STALE_NEWS_STATE = "false"/);
+  for (const enabled of [undefined, "false", "true"]) {
+    for (const job of ["news", "calendar", "fx", "markets", "economy-history"]) {
+      const b = bindings(), original = b.c.getTcpPort, flags = [];
+      b.env.ALLOW_STALE_NEWS_STATE = enabled;
+      b.env.TRIAL_TOKEN = "offline";
+      b.env.TRIAL_CONTAINER = { getByName: () => ({ fetch: (url, init) => b.instance.fetch(new Request(url, init)) }) };
+      b.c.getTcpPort = () => ({ fetch: async (url, init) => {
+        if (url.includes("/run?")) flags.push(init.headers["X-Allow-Stale-News"]);
+        return original().fetch(url, init);
+      } });
+      const manual = new Request("https://trial/run?job=" + job, { method: "POST",
+        headers: { Authorization: "Bearer offline", "X-Manual-Recovery": "1", "X-Allow-Stale-News": "1" } });
+      assert.equal((await route(manual, b.env)).status, 200);
+      assert.equal((await b.instance.fetch(new Request("http://trial/run?job=" + job))).status, 200);
+      assert.deepEqual(flags, [job === "news" && enabled === "true" ? "1" : undefined, undefined]);
+    }
+  }
+});

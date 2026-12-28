@@ -36,6 +36,7 @@ export async function runScheduled(event, env) {
       if (news && status === 502) {
         try {
           const failure = JSON.parse(new TextDecoder().decode(await bounded(new Response(response.body), 16384)));
+          if (failure.error === "stale_state") stage = "stale_state";
           if (failure.resumed === true && ["priority", "broad"].includes(failure.tier)) {
             resumed = true;
             tier = failure.tier;

@@ -34,7 +34,7 @@ the client's configuration; no configuration contents were read. No Docker build
 
 ## Blocking findings
 
-- Current seed selection trusts the saved trial state before any replacement seed. Freshness
+- Saved state takes precedence over any replacement seed. Freshness
   and provenance of deployed state have not been established. Export final successful GitHub
   producer state after writers are drained. Preserve its timestamps; do not make stale dates current.
 - GitHub and the Cloudflare Durable Object do not share a writer lock. Their overlap cannot
@@ -129,7 +129,7 @@ were executed in this task. Run local commands from backend. Never place tokens 
    run this full override command from backend. Plain deploy and --keep-vars alone are insufficient
    because explicit false values in the committed configuration can overwrite deployed values:
 
-    npx wrangler@4.159.0 deploy --config workers/news-trial/wrangler.toml --keep-vars --var TRIAL_ENABLED:true --var LIVE_INGEST_ENABLED:true --var DATA_PUBLICATION_ENABLED:true --var PUBLISH_LIBRARY_ENABLED:false --var AZURE_BACKUP_ENABLED:false --var SCHEDULED_JOBS:calendar,markets,fx,economy-history
+    npx wrangler@4.159.0 deploy --config workers/news-trial/wrangler.toml --keep-vars --var TRIAL_ENABLED:true --var LIVE_INGEST_ENABLED:true --var DATA_PUBLICATION_ENABLED:true --var PUBLISH_LIBRARY_ENABLED:false --var AZURE_BACKUP_ENABLED:false --var ALLOW_STALE_NEWS_STATE:false --var SCHEDULED_JOBS:calendar,markets,fx,economy-history
 
    Check the installed Wrangler version locally first in the approved session. Never issue an
    account command during the offline audit. Keep the existing bucket, bindings and Container image
@@ -161,6 +161,42 @@ were executed in this task. Run local commands from backend. Never place tokens 
     workflow_dispatch starts bypassing scheduled-only GitHub gates.
     Retire the GitHub publisher only after news and backfill publication are both accounted for.
     Update health monitoring to inspect Cloudflare execution, not solely Actions history.
+
+## Stale news state
+
+Before starting either news producer, the Container checks the later of
+tiers.priority.last_success and tiers.broad.last_success in news-status.json.
+Exactly 12 hours is accepted. Older state, future successes, missing success times
+and malformed or timezone-free timestamps stop generation with stale_state.
+The Worker returns HTTP 502 and the timer records a failed attempt at stage
+stale_state. No producer or provider runs. Starting the Container can still cost
+money. Upload time, last_run, ran_at and article dates cannot refresh the state.
+Pending replay has its own two-hour limit and runs first. The four data jobs and
+saved-library transfer do not use this guard.
+
+Prefer a fresh successful cache export. Check pending work, drain writers, keep
+a private backup and verify the actual state selected in this order under trial/
+before a new run: state.json.gz, state.json, seed.json.gz, seed.json. Do not edit
+timestamps or put a new seed behind a stale state and assume it will take effect.
+
+Only with explicit owner approval for recovery, payment and publication, and
+only for authentic older state with a valid success time, use this exception.
+
+1. Complete steps 4 to 7, confirm no pending record and keep GitHub writers
+   drained. Keep only the four data timers selected. Block other manual callers.
+2. Use the full step 7 deploy command with PUBLISH_LIBRARY_ENABLED:true and
+   ALLOW_STALE_NEWS_STATE:true. This changes production. Only authenticated
+   manual news runs can use the variable. Timers cannot opt in and the public
+   route ignores client-supplied override headers.
+3. Issue a single authenticated POST /run?tier=priority as in step 8. This
+   can spend money and publish. Verify the step 9 acknowledgements, original
+   dates and a new successful state. The override does not bypass the producer's
+   own success check or permit missing, malformed or future success times.
+4. Even on failure, immediately repeat the same full deploy with
+   ALLOW_STALE_NEWS_STATE:false. Verify the deployed variable is false, all four
+   data timers are present and any pending record is accounted for. The flag
+   does not reset itself. Do not enable news timers until freshness and the
+   normal handoff gates pass. Use the rollback below if abandoning the switch.
 
 ## News recovery
 
@@ -209,7 +245,7 @@ real Container costs, external alert delivery or Cloudflare consistency.
 ## Rollback
 
 Owner-approved production operation. Pause Cloudflare news first using the full deploy command in
-step 7: publication false, Azure false, but TRIAL/LIVE_INGEST/DATA_PUBLICATION true and
+step 7 with publication, Azure backup and stale override false, TRIAL/LIVE_INGEST/DATA_PUBLICATION true and
 SCHEDULED_JOBS exactly calendar,markets,fx,economy-history. Verify no news run is still in flight
 before resuming GitHub writers; otherwise there is a cross-system race.
 Keep the newer reader during backend rollback. Only restore an older Pages release after
