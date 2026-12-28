@@ -179,3 +179,44 @@ secret/binding presence, current deployed seed freshness, baseline equality, sou
 multi-writer exclusion, alert replacement and the deployed data timers were not tested here.
 The verified facts supplied by the owner are the runtime baseline, not observations made by this audit.
 Do not describe the migration as production-ready on the strength of these offline tests.
+
+## Round two capacity evidence and unfinished work
+
+The local catalog_capacity_evidence.py tool reads only the committed frontend catalog.
+It preserves saved row values and dates. The double-size rehearsal repeats saved rows
+with synthetic-capacity-test IDs and never writes an article, site file or published object.
+
+Baseline: 108,990 rows, 28,281,609 serialized bytes, 4,542 pages.
+Double size: 217,980 rows, 59,396,957 serialized bytes, 9,083 pages.
+Both fail the existing row/page contract. The double case also exceeds 32 MiB.
+
+Additional chain limits found:
+- stage_library_index.py limits a staged file to 32 MiB and total staging to 64 MiB.
+- index_job.py limits catalog/published IDs to 100,000, each object to 32 MiB,
+  expanded private state to 128 MiB, pages to 512 KiB, manifest to 256 KiB.
+- index-publication.mjs limits IDs to 100,000, manifest pages to 4,167,
+  manifest bytes to 256 KiB and each complete object to 32 MiB.
+- The Worker currently accumulates chunks and copies each complete exported object before hashing.
+  Simply doubling the file limit risks Worker memory exhaustion even if the Container fits.
+- The Pages Function uses the same 4,167-page and 32 MiB bounds and streams full objects
+  but buffers individual page ranges. Its page URL pattern allows four decimal digits.
+- Runner news state transfer remains 32 MiB compressed / 128 MiB expanded.
+  Library-index exports have their own object transport and must be designed independently.
+
+No capacity implementation or deployment order is approved by this evidence.
+A bounded multipart catalog plus coordinated manifest/readers is the proposed next design;
+it still needs compatibility, real-catalog, growth, integrity and partial-publication tests.
+Browser search consumption and total retained data must also be assessed before selection.
+
+Reviewer evidence commands from backend, with frontend available at ../frontend:
+    python tools/cloudflare/catalog_capacity_evidence.py ../frontend --copies 1
+    python tools/cloudflare/catalog_capacity_evidence.py ../frontend --copies 2
+
+For container memory evidence after implementing the redesign, stage the reviewed catalog
+and run the actual index_job.build_index under /usr/bin/time -v in the network-disabled
+1 GiB image. The evidence script measures serialized capacity, not indexing peak memory.
+No memory measurement or Docker check was performed in round two.
+
+Round two tests: 22 news-trial Python, 6 index Python, 5 data Python and 84 Node passed.
+Only the evidence tool and this note were added. Capacity implementation, durable checkpoints,
+state parity, seed freshness and BOM removal remain unfinished. The BOM is still present.
