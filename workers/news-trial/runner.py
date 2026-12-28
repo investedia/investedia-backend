@@ -152,7 +152,7 @@ def rebuild_outputs(result, base=BASE):
                 for key, value in outputs.items()}
 
 
-def run(state, base=BASE, tier="priority", export_live=False, azure_enabled=False, allow_stale=False):
+def run(state, base=BASE, tier="priority", export_live=False, azure_enabled=False, allow_stale=False, release=False):
     if tier not in ("priority", "broad"):
         raise ValueError("Unknown news tier")
     files = state.get("files") if isinstance(state, dict) else None
@@ -168,7 +168,11 @@ def run(state, base=BASE, tier="priority", export_live=False, azure_enabled=Fals
             shutil.copyfile(base / name, target)
         g = root / "assets/globe"
         (root / "docs/assets/globe").mkdir(parents=True)
-        for name, value in state["files"].items():
+        pending = state["files"] if release else dict(state["files"])
+        # The Container releases each saved file once it is on disk: holding the whole archive while
+        # the producer runs and the result is packed used about 900 MiB of its 1 GiB.
+        while pending:
+            name, value = pending.popitem()
             target = g / name
             target.parent.mkdir(parents=True, exist_ok=True)
             target.write_text(json.dumps(value, ensure_ascii=False), encoding="utf-8")
@@ -444,9 +448,10 @@ class Handler(BaseHTTPRequestHandler):
                 result = run_calendar(decode_bundle(raw, validate_calendar), fred_enabled=self.headers.get("X-Fred-Enabled") == "1")
             else:
                 seed = decode_bundle(raw, lambda value: value)
+                del raw
                 result = run(seed, tier=tiers[0], export_live=self.headers.get("X-Live-Export") == "1",
                              azure_enabled=self.headers.get("X-Azure-Enabled") == "1",
-                             allow_stale=self.headers.get("X-Allow-Stale-News") == "1")
+                             allow_stale=self.headers.get("X-Allow-Stale-News") == "1", release=True)
             if jobs[0] in ("news", "resume", "library"):
                 self.server.library = [data for name, data in sorted(result["files"].items()) if name.startswith("library/")]
                 if jobs[0] == "resume" and summary.get("library_articles") != len(self.server.library):
