@@ -12,6 +12,19 @@ trial = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(trial)
 
 class NewsTrialTests(unittest.TestCase):
+    def test_project_connection_dependency_is_present_in_disposable_image(self):
+        dependency = "tools/projects/news_links.py"
+        self.assertIn(dependency, trial.SOURCES)
+        self.assertIn("COPY " + dependency + " " + dependency, (ROOT / "workers/news-trial/Dockerfile").read_text())
+        self.assertIn("!" + dependency, (ROOT / "workers/news-trial/Dockerfile.dockerignore").read_text())
+        with tempfile.TemporaryDirectory() as directory:
+            target = Path(directory) / "news_links.py"
+            target.write_bytes((ROOT / dependency).read_bytes())
+            spec = importlib.util.spec_from_file_location("isolated_project_links", target)
+            module = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(module)
+            self.assertTrue(callable(module.connections))
+
     @classmethod
     def setUpClass(cls):
         cls.seed = trial.pack(ROOT, include_library=False)

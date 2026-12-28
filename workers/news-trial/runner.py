@@ -23,7 +23,7 @@ INDEX_SOURCES = ("workers/news-trial/index_job.py", ".local/cloudflare-library-i
 STATE_NAMES = {"news-live.json", "news-archive.json", "news-48h.json", "news-seen.json",
                "news-status.json", "threads.json", "photos/index.json", "photos/blocked.json"}
 SOURCES = ("update_globe_news.py", "news_core.py", "registry.py", "events.py", "tools/news_library.py",
-           "tools/globe-news/connections.py", "tools/globe-news/iso.json", "tools/globe-news/wb-countries.json",
+           "tools/globe-news/connections.py", "tools/projects/news_links.py", "tools/globe-news/iso.json", "tools/globe-news/wb-countries.json",
            "tools/push-news-to-worker.py", "tools/push-connections-to-worker.py",
            "data/registry.json", "assets/quotes.js", "assets/globe/countries-50m.json",
            "assets/globe/iso.json", "assets/globe/markets.json", "assets/globe/projects.json")

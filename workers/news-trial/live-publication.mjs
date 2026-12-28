@@ -8,7 +8,7 @@ export async function readProducerOutput(port, kind, limit) {
   for (let attempt = 1; attempt <= 2; attempt++) {
     let response;
     try {
-      response = await port.fetch("http://container/output?kind=" + kind);
+      response = await port.fetch("http://container/output?kind=" + kind, { signal: AbortSignal.timeout(30000) });
       if (kind === "library" && response.status === 404) { await response.body?.cancel(); return null; }
       return await bounded(response, limit);
     } catch (error) {

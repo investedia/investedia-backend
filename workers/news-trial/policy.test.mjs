@@ -535,7 +535,7 @@ test("missing or unsafe Azure configuration fails before any external request; r
 test("backup configuration enables only the news producer and exact-host interception; real keys never reach Container requests", async () => {
   for (const job of ["news", "calendar"]) {
     const b = bindings(), hosts = [], options = [];
-    Object.assign(b.env, { AZURE_OPENAI_ENDPOINT: "https://unit.openai.azure.com", AZURE_OPENAI_API_KEY: "offline-real-key" });
+    Object.assign(b.env, { AZURE_BACKUP_ENABLED: "true", AZURE_OPENAI_ENDPOINT: "https://unit.openai.azure.com", AZURE_OPENAI_API_KEY: "offline-real-key" });
     b.c.interceptOutboundHttps = async host => hosts.push(host);
     const original = b.c.getTcpPort;
     b.c.getTcpPort = () => ({ fetch: async (url, init) => { if (init) options.push(init); return original().fetch(url, init); } });
@@ -544,5 +544,18 @@ test("backup configuration enables only the news producer and exact-host interce
     assert.equal(options[0].headers["X-Azure-Enabled"], job === "news" ? "1" : "0");
     assert.doesNotMatch(JSON.stringify(options), /offline-real-key|unit.openai.azure.com/);
     assert.equal(b.starts[0].env, undefined);
+  }
+});
+
+test("configured Azure credentials alone never enable metered automatic backup", async () => {
+  for (const enabled of [undefined, "false"]) {
+    const b = bindings(), hosts = [], requests = [];
+    Object.assign(b.env, { AZURE_BACKUP_ENABLED: enabled, AZURE_OPENAI_ENDPOINT: "https://unit.openai.azure.com", AZURE_OPENAI_API_KEY: "offline-key" });
+    b.c.interceptOutboundHttps = async host => hosts.push(host);
+    const original = b.c.getTcpPort;
+    b.c.getTcpPort = () => ({ fetch: async (url, init) => { if (init) requests.push(init); return original().fetch(url, init); } });
+    assert.equal((await b.instance.fetch()).status, 200);
+    assert.deepEqual(hosts, ["*"]);
+    assert.equal(requests[0].headers["X-Azure-Enabled"], "0");
   }
 });
