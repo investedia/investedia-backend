@@ -39,6 +39,18 @@ class Balance(unittest.TestCase):
         out = u.balance(cands, 90)
         self.assertEqual(sum(1 for x in out if x.get('region')), 0)  # below the median score: balance never promotes them
 
+    def test_feed_starting_with_a_blank_line_is_still_read(self):
+        from unittest.mock import patch
+        item = '<rss><channel><item><title>Rates rise</title><link>https://panampost.com/a</link></item></channel></rss>'
+        for start in ('\n', '\ufeff', '\ufeff\r\n ', ''):
+            with patch.object(u, 'FEEDS', []), patch.object(u, 'NEWS_FEEDS', []), \
+                 patch.object(u, 'REGION_FEEDS', [('https://panampost.com/feed/', 'Panama Post', 'latam')]), \
+                 patch.object(u, 'get', return_value=start + '<?xml version="1.0" encoding="UTF-8"?>' + item) as get:
+                rows = u.rss()
+            self.assertEqual([(r['title'], r['region']) for r in rows], [('Rates rise', 'latam')])
+            self.assertEqual(get.call_count, 1)
+
+
 
 if __name__ == '__main__':
     unittest.main()
