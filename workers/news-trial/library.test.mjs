@@ -100,3 +100,28 @@ test("live publication uses the fresh export for new IDs without promoting earli
   await assert.rejects(storeTrialLibrary(port, store, 1, "trial", "export"));
   await assert.rejects(storeTrialLibrary(port, store, 1, "published", "invalid"));
 });
+test("a large copy runs at most five writes at once and never overwrites", async () => {
+  const many = Array.from({ length: 1500 }, (_, i) => ({ ...rows[0], id: "article-" + i }));
+  const port = { fetch: async url => {
+    const cursor = Number(new URL(url).searchParams.get("cursor")), articles = many.slice(cursor, cursor + 10);
+    return Response.json({ articles, total: many.length, next: cursor + articles.length });
+  } };
+  for (const source of ["saved", "export"]) {
+    const store = storage(), prefix = source === "export" ? "published" : "trial";
+    const { put } = store; let active = 0, peak = 0;
+    store.files.set(`${prefix}/library/articles/article-7.json`, "original");
+    store.put = async (...args) => { peak = Math.max(peak, ++active); await new Promise(setImmediate); await put(...args); active--; };
+    assert.deepEqual(await storeTrialLibrary(port, store, many.length, prefix, source), { articles: 1500, written: 1499 });
+    assert.equal(peak, 5); assert.equal(store.puts.length, 1499);
+    assert.equal(store.files.get(`${prefix}/library/articles/article-7.json`), "original");
+  }
+});
+test("a failed write is reported only after the writes beside it settle", async () => {
+  const store = storage(), { put } = store; let settled = false;
+  store.put = async (key, value) => {
+    if (key.includes(rows[0].id)) throw new Error("storage down");
+    await new Promise(resolve => setTimeout(resolve, 20)); await put(key, value); settled = true;
+  };
+  await assert.rejects(storeTrialLibrary(exportPage({ articles: rows, total: 2, next: 2 }), store, 2), /storage down/);
+  assert.equal(settled, true);
+});
