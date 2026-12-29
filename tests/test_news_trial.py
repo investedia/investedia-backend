@@ -285,6 +285,20 @@ class NewsTrialTests(unittest.TestCase):
                 server.shutdown()
                 thread.join(timeout=5)
 
+    def test_container_releases_saved_files_only_after_writing_them(self):
+        self.fresh_clock()
+        state, written = {"files": dict(self.seed["files"])}, {}
+
+        def producer(args, **kwargs):
+            self.assertEqual(state["files"], {})
+            root = kwargs["cwd"] / "assets/globe"
+            written.update({name: json.loads((root / name).read_text(encoding="utf-8")) for name in self.seed["files"]})
+
+        with patch.object(trial.subprocess, "run", side_effect=producer):
+            with self.assertRaisesRegex(ValueError, "fresh success"):
+                trial.run(state, release=True)
+        self.assertEqual(written, self.seed["files"])
+
     def test_stale_status_is_failure_even_when_producer_exits_zero(self):
         self.fresh_clock()
         original = json.dumps(self.seed, sort_keys=True)
