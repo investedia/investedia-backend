@@ -26,13 +26,7 @@ def norm(h):
 
 
 # ---------------------------------------------------------------- judging (pure: facts in, findings out)
-def evaluate(f, now):
-    """`f` is the facts dict from gather(). Returns a list of (level, code, message)."""
-    out = []
-
-    def add(level, code, msg):
-        out.append((level, code, msg))
-
+def check_github_news(f, now, add):
     for name, (_, stale_min, per_day) in ROBOTS.items():
         runs = sorted(f['runs'][name], key=lambda r: r['created_at'])
         live = [r for r in runs if r['status'] != 'completed' or r['conclusion'] == 'success']
@@ -68,16 +62,38 @@ def evaluate(f, now):
         add('RED', 'publish-none', 'No successful library publish in the window.')
     elif (now - parse(psucc[-1]['created_at'])).total_seconds() > 3 * 3600:
         add('AMBER', 'publish-old', f'Last successful library publish was {(now - parse(psucc[-1]["created_at"])).total_seconds() / 3600:.1f} h ago.')
+
+
+def evaluate(f, now):
+    """`f` is the facts dict from gather(). Returns a list of (level, code, message)."""
+    out = []
+
+    def add(level, code, msg):
+        out.append((level, code, msg))
+
+    cloudflare = f.get('news_on_cloudflare', False)
+    if cloudflare:
+        cutoff = now - dt.timedelta(hours=3)
+        for name, runs in f['runs'].items():
+            for r in runs:
+                automatic = r['event'] == 'schedule' or (r['event'] == 'workflow_dispatch' and 'Cloudflare scheduler' in (r.get('display_title') or ''))
+                # GitHub run history gives the last update, normally completion for a finished run.
+                if automatic and r['status'] == 'completed' and r['conclusion'] == 'success' and cutoff <= parse(r['updated_at']) <= now:
+                    add('RED', f'{name}-double-publish', f'An automatic GitHub {name} news run succeeded in the last 3 h while Cloudflare publishing is enabled.')
+                    break
+    else:
+        check_github_news(f, now, add)
+
     dep = sorted([r for r in f['deploys'] if r['status'] == 'completed' and r['conclusion'] in ('success', 'failure', 'timed_out')], key=lambda r: r['created_at'])
     if dep and dep[-1]['conclusion'] != 'success':
         add('RED', 'deploy-failed', f'The latest site deploy failed ({dep[-1]["created_at"][11:16]} UTC): new articles may not be on the site.')
 
     feed_age = (now - parse(f['feed_fetched_at'])).total_seconds() / 60
-    if feed_age > 90:
+    if feed_age > 90 or (cloudflare and feed_age == 90):
         add('RED', 'feed-stale', f'News feed was last refreshed {feed_age:.0f} min ago.')
     newest = max((parse(a) for a in f['article_times']), default=None)
     if newest is None or (now - newest).total_seconds() > 6 * 3600:
-        add('RED', 'no-new-articles', 'No article newer than 6 hours in the News feed.')
+        add('AMBER' if cloudflare else 'RED', 'no-new-articles', 'No article newer than 6 hours in the News feed.')
 
     settled = [s for s in f['newest'] if (now - parse(s['published_at'])).total_seconds() > 3600]
     for label, miss in (('Globe', f['missing_globe']), ('Library', f['missing_library']), ('Search', f['missing_search'])):
@@ -141,9 +157,12 @@ def gh_runs(repo, workflow, since, token):
 
 def gather(now, window_h=26, deep_search=True, token=None):
     since = (now - dt.timedelta(hours=window_h)).strftime('%Y-%m-%dT%H:%M:%SZ').replace(':', '%3A')
-    keep = lambda rs: [{k: r.get(k) for k in ('id', 'event', 'status', 'conclusion', 'created_at', 'display_title')} for r in rs]
-    runs = {n: keep(gh_runs(BACKEND, w, since, token)) for n, (w, _, _) in ROBOTS.items()}
-    publish = keep(gh_runs(BACKEND, 'publish-library.yml', since, token))
+    cloudflare = os.environ.get('NEWS_ON_CLOUDFLARE') == 'true'
+    fields = ('id', 'event', 'status', 'conclusion', 'created_at', 'display_title')
+    keep = lambda rs, keys=fields: [{k: r.get(k) for k in keys} for r in rs]
+    news_fields = fields + ('updated_at',) if cloudflare else fields
+    runs = {n: keep(gh_runs(BACKEND, w, since, token), news_fields) for n, (w, _, _) in ROBOTS.items()}
+    publish = [] if cloudflare else keep(gh_runs(BACKEND, 'publish-library.yml', since, token))
     deploys = keep(gh_runs(FRONTEND, 'deploy-pages.yml', since, token))
 
     feed = http(API + '/v1/news')
@@ -187,11 +206,15 @@ def gather(now, window_h=26, deep_search=True, token=None):
     behind = None
     if stamps and stories:
         behind = max(0, (parse(stories[0]['published_at']).timestamp() - meta['last'] * 60) / 60)
-    return {'window_h': window_h, 'runs': runs, 'publish': publish, 'deploys': deploys, 'feed_fetched_at': feed['meta']['fetched_at'],
+    # /v1/news exposes the stored snapshot generation time as meta.fetched_at.
+    facts = {'window_h': window_h, 'runs': runs, 'publish': publish, 'deploys': deploys, 'feed_fetched_at': feed['meta']['fetched_at'],
             'article_times': [s['published_at'] for s in stories], 'newest': newest, 'missing_globe': missing_globe,
             'missing_library': missing_library, 'missing_search': missing_search, 'archive_behind_min': behind,
             'archive_total': meta.get('total'), 'day_counts': day_counts, 'last24_count': len(last24), 'longest_empty_hours': best,
             'dup_headlines': sum(c - 1 for c in names.values() if c > 1)}
+    if cloudflare:
+        facts['news_on_cloudflare'] = True
+    return facts
 
 
 # ---------------------------------------------------------------- report
@@ -203,11 +226,14 @@ def render(f, findings, now):
     if not findings:
         lines.append('- Nothing needs attention.')
     lines += ['', '| Check | Result |', '|---|---|']
-    for name in ROBOTS:
-        rs = f['runs'][name]
-        lines.append(f'| {name} news runs | {sum(r["conclusion"] == "success" for r in rs)} ok, {sum(r["conclusion"] in ("failure", "timed_out") for r in rs)} failed, '
-                     f'{sum(r["conclusion"] == "cancelled" and r["event"] == "schedule" for r in rs)} duplicate timer runs cancelled by the guard |')
-    lines.append(f'| library publishes | {sum(r["conclusion"] == "success" for r in f["publish"])} ok, {sum(r["conclusion"] in ("failure", "timed_out") for r in f["publish"])} failed |')
+    if f.get('news_on_cloudflare'):
+        lines.append(f'| Cloudflare news feed | Last refreshed {f["feed_fetched_at"]} |')
+    else:
+        for name in ROBOTS:
+            rs = f['runs'][name]
+            lines.append(f'| {name} news runs | {sum(r["conclusion"] == "success" for r in rs)} ok, {sum(r["conclusion"] in ("failure", "timed_out") for r in rs)} failed, '
+                         f'{sum(r["conclusion"] == "cancelled" and r["event"] == "schedule" for r in rs)} duplicate timer runs cancelled by the guard |')
+        lines.append(f'| library publishes | {sum(r["conclusion"] == "success" for r in f["publish"])} ok, {sum(r["conclusion"] in ("failure", "timed_out") for r in f["publish"])} failed |')
     lines.append(f'| site deploys | {sum(r["conclusion"] == "success" for r in f["deploys"])} ok, {sum(r["conclusion"] in ("failure", "timed_out") for r in f["deploys"])} failed |')
     lines.append(f'| articles in last 24 h | {f["last24_count"]} (28-day median {statistics.median(f["day_counts"].values()):.0f}/day) |' if f['day_counts'] else f'| articles in last 24 h | {f["last24_count"]} |')
     lines.append(f'| newest {len(f["newest"])} articles missing | Globe {len(f["missing_globe"])}, Library {len(f["missing_library"])}, Search {len(f["missing_search"])} |')

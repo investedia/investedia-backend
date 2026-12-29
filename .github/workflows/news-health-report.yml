@@ -25,5 +25,6 @@ jobs:
           python-version: '3.12'
       - name: Health report
         env:
+          NEWS_ON_CLOUDFLARE: ${{ vars.CLOUDFLARE_PRIORITY_NEWS_ENABLED }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python tools/news_health_report.py

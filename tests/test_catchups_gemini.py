@@ -16,6 +16,9 @@ ARTICLE = json.loads((ROOT/'tests/fixtures/regional-backfill/original-article.js
 class CatchUpWorkflowTests(unittest.TestCase):
     def setUp(self): self.text = (WF/'thin-recent.yml').read_text()
 
+    def test_paused_while_cloudflare_publishes(self):
+        self.assertIn("\n    if: vars.CLOUDFLARE_PRIORITY_NEWS_ENABLED != 'true'\n", self.text)
+
     def test_every_catch_up_start_uses_the_gemini_writer(self):
         starts = re.findall(r'gh workflow run (\S+)', self.text)
         self.assertEqual(starts, ['regional-backfill.yml', 'gdelt-backfill.yml'])  # review F1: one regional run per start
