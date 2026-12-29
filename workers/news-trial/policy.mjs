@@ -118,6 +118,7 @@ export const SOURCE_HOSTS = new Set([
   "www.df.cl",
   "www.di.se",
   "www.ecb.europa.eu",
+  "www.egyptindependent.com",
   "www.eia.gov",
   "www.elfinanciero.com.mx",
   "www.euractiv.com",

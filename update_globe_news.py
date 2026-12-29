@@ -261,7 +261,7 @@ REGION_FEEDS = [  # regional business and central-bank feeds: (url, source name,
     ('https://businesstech.co.za/news/feed/', 'BusinessTech', 'af'),
     ('https://en.hespress.com/economy/feed', 'Hespress', 'af'),
     ('https://www.myjoyonline.com/business/feed/', 'MyJoyOnline', 'af'),
-    ('https://egyptindependent.com/category/business/feed/', 'Egypt Independent', 'af'),
+    ('https://www.egyptindependent.com/category/business/feed/', 'Egypt Independent', 'af'),
     ('https://www.finews.com/news/english-news?format=feed&type=rss', 'finews.com', 'eu'),
     ('https://e24.no/rss2/', 'E24', 'eu'),
     ('https://www.di.se/rss', 'Dagens industri', 'eu'),
@@ -399,7 +399,8 @@ def rss(tier='broad'):
         out, last = [], None
         for attempt in range(2):
             try:
-                root = ET.fromstring(get(url, timeout=15 if tier == 'priority' else 25).encode('utf-8'))
+                # Some feeds (Panama Post) start with a blank line, which XML does not allow.
+                root = ET.fromstring(get(url, timeout=15 if tier == 'priority' else 25).lstrip('\ufeff \t\r\n').encode('utf-8'))
                 for it in list(root.iter('item')) + list(root.iter('{http://www.w3.org/2005/Atom}entry')):
                     t = (it.findtext('title') or it.findtext('{http://www.w3.org/2005/Atom}title') or '').strip()
                     l = (it.findtext('link') or '').strip()
