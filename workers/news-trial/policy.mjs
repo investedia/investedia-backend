@@ -2,6 +2,17 @@ import { scheduledJobs, NEWS_LOCK } from "./scheduled.mjs";
 import { readTrialArticle } from "./library.mjs";
 // Exact producer feed hosts. Redirects must pass the same policy on every hop.
 export const SOURCE_HOSTS = new Set([
+  // Addresses that approved feeds redirect to (checked 29 December 2026).
+  "apps.bea.gov",
+  "bworldonline.com",
+  "capitalfm.africa",
+  "centralbank.go.ke",
+  "cms.freemalaysiatoday.com",
+  "feeds.cms.handelsblatt.com",
+  "newsday.co.zw",
+  "rthk9.rthk.hk",
+  "www.rapporteur.com",
+  "www.trend.az",
   "addisfortune.news",
   "africa.businessinsider.com",
   "african.business",

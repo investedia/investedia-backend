@@ -585,3 +585,24 @@ test("only explicit manual news recovery can override age, never timers or other
     }
   }
 });
+test("feeds that moved are followed to their exact new address only", async () => {
+  for (const [from, to] of [
+    ["https://en.trend.az/feeds/index.rss", "https://www.trend.az/feeds/index.rss"],
+    ["https://www.bea.gov/rss/rss.xml", "https://apps.bea.gov/rss/rss.xml"],
+    ["https://www.newsday.co.zw/feed", "https://newsday.co.zw/feed/"],
+    ["https://rthk.hk/rthk/news/rss/e_expressnews_efinance.xml", "http://rthk9.rthk.hk/rthk/news/rss/e_expressnews_efinance.xml"],
+    ["https://www.handelsblatt.com/contentexport/feed/finanzen", "https://feeds.cms.handelsblatt.com/finanzen"],
+    ["https://www.freemalaysiatoday.com/category/business/feed/", "https://cms.freemalaysiatoday.com/category/business/feed"],
+    ["https://www.euractiv.com/feed/", "https://www.rapporteur.com/feed/"],
+    ["https://www.centralbank.go.ke/feed/", "https://centralbank.go.ke/feed/"],
+    ["https://www.bworldonline.com/feed/", "https://bworldonline.com/feed/"],
+    ["https://www.capitalfm.co.ke/business/feed/", "https://capitalfm.africa/business/feed/"],
+  ]) {
+    const seen = [], secure = to.replace("http:", "https:");
+    const upstream = async url => { seen.push(url); return url === from ? new Response(null, { status: 301, headers: { location: to } }) : new Response("feed"); };
+    const response = await egress(new Request(from), "secret", true, upstream);
+    assert.equal(await response.text(), "feed"); assert.deepEqual(seen, [from, secure]);
+    assert.equal(destination(secure, "POST"), null);
+    assert.equal(destination(secure.replace("https://", "https://other."), "GET"), null);
+  }
+});
