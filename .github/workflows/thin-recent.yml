@@ -27,6 +27,8 @@ concurrency:
   cancel-in-progress: false
 jobs:
   start:
+    # Paused while Cloudflare publishes the news: these catch-ups save to the GitHub news state, which is then no longer the live one.
+    if: vars.CLOUDFLARE_PRIORITY_NEWS_ENABLED != 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:

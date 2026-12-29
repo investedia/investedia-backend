@@ -1,4 +1,5 @@
-import copy, datetime as dt, importlib.util, pathlib, unittest, yaml
+import datetime as dt, importlib.util, pathlib, unittest, yaml
+from unittest.mock import patch
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 spec = importlib.util.spec_from_file_location('news_health_report', ROOT / 'tools/news_health_report.py')
@@ -13,7 +14,7 @@ def at(minutes_ago):
 
 def run(i, minutes_ago, conclusion='success', event='workflow_dispatch', cf=True, status='completed'):
     return {'id': i, 'event': event, 'status': status, 'conclusion': conclusion, 'created_at': at(minutes_ago),
-            'display_title': 'Priority news (Cloudflare scheduler, slot x)' if cf else 'Priority news proposal'}
+            'updated_at': at(minutes_ago), 'display_title': 'Priority news (Cloudflare scheduler, slot x)' if cf else 'Priority news proposal'}
 
 
 def healthy():
@@ -80,6 +81,59 @@ class HealthyAndRed(unittest.TestCase):
         self.assertIn('archive-behind', codes(f, 'RED'))
 
 
+class CloudflareMode(unittest.TestCase):
+    def setUp(self):
+        self.f = dict(healthy(), news_on_cloudflare=True, runs={'priority': [], 'broad': []}, publish=[])
+
+    def test_no_github_runs_needed_only_in_cloudflare_mode(self):
+        self.assertEqual(codes(self.f), set())
+        self.assertIn('Cloudflare news feed', hr.render(self.f, [], NOW)[1])
+        del self.f['news_on_cloudflare']
+        self.assertEqual(codes(self.f, 'RED'), {'priority-never', 'broad-never', 'publish-none'})
+
+    def test_refresh_boundary_and_quiet_feed(self):
+        f = self.f
+        f['feed_fetched_at'] = at(89)
+        f['article_times'] = [at(360)]
+        self.assertEqual(codes(f), set())
+        f['article_times'] = [at(361)]
+        self.assertEqual(codes(f, 'AMBER'), {'no-new-articles'})
+        self.assertFalse(codes(f, 'RED'))
+        f['article_times'] = [at(10)]
+        f['feed_fetched_at'] = at(90)
+        self.assertEqual(codes(f, 'RED'), {'feed-stale'})
+        self.assertFalse(codes(dict(healthy(), feed_fetched_at=at(90))))
+
+    def test_only_recent_automatic_successes_are_red(self):
+        self.f['runs']['priority'] = [run(1, 5, cf=False), run(2, 5, 'failure'), run(3, 181),
+                                      run(4, 2, 'cancelled', 'schedule'), run(5, 1, None, status='in_progress')]
+        self.assertFalse(codes(self.f))
+        self.f['runs']['priority'].append(dict(run(6, 190, event='schedule', cf=False), updated_at=at(180)))
+        self.f['runs']['broad'].append(run(7, 10))
+        self.assertEqual(codes(self.f, 'RED'), {'priority-double-publish', 'broad-double-publish'})
+
+    def test_site_checks_still_apply(self):
+        self.f['deploys'] = [run(1, 5, 'failure', 'push', False)]
+        self.f['missing_search'] = self.f['missing_library'] = ['a0', 'a1']
+        self.assertEqual(codes(self.f, 'RED'), {'deploy-failed', 'search-missing', 'library-missing'})
+
+    def test_gather_switch_and_timestamps_offline(self):
+        def response(url):
+            if url.endswith('/v1/news'):
+                return {'meta': {'fetched_at': at(95)}, 'data': {'stories': []}}
+            if url.endswith('/v1/globe'):
+                return {'data': {'events': []}}
+            return {'rows': []}
+
+        for value in (None, 'false', 'TRUE', 'true'):
+            env = {} if value is None else {'NEWS_ON_CLOUDFLARE': value}
+            with self.subTest(value=value), patch.dict(hr.os.environ, env, clear=True), patch.object(hr, 'http', response), patch.object(hr, 'gh_runs', return_value=[run(1, 10)]) as gh:
+                f = hr.gather(NOW, deep_search=False)
+                self.assertEqual(f['feed_fetched_at'], at(95))
+                self.assertEqual('priority-double-publish' in codes(f, 'RED'), value == 'true')
+                self.assertEqual('publish-library.yml' in [c.args[1] for c in gh.call_args_list], value != 'true')
+
+
 class VolumeAndQuality(unittest.TestCase):
     def test_abnormal_volume_low_and_high(self):
         f = healthy(); f['last24_count'] = 20
@@ -108,6 +162,10 @@ class VolumeAndQuality(unittest.TestCase):
 
 class WorkflowShape(unittest.TestCase):
     wf = yaml.safe_load((ROOT / '.github/workflows/news-health-report.yml').read_text(encoding='utf-8'))
+
+    def test_cloudflare_variable(self):
+        env = self.wf['jobs']['report']['steps'][-1]['env']
+        self.assertEqual(env['NEWS_ON_CLOUDFLARE'], '${{ vars.CLOUDFLARE_PRIORITY_NEWS_ENABLED }}')
 
     def test_read_only_no_secrets_manual_and_daily(self):
         text = (ROOT / '.github/workflows/news-health-report.yml').read_text(encoding='utf-8')
