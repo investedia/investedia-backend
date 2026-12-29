@@ -129,7 +129,16 @@ were executed in this task. Run local commands from backend. Never place tokens 
    run this full override command from backend. Plain deploy and --keep-vars alone are insufficient
    because explicit false values in the committed configuration can overwrite deployed values:
 
-    npx wrangler@4.159.0 deploy --config workers/news-trial/wrangler.toml --keep-vars --var TRIAL_ENABLED:true --var LIVE_INGEST_ENABLED:true --var DATA_PUBLICATION_ENABLED:true --var PUBLISH_LIBRARY_ENABLED:false --var AZURE_BACKUP_ENABLED:false --var ALLOW_STALE_NEWS_STATE:false --var SCHEDULED_JOBS:calendar,markets,fx,economy-history
+    npx wrangler@4.159.0 deploy --config workers/news-trial/wrangler.toml --keep-vars --durable-objects-code-update-mode immediate --var TRIAL_ENABLED:true --var LIVE_INGEST_ENABLED:true --var DATA_PUBLICATION_ENABLED:true --var PUBLISH_LIBRARY_ENABLED:false --var AZURE_BACKUP_ENABLED:false --var ALLOW_STALE_NEWS_STATE:false --var SCHEDULED_JOBS:calendar,markets,fx,economy-history
+
+   New settings do not reach the Durable Object at the same moment as the Worker. Propagation can lag,
+   and by default a running object keeps its previous version for up to five minutes, then resets.
+   /health answers from the Worker, so it can show new settings while the object still uses old ones.
+   On 29 December 2026 a private run sent 14 seconds after a deploy got 409 "Live ingestion prerequisites
+   missing" although /health showed live ingest off. That refusal comes before any Container or provider
+   call. The object using older settings is the likely cause, not a proven one. The immediate mode above
+   stops a running object from deferring, but still wait a few minutes before a manual run.
+   Either mode can interrupt a news run in progress. Deploy only when no run is active, including rollback.
 
    Check the installed Wrangler version locally first in the approved session. Never issue an
    account command during the offline audit. Keep the existing bucket, bindings and Container image
